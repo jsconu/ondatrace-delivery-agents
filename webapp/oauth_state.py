@@ -62,5 +62,8 @@ def consume(conn, token: str | None, providers: str | tuple[str, ...], user_id: 
     if org_id and not conn.execute(
             "SELECT 1 FROM user_orgs WHERE org_id = %s AND user_id = %s", (org_id, user_id)).fetchone():
         raise HTTPException(status_code=403, detail="You no longer belong to this organization.")
+    if org_id and conn.execute("SELECT 1 FROM users WHERE id = %s AND is_operator", (user_id,)).fetchone():
+        # Founder and operator privacy boundary (AGENTS.md): operators never connect a team's sources.
+        raise HTTPException(status_code=403, detail="Operator accounts can't connect a team's tools. Sign in with your everyday account.")
     return Grant(provider=row["provider"], user_id=str(row["user_id"]), org_id=org_id,
                  project_id=str(row["project_id"]) if row["project_id"] else None)

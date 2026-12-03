@@ -210,11 +210,19 @@ def _take_request(conn, request_id: str) -> tuple[str, dict] | None:
     return (row["client_id"], row["params"]) if row else None
 
 
+def _is_operator(conn, user_id: str) -> bool:
+    """Operator accounts never act inside a team's workspace (AGENTS.md privacy boundary)."""
+    row = conn.execute("SELECT is_operator FROM users WHERE id = %s", (user_id,)).fetchone()
+    return bool(row and row["is_operator"])
+
+
 def approve(conn, request_id: str, user_id: str, org_id: str, scopes: list[str]) -> str | None:
     """Record the person's approval and return the address to send them back to, carrying a one-time
     code. None when the request has expired or was already answered."""
     if not conn.execute("SELECT 1 FROM user_orgs WHERE user_id = %s AND org_id = %s", (user_id, org_id)).fetchone():
         raise ValueError("You're not a member of that organization.")
+    if _is_operator(conn, user_id):
+        raise ValueError("Operator accounts can't connect an assistant to a team. Sign in with your everyday account.")
     if not mcp_rollout.org_allowed(conn, org_id, user_id):
         raise ValueError("Assistants aren't enabled for your team yet.")
     scopes = mcp_rollout.permitted_scopes(conn, org_id, [s for s in SCOPES if s in scopes], user_id)
@@ -253,6 +261,7 @@ def _live_token(conn, token: str, kind: str) -> dict | None:
         "SELECT t.token_hash, t.params, t.expires_at, g.id AS grant_id, g.client_id, g.user_id, g.org_id, "
         "g.scopes, g.last_used_at FROM mcp_tokens t JOIN mcp_grants g ON g.id = t.grant_id "
         "JOIN user_orgs uo ON uo.user_id = g.user_id AND uo.org_id = g.org_id "
+        "JOIN users u ON u.id = g.user_id AND NOT u.is_operator "
         "WHERE t.token_hash = %s AND t.kind = %s AND t.used_at IS NULL AND t.expires_at > now() "
         "AND g.revoked_at IS NULL",
         (_hash(token), kind),
