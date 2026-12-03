@@ -44,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           # The version the production image runs (Dockerfile), so CI tests what ships.
           python-version: "3.13"
