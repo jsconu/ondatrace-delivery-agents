@@ -129,15 +129,19 @@ uvicorn webapp.main:app --reload --port 8000
 
 ### Access
 
-Design-partner access is currently **invite-only**. There is no self-service signup route. An
-operator provisions an isolated pilot organization and user with:
+On the hosted app, anyone can sign up at [app.ondatrace.com/signup](https://app.ondatrace.com/signup)
+and start using it right away.
+
+On a self-hosted install, sign-up is off by default. Set `SIGNUP_ENABLED=true` (with SMTP configured
+for the verification email) to let people create their own teams at `/signup`, or create an
+organization and its first user from the command line:
 
 ```bash
-python -m webapp.cli provision-pilot --name "Acme Pilot" --email lead@example.com
+python -m webapp.cli provision-pilot --name "Your Team" --email lead@example.com
 ```
 
-The command grants the pilot capabilities, marks the org as a no-billing pilot, leaves background
-automation OFF, and generates a temporary password when one is not supplied.
+The command creates the organization with full access and no billing, leaves background automation
+OFF, and generates a temporary password when one is not supplied. (Its name is historical.)
 
 Users log in at `/login`. A user in exactly one organization lands directly on that org's Today
 page. Password reset email works only when SMTP is configured; if it is unavailable, the UI says so
@@ -151,13 +155,10 @@ Every real user is scoped to explicit organizations through `user_orgs`. The fir
 organization becomes its Owner; additional users are Members unless changed through the org
 membership controls.
 
-### Pilot terms and data notice
+### Terms of service
 
-Before entering an organization, users must accept the current design-partner pilot notice. It is
-explicitly **not counsel-reviewed production legal text**. It tells pilot users to provide only data
-they are authorized to test, not to upload regulated/highly sensitive data, to verify consequential
-AI output, and not to use Ondatrace as the sole system of record. Bumping `TERMS_VERSION` requires
-re-acceptance.
+Before entering an organization, users accept the current terms of service (`webapp/terms.py`).
+Bumping `TERMS_VERSION` requires re-acceptance. If you self-host, replace these terms with your own.
 
 ### Today
 
@@ -219,7 +220,7 @@ by model prompts.
 
 ### Automation
 
-Background automation is OFF for newly provisioned pilots until an operator or Owner explicitly
+Background automation is OFF for newly provisioned organizations until an operator or Owner explicitly
 enables it. The worker handles connector sync, signal scans, project cycles, portfolio intelligence,
 digests, scheduled follow-ups, maintenance, and failure recording. LLM calls are capped per
 organization and material-change gated where practical.
@@ -230,7 +231,7 @@ organization and material-change gated where practical.
 so this section is the product-help source of truth. It should explain how to use Ondatrace, not provide
 project-management advice or invent features that are not documented here.
 
-### Demo and pilot readiness
+### Demo and deployment checks
 
 For the focused seeded demo:
 
@@ -239,16 +240,15 @@ python scripts/seed_demo.py
 uvicorn webapp.main:app --reload --port 8000
 ```
 
-For an externally hosted design-partner deployment, follow
-your own deployment notes. The hosted web service uses
-`python scripts/railway_predeploy.py` as its pre-deploy gate; before sharing credentials also run:
+For a hosted deployment, run `python scripts/railway_predeploy.py` as the pre-deploy step (it
+applies database migrations). Before inviting people, also run:
 
 ```bash
 python scripts/pilot_preflight.py
 python scripts/pilot_smoke.py https://<your-domain>
 ```
 
-and resolve every blocking failure before sharing login credentials.
+and resolve every blocking failure.
 
 ## MCP server
 
@@ -445,24 +445,22 @@ ticking or a tick hangs; job failures are reported individually, tagged with the
 
 ## Scope
 
-**What exists.** The active pilot experience centers on Today, source-first workspace discovery,
+**What exists.** The product centers on Today, source-first workspace discovery,
 cross-project findings, contradictions, proposed-change review, project health, decisions/outcomes,
 and bounded automation. Detailed backlog/schedule/resource views remain available when useful but
 are not the product's primary story.
 
-Design-partner access is invite-only. Billing is bypassed for pilot organizations through the
-operator-only pilot flag. The active product no longer exposes the archived gamification/merch
+The hosted app is open for sign-up. The product no longer exposes the archived gamification/merch
 experience.
 
 Integrations currently include supported Slack, Google/Microsoft calendar, email, docs, and the
 connector registry/MCP adapter. Operations include background jobs, LLM-call caps, credential
-encryption, Sentry integration, failure recording, and the pilot preflight check.
+encryption, Sentry integration, failure recording, and a pre-deployment check.
 
 **Known gaps:**
 - Jira and several enterprise meeting/work-management adapters still need production credentials
   and full adapter hardening.
 - No SSO.
-- The design-partner pilot notice is intentionally not counsel-reviewed production legal text.
 - OAuth app verification/consent-screen requirements must be completed before broad external use.
 - Most calibration sources need explicit download authorization and license review
   (`calibration_pipeline/SOURCES.md`).
