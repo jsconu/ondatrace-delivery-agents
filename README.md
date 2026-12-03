@@ -11,9 +11,67 @@ Looking for something you can use on your own, today, in the assistant you alrea
 
 The Python package and some commands still use the original internal name `pmo_agents`.
 
+## Three ways to use it
+
+| | PMO Skills | Hosted Delivery Agents | Self-hosted Delivery Agents |
+|---|---|---|---|
+| **Who it's for** | You, on your own | Your team | Your team, on your own servers |
+| **What you do** | Download the ZIP and add the skills to your AI assistant | Sign in at [app.ondatrace.com](https://app.ondatrace.com/login) and add the Ondatrace connector in Claude | Run this repository and a PostgreSQL database yourself (see [Self-hosting](#self-hosting)) |
+| **Shared team memory** | No. Each skill works inside one conversation | Yes | Yes |
+| **Where your data lives** | In your assistant's conversation | Ondatrace's hosted service ([privacy notice](https://ondatrace.com/privacy/)) | Your own database and servers |
+| **Who runs updates, backups and security** | Nothing to run | Ondatrace | You |
+| **Cost** | Free | A free one-project account; see [ondatrace.com](https://ondatrace.com/ai-skills/#delivery-agents) for team plans | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
+
+Not sure? Start with [PMO Skills](https://github.com/jsconu/pmo-skills) for yourself, or try the [interactive team demo](https://ondatrace.com/try/). Choose the hosted app when you want a shared team memory without running servers. Self-host when your data must stay on infrastructure you control and you have someone to operate it.
+
+## Self-hosting
+
+Self-hosting runs the same web app and Claude connector that power app.ondatrace.com, on infrastructure you control. It's a server application, so plan for someone to own updates, backups and security.
+
+**You need**
+
+- Python 3.13, or Docker using the included `Dockerfile`
+- PostgreSQL 16
+- A public HTTPS address for the app (for example `https://agents.yourcompany.com`). Claude reaches the connector over the internet, so `localhost` only works for local testing in the browser.
+
+**Required settings** (environment variables; `.env.example` lists every option)
+
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | Your PostgreSQL connection string |
+| `APP_ENV` | `production` |
+| `APP_BASE_URL` | The app's public HTTPS address |
+| `ENCRYPTION_KEY` | Generate one with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` and keep it safe. Stored connector tokens can't be read without it. |
+| `SERVER_AI_ENABLED` | `false` to run connector-only: the reasoning runs on each person's own Claude plan. Set `true` plus `ANTHROPIC_API_KEY` to let the server call the model itself. |
+
+Optional: `SMTP_*` and `NOTIFICATION_FROM_EMAIL` for password-reset and notification email; the Slack, Google and Microsoft client IDs and secrets for direct connectors; `SENTRY_DSN` for crash reports. Stripe settings are only needed if you want to charge for access.
+
+**Steps**
+
+```bash
+pip install .                                   # or: docker build -t delivery-agents .
+python scripts/railway_predeploy.py             # applies database migrations (works on any host)
+python -m webapp.cli provision-pilot --name "Your Team" --email you@yourcompany.com
+                                                # creates your organization and first user and prints a temporary password
+uvicorn webapp.main:app --host 0.0.0.0 --port 8000 --proxy-headers
+python -m pmo_agents.worker --loop              # optional background worker: scheduled checks, digests, notifications
+```
+
+With Docker, run the same image twice: once as the web service (set `PORT`) and once with `SERVICE_ROLE=worker`. The image's `--forwarded-allow-ips` value is set for the hosted environment's proxy, so change it to match your own load balancer.
+
+Then sign in at `https://your-address/login` and change the temporary password. In Claude, open **Settings → Connectors → Add custom connector**, name it Ondatrace and enter `https://your-address/mcp`. The [Claude guide](https://ondatrace.com/claude/) covers the rest; replace `app.ondatrace.com` with your own address.
+
+The AGPL-3.0 license applies: if you change the code and let other people use it over a network, you must offer them your modified source.
+
+Self-hosting is new. If a step doesn't work as written, [open an issue](https://github.com/jsconu/ondatrace-delivery-agents/issues).
+
+## Developing locally
+
+The quickstart below is for working on the code itself, with demo data and tests.
+
 Under the hood, the project organizes fragmented work into evidence-backed project and program intelligence. It connects or ingests messy execution signals, reconstructs likely work, detects cross-project consequences and conflicting claims, and surfaces the few items that deserve management attention.
 
-## Quickstart
+### Quickstart
 
 ```bash
 # 1. Start local Postgres
