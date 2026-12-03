@@ -20,7 +20,7 @@ The Python package and some commands still use the original internal name `pmo_a
 | **Shared team memory** | No. Each skill works inside one conversation | Yes | Yes |
 | **Where your data lives** | In your assistant's conversation | Ondatrace's hosted service ([privacy notice](https://ondatrace.com/privacy/)) | Your own database and servers |
 | **Who runs updates, backups and security** | Nothing to run | Ondatrace | You |
-| **Cost** | Free | A free one-project account; see [ondatrace.com](https://ondatrace.com/ai-skills/#delivery-agents) for team plans | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
+| **Cost** | Free | Full functionality, hosted for you | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
 
 Not sure? Start with [PMO Skills](https://github.com/jsconu/pmo-skills) for yourself, or try the [interactive team demo](https://ondatrace.com/try/). Choose the hosted app when you want a shared team memory without running servers. Self-host when your data must stay on infrastructure you control and you have someone to operate it.
 
