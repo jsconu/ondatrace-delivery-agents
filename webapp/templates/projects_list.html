@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}Projects — Ondatrace{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/status-report.css?v=1">{% endblock %}
+{% block content %}
+  <h1>Projects</h1>
+  <p class="muted">See who's leading the work, what is due, and what needs attention. Open a project to review its plan or draft a status report.</p>
+
+  {% if message %}<div class="flash flash-success" role="status">{{ message }}</div>{% endif %}
+
+  {% if plan.is_free %}
+  <section class="stat-card" aria-labelledby="free-project-heading">
+    <h2 id="free-project-heading">{{ ("Add a project" if plan.is_solo else "Pick your project") if free_project_slots else "Your project" }}</h2>
+    {% if free_project_slots %}
+      <p>Your own Claude can look at the tools you connected there, suggest the project to track and set it up here when you say yes.</p>
+      <button type="button" class="primary" data-copy-prompt="free-project-prompt">Suggest a project from my tools</button>
+      <p class="muted small" id="free-project-prompt-note" hidden>Copied. Paste it into Claude. Your project appears here once you agree to it.</p>
+      <details>
+        <summary>See what it asks Claude</summary>
+        <p><code id="free-project-prompt">{{ claude_prompt }}</code></p>
+      </details>
+      <p><a href="/orgs/{{ org_id }}/lite/projects/new">Name it yourself</a></p>
+    {% elif free_active > free_cap %}
+      <p>You have {{ free_active }} open projects and the free plan tracks {{ free_cap }}. Nothing was closed and nothing is lost. Your Claude can still read and review all of them. To keep going with fewer, close the ones you no longer need from each project's page; to add new ones you need a paid plan.</p>
+    {% else %}
+      <p>The free plan tracks one project.</p>
+    {% endif %}
+    {% if not plan.is_solo %}
+    {% if project_offer %}
+    <p>
+      <button type="button" disabled aria-disabled="true" title="More projects need a paid plan">Add another project</button>
+      <span class="muted small">{{ project_offer.message }}{% if project_offer.is_owner %} <a href="/orgs/{{ org_id }}{{ project_offer.path }}">See {{ project_offer.plan }}</a>{% endif %}</span>
+    </p>
+    {% endif %}
+    {% endif %}
+  </section>
+  <script src="/static/copy-prompt.js?v=1" defer></script>
+  {% endif %}
+
+  {% if plan.allows("project_import") %}
+  <div class="quick-links">
+    {% if jira_sites and not paused('direct_connectors') %}
+      <a href="/orgs/{{ org_id }}/sources/jira/{{ jira_sites[0].id }}/import">Import from Jira</a>
+    {% elif org_membership and org_membership.is_owner and not paused('direct_connectors') %}
+      <a href="/orgs/{{ org_id }}/sources/jira/connect">Import from Jira</a>
+    {% endif %}
+  </div>
+  <details class="manual-options">
+    <summary>Add a project by hand</summary>
+    <p>{% if not paused("intake") %}<a href="/orgs/{{ org_id }}/intake/new">Describe it to Ondatrace</a> ·
+      {% endif %}<a href="/orgs/{{ org_id }}/projects/import">Import a spreadsheet</a></p>
+  </details>
+  {% endif %}
+
+  {% if total_projects %}
+  <form method="get" class="work-filter" role="search">
+    {% if selected_group %}<input type="hidden" name="group" value="{{ selected_group }}">{% endif %}
+    <label>Find a project or lead<input type="search" name="q" value="{{ q }}" maxlength="120"></label>
+    <label>Health<select name="health"><option value="">All health</option>{% for key, label in health_options.items() %}<option value="{{ key }}"{% if health == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <button type="submit">Filter</button>
+    {% if q or health or selected_group %}<a href="/orgs/{{ org_id }}/projects">Clear filters</a>{% endif %}
+  </form>
+  {% endif %}
+  {% if projects %}
+    <div class="table-scroll"><table class="table">
+      <thead><tr><th>Project / lead</th><th>Health</th><th>Target date</th><th>Findings</th><th>Last analyzed</th><th>Tracked work</th><th>Report</th></tr></thead>
+      <tbody>
+        {% for p in projects %}
+          <tr>
+            <td><a href="/orgs/{{ org_id }}/projects/{{ p.id }}"><strong>{{ p.project_name }}</strong></a><div class="muted small">{{ p.facts.leads | join(', ') or 'Lead not assigned' }}</div></td>
+            {% if p.status_row %}
+              <td><span class="badge badge-{{ p.facts.bucket }}">{{ p.facts.health_label }}</span>{% if p.facts.health_reason %}<div class="muted small">{{ p.facts.health_reason }}</div>{% endif %}</td>
+            {% else %}
+              <td><span class="muted">Not analyzed</span></td>
+            {% endif %}
+            <td>{{ p.facts.target_completion_date | day if p.facts.target_completion_date else 'Not set' }}</td>
+            <td>
+              {% if p.attention %}
+                {% set tone = 'crit' if p.attention.severity in ('high', 'critical') else ('watch' if p.attention.severity == 'low' else 'warn') %}
+                <span class="pill pill-{{ tone }}">{% if p.attention.decision_needed %}Needs a decision{% elif p.attention.severity == 'low' %}Worth a look{% else %}Needs attention{% endif %}</span>
+                <div><a class="muted" href="/orgs/{{ org_id }}/today">{{ p.attention.count }} {{ 'finding' if p.attention.count == 1 else 'findings' }}</a></div>
+              {% else %}
+                <span class="muted">None open</span>
+              {% endif %}
+            </td>
+            <td>{% if p.status_row %}{{ p.status_row.created_at | when }}{% else %}—{% endif %}</td>
+            <td>
+              {% if p.completion.percent_complete is not none %}
+                {{ p.completion.percent_complete }}% complete
+                <div class="muted small">{{ p.completion.done_tasks }} of {{ p.completion.total_tasks }} tracked tasks</div>
+              {% else %}
+                <span class="muted">Source work stays in connected tools</span>
+              {% endif %}
+            </td>
+            <td>{% if p.can_report %}<a href="/orgs/{{ org_id }}/projects/{{ p.id }}/status-draft">Draft report</a>{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="muted small">Progress covers tasks tracked in Ondatrace. Health reflects the latest analysis; older results are marked for review.</p>
+
+    {% if plan.allows("project_groups") %}
+    <details class="collapsible">
+      <summary><h2>Organize projects</h2></summary>
+      <p class="muted">Optional grouping for larger portfolios. This does not change Ondatrace's project relationships.</p>
+      <nav class="filter-bar">
+        <a href="/orgs/{{ org_id }}/projects" class="{{ 'active' if not selected_group }}">All</a>
+        {% for g in all_groups %}
+          <a href="/orgs/{{ org_id }}/projects?group={{ g.id }}" class="{{ 'active' if selected_group == g.id }}">{{ g.name }}</a>
+        {% endfor %}
+      </nav>
+      <form method="post" action="/orgs/{{ org_id }}/projects/groups" class="inline-form">
+        <label>New group <input type="text" name="name" required placeholder="e.g. Customer launches"></label>
+        <button type="submit">Add group</button>
+      </form>
+      {% if all_groups %}
+        <ul class="list">
+          {% for g in all_groups %}
+            <li>
+              {{ g.name }}
+              <form method="post" action="/orgs/{{ org_id }}/projects/groups/{{ g.id }}/delete" class="inline-form">
+                <button type="submit" class="danger" title="Delete {{ g.name }}" aria-label="Delete {{ g.name }}">Delete</button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+
+        <h3>Group membership</h3>
+        {% for p in projects %}
+          <div>
+            <strong>{{ p.project_name }}</strong>
+            {% if p.groups %}
+              {% for g in p.groups %}
+                <form method="post" action="/orgs/{{ org_id }}/projects/{{ p.id }}/groups/{{ g.id }}/remove" class="inline-form">
+                  <button type="submit" title="Remove from {{ g.name }}">{{ g.name }} &times;</button>
+                </form>
+              {% endfor %}
+            {% endif %}
+            {% if p.ungrouped %}
+              <form method="post" action="/orgs/{{ org_id }}/projects/{{ p.id }}/groups/add" class="inline-form">
+                <select name="group_id" aria-label="Add {{ p.project_name }} to a group">
+                  {% for g in p.ungrouped %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}
+                </select>
+                <button type="submit">Add</button>
+              </form>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </details>
+    {% endif %}
+  {% elif total_projects %}
+    <p class="muted" role="status">No projects match these filters. <a href="/orgs/{{ org_id }}/projects">Show all projects</a></p>
+  {% else %}
+    <section class="stat-card">
+      <h2>No verified projects yet</h2>
+      {% if plan.is_free %}
+      <p>Name your project and your own Claude fills it in from your tools.</p>
+      <p><a href="/orgs/{{ org_id }}/lite/projects/new" class="primary">Name your project &rarr;</a></p>
+      {% else %}
+      {% if paused("direct_connectors") %}
+      <p>Ask your Claude to check your tools and suggest your projects, or add one yourself.</p>
+      {% else %}
+      <p>Start from the work already happening in your source systems. Ondatrace can propose the project structure for you.</p>
+      <p><a href="/orgs/{{ org_id }}/sources" class="primary">Discover from sources &rarr;</a></p>
+      {% endif %}
+      <p class="muted">You can still {% if paused("intake") %}<a href="/orgs/{{ org_id }}/projects/import">import projects from a spreadsheet</a>{% else %}<a href="/orgs/{{ org_id }}/intake/new">add a project manually</a>{% endif %} when needed.</p>
+      {% endif %}
+    </section>
+    {% if all_groups and plan.allows("project_groups") %}
+      <details class="collapsible">
+        <summary><h2>Organize projects</h2></summary>
+        <p class="muted">You already have project groups ready for work Ondatrace discovers later.</p>
+        <ul class="list">
+          {% for g in all_groups %}
+            <li>
+              {{ g.name }}
+              <form method="post" action="/orgs/{{ org_id }}/projects/groups/{{ g.id }}/delete" class="inline-form">
+                <button type="submit" class="danger" title="Delete {{ g.name }}" aria-label="Delete {{ g.name }}">Delete</button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+  {% endif %}
+{% endblock %}
+

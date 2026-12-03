@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Getting started — Ondatrace{% endblock %}
+{% block content %}
+  {% macro field_error(name) %}{% if field_message and error_field == name %}<p class="error" id="{{ name }}-error" role="alert">{{ field_message }}</p>{% endif %}{% endmacro %}
+  {% if step_number %}<p class="eyebrow">Setting up your pilot · step {{ step_number }} of {{ step_total }}</p>{% endif %}
+
+  {% if step == "role" %}
+    <h1>What do you do here?</h1>
+    <p class="muted">Today shows what needs your attention. This tells Ondatrace where to start.</p>
+    {% if "admin" in roles %}<p>You manage this account. Do you also oversee or run projects?</p>{% endif %}
+    <form method="post" action="/orgs/{{ org_id }}/pilot-setup/role">
+      <input type="hidden" name="next" value="{{ next }}">
+      <fieldset>
+        <legend>I'm a</legend>
+        {% for value, label in roles.items() %}
+          <label class="radio-option">
+            <input type="radio" name="work_role" value="{{ value }}" required>
+            {{ label }}{% if value == "leader" and not (org_membership and org_membership.is_owner) %} <span class="muted">· your Owner confirms this</span>{% endif %}
+          </label>
+        {% endfor %}
+      </fieldset>
+      {% if projects %}
+        <fieldset class="pm-projects">
+          <legend>Which projects do you run?</legend>
+          {% if "admin" in roles %}<p class="muted">Skip this if you only manage the account.</p>{% endif %}
+          {% for p in projects %}
+            <label class="checkbox-option">
+              <input type="checkbox" name="project_ids" value="{{ p.id }}">
+              {{ p.project_name }}
+            </label>
+          {% endfor %}
+          <p class="muted">Your organization's Owner can change this later on each project's page.</p>
+        </fieldset>
+      {% endif %}
+      <div class="actions">
+        <button type="submit" class="primary">Continue</button>
+      </div>
+    </form>
+
+  {% elif step == "sources" %}
+    <h1>Choose this pilot's sources</h1>
+    <p class="muted">Choose any or all of the places where your team's work happens. There is no source limit for the pilot. Ondatrace reads only what you choose and connect, and everyone connects their own account where one is needed. Meeting transcripts are also included.</p>
+    <form method="post" action="/orgs/{{ org_id }}/pilot-setup/sources">
+      <input type="hidden" name="next" value="{{ next }}">
+      <fieldset class="pick-sources"{% if error_field == "sources" %} aria-describedby="sources-error"{% endif %}>
+        <legend>Sources</legend>
+        <button type="button" class="btn-link" data-select-all-sources>Select all</button>
+        {% for key, s in sources.items() %}
+          <label class="checkbox-option">
+            <input type="checkbox" name="sources" value="{{ key }}"{% if key in chosen %} checked{% endif %}>
+            <b>{{ s.label }}</b> <span class="muted">{{ s.note }}</span>
+          </label>
+        {% endfor %}
+        <p class="muted" aria-live="polite"><span class="sources-count">{{ chosen | length }}</span> selected</p>
+      </fieldset>
+      {{ field_error("sources") }}
+      <div class="actions">
+        <button type="submit" class="primary">Save and continue</button>
+      </div>
+    </form>
+
+  {% elif step == "meetings" %}
+    <h1>Where does your team meet?</h1>
+    <p class="muted">Most of what changes in a project is said in meetings. Ondatrace reads each finished
+      meeting's transcript on its own, once each person connects the tool they meet in.</p>
+    <form method="post" action="/orgs/{{ org_id }}/pilot-setup/meetings">
+      <input type="hidden" name="next" value="{{ next }}">
+      <fieldset{% if error_field == "meetings" %} aria-describedby="meetings-error"{% endif %}>
+        <legend>We meet in</legend>
+        {% for key, name in meeting_tools.items() %}
+          <label class="checkbox-option">
+            <input type="checkbox" name="tools" value="{{ key }}"{% if key in chosen_meeting_tools %} checked{% endif %}>
+            {{ name }}
+          </label>
+        {% endfor %}
+      </fieldset>
+      <label class="checkbox-option">
+        <input type="checkbox" name="participants_told" value="yes" required>
+        The people in these meetings know their transcripts are read, in line with our company's policy.
+      </label>
+      {{ field_error("meetings") }}
+      <div class="actions">
+        <button type="submit" class="primary">Turn on meeting transcripts</button>
+      </div>
+    </form>
+
+  {% elif step == "outcome" %}
+    <h1>What is this pilot for?</h1>
+    <p class="muted">Ondatrace reads everything with this in mind, so findings can say what they put at risk. Keep it short; you can change it later in Settings.</p>
+    <form method="post" action="/orgs/{{ org_id }}/pilot-setup/outcome">
+      <input type="hidden" name="next" value="{{ next }}">
+      <label>The outcome you're working toward
+        <textarea name="outcome" rows="2" maxlength="300" required placeholder="For example: Launch Portal 2.0 to enterprise customers by March"{% if error_field == "outcome" %} aria-describedby="outcome-error" aria-invalid="true"{% endif %}>{{ outcome.outcome or "" }}</textarea>
+      </label>
+      {{ field_error("outcome") }}
+      <label>Who is accountable for it
+        <select name="leader_user_id"{% if error_field == "leader" %} aria-describedby="leader-error" aria-invalid="true"{% endif %}>
+          <option value="">Not decided yet</option>
+          {% for m in members %}
+            <option value="{{ m.id }}"{% if outcome.leader_user_id == m.id|string %} selected{% endif %}>{{ m.email }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {{ field_error("leader") }}
+      <label>Commitments that matter most (one per line, up to {{ max_commitments }})
+        <textarea name="commitments" rows="4" placeholder="For example:&#10;Billing migration done by Jan 15&#10;Security review signed off before launch"{% if error_field == "commitments" %} aria-describedby="commitments-error" aria-invalid="true"{% endif %}>{{ (outcome.commitments or []) | join("\n") }}</textarea>
+      </label>
+      {{ field_error("commitments") }}
+      <div class="actions">
+        <button type="submit" class="primary">Save and continue</button>
+      </div>
+    </form>
+  {% endif %}
+{% endblock %}
+{% block scripts %}
+  <script>
+    // Any number of supported sources can be selected.
+    (function () {
+      var set = document.querySelector(".pick-sources");
+      if (!set) return;
+      var boxes = set.querySelectorAll('input[type="checkbox"]');
+      function update() {
+        var n = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).length;
+        set.querySelector(".sources-count").textContent = n;
+      }
+      boxes.forEach(function (b) { b.addEventListener("change", update); });
+      set.querySelector("[data-select-all-sources]").addEventListener("click", function () {
+        boxes.forEach(function (b) { b.checked = true; });
+        update();
+      });
+      update();
+    })();
+  </script>
+{% endblock %}
+

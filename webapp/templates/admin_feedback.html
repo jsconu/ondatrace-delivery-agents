@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Feedback — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Feedback</h1>
+  <p><a href="/admin/analytics">View pilot analytics &rarr;</a> &middot; <a href="/admin/jobs">View job runs &rarr;</a></p>
+
+  <nav class="filter-bar">
+    <a href="/admin/feedback" class="{{ 'active' if not status_filter else '' }}">All</a>
+    <a href="/admin/feedback?status=new" class="{{ 'active' if status_filter == 'new' else '' }}">New</a>
+    <a href="/admin/feedback?status=reviewed" class="{{ 'active' if status_filter == 'reviewed' else '' }}">Reviewed</a>
+  </nav>
+
+  <h2>Reports on results</h2>
+  <p class="muted">Findings, proposed changes and decisions people flagged with "Something wrong with this?". Look for a pattern before changing an agent.</p>
+  {% if reports %}
+    <table class="table report-table">
+      <thead><tr><th>Item</th><th>Reason</th><th>From</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for r in reports %}
+          <tr>
+            <td><a href="/orgs/{{ r.org_id }}/today/items/{{ r.item_type }}/{{ r.item_id }}">{{ r.headline or r.item_type }}</a><br><span class="muted">{{ r.org_name }} · {{ r.item_type }}</span>
+              {% if r.note %}<p class="report-note">&ldquo;{{ r.note }}&rdquo;</p>{% endif %}</td>
+            <td>{{ r.reason_label }}</td>
+            <td>{{ r.user_email }}<br><span class="muted">{{ r.created_at | when }}</span></td>
+            <td><span class="badge badge-{{ r.status }}">{{ r.status }}</span></td>
+            <td>{% if r.status == "new" %}<form method="post" action="/admin/feedback/results/{{ r.id }}/reviewed" class="inline-form"><button type="submit" class="primary">Mark reviewed</button></form>{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No reports{{ " matching that filter" if status_filter else "" }} yet.</p>
+  {% endif %}
+
+  <h2>Page feedback</h2>
+  {% if items %}
+    <table class="table">
+      <thead>
+        <tr><th>Page</th><th>Message</th><th>From</th><th>When</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td><a href="{{ item.page_path }}">{{ item.page_path }}</a></td>
+            <td>{{ item.message }}</td>
+            <td>{{ item.user_email }}</td>
+            <td>{{ item.created_at | when }}</td>
+            <td><span class="badge badge-{{ item.status }}">{{ item.status }}</span></td>
+            <td>
+              {% if item.status == "new" %}
+                <form method="post" action="/admin/feedback/{{ item.id }}/reviewed" class="inline-form">
+                  <button type="submit" class="primary">Mark reviewed</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No feedback{{ " matching that filter" if status_filter else "" }} yet.</p>
+  {% endif %}
+{% endblock %}

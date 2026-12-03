@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Start Ondatrace Lite{% endblock %}
+{% block content %}
+  <h1>Activate Ondatrace Lite beta</h1>
+  <p>No credit card required. Lite is for one person and one active project. Your own Claude reads your tools and reviews your project, on your Claude plan. Features may change as we learn from the beta.</p>
+  <table class="table" aria-label="Lite and Team compared">
+    <thead><tr><th scope="col"></th><th scope="col">Lite (free)</th><th scope="col">Team (paid)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">People</th><td>{{ lite.max_members }}</td><td>Your whole team</td></tr>
+      <tr><th scope="row">Projects</th><td>{{ lite.max_active_projects }} active project</td><td>As many as your plan allows</td></tr>
+      <tr><th scope="row">Project memory</th><td>Yours alone. Your Claude can save up to {{ lite.max_private_evidence_per_month }} updates a month.</td><td>One memory shared across your team</td></tr>
+      <tr><th scope="row">Reviews</th><td>Your Claude reviews your project when you ask</td><td>Your Claude reviews across every project the team runs</td></tr>
+    </tbody>
+  </table>
+  <form method="post" action="/orgs/{{ org_id }}/lite/start">
+    <div class="actions"><button class="primary" type="submit">Activate free Lite account</button></div>
+  </form>
+  {% if paid_available %}
+    <p>Want more than one project{% if team_prices_available %}, or a team plan{% endif %}? <a href="/orgs/{{ org_id }}/billing/start">See paid plans</a>{% if solo_available %}: Solo is ${{ solo_price }} a month for one person with unlimited projects{% endif %}.</p>
+  {% endif %}
+{% endblock %}

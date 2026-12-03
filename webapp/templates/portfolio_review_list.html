@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_portfolio_review_macros.html" import review_time %}
+{% block title %}Portfolio reviews — Ondatrace{% endblock %}
+{% block content %}
+<h1>Portfolio reviews</h1>
+<p>Prepare a frozen draft, inspect it, then publish that exact revision for the PMO. A later correction creates a new revision.</p>
+<p>Published links reopen the meeting record with current access checks. Your unpublished drafts are visible only to you.</p>
+<h2>Prepare a review</h2>
+<form method="post" action="/orgs/{{ org_id }}/portfolio/reviews/prepare">
+<input type="hidden" name="request_id" value="{{ request_id }}">
+<label>Title<input name="title" value="Portfolio review" maxlength="180" required></label>
+<label>Period start<input type="date" name="period_start" value="{{ period_start }}" required></label>
+<label>Period end<input type="date" name="period_end" value="{{ period_end }}" required></label>
+<p>The period selects recorded decisions. Project dates and outstanding work are captured when you prepare the draft.</p>
+<button type="submit">Prepare frozen draft</button>
+</form>
+<h2>Saved revisions</h2>
+{% for r in reviews %}<article>
+<h3><a href="{{ r.web_path }}">{{ r.title }}</a> · Revision {{ r.revision }} · {{ r.status|capitalize }}</h3>
+<p>{{ r.period_start }} to {{ r.period_end }} · Prepared {{ review_time(r.prepared_at) }} by {{ r.prepared_by_label }}</p>
+{% if r.published_at %}<p>Published {{ review_time(r.published_at) }} · <a href="{{ r.latest_path }}">Latest published revision for this period</a></p>{% endif %}
+</article>{% else %}<p>No saved reviews are available.</p>{% endfor %}
+{% if next_before_id %}<p><a href="?before_id={{ next_before_id }}">Older reviews</a></p>{% endif %}
+<p><a href="/orgs/{{ org_id }}/portfolio">Back to Portfolio</a></p>
+{% endblock %}

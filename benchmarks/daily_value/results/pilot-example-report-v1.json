@@ -1,0 +1,46 @@
+{
+  "kind": "pilot-value-report",
+  "data_kind": "synthetic demonstration, not a real pilot",
+  "start": "2026-10-01T00:00:00Z",
+  "end": "2026-11-01T00:00:00Z",
+  "reviewed_person_item_pairs": 3,
+  "unique_reviewed_items": 2,
+  "unique_items_with_useful_feedback": 1,
+  "items_with_disagreeing_feedback": 1,
+  "assessment_counts": {
+    "useful": 1,
+    "not_useful": 2
+  },
+  "measured_review_seconds": 120,
+  "median_review_seconds": 60.0,
+  "reviews_missing_time": 1,
+  "self_reported_follow_through": {
+    "helped": 1,
+    "pending": 1,
+    "no_change": 1
+  },
+  "evidence_attested_completed_actions": 0,
+  "costs": {
+    "estimated_ai_usd": 18,
+    "infrastructure_usd": null,
+    "support_usd": null,
+    "setup_usd": null
+  },
+  "all_in_cost_usd": null,
+  "estimated_ai_cost_per_useful_item_usd": null,
+  "all_in_cost_per_useful_item_usd": null,
+  "denominator_eligible": false,
+  "coverage": {
+    "matched_workload": false,
+    "complete_review_capture": false,
+    "complete_time_capture": false
+  },
+  "baseline_comparison": null,
+  "limitations": [
+    "Usefulness and follow-through are self-reported; no correctness or causality is inferred.",
+    "Latest person/item assessments are deduplicated; measured time is latest-review time, not total historical effort.",
+    "Cost per useful item is withheld unless workload and review coverage are explicitly attested.",
+    "Verification timestamps and evidence IDs are operator attestations, not validation of an external action.",
+    "Unknown infrastructure, setup or support costs prevent an all-in cost claim."
+  ]
+}

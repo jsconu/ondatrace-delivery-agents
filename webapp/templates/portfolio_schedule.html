@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% from "_macros.html" import collapse_all_controls %}
+{% block title %}Portfolio — Ondatrace{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/status-report.css?v=1">{% endblock %}
+{% block content %}
+  {% set n = summary.rows|length %}
+  <p class="eyebrow">Portfolio</p>
+  <h1>{{ n }} active project{{ '' if n == 1 else 's' }}</h1>
+  <div class="quick-links"><a href="/orgs/{{ org_id }}/portfolio/status-draft">Draft portfolio status report</a> · <a href="/orgs/{{ org_id }}/portfolio/reviews">Saved portfolio reviews</a></div>
+  <p class="lede">
+    {% if not n and total_projects %}
+      No projects match these filters. Clear them to see the full portfolio.
+    {% elif not n %}
+      Finalize a project and it appears here, with its health, findings, budget and due date side by side.
+    {% elif summary.with_findings %}
+      {{ summary.on_track }} of {{ n }} {{ 'reports' if summary.on_track == 1 else 'report' }} on track.
+      <b>{{ summary.with_findings }} {{ 'has' if summary.with_findings == 1 else 'have' }} open findings</b>
+      that need someone's attention on <a href="/orgs/{{ org_id }}/today">Today</a>.
+    {% else %}
+      {{ summary.on_track }} of {{ n }} {{ 'reports' if summary.on_track == 1 else 'report' }} on track. No open findings are currently recorded.
+    {% endif %}
+  </p>
+  {% if total_projects %}
+  <form method="get" class="work-filter" role="search">
+    <label>Find a project or lead<input type="search" name="q" value="{{ q }}" maxlength="120"></label>
+    <label>Health<select name="health"><option value="">All health</option>{% for key, label in health_options.items() %}<option value="{{ key }}"{% if health == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <button type="submit">Filter</button>
+    {% if q or health %}<a href="/orgs/{{ org_id }}/portfolio">Clear filters</a>{% endif %}
+  </form>
+  {% endif %}
+  {% if q or health %}<p class="muted small">The overview and schedule below show the matching projects. The portfolio status report includes all active projects.</p>{% endif %}
+
+  {% if n %}
+    <div class="kpi-grid">
+      {% if summary.total_budget is not none %}
+        <div class="kpi"><b>{{ summary.total_budget | money }}</b><span>approved budget</span></div>
+        <div class="kpi"><b>{{ summary.total_spend | money }}</b><span>spent{% if summary.total_budget %} ({{ "%.0f"|format(summary.total_spend / summary.total_budget * 100) }}%){% endif %}</span></div>
+      {% endif %}
+      <div class="kpi"><b>{{ summary.needing_decision }}</b><span>{{ 'project needs' if summary.needing_decision == 1 else 'projects need' }} a decision</span></div>
+      <div class="kpi"><b>{{ summary.needs_update }}</b><span>need a health update</span></div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="table portfolio-table">
+        <thead><tr><th>Project</th><th>Health / last analyzed</th><th>Tracked work</th><th>Findings</th><th>Budget</th><th>Due / next milestone</th></tr></thead>
+        <tbody>
+          {% for r in summary.rows %}
+            <tr>
+              <td data-label="Project" class="cell-name">
+                <a class="row-title" href="/orgs/{{ org_id }}/projects/{{ r.id }}">{{ r.project_name }}</a>
+                <div class="muted small">Lead: {{ r.leads|join(', ') or 'Not assigned' }}</div>
+              </td>
+              <td data-label="Health"><span class="badge badge-{{ r.bucket }}">{{ r.facts.health_label }}</span><div class="muted small">{{ r.facts.analyzed_at | when if r.facts.analyzed_at else 'Not analyzed' }}</div></td>
+              <td data-label="Tracked work">{% if r.facts.percent_complete is not none %}{{ r.facts.percent_complete }}%<div class="muted small">{{ r.facts.done_tasks }} of {{ r.facts.total_tasks }} tasks</div>{% else %}<span class="muted">Not available</span>{% endif %}</td>
+              <td data-label="Findings">
+                {% if r.attention %}
+                  {% set tone = 'crit' if r.attention.severity in ('high', 'critical') else ('watch' if r.attention.severity == 'low' else 'warn') %}
+                  <span class="pill pill-{{ tone }}">{% if r.attention.decision_needed %}Needs a decision{% elif r.attention.severity == 'low' %}Worth a look{% else %}Needs attention{% endif %}</span>
+                  <div class="small"><a class="muted" href="/orgs/{{ org_id }}/today">{{ r.attention.count }} {{ 'finding' if r.attention.count == 1 else 'findings' }}</a></div>
+                {% else %}
+                  <span class="muted">None open</span>
+                {% endif %}
+              </td>
+              <td data-label="Budget">
+                {% if r.budget is not none %}
+                  {{ r.spend | money }} of {{ r.budget | money }}
+                  <div class="meter{% if r.pct_used is not none and r.pct_used > 1 %} meter-over{% endif %}" role="img" aria-label="{{ '%.0f'|format((r.pct_used or 0) * 100) }}% of budget spent"><span style="width: {{ [((r.pct_used or 0) * 100)|round|int, 100]|min }}%"></span></div>
+                {% elif r.spend %}
+                  {{ r.spend | money }} spent <div class="muted small">no budget set</div>
+                {% else %}
+                  <span class="muted">No budget set</span>
+                {% endif %}
+              </td>
+              <td data-label="Due">
+                {% if r.due %}
+                  {{ r.due | day }}
+                  <div class="muted small">{% if r.days_left > 0 %}in {{ r.days_left }} day{{ '' if r.days_left == 1 else 's' }}{% elif r.days_left == 0 %}today{% else %}{{ -r.days_left }} day{{ '' if r.days_left == -1 else 's' }} ago{% endif %}</div>
+                {% else %}
+                  <span class="muted">No date</span>
+                {% endif %}
+                {% if r.facts.next_milestone %}<div class="muted small">Next: {{ r.facts.next_milestone.name }} · {{ r.facts.next_milestone.target_date | day }}</div>{% endif %}
+                <div class="small"><a href="/orgs/{{ org_id }}/projects/{{ r.id }}/status-draft">Draft report</a></div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+
+  <div class="page-tools">
+    {{ collapse_all_controls() }}
+    <div class="quick-links">
+      {% if not paused("reports") %}<a href="/orgs/{{ org_id }}/portfolio/reports">Reports &amp; Comms</a>{% endif %}
+      {% if not paused("exports") %}<a href="/orgs/{{ org_id }}/portfolio/export.pdf">Export PDF</a>{% endif %}
+    </div>
+  </div>
+
+  <details class="collapsible" open>
+    <summary><h2>Schedule</h2></summary>
+    {% if layout.has_data %}
+      <p class="muted">{{ layout.range_start | day }} &ndash; {{ layout.range_end | day }}</p>
+      {% set chart_height = (layout.positioned_rows|length) * 40 %}
+      <svg class="gantt-svg" aria-hidden="true" viewBox="0 0 1000 {{ chart_height + 16 }}" xmlns="http://www.w3.org/2000/svg">
+        {% for gridline in layout.gridlines %}
+          <line class="gantt-gridline" x1="{{ gridline.x }}" y1="16" x2="{{ gridline.x }}" y2="{{ chart_height + 16 }}"></line>
+          <text class="gantt-gridline-label" x="{{ gridline.x + 2 }}" y="10">{{ gridline.label }}</text>
+        {% endfor %}
+        <g transform="translate(0, 16)">
+          {% for row in layout.positioned_rows %}
+            {% if loop.index0 is even %}
+              <rect class="gantt-row-band" x="0" y="{{ row.y }}" width="1000" height="40"></rect>
+            {% endif %}
+            {% for bar in row.bars %}
+              <rect class="gantt-bar gantt-bar-{{ bar.css_status }}" x="{{ bar.x }}" y="{{ bar.y + 8 }}" width="{{ bar.width }}" height="24">
+                <title>{{ row.label }} — Owner: {{ bar.owner }} — Status: {{ bar.status|humanize_status }}</title>
+              </rect>
+            {% endfor %}
+            <text class="gantt-label" aria-hidden="true" x="4" y="{{ row.y + 24 }}">{{ row.label }}</text>
+          {% endfor %}
+        </g>
+      </svg>
+      <ul class="list">
+        {% for row in layout.positioned_rows %}
+          <li>
+            <a href="/orgs/{{ org_id }}/projects/{{ row.row_data.id }}">{{ row.label }}</a>
+            <span class="badge badge-{{ row.row_data.status }}">{{ row.row_data.status|humanize_status }}</span>
+            {% if row.bars %}
+              <span class="muted">&mdash; {{ row.bars[0].range_start | day }} to {{ row.bars[0].range_end | day }} &mdash; Owner: {{ row.bars[0].owner }}</span>
+            {% else %}
+              <span class="muted">&mdash; no schedule built yet</span>
+            {% endif %}
+            {% set project_milestones = milestones_batch.get(row.row_data.id, []) %}
+            {% if project_milestones %}
+              <span class="muted">&mdash;
+                {% for m in project_milestones %}{{ m.name }}{% if m.target_date %} ({{ m.target_date | day }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
+              </span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No active project in this org has a schedule or milestones yet.</p>
+    {% endif %}
+
+    {% if layout.unscheduled_rows %}
+      <section>
+        <h3>Not yet scheduled</h3>
+        <p class="muted">These projects have no tasks with dates and no milestones yet.</p>
+        <ul class="list">
+          {% for row in layout.unscheduled_rows %}
+            <li>
+              <a href="/orgs/{{ org_id }}/projects/{{ row.row_data.id }}">{{ row.label }}</a>
+              {% if row.row_data.status %}
+                <span class="badge badge-{{ row.row_data.status }}">{{ row.row_data.status|humanize_status }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </details>
+
+  {% if report and not q and not health %}
+    <details class="collapsible" open>
+      <summary><h2>Portfolio risks</h2></summary>
+      <p class="muted">Risks that reach across projects: the same person booked on several, a dependency chain, or similar risks on more than one plan. Linked risks described in different words don't group here yet.</p>
+      {% if report.top_risks %}
+        <div class="risk-list">
+          {% for group in report.top_risks %}
+            {% set tone = 'crit' if group.severity in ('high', 'critical') else ('watch' if group.severity == 'low' else 'warn') %}
+            <article class="risk-row">
+              <div class="finding-top">
+                <span class="pill pill-{{ tone }}">{{ group.severity|capitalize }}</span>
+                {% if group.category %}<span class="eyebrow">{{ group.category|replace('_', ' ') }}</span>{% endif %}
+                <span class="eyebrow">{{ group.project_count }} project{{ '' if group.project_count == 1 else 's' }}</span>
+              </div>
+              <p class="risk-theme">{{ group.theme }}</p>
+              <ul class="list">
+                {% for member in group.projects %}
+                  <li>
+                    <a href="/orgs/{{ org_id }}/projects/{{ member.project_id }}">{{ member.project_name }}</a> &mdash;
+                    {% if group.source == "risk_register" %}
+                      {{ member.risk_description }}
+                    {% elif group.source == "capacity_conflict" %}
+                      {{ member.hours_per_week }} hrs/week allocated
+                    {% elif group.source == "cross_project_dependency" %}
+                      part of a cross-project dependency chain
+                    {% else %}
+                      {{ member.troubled_task_count }} troubled task{{ '' if member.troubled_task_count == 1 else 's' }}
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="muted">No risks reach across projects right now.</p>
+      {% endif %}
+    </details>
+  {% endif %}
+
+  <details class="collapsible" open>
+    <summary><h2>Rollup &amp; reports</h2></summary>
+    {% if q or health %}<p class="muted small">The saved rollup and reports below cover the whole portfolio.</p>{% endif %}
+    {% if report %}
+      <p class="muted">Trend: <strong>{{ report.trend }}</strong> · Rolled up {{ report.created_at | when }}</p>
+    {% else %}
+      <p class="muted">No portfolio rollup yet. Ondatrace makes one on its own every morning once projects are active.</p>
+    {% endif %}
+
+    <details class="manual-options">
+    <summary>Run it now</summary>
+    <form method="post" action="/orgs/{{ org_id }}/portfolio/run-scan" class="inline-form">
+      <input type="hidden" name="next" value="/orgs/{{ org_id }}/portfolio">
+      <button type="submit" data-loading-text="Rolling up… this can take a few seconds">Refresh the rollup</button>
+    </form>
+
+    {% if not paused("reports") %}
+    <form method="post" action="/orgs/{{ org_id }}/portfolio/reports/generate" class="inline-form">
+      <select name="audience" aria-label="Audience">
+        {% for a in ["internal_team", "client_stakeholder", "executive", "escalation"] %}
+          <option value="{{ a }}" {% if a == "executive" %}selected{% endif %}>{{ a|replace('_', ' ')|capitalize }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" data-loading-text="Generating…">Draft a report</button>
+      <span class="muted">Reviewed on the <a href="/orgs/{{ org_id }}/portfolio/reports">Reports &amp; Comms</a> page.</span>
+    </form>
+    {% endif %}
+    </details>
+
+    {% if doc_exported %}
+      <p class="muted" role="status">Exported! <a href="{{ doc_exported }}" target="_blank" rel="noopener">Open the document &rarr;</a></p>
+    {% endif %}
+    <div class="quick-links">
+      {% if paused("exports") %}
+      {% elif docs_connections %}
+        {% for c in docs_connections %}
+          <form method="post" action="/orgs/{{ org_id }}/portfolio/export-doc/{{ c.id }}" class="inline-form">
+            <input type="hidden" name="next" value="/orgs/{{ org_id }}/portfolio">
+            <button type="submit">Export to {{ "Google Doc" if c.provider == "google" else "Word doc" }}</button>
+          </form>
+        {% endfor %}
+      {% else %}
+        <a href="/docs">Connect a docs account to export &rarr;</a>
+      {% endif %}
+      <a href="/orgs/{{ org_id }}/portfolio/health">Health breakdown and attention scores &rarr;</a>
+    </div>
+  </details>
+{% endblock %}
+
+

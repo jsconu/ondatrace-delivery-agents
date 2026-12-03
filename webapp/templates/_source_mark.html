@@ -1,0 +1,19 @@
+{# The mark for the tool a piece of evidence came from (pmo_agents/source_marks.py). `key` is a TOOLS key;
+   a tool without a drawn mark shows its first letter, as evidence did before marks existed. #}
+{% macro mark(key, fallback="") %}
+  {%- set tool = source_tools.get(key) if key else None -%}
+  {%- if tool and tool[2] -%}
+    <svg class="source-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="{{ tool[1] }}" d="{{ tool[2] }}"/></svg>
+  {%- else -%}
+    {{ (tool[0] if tool else fallback)[:1] }}
+  {%- endif -%}
+{% endmacro %}
+
+{# Small chips naming where a Today item's evidence came from: "Jira", "monday.com". #}
+{% macro chips(tools) %}
+  {%- if tools -%}
+    <span class="source-chips" aria-label="From {{ tools | map(attribute='label') | join(' and ') }}">
+      {%- for t in tools -%}<span class="source-chip">{{ mark(t.key) }}{{ t.label }}</span>{%- endfor -%}
+    </span>
+  {%- endif -%}
+{% endmacro %}

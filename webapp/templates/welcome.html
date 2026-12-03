@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Welcome — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Welcome to Ondatrace, {{ org_name }}</h1>
+  {% if is_lite and back_from_checkout %}
+    <p role="status">We're confirming your payment with Stripe. This usually takes a few seconds.</p>
+    <p>Your account keeps working in the meantime. Your paid plan turns on only after Stripe confirms the payment.</p>
+    <p><a href="/orgs/{{ org_id }}/welcome?checkout=done">Refresh this page</a>{% if is_owner %} or <a href="/orgs/{{ org_id }}/billing/start">go back to checkout</a> if you didn't finish paying{% endif %}.</p>
+    <p class="muted">Still on Lite after a few minutes? Your card may not have gone through. Nothing was unlocked, and you can try again from checkout or <a href="/support">ask us for help</a>.</p>
+  {% elif is_lite %}
+    {% if is_solo %}
+    <p>Your Solo plan is active. You can run as many projects as you like.</p>
+    <p>You’re using {{ active_projects }} active projects. Solo is for one person:{% else %}
+    <p>Your free Lite beta account is active. No credit card needed.</p>
+    <p>You’re using {{ active_projects }} of {{ lite.max_active_projects }} active projects. The free plan is for one person:{% endif %} your own Claude reads your tools and checks for updates whenever you ask it to.</p>
+    {% if lite_host_available %}
+      <section aria-labelledby="connect-claude">
+        <h2 id="connect-claude">Get started in Claude</h2>
+        <p>Ondatrace Lite runs analysis in your own Claude account and uses your Claude limits.</p>
+        <p class="muted">This works best with a paid Claude plan (Pro, Max, Team or Enterprise). A free Claude plan has tighter usage limits, so Claude may do less.</p>
+        <h3>1. Connect Ondatrace in Claude</h3>
+        <p>Adding Ondatrace as a custom connector is required to use Ondatrace from Claude. You only need to do it once.</p>
+        <ol class="welcome-steps">
+          <li>In Claude, open <strong>Plugins</strong> (called <strong>Customize</strong> in some accounts), then find <strong>Connectors</strong>. Choose the option to add a custom web connector. If your workspace manages connectors, ask your Claude administrator.</li>
+          <li>Name it <strong>Ondatrace</strong>, paste <code>{{ lite_mcp_url }}</code>, then follow Claude’s connection prompts.
+          </li>
+          <li>Sign in to Ondatrace if asked, select this workspace, and choose <strong>Connect</strong>. Leave <strong>Suggest</strong> ticked: it lets Claude set up your project and save updates to it. Claude asks you before it saves anything.</li>
+        </ol>
+        <p><a href="https://claude.ai/" class="primary button" target="_blank" rel="noopener">Open Claude (opens in a new tab)</a></p>
+        <h3>2. Connect your project tools in Claude</h3>
+        <p>Connect as many tools as you use for project work in Claude. Prioritize your <strong>work email</strong> and the tools that hold your <strong>meeting notes or transcripts</strong>. Add your team chat, project tracker, and shared documents too. With more of that context, Claude can spot decisions, deadline changes, and blockers that haven’t made it into the project record.</p>
+        <p>Manage these connections in Claude. In your chat, enable the tools you want Claude to check. There’s no need to reconnect them in Ondatrace.</p>
+        <h3>3. Ask Claude to get you started</h3>
+        <p>In a new Claude chat, paste this:</p>
+        <p><code id="welcome-prompt">{{ claude_prompt }}</code></p>
+        <p><button type="button" class="primary" data-copy-prompt="welcome-prompt">Copy it</button>
+          <span class="muted small" id="welcome-prompt-note" hidden>Copied. Paste it into Claude.</span></p>
+        <p>{% if has_projects %}Claude checks your tools, saves what matters to your project and tells you what needs attention.{% else %}You don’t have a project yet, so Claude looks at your tools, suggests the project to track and sets it up when you say yes. Then it saves what matters and tells you what needs attention.{% endif %} What it finds shows up on <a href="/orgs/{{ org_id }}/today">Today</a>.</p>
+        <script src="/static/copy-prompt.js?v=1" defer></script>
+        <p class="muted">Ondatrace Lite doesn’t sync your Claude sources in the background. Saved observations are private. Manage or disconnect Claude under <a href="/account/assistants">Settings → Claude access</a>.</p>
+        <details>
+          <summary>What if Claude can’t find my project or one of my tools?</summary>
+          <p>Check that the project exists in Ondatrace and that you picked the correct Ondatrace workspace when connecting. In the Claude chat’s connector menu, make sure Ondatrace and any tools you want to use are enabled. If a connector is missing or restricted, check your Claude workspace settings or ask your administrator.</p>
+          <p>You can still {% if has_projects %}<a href="/orgs/{{ org_id }}/projects">open your project in Ondatrace</a>{% else %}<a href="/orgs/{{ org_id }}/lite/projects/new">name your project yourself</a>{% endif %} without Claude. <a href="/support">Get help with setup</a> if you’re stuck.</p>
+        </details>
+      </section>
+    {% endif %}
+    {% if has_projects %}
+      <p><a href="/orgs/{{ org_id }}/projects">Manage your project in Ondatrace</a></p>
+    {% elif not lite_host_available %}
+      <p><a href="/orgs/{{ org_id }}/lite/projects/new">Create your first project</a>.</p>
+    {% endif %}
+    {% if offer and is_owner %}<p>Need more than one project? {{ offer.sentence }} <a href="/orgs/{{ org_id }}{{ offer.path }}">See {{ offer.plan }}</a></p>{% endif %}
+  {% elif has_agent %}
+    {% if back_from_checkout %}
+      <p class="flash flash-success" role="status">Your team plan is on. Everything you saved on Lite is still here.</p>
+      <p>Using Ondatrace in Claude? Go back to your chat and carry on. You don't need to reconnect.</p>
+    {% endif %}
+    <p>Your trial is running. Here's where to start:</p>
+    <ol class="welcome-steps">
+      {% if paused('direct_connectors') %}<li>Have everyone add Ondatrace to their own Claude and connect their tools there. <a href="/orgs/{{ org_id }}/settings">See how</a>.</li>
+      {% else %}<li><a href="/orgs/{{ org_id }}/sources">Connect your tools</a>. Sign in to each one. Connect every tool your projects touch, and record your project meetings.</li>{% endif %}
+      <li><a href="/orgs/{{ org_id }}/today">Open Today</a> to see what needs attention once the first analysis finishes.</li>
+      {% if is_owner %}<li><a href="/orgs/{{ org_id }}/settings">Invite your team</a> from Settings.</li>{% endif %}
+    </ol>
+    <p class="muted">Want to practice first? <a href="/tutorial">Start the tutorial</a>. It takes about five minutes and uses made-up data.</p>
+  {% elif started_checkout %}
+    <p role="status">We're confirming your trial with Stripe. This usually takes a few seconds.</p>
+    <p><a href="/orgs/{{ org_id }}/welcome">Refresh this page</a>{% if is_owner %} or <a href="/orgs/{{ org_id }}/billing/start">go back to checkout</a>{% endif %}.</p>
+  {% else %}
+    <p>Your team doesn't have the AI agent yet.</p>
+    {% if is_owner %}<p><a href="/orgs/{{ org_id }}/billing/start">Start your free trial</a></p>
+    {% else %}<p class="muted">Ask your team's Owner to start the trial.</p>{% endif %}
+  {% endif %}
+{% endblock %}

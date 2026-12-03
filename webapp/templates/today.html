@@ -1,0 +1,594 @@
+{% extends "base.html" %}
+{% from "_attention_card.html" import attention_card %}
+{% from "_earlier_suggestions.html" import earlier_suggestions %}
+{% from "_attention.html" import action_forms, guidance %}
+{% block title %}Today — Ondatrace{% endblock %}
+{% block styles %}
+<style>
+/* Progressive enhancement for same-origin Today → detail navigation. */
+@view-transition { navigation: auto; }
+/* The shared animation is in style.css (Today card zoom). A card takes the shared name only when it is
+   the one opened or returned to (script at the end of this page). */
+</style>
+{# Coming back from a suggestion: hold the first paint until the script below has found its card. #}
+{% if request.query_params.get('zoom') %}<link rel="expect" href="#today-zoom-ready" blocking="render">{% endif %}
+{% endblock %}
+{% block content %}
+  {# Work only in Ondatrace that could affect the critical path (plan_home.is_hidden_critical): right
+     after a leader's portfolio issues, or after a project manager's next 14 days, where anything
+     already listed is tagged instead of repeated. #}
+  {% macro hidden_critical_section(groups) %}
+    {% if groups %}
+      <section aria-labelledby="hidden-critical-heading">
+        <h2 id="hidden-critical-heading">Critical work only in Ondatrace</h2>
+        <p class="muted">Marked as possibly affecting the critical path, and not in the project's own plan, so the people working from it can't see it.</p>
+        <ul class="list">
+          {% for g in groups %}
+            <li>
+              <a href="/orgs/{{ org_id }}/projects/{{ g.id }}?detail=all#schedule"><strong>{{ g.name }}</strong>: {{ g["items"]|length }} {{ 'task' if g["items"]|length == 1 else 'tasks' }}</a>
+              <ul>
+                {% for t in g["items"] %}
+                  <li><a href="/orgs/{{ org_id }}/projects/{{ g.id }}?detail=all#line-{{ t.id }}">{{ t.title }}</a>{% if t.due_date %} <span class="muted">· due {{ t.due_date | day }}</span>{% endif %}{% if t.hidden_from %} <span class="muted">· not visible to {{ t.hidden_from | join(", ") }}</span>{% endif %}</li>
+                {% endfor %}
+              </ul>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  {% endmacro %}
+  {# The whole queue's size (also the left menu's count); the list below shows the most important few. #}
+  {% set open_count = [attention_count or 0, attention_queue|length]|max %}
+  {% set decision_count = attention_queue|selectattr('decision_needed')|list|length %}
+  {% set my_projects = today_scope.focus == "my_projects" %}
+  <p class="eyebrow">Today{% if my_projects %} · your projects{% elif portfolio_view %} · across the portfolio{% endif %}</p>
+  {% if pilot_outcome %}
+    <p class="muted pilot-outcome">Working toward: <b>{{ pilot_outcome.outcome }}</b>{% if pilot_outcome.leader_email %} · accountable: {{ pilot_outcome.leader_email }}{% endif %}</p>
+  {% endif %}
+  <h1>{% if open_count %}{{ open_count }} {{ 'thing needs' if open_count == 1 else 'things need' }} you.{% else %}Today{% endif %}</h1>
+  {# Per-user detection state is attached only after existing source-visibility checks. #}
+  {% set new_project_candidates = discovery.candidates|selectattr('is_new_detection')|list %}
+  {% if new_project_candidates %}
+    <aside class="stat-card" role="status" aria-label="Newly detected work">
+      <strong>{{ new_project_candidates|length }} possible {{ 'project' if new_project_candidates|length == 1 else 'projects' }} to look at</strong>
+      <p class="muted small">Ondatrace found {{ 'this' if new_project_candidates|length == 1 else 'these' }} in sources you can see. Nothing is added until you say so.</p>
+      <a class="btn-link" href="#discovered-work">Take a look &rarr;</a>
+    </aside>
+  {% endif %}
+  {% if today_scope.restricted and not today_scope.project_ids %}
+    <p class="muted" role="status">You haven't been assigned a project yet. Ask your organization's Owner to add you to the projects you work on.</p>
+  {% endif %}
+  <p class="lede">
+    {% if open_count %}
+      {% if my_projects %}The few things on your projects that deserve attention now{% elif portfolio_view %}Portfolio issues first, then each project's own items under it{% else %}The few things across your work that deserve management attention now{% endif %}{% if decision_count %}, <b>{{ decision_count }} of them {{ 'a decision' if decision_count == 1 else 'decisions' }}</b>{% endif %}.
+      {% set shown = portfolio_view.shown if portfolio_view else attention_queue|length %}
+      {% if open_count > shown %}Showing {{ shown }} current {{ 'suggestion' if shown == 1 else 'suggestions' }}{% if day_sections.earlier_total %}; {{ day_sections.earlier_total }} earlier {{ "item is" if day_sections.earlier_total == 1 else "items are" }} folded below{% endif %}.{% endif %}
+    {% else %}
+      The few things across your work that deserve management attention now.
+    {% endif %}
+  </p>
+  <nav class="today-history-shortcuts small" aria-label="Suggestion history">
+    <a href="/orgs/{{ org_id }}/today/history?status=completed">Completed suggestions</a>
+    <span aria-hidden="true"> · </span>
+    <a href="/orgs/{{ org_id }}/today/history?status=not_relevant">Dismissed suggestions</a>
+    <span aria-hidden="true"> · </span>
+    <a href="/orgs/{{ org_id }}/today/history">All history</a>
+  </nav>
+
+  {% if notice %}<div class="flash flash-success" role="status">{{ notice }}</div>{% endif %}
+  {% if sent_change %}
+    {% set tool_name = sent_change.tool|capitalize %}
+    {% if sent_change.status == "applied" %}
+      <div class="flash flash-success" role="status">
+        Accepted, and updated {{ sent_change.record_id }} in {{ tool_name }}{% if sent_change.error %} ({{ sent_change.error }}){% endif %}.
+        <form method="post" action="/orgs/{{ org_id }}/tool-changes/{{ sent_change.id }}/undo" class="inline-form">
+          <button type="submit" class="btn-link">Undo in {{ tool_name }}</button>
+        </form>
+      </div>
+    {% else %}
+      <div class="flash flash-error" role="alert">Accepted in Ondatrace, but {{ sent_change.record_id }} wasn't changed in {{ tool_name }}: {{ sent_change.error }}</div>
+    {% endif %}
+  {% endif %}
+  {% if lite_setup %}
+  {% include "_lite_setup.html" %}
+  {% else %}
+  <div class="scan-row">
+    <form method="post" action="/orgs/{{ org_id }}/today/scan" class="inline-form">
+      <button type="submit" data-loading-text="Checking…">Check for updates</button>
+    </form>
+    {% if automation_enabled and analysis.scheduled and not analysis.running and can_refresh_analysis and refresh_estimate %}
+      <form method="post" action="/orgs/{{ org_id }}/today/analysis/refresh" class="inline-form">
+        <button type="submit" data-loading-text="Starting…"{% if ai_calls_left < 2 %} disabled{% endif %}>
+          {% if refresh_estimate.simulated %}Refresh analysis{% else %}Refresh analysis (about ${{ '%.2f' % refresh_estimate.high_usd }}){% endif %}
+        </button>
+      </form>
+    {% endif %}
+  </div>
+  <p class="analysis-line" id="analysis-status">
+    {% if not server_analysis %}Your Claude does the analysis. Ask it to review your projects, and anything that needs attention shows up here.
+    {% elif not automation_enabled %}Automatic checks are off.
+    {% elif analysis.running %}Analyzing now. Today will update when it's done.
+    {% elif analysis.scheduled %}
+      {% if analysis.analyzed_through %}Analyzed through {{ analysis.analyzed_through | when }}.{% else %}Not analyzed yet. The first analysis runs shortly.{% endif %}
+      {% if analysis.arrived_since %}{{ analysis.arrived_since }} new item{{ '' if analysis.arrived_since == 1 else 's' }} since then will be included at {{ analysis.next_label }}.{% else %}Next analysis at {{ analysis.next_label }}.{% endif %}
+    {% else %}Ondatrace analyzes new information every 30 minutes.{% endif %}
+    {% if last_scan_at %}<span class="muted">Last checked {{ last_scan_at | when }}.</span>{% endif %}
+  </p>
+  {% if automation_enabled and analysis.scheduled and not analysis.running and can_refresh_analysis and refresh_estimate %}
+    <p class="analysis-cost">
+      {% if refresh_estimate.simulated %}Nothing is billed here, so a refresh costs nothing.
+      {% else %}"Check for updates" is free. "Refresh analysis" reads what's new now instead of at {{ analysis.next_label }}, and adds about ${{ '%.2f' % refresh_estimate.low_usd }}{% if '%.2f' % refresh_estimate.low_usd != '%.2f' % refresh_estimate.high_usd %}–${{ '%.2f' % refresh_estimate.high_usd }}{% endif %} to your organization's AI cost.{% endif %}
+      {{ ai_calls_left }} AI call{{ '' if ai_calls_left == 1 else 's' }} left today.
+    </p>
+  {% endif %}
+  {% endif %}
+  {% if usage_meter and usage_meter.show_on_today and not lite_setup %}
+    <p class="small usage-line" role="status">{{ usage_meter.message }}
+      {% if usage_meter.can_see_money and usage_meter.percent is not none %}About {{ usage_meter.percent }}% of the AI limit is used over the last {{ usage_meter.days }} days. <a href="/orgs/{{ org_id }}/automation">See usage</a>.{% endif %}</p>
+  {% endif %}
+  {% if source_problems and not lite_setup and not paused("direct_connectors") %}
+    <p class="small freshness-bad">{{ source_problems | join(", ") }} {{ "isn't" if source_problems|length == 1 else "aren't" }} being checked right now, so Today may be missing changes. <a href="/orgs/{{ org_id }}/sources">See Sources</a>.</p>
+  {% endif %}
+  {% set slack_notice_back = "today" %}
+  {% include "_slack_channel_notice.html" %}
+
+  {% if not lite_setup %}<p class="weekly-link"><a href="/orgs/{{ org_id }}/{{ 'portfolio-summary' if leader else 'status-draft' }}">{{ "This week's portfolio summary" if leader else "Your weekly status draft" }} &rarr;</a></p>{% endif %}
+  {% if leader_requests and not lite_setup %}
+    <div class="flash flash-info" role="status">
+      {{ leader_requests | map(attribute="email") | join(", ") }} {{ "has" if leader_requests | length == 1 else "have" }} asked to be a leader.
+      Leaders see takeaways from project managers' own email and meetings.
+      <a href="/orgs/{{ org_id }}/members">Confirm or decline on Members</a>
+    </div>
+  {% endif %}
+  {% if time_check_due %}
+    <section class="stat-card" aria-labelledby="time-check-heading">
+      <h2 id="time-check-heading">{{ "A two-minute time check before you start" if time_check_due == "baseline" else "Your " ~ ("four" if time_check_due == "week4" else "eight") ~ "-week time check" }}</h2>
+      <p class="muted">A few rough hours, so this pilot can show whether Ondatrace actually saves you time.</p>
+      <a class="button-link" href="/orgs/{{ org_id }}/time-check/{{ time_check_due }}">Answer it</a>
+    </section>
+  {% endif %}
+  {% if setup_nudges and not lite_setup %}
+    <section class="stat-card setup-card" aria-labelledby="setup-heading">
+      <h2 id="setup-heading">Get set up</h2>
+      <ul class="setup-list">
+        {% for n in setup_nudges[:3] %}
+          <li><span>{{ n.text }}</span>
+            <a class="btn-link" href="{{ n.href }}"{% if n.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ n.action }}{% if n.external %} <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span>{% endif %}</a></li>
+        {% endfor %}
+      </ul>
+      {% if setup_nudges|length > 3 %}
+        <details>
+          <summary>Show {{ setup_nudges|length - 3 }} more</summary>
+          <ul class="setup-list">
+            {% for n in setup_nudges[3:] %}
+              <li><span>{{ n.text }}</span>
+                <a class="btn-link" href="{{ n.href }}"{% if n.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ n.action }}{% if n.external %} <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span>{% endif %}</a></li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {% if personal_review_dates %}
+    <details>
+      <summary>Your scheduled reviews</summary>
+      <p class="muted">Your next 50 review dates. You can cancel a review here even if its source is no longer available.</p>
+      {% for review in personal_review_dates %}
+        <form method="post" action="/orgs/{{ org_id }}/attention/reviews/{{ review.id }}/finish">
+          <span>{{ review.review_at | when }} · {{ review.status }}</span>
+          <label>Cancellation reason<input type="text" name="note" required maxlength="2000"></label>
+          <button type="submit" name="status" value="cancelled">Cancel review</button>
+        </form>
+      {% endfor %}
+    </details>
+  {% endif %}
+
+  {% if today_scope.options and not lite_setup %}
+    <form method="post" action="/orgs/{{ org_id }}/today/focus" class="filter-bar today-focus" aria-label="What Today leads with">
+      {% for key in today_scope.options %}
+        <button type="submit" name="focus" value="{{ key }}"{% if key == today_scope.focus %} class="active" aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>{{ focus_labels[key] }}</button>
+      {% endfor %}
+    </form>
+  {% endif %}
+
+  {% if removed_notice %}
+    <form method="post" action="/orgs/{{ org_id }}/attention/findings/{{ removed_notice.id }}/reopen" class="undo-note" role="status">
+      <span><strong>&ldquo;{{ removed_notice.headline }}&rdquo;</strong> removed because {{ removed_notice.because }}.</span>
+      <button type="submit">Undo</button>
+    </form>
+  {% endif %}
+
+  {% if attention_queue or industry_prompts or portfolio_view %}
+    <div class="detail-toggle" role="group" aria-label="How much to show on each suggestion">
+      <span class="muted">Show</span>
+      <button type="button" data-detail="high">High level</button>
+      <button type="button" data-detail="more">More detail</button>
+      <button type="button" data-detail="all">All details</button>
+    </div>
+  {% endif %}
+  {% if attention_queue or portfolio_view %}
+    <p class="muted small today-buttons-note"><strong>Seen it</strong>, <strong>Mark complete</strong> and <strong>Not relevant</strong> each take a suggestion off Today and keep it in History. Nothing changes in your other tools, and you can undo straight after. <a href="/orgs/{{ org_id }}/today/history?status=completed">View completed suggestions</a> · <a href="/orgs/{{ org_id }}/today/history?status=not_relevant">View dismissed suggestions</a></p>
+  {% endif %}
+  <div id="today-cards" data-detail="more">
+  {% if portfolio_view and (portfolio_view.lead or portfolio_view.project_groups) %}
+    <section aria-labelledby="attention-heading">
+      <h2 id="attention-heading">Across the portfolio</h2>
+      {% if portfolio_view.lead %}
+        <div class="stat-grid attention-list">
+          {% for item in portfolio_view.lead %}
+            {{ attention_card(item, org_id, attention_kind_labels) }}
+          {% endfor %}
+        </div>
+        {% if portfolio_view.lead_total > portfolio_view.lead|length %}<p class="muted small">Showing the {{ portfolio_view.lead|length }} most important of {{ portfolio_view.lead_total }}.</p>{% endif %}
+      {% else %}
+        <p class="muted">Nothing that spans projects needs you right now.</p>
+      {% endif %}
+    </section>
+    {{ hidden_critical_section(hidden_critical) }}
+    {% if portfolio_view.project_groups %}
+      <section aria-labelledby="by-project-heading">
+        <h2 id="by-project-heading">Inside one project</h2>
+        {% for g in portfolio_view.project_groups %}
+          <div class="today-project-group">
+            <h3><a href="/orgs/{{ org_id }}/projects/{{ g.id }}">{{ g.name }}</a> <span class="muted">· {{ g.count }} open {{ 'item' if g.count == 1 else 'items' }}</span></h3>
+            <div class="stat-grid attention-list">
+              {% for item in g["items"][:portfolio_view.per_project] %}
+                {{ attention_card(item, org_id, attention_kind_labels, show_projects=false) }}
+              {% endfor %}
+            </div>
+            {% if g.count > portfolio_view.per_project %}<p class="small"><a href="/orgs/{{ org_id }}/projects/{{ g.id }}">{{ g.count - portfolio_view.per_project }} more on {{ g.name }} &rarr;</a></p>{% endif %}
+          </div>
+        {% endfor %}
+      </section>
+    {% endif %}
+  {% elif attention_queue %}
+    <section aria-labelledby="attention-heading">
+      <h2 id="attention-heading" class="sr-only">Needs attention</h2>
+      <div class="stat-grid attention-list">
+        {% for item in attention_queue %}
+          {{ attention_card(item, org_id, attention_kind_labels) }}
+        {% endfor %}
+      </div>
+    </section>
+  {% elif day_sections.earlier_total %}
+    <section class="stat-card"><h2>No new suggestions today</h2><p class="muted">Earlier suggestions still need a review. Open a day below to complete an item, mark it not relevant, or set a follow-up.</p></section>
+  {% elif focus_items %}
+    <section>
+      <h2>Needs attention</h2>
+      <p class="muted">Ondatrace is still building the richer cross-project picture. These are the strongest current project-level signals.</p>
+      <ol class="list">
+        {% for item in focus_items %}
+          <li>
+            <a href="/orgs/{{ org_id }}/projects/{{ item.project_id }}"><strong>{{ item.project_name }}</strong></a>
+            — {{ item.headline }} {{ item.action_text }}
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% elif not from_project_managers %}
+    <section class="stat-card">
+      <h2>Nothing needs attention yet</h2>
+      <p class="muted">{% if my_projects %}Nothing on your projects needs attention right now.{% else %}Once connected work has been scanned, Ondatrace will surface meaningful changes, conflicts, cross-project impacts, and decisions here.{% endif %}</p>
+    </section>
+  {% endif %}
+  {{ earlier_suggestions(day_sections, org_id, attention_kind_labels) }}
+  {# Pilot spec: a leader sees project managers' shared takeaways straight away, never the quotes. #}
+  {% if from_project_managers %}
+    <section class="stat-card" aria-labelledby="from-pms-heading">
+      <h2 id="from-pms-heading">From your project managers</h2>
+      <p class="muted">What changed on their projects, from their meetings and email. Their project manager confirms each one; you can mark it seen, escalate or dispute it.</p>
+      <ul class="list">
+        {% for item in from_project_managers %}
+          <li><a href="/orgs/{{ org_id }}/today/items/{{ item.detail_type }}/{{ item.id }}">{{ item.headline }}</a>
+            {% if item.severity %}<span class="badge badge-{{ item.severity }}">{{ item.severity }}</span>{% endif %}
+            {% if item.projects %}<span class="muted"> · {{ item.projects | map(attribute="name") | join(", ") }}</span>{% elif item.project_name %}<span class="muted"> · {{ item.project_name }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  {% if from_others %}
+    <details class="manual-options">
+      <summary>What others did on your items ({{ from_others | length }})</summary>
+      <ul class="list">
+        {% for a in from_others %}
+          <li>{{ a.label }} by {{ a.actor }} · {{ a.created_at | when }}{% if a.reason %}: {{ a.reason }}{% endif %}
+            · <a href="/orgs/{{ org_id }}/today/items/{{ a.item_type }}/{{ a.item_id }}">Open</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+  <p class="history-link"><a href="/orgs/{{ org_id }}/today/history">History</a>
+    <span class="muted"> · suggestions you've completed or dismissed</span></p>
+  {% if snoozed_items %}
+    {# Snoozed off this person's Today only (snoozes.py); still open, and everyone else still sees them. #}
+    <details class="manual-options snoozed-items">
+      <summary>Snoozed by you ({{ snoozed_items|length }})</summary>
+      <ul class="list">
+        {% for s in snoozed_items %}
+          <li>
+            <a href="/orgs/{{ org_id }}/today/items/{{ s.type }}/{{ s.id }}">{{ s.headline }}</a>
+            <span class="muted small">· back {{ s.until.date() | day }}</span>
+            <form method="post" action="/orgs/{{ org_id }}/attention/{{ s.type }}/{{ s.id }}/unsnooze" class="inline-form">
+              <input type="hidden" name="back" value="today">
+              <button type="submit" class="btn-link">Bring back now</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+  {% if quiet_items %}
+    {# Medium/low findings nothing new has touched for 3 days (attention_view.QUIET_AFTER): still open,
+       back on Today as soon as a new source touches them. #}
+    <details class="manual-options quiet-items">
+      <summary>Quiet for a while ({{ quiet_items|length }})</summary>
+      <p class="muted small">Still open, but nothing new has come in about these for a few days. They come back to the list when something does.</p>
+      <ul class="list">
+        {% for q in quiet_items %}
+          <li><a href="/orgs/{{ org_id }}/today/items/{{ q.detail_type }}/{{ q.id }}">{{ q.headline }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+
+  {% if upcoming is not none %}
+    <section aria-labelledby="next-14-heading">
+      <h2 id="next-14-heading">Your next 14 days</h2>
+      {% if upcoming.overdue or upcoming.due_soon or upcoming.slipped %}
+        {% for key, label in [("overdue", "Overdue"), ("slipped", "Newly slipped"), ("due_soon", "Due soon")] %}
+          {% if upcoming[key] %}
+            <h3>{{ label }} <span class="muted">({{ upcoming[key]|length }})</span></h3>
+            <ul class="list">
+              {% for t in upcoming[key] %}
+                <li>
+                  <a href="/orgs/{{ org_id }}/projects/{{ t.project_id }}?detail=all#line-{{ t.id }}">{{ t.title }}</a>
+                  <span class="muted">· <a href="/orgs/{{ org_id }}/projects/{{ t.project_id }}">{{ t.project_name }}</a>{% if t.owner %} · {{ t.owner }}{% endif %} · due {{ t.due_date | day }}{% if key == "slipped" %}, was {{ t.was | day }} ({{ t.slip_days }} {{ 'day' if t.slip_days == 1 else 'days' }} later){% endif %}</span>
+                  {% if t.hidden_critical %}<span class="sched-flag sched-flag-critical">Critical, only in Ondatrace</span>{% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <p class="muted">Nothing on your projects is overdue, slipped, or due in the next 14 days.</p>
+      {% endif %}
+    </section>
+  {% endif %}
+  {# A leader with portfolio items saw it right after them; otherwise it goes here. #}
+  {% if not (portfolio_view and (portfolio_view.lead or portfolio_view.project_groups)) %}{{ hidden_critical_section(hidden_critical) }}{% endif %}
+
+  {% if industry_prompts %}
+    <section aria-label="Outside changes that need a decision">
+      <div class="stat-grid attention-list">
+        {% for p in industry_prompts %}
+          <article class="stat-card sev-medium">
+            <div><span class="badge badge-pending">outside change</span> <span class="muted">{{ p.kind_label | lower }}</span></div>
+            <h3><a class="card-title-link" href="/orgs/{{ org_id }}/industry#item-{{ p.id }}">{{ p.title }}</a></h3>
+            <div class="card-body">
+            <p>{{ p.influence }}</p>
+            {% if p.projects %}<p class="muted card-extra">Affects: {% for pr in p.projects %}<a href="/orgs/{{ org_id }}/projects/{{ pr.id }}">{{ pr.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+            <p><strong>Next step:</strong> {{ p.suggested_action }}</p>
+            {{ guidance({"people_side": p.people_side, "industry_prompts": [p]}, org_id, "industry-" ~ p.id) }}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  </div>
+
+
+  {% for j in (jira_new_projects if not paused("direct_connectors") else []) %}
+    <section class="stat-card" aria-label="New Jira projects">
+      <p><strong>{{ j.config.new_keys | length }} new project{{ '' if j.config.new_keys | length == 1 else 's' }} in Jira</strong>
+        <span class="muted">({{ j.config.new_keys | join(', ') }}) since you last imported.</span>
+        <a class="btn-link" href="/orgs/{{ org_id }}/sources/jira/{{ j.id }}/import">Review and import &rarr;</a></p>
+    </section>
+  {% endfor %}
+
+  {% if discovery.candidates %}
+    <section id="discovered-work" aria-labelledby="discovered-work-heading">
+      <h2 id="discovered-work-heading">Ondatrace found work to organize</h2>
+      <p class="muted">
+        These are hypotheses built from source signals. Confirm the structure or correct it; Ondatrace will carry the evidence forward so you do not have to re-enter the project.
+      </p>
+      <div class="stat-grid attention-list">
+        {% for candidate in discovery.candidates %}
+          <article class="stat-card finding sev-low discovery-card">
+            <div class="finding-top">
+              <span class="pill pill-watch">{{ 'Part of a project?' if candidate.likely_project_name else 'New project?' }}</span>
+              {% if candidate.is_new_detection %}<span class="badge badge-new">New</span>{% endif %}
+              <span class="eyebrow">Found in {{ candidate.evidence_count }} source signal{{ '' if candidate.evidence_count == 1 else 's' }} · {{ (candidate.confidence * 100)|round|int }}% confident</span>
+            </div>
+            <h3>{{ candidate.working_name }}</h3>
+            {% if candidate.summary %}<p class="why">{{ candidate.summary }}</p>{% endif %}
+
+            {% if (candidate.aliases and candidate.aliases|length > 1) or candidate.inferred_sponsor or candidate.inferred_target_date %}
+              <div class="facts">
+                {% if candidate.aliases and candidate.aliases|length > 1 %}<span>Also called <b>{{ candidate.aliases|join(', ') }}</b></span>{% endif %}
+                {% if candidate.inferred_sponsor %}<span>Possible sponsor/owner <b>{{ candidate.inferred_sponsor }}</b></span>{% endif %}
+                {% if candidate.inferred_target_date %}<span>Possible target date <b>{{ candidate.inferred_target_date | day }}</b></span>{% endif %}
+              </div>
+              <p class="muted small">Sponsor and date are inferred from the signals, not verified.</p>
+            {% endif %}
+            {% if candidate.likely_project_name %}
+              <p class="next-step"><strong>Likely existing project:</strong> {{ candidate.likely_project_name }}</p>
+            {% elif candidate.ambiguity_reason %}
+              <p class="next-step"><strong>Ondatrace is unsure:</strong> {{ candidate.ambiguity_reason }}</p>
+            {% endif %}
+
+            <details>
+              <summary>Why Ondatrace grouped this</summary>
+              <ul class="list">
+                {% for evidence in candidate.evidence %}
+                  <li>
+                    <strong>{{ evidence.source|replace('_', ' ')|capitalize }}</strong>
+                    {% if evidence.author %} · {{ evidence.author }}{% endif %}
+                    <p>{{ evidence.body }}</p>
+                    <p class="muted">{{ evidence.match_reason }}</p>
+                    {% if evidence.source_url %}<p><a href="{{ evidence.source_url }}" target="_blank" rel="noopener noreferrer">Open source</a></p>{% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </details>
+
+            <div class="finding-foot discovery-foot">
+              <form method="post" action="/orgs/{{ org_id }}/discovery/{{ candidate.id }}/start" class="inline-form">
+                <button type="submit" class="primary" data-loading-text="Building the draft…">Build draft from evidence</button>
+              </form>
+              {% if discovery_projects %}
+                <form method="post" action="/orgs/{{ org_id }}/discovery/{{ candidate.id }}/link" class="inline-form link-form">
+                  <label><span class="sr-only">Already part of</span>
+                    <select name="project_id" aria-label="Already part of">
+                      {% for p in discovery_projects %}
+                        <option value="{{ p.id }}" {% if candidate.likely_project_id and candidate.likely_project_id == p.id %}selected{% endif %}>{{ p.project_name }}</option>
+                      {% endfor %}
+                    </select>
+                  </label>
+                  <button type="submit">Link to project</button>
+                </form>
+              {% endif %}
+              <form method="post" action="/orgs/{{ org_id }}/discovery/{{ candidate.id }}/acknowledge" class="inline-form">
+                <input type="hidden" name="action" value="reviewed">
+                <button type="submit" title="Stops flagging this as new. It stays in this list.">Seen it</button>
+              </form>
+              <form method="post" action="/orgs/{{ org_id }}/discovery/{{ candidate.id }}/acknowledge" class="inline-form">
+                <input type="hidden" name="action" value="remind">
+                <button type="submit" title="Flags this as new again in 7 days.">Remind me in a week</button>
+              </form>
+              <form method="post" action="/orgs/{{ org_id }}/discovery/{{ candidate.id }}/dismiss" class="inline-form">
+                <button type="submit" class="danger">Not meaningful work</button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if discovery.ambiguities %}
+        <details class="collapsible">
+          <summary><h3>Unresolved structure questions ({{ discovery.ambiguities|length }})</h3></summary>
+          <ul class="list">
+            {% for ambiguity in discovery.ambiguities %}
+              <li>{{ ambiguity.question }}</li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {% set connected = connected_count %}
+  {# Tools connect in the person's Claude now, so there is no Sources page to point to. #}
+  {% if not lite_setup and not paused("direct_connectors") %}
+  <section id="sources" class="sources-summary">
+    <p>
+      <b>Sources</b> ·
+      {% if connected %}{{ connected }} connected{% else %}nothing connected yet, so there's little to read across{% endif %}
+    </p>
+    <a class="btn-link" href="/orgs/{{ org_id }}/sources">{{ 'Manage sources' if connected else 'Connect sources' }} &rarr;</a>
+  </section>
+
+  {% endif %}
+  {% if not lite_setup %}<details class="collapsible">
+    <summary><h2>Activity &amp; notifications ({{ notifications|length }})</h2></summary>
+    {% if notifications %}
+      <ul class="list">
+        {% for n in notifications %}
+          <li>
+            <span class="badge badge-{{ n.kind }}">{{ n.kind|replace('_', ' ') }}</span>
+            <strong>{{ n.title }}</strong> — {{ n.body }}
+            {% if n.status != "read" and n.status != "dismissed" %}
+              <span class="badge badge-unread">unread</span>
+              <form method="post" action="/orgs/{{ org_id }}/notifications/{{ n.id }}/read" class="inline-form">
+                <button type="submit">Mark read</button>
+              </form>
+            {% endif %}
+            {% if n.kind == "digest" and docs_connections and not paused("exports") %}
+              {% for dc in docs_connections %}
+                <form method="post" action="/orgs/{{ org_id }}/notifications/{{ n.id }}/export-doc/{{ dc.id }}" class="inline-form">
+                  <button type="submit">Export to {{ 'Google Doc' if dc.provider == 'google' else 'Word' }}</button>
+                </form>
+              {% endfor %}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% elif notification_status %}
+      <p class="muted">No notifications for this org matching that filter yet.</p>
+    {% else %}
+      <p class="muted">No notifications for this org yet.</p>
+    {% endif %}
+  </details>{% endif %}
+  <script>
+    // Only the suggestion a person activates becomes the source of the shared-element
+    // transition. Modified clicks, external links and other actions retain native behavior.
+    // A back navigation can morph back to the originating card when it is still on Today.
+    // A missing/filtered-out card leaves ordinary navigation, never a phantom transition.
+    var selectedOnReturn = new URLSearchParams(location.search).get('zoom');
+    if (selectedOnReturn && /^[a-z_]+-[0-9a-f-]{36}$/i.test(selectedOnReturn)) {
+      var returnedTo = false;   // a finding can be listed twice; only one card may carry the shared name
+      document.querySelectorAll('[data-today-card]').forEach(function (card) {
+        if (returnedTo || card.dataset.todayCard !== selectedOnReturn) return;
+        returnedTo = true;
+        // The card may sit in a folded group (earlier days, snoozed). Open it and bring the card back into
+        // view, so the page returns to where the person was and the header has a card to shrink into.
+        for (var fold = card.closest('details'); fold; fold = fold.parentElement && fold.parentElement.closest('details')) fold.open = true;
+        card.scrollIntoView({block: 'center'});
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) card.style.viewTransitionName = 'today-selected-card';
+      });
+    }
+    // A mouse click on otherwise empty card space acts like its native review link.
+    // Forms, checkboxes, disclosures and all other links keep their own actions.
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      var card = event.target.closest('[data-today-card]');
+      if (!card) return;
+      // Only controls inside the card count: the card itself may sit inside a folded group, which is a <details>.
+      var control = event.target.closest('a,button,input,textarea,select,label,summary,details,form,[role="button"]');
+      if (control && card.contains(control)) return;
+      var titleLink = card.querySelector('a.card-title-link');
+      if (titleLink) titleLink.click();
+    });
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var link = event.target.closest('a[href]');
+      var card = link && link.closest('[data-today-card]');
+      if (!card || link.origin !== location.origin || link.pathname.indexOf('/today/items/') < 0) return;
+      if (!link.pathname.endsWith('/' + card.dataset.todayCard.replace('-', '/'))) return;
+      // Only one card may carry the shared name. A card returned to earlier still has it, and two would make the
+      // browser drop the whole transition.
+      document.querySelectorAll('[data-today-card]').forEach(function (other) { other.style.viewTransitionName = ''; });
+      card.style.viewTransitionName = 'today-selected-card';
+      // Answer the click straight away, before the finding has loaded.
+      card.classList.add('today-opened');
+      document.documentElement.classList.add('today-opening');
+    }, true);
+    // Coming back with the browser's Back button restores this page as it was left: undo the lift.
+    window.addEventListener('pageshow', function () {
+      document.documentElement.classList.remove('today-opening');
+      document.querySelectorAll('.today-opened').forEach(function (card) { card.classList.remove('today-opened'); });
+    });
+  </script>
+  <span id="today-zoom-ready" hidden></span>
+  <script>
+    (function () {
+      var box = document.getElementById('today-cards'); if (!box) return;
+      var saved = null; try { saved = localStorage.getItem('ondatrace-today-detail'); } catch (e) {}
+      function set(level) {
+        box.dataset.detail = level;
+        document.querySelectorAll('.detail-toggle [data-detail]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.detail === level); });
+        box.querySelectorAll('details.opens-with-all').forEach(function (d) { d.open = level === 'all'; });
+        if (window.ondatraceGuidance) window.ondatraceGuidance.setAll(box, level === 'all');
+        try { localStorage.setItem('ondatrace-today-detail', level); } catch (e) {}
+      }
+      document.querySelectorAll('.detail-toggle [data-detail]').forEach(function (b) {
+        b.addEventListener('click', function () { set(b.dataset.detail); });
+      });
+      set(['high', 'more', 'all'].indexOf(saved) >= 0 ? saved : 'more');
+    })();
+  </script>
+{% endblock %}
+

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Connect Smartsheet — Ondatrace{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="/orgs/{{ org_id }}/sources">&larr; Back to Sources</a></p>
+  <h1>Connect one Smartsheet</h1>
+  <p class="lede">Ondatrace reads rows from one sheet as evidence. It does not change the sheet, turn rows into verified project state, or share this source with other members.</p>
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="/orgs/{{ org_id }}/sources/smartsheet/connect" class="stacked-form">
+    <label>Sheet ID
+      <input type="text" name="sheet_id" inputmode="numeric" pattern="[0-9]{1,20}" placeholder="1234567890123456" required>
+      <span class="muted">Use the numeric sheet ID from Smartsheet.</span>
+    </label>
+    <label>Region
+      <select name="region">
+        <option value="us">United States</option>
+        <option value="eu">Europe</option>
+        <option value="au">Australia</option>
+      </select>
+    </label>
+    <label>Read token
+      <input type="password" name="access_token" autocomplete="off" required>
+      <span class="muted">Use a token that can read sheets. Ondatrace stores it encrypted and does not use Smartsheet write APIs.</span>
+    </label>
+    <div class="actions">
+      <button type="submit" class="primary" data-loading-text="Connecting…">Connect and read this sheet</button>
+    </div>
+  </form>
+{% endblock %}

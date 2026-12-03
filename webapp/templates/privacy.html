@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Privacy notice — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Privacy notice</h1>
+  <p class="lede">What the Ondatrace app collects, why, who else handles it, and how to have it deleted.
+    Ondatrace LLC provides the app. Template purchases from ondatrace.com have their own store privacy notice.</p>
+
+  <h2>What Ondatrace collects</h2>
+  <ul>
+    <li><strong>Your account:</strong> your email address, a salted hash of your password (never the
+      password itself), your role and your settings. If you turn on two-factor login, an encrypted
+      key and hashed recovery codes.</li>
+    <li><strong>Billing:</strong> your plan, and the Stripe customer and subscription
+      it belongs to. Stripe collects card details directly. Ondatrace never sees or stores card numbers.</li>
+    <li><strong>Your tools:</strong> you connect your tools in your own Claude, not in Ondatrace.
+      Ondatrace does not get your logins to those tools and does not read them. Your Claude reads them
+      and sends Ondatrace only what you ask it to.</li>
+    <li><strong>What your Claude saves:</strong> when you ask your Claude to check your tools, it can
+      save short updates to your project in Ondatrace: a short note, the tool it came from, a link and
+      the date. It can also save the findings from a review of your project. On the free plan an update
+      is also added to your project's memory so the review can use it.</li>
+    <li><strong>What you add:</strong> projects, tasks, decisions, notes and imports you create or upload.</li>
+    <li><strong>Optional product analytics:</strong> by default, signed-in page views are recorded
+      with the page path, time, your account ID and, where applicable, your team ID. We use summaries
+      to improve Ondatrace. Choose "Stop sharing usage data" in the app footer to stop new page-view
+      records. This does not delete earlier records or stop security, billing, support or other
+      operational records.</li>
+    <li><strong>Website visit counts:</strong> on ondatrace.com and the app's signup and sign-in pages we count
+      visits without cookies. We record the page, the time, the site that sent you (its name only), any
+      campaign tag in the link, your device type (phone, tablet or computer), which signup check failed
+      (never what you typed), and an anonymous visitor code. The code is worked out from your IP address
+      and browser with a random value that changes every day and is deleted after two days, so it can't be
+      traced back to you and changes daily. We don't store your IP address.</li>
+    <li><strong>Feedback</strong> you choose to send from the app or in response to a beta feedback
+      request. Sharing feedback is optional.</li>
+  </ul>
+
+  <h2>Who can see it</h2>
+  <ul>
+    <li>Your data sits in your team's own space in Ondatrace. Other teams never see it.</li>
+    <li>On the free plan only you can see your updates and findings.</li>
+    <li>If you later move to a team plan, the project and what is in its memory belong to the workspace,
+      so teammates you add can see it.</li>
+    <li>On a team plan, an update your Claude saves is private to you and is not shown to leaders or
+      other members. Do not save health information, personnel records or regulated material.</li>
+    <li>Owners choose which areas each member can use (Projects, Portfolio).</li>
+    <li>Authorized Ondatrace staff can see account and membership information and usage summaries
+      in the operator dashboard. The dashboard does not give staff routine access to your team's
+      projects or saved content. Staff may access data when needed to operate or secure the service,
+      investigate problems or respond to support requests, subject to the restrictions below.</li>
+  </ul>
+
+  <h2>Tools connected to Ondatrace before November 2026</h2>
+  <p>Ondatrace used to connect to tools such as Google, Microsoft, Zoom, Webex, Slack and Jira directly.
+    It no longer does, and no new tool can be connected there. If you connected one earlier, write to
+    <a href="mailto:ondatrace@ondatrace.com">ondatrace@ondatrace.com</a> and we will remove the connection
+    and its stored sign-in. You can also remove Ondatrace's access from that account's own settings.</p>
+  <p>Ondatrace's use and transfer of information received from Google APIs adheres to the
+    <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User
+    Data Policy</a>, including its Limited Use requirements. Data received from these accounts was used only to
+    provide Ondatrace's features to you. It is not sold, not used for advertising, and not used to train
+    general AI models. People at Ondatrace don't read it except with your permission, to investigate
+    a problem or security issue, or where the law requires.</p>
+
+  <h2>Your Claude and other assistants you connect</h2>
+  <ul>
+    <li>The assistant you connect to Ondatrace acts as you in one organization and can see only
+      what you can see. You choose whether it may only read, or also suggest and decide.</li>
+    <li>Your Claude sends Ondatrace nothing you did not ask it to. What Claude does with the tools you
+      connected there is covered by your agreement with Anthropic, not by this notice.</li>
+    <li>Ondatrace sends the assistant the records it asks for on your behalf. The assistant's provider
+      handles what it receives under its own terms with you.</li>
+    <li>Ondatrace doesn't read your conversations with the assistant, its memory or your files there.
+      It receives only what the assistant sends in a request.</li>
+    <li>Ondatrace keeps a record of each request: who made it, which action, when, and whether it
+      succeeded. The record holds a fingerprint of the request, not its contents.</li>
+    <li>You can disconnect an assistant at any time under Settings → Claude access. Access stops at once.</li>
+  </ul>
+
+  <h2>Other companies that handle it for us</h2>
+  <p>Ondatrace does not send your content to an AI provider. It uses these service providers, and each
+    gets only what it needs:</p>
+  <ul>
+    <li><strong>Railway</strong> (hosting): runs the app and stores the database.</li>
+    <li><strong>Stripe</strong> (payment): your team's billing contact, plan and payment details.</li>
+    <li><strong>Sentry</strong> (error monitoring): technical details of errors. Your name and email are not sent.</li>
+    <li><strong>Google Workspace</strong> (email): the addresses and content of emails Ondatrace sends
+      you, such as sign-in codes and password resets.</li>
+  </ul>
+
+  <h2>How long it's kept</h2>
+  <ul>
+    <li>Your team's data is kept while your subscription is active.</li>
+    <li>When a subscription ends, the Owner can ask for an export for 30 days. Then the team's data is
+      deleted. Backup copies are deleted after 35 days.</li>
+    <li>Billing and tax records are kept for 7 years.</li>
+    <li>Background job records are kept for 30 days.</li>
+    <li>Records of assistant requests are kept for 400 days, then deleted.</li>
+    <li>Updates your Claude saves are removed after 30 days, along with their copy in your project's
+      memory. You can delete one sooner on your project page, and that removes both at once. A small
+      record that the update existed stays until the original 30 days are up, so an interrupted request
+      can't bring it back. Findings that cited an update keep their own short quotes.</li>
+    <li>Deleting an update in Ondatrace does not delete the original message in your own tools or
+      anything Claude keeps.</li>
+  </ul>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>Ask for a copy of your data, or for it to be corrected or deleted, by writing to
+      <a href="mailto:ondatrace@ondatrace.com">ondatrace@ondatrace.com</a>.</li>
+    <li>Turn off usage sharing, or disconnect your Claude under Settings → Claude access, at any time.
+      Disconnecting a tool inside Claude is separate from deleting an update already saved to Ondatrace.</li>
+  </ul>
+
+  <h2>Please don't save or upload</h2>
+  <p>Passwords, API keys, payment card numbers, health information, export-controlled data, or other
+    regulated or highly sensitive information.</p>
+
+  <h2>Contact</h2>
+  <p>Send questions or requests about your data to
+    <a href="mailto:ondatrace@ondatrace.com">ondatrace@ondatrace.com</a>.</p>
+
+  <p class="muted">Last updated November 17, 2026. See also the <a href="/terms">terms of service</a>.</p>
+{% endblock %}

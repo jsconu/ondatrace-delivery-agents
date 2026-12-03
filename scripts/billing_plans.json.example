@@ -1,0 +1,15 @@
+{
+  "_comment": "Copy this file to billing_plans.json (gitignored) and fill in REAL Stripe Price IDs from your own Stripe Dashboard (test mode first). Create one Product + one recurring monthly Price per agent before running scripts/seed_billing_plans.py -- the prices below are clearly-fake placeholders, never real dollar amounts.",
+  "plans": [
+    {"agent_name": "intake", "stripe_price_id": "price_REPLACE_ME", "display_name": "Intake Agent", "monthly_price_cents": 0, "description": "Turns a conversation into a clear project charter -- no blank forms to fill out."},
+    {"agent_name": "backlog_ba", "stripe_price_id": "price_REPLACE_ME", "display_name": "Backlog/BA Agent", "monthly_price_cents": 0, "description": "Turns your project's goals into a prioritized, always-current backlog of work."},
+    {"agent_name": "status", "stripe_price_id": "price_REPLACE_ME", "display_name": "Status Agent", "monthly_price_cents": 0, "description": "Tells you if a project is really on track, with a citable reason -- never just a color."},
+    {"agent_name": "risk", "stripe_price_id": "price_REPLACE_ME", "display_name": "Risk Agent", "monthly_price_cents": 0, "description": "Surfaces problems before they become emergencies, with real evidence behind every flag."},
+    {"agent_name": "comms", "stripe_price_id": "price_REPLACE_ME", "display_name": "Comms Agent", "monthly_price_cents": 0, "description": "Drafts audience-ready status updates so you're not starting from a blank page."},
+    {"agent_name": "portfolio", "stripe_price_id": "price_REPLACE_ME", "display_name": "Portfolio Agent", "monthly_price_cents": 0, "description": "Rolls every project up into one leadership-ready view of what needs attention."},
+    {"agent_name": "retrospective", "stripe_price_id": "price_REPLACE_ME", "display_name": "Retrospective Agent", "monthly_price_cents": 0, "description": "Writes down what a new PM inheriting this project would need to know."},
+    {"agent_name": "digest", "stripe_price_id": "price_REPLACE_ME", "display_name": "Digest Agent", "monthly_price_cents": 0, "description": "A short, plain-English summary of what changed, on whatever schedule you want."},
+    {"agent_name": "task_updates", "stripe_price_id": "price_REPLACE_ME", "display_name": "Task Auto-Update Agent", "monthly_price_cents": 0, "description": "Keeps task status current automatically, or just suggests updates for you to approve."},
+    {"agent_name": "project_signals", "stripe_price_id": "price_REPLACE_ME", "display_name": "Project Signal Agent", "monthly_price_cents": 0, "description": "Watches for new project requests hiding in emails and chats you paste in."}
+  ]
+}

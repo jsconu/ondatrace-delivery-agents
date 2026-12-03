@@ -1,0 +1,26 @@
+.history-nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin: 1.25rem 0; }
+.history-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.history-filters label { display: flex; flex-direction: column; gap: .4rem; margin: 0; }
+.history-filters input, .history-filters select { width: 100%; min-width: 0; box-sizing: border-box; }
+.history-search { grid-column: span 2; }
+.history-filter-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; grid-column: 1 / -1; }
+.history-entry { margin-bottom: 1rem; }
+.history-entry h2 { font-size: 1.15rem; margin: .75rem 0 .5rem; }
+.history-entry h2, .earlier-day .finding-link { overflow-wrap: anywhere; }
+.history-entry .finding-projects { margin-bottom: .75rem; }
+.history-meta { color: var(--ink-2); font-size: .875rem; overflow-wrap: anywhere; }
+.earlier-suggestions { margin-top: 2rem; }
+.earlier-day { border: 1px solid var(--border); border-radius: 12px; margin: .75rem 0; padding: 1rem; background: var(--surface); }
+.earlier-day > summary { cursor: pointer; line-height: 1.8; font-weight: 600; }
+.earlier-day > .attention-list { margin-top: 1rem; }
+.earlier-day .pill { white-space: normal; }
+.earlier-tip { border-left: 3px solid var(--border); padding-left: .75rem; }
+@media (max-width: 650px) {
+  .history-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem; }
+  .history-nav { gap: .75rem; }
+  .earlier-day { padding: .75rem; }
+}
+@media (max-width: 380px) {
+  .history-filters { grid-template-columns: minmax(0, 1fr); }
+  .history-search { grid-column: 1; }
+}

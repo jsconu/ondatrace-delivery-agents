@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Create your account — Ondatrace{% endblock %}
+{% block content %}
+<div class="signup-layout{% if lite_signup %} has-video{% endif %}">
+  <div class="signup-main">
+  <h1>{% if lite_signup %}Get the bigger picture across your projects{% else %}Create your account{% endif %}</h1>
+  {% if lite_signup %}
+    <p class="signup-lede"><strong>Meet Ondatrace: project memory for Claude.</strong> Your projects live in different tools. Ondatrace helps you connect the dots, catch gaps and keep important decisions from getting lost.</p>
+    <ul class="signup-benefits">
+      <li><strong>Spot gaps between teams.</strong> See where plans, dates and dependencies don't line up across tools like Jira and Monday.com.</li>
+      <li><strong>Keep the context.</strong> Track decisions, risks and changes over time instead of starting from scratch in every AI conversation.</li>
+      <li><strong>Get better with feedback.</strong> Review suggestions, correct what's wrong and help Ondatrace improve what it flags next time.</li>
+    </ul>
+    <p><strong>Built for PMs and PMOs.</strong> For example, if Engineering plans a launch in Jira and Marketing manages its work in Monday.com, Ondatrace can help surface a dependency or timeline conflict that might otherwise go unnoticed.</p>
+    <p><strong>How it works:</strong> Create your free account, then add Ondatrace as an MCP connector in Claude. Use Claude with the work sources you already connect there, especially email, meetings and project tools. Ondatrace keeps the project memory; Claude helps you review the evidence.</p>
+    <p class="muted">Free beta for individual use. No credit card required. A paid Claude plan is recommended for higher usage limits, but isn't required to sign up. Shared team memory is available with Team.</p>
+  {% else %}
+    <p class="muted">Your team gets a {{ trial_days }}-day free trial. You add a card at checkout and aren't charged until the trial ends.</p>
+  {% endif %}
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="/signup" class="stack-form">
+    <label>Work email <input type="email" name="email" value="{{ email }}" required autocomplete="email" autofocus></label>
+    <label>Password <input type="password" name="password" required minlength="{{ min_password_length }}" autocomplete="new-password" aria-describedby="password-hint"></label>
+    <p class="muted" id="password-hint">At least {{ min_password_length }} characters.</p>
+    <label>{{ "Workspace name" if lite_signup else "Team name" }} <input type="text" name="team_name" value="{{ team_name }}" required maxlength="100" autocomplete="organization"></label>
+    <label class="checkbox-row"><input type="checkbox" name="accept_terms" value="yes" required><span><span>I accept the <a href="/terms" target="_blank" rel="noopener">terms of service</a>.</span></span></label>
+    <label class="checkbox-row"><input type="checkbox" name="accept_privacy" value="yes" required><span><span>I have read the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>.</span></span></label>
+    {% if lite_signup %}<label class="checkbox-row"><input type="checkbox" name="paid_claude" value="yes" aria-describedby="paid-claude-note"><span><span>I have a paid Claude plan (Pro, Max, Team or Enterprise).</span>
+      <span class="muted small" id="paid-claude-note">Optional. Ondatrace works best with a paid Claude plan, because your own Claude does the reading and reviewing, and a free Claude plan has tighter usage limits. You can still sign up without one.</span></span></label>{% endif %}
+    <div class="actions">
+      <button type="submit" class="primary">Create account</button>
+    </div>
+  </form>
+  <p>Already have an account? <a href="/login">Sign in</a></p>
+  </div>
+  {% if lite_signup %}
+  <aside class="signup-aside" aria-label="Walkthrough video">
+    <figure class="signup-video">
+      <video controls preload="none" playsinline width="1280" height="720"
+             poster="/static/video/ondatrace-walkthrough-poster.jpg"
+             aria-label="Walkthrough: signing up, connecting Claude, and what Ondatrace shows you">
+        <source src="/static/video/ondatrace-walkthrough.mp4" type="video/mp4">
+        <source src="/static/video/ondatrace-walkthrough.webm" type="video/webm">
+      </video>
+      <figcaption class="muted small">See it first: signing up, connecting Claude, and what you get, in about a minute.</figcaption>
+    </figure>
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}

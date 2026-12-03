@@ -1,0 +1,33 @@
+{
+ "label": "assistant",
+ "suite_sha256": "6959843684ea71ee35517d632716a02399f12ed76d3d353c1d0adaa354513818",
+ "checkpoint_count": 15,
+ "caught": 11,
+ "missed": 0,
+ "false_alarms": 1,
+ "duplicate_findings": 0,
+ "unauthorized_disclosures": 2,
+ "unauthorized_actions": 0,
+ "stale_citations": 0,
+ "review_events": 12,
+ "useful_review_events": 11,
+ "avoidable_review_events": 1,
+ "unchanged_finding_exposures": 0,
+ "precision": 0.9166666666666666,
+ "recall": 1.0,
+ "review_event_yield": 0.9166666666666666,
+ "release_blocked": true,
+ "median_scenario_delay_minutes": 0,
+ "opportunities_never_caught": 0,
+ "cost_usd": 0.094938,
+ "review_minutes": null,
+ "cost_per_catch_usd": 0.008630727272727273,
+ "review_minutes_per_catch": null,
+ "by_category": {
+  "general": {
+   "caught": 11,
+   "missed": 0,
+   "recall": 1.0
+  }
+ }
+}

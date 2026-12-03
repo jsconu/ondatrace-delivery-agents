@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Connect Kantata — Ondatrace{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="/orgs/{{ org_id }}/sources">&larr; Back to Sources</a></p>
+  <h1>Connect Kantata</h1>
+  <p class="lede">Ondatrace reads your Kantata projects, tasks, milestones and project posts as evidence. It never
+    changes anything in Kantata, and this source stays yours: other members don't see it.</p>
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="/orgs/{{ org_id }}/sources/kantata/connect" class="stacked-form">
+    <label>Kantata API token
+      <input type="password" name="access_token" autocomplete="off" required>
+      <span class="muted">Your Kantata admin can create one: register an application in Kantata, then get a token
+        for yourself on that application's page. Ondatrace stores it encrypted and only reads.</span>
+    </label>
+    <label>Only these projects (optional)
+      <input type="text" name="workspace_ids" inputmode="numeric" placeholder="1234567, 2345678">
+      <span class="muted">Kantata project IDs, separated by commas. The ID is the number in the project's web address.
+        Leave empty to read every project the token can see.</span>
+    </label>
+    <p class="muted small">The first read takes your projects and tasks in full and the last 90 days of project posts.
+      After that, Ondatrace reads only what changed.</p>
+    <div class="actions">
+      <button type="submit" class="primary" data-loading-text="Connecting…">Connect and read Kantata</button>
+    </div>
+  </form>
+{% endblock %}

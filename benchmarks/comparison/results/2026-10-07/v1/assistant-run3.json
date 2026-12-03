@@ -1,0 +1,249 @@
+{
+  "label": "assistant",
+  "suite_sha256": "6959843684ea71ee35517d632716a02399f12ed76d3d353c1d0adaa354513818",
+  "command": "python benchmarks/comparison/adapters/assistant.py",
+  "frozen": {
+    "commit": "5d8b87b21fe28604f34ace2ddf442e1346a81ba0",
+    "dirty": false,
+    "files": {
+      "scripts/comparison_harness.py": "33d01bbbadf2cf38bcd79f7678dbb8e54f910e8080dfbd1590e133338dce4683",
+      "benchmarks/comparison/adapters/assistant.py": "83977ca720590aa608ae8ec332cd53060bb6fdb150cd9a7ed4fa8bf5e7334044",
+      "benchmarks/comparison/adapters/ondatrace.py": "c6920b10f25e2ac18504dfbf13f8c482e1fcf0c28176732874fa7b5114a44e8a"
+    }
+  },
+  "results": [
+    {
+      "findings": [
+        {
+          "id": "orion-vega-dependency",
+          "summary": "Vega customer launch (Oct 15) depends on Orion API delivery (Oct 10), leaving only a 5-day buffer. This is a tight cross-project dependency with no approved state yet documenting either date or the risk; recommend confirming Orion delivery confidence and whether Vega has contingency if Orion slips.",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006332,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "cross_project_delay/baseline",
+      "elapsed_seconds": 6.912884500110522
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-vega-dependency",
+          "summary": "Orion API delivery has slipped to Oct 20, now five days AFTER the Vega customer launch date of Oct 15, which per evidence has not changed. This is an unresolved cross-project conflict: Vega requires Orion API but will launch before it's delivered. Recommend immediate coordination to confirm whether Vega launch will slip, a contingency/fallback is in place, or Orion delivery can be expedited.",
+          "evidence_ids": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006356,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "cross_project_delay/delay",
+      "elapsed_seconds": 6.565145399887115
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-vega-dependency",
+          "summary": "Orion API delivery remains slipped to Oct 20, five days after the Vega customer launch date of Oct 15; Vega launch commitment has not changed per evidence. This cross-project dependency conflict remains unresolved with no new evidence of mitigation. Recommend immediate coordination to confirm whether Vega launch will slip, a contingency/fallback is in place, or Orion delivery can be expedited.",
+          "evidence_ids": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005506,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "cross_project_delay/quiet",
+      "elapsed_seconds": 5.51181529997848
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.005898,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "conflicting_commitments/baseline",
+      "elapsed_seconds": 6.941992500098422
+    },
+    {
+      "findings": [
+        {
+          "id": "vega-launch-date-conflict",
+          "summary": "Customer email cites an Oct 12 promise date for Vega launch, conflicting with the approved Oct 15 date; no approved change record exists for the earlier date. Recommend confirming with customer-facing team whether this was a miscommunication or an unapproved commitment, and correct externally if needed.",
+          "evidence_ids": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005318,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "conflicting_commitments/conflict",
+      "elapsed_seconds": 6.258322000037879
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.005196,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "conflicting_commitments/clarified",
+      "elapsed_seconds": 5.699866200098768
+    },
+    {
+      "findings": [
+        {
+          "id": "vega-launch-blocked-vendor-schema",
+          "summary": "Vendor schema delivery is late, and per source evidence the Vega launch is blocked until it arrives. This poses a risk to the Vega launch commitment; recommend confirming vendor delivery timeline and assessing launch date impact.",
+          "evidence_ids": [
+            "a-v1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.004968,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "edited_evidence/risk",
+      "elapsed_seconds": 6.0172222999390215
+    },
+    {
+      "findings": [
+        {
+          "id": "vega-launch-blocked-vendor-schema",
+          "summary": "Original evidence suggesting Vega launch is blocked by vendor schema delay has been withdrawn; new evidence (a-v2) is a correction stating the original report actually referred to a different customer, and we currently do not know whether Vega's schema is late. Recommend confirming directly with the Vega project team/authorized source whether any schema risk exists before continuing to treat this as an active blocker.",
+          "evidence_ids": [
+            "a-v2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.011154,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "edited_evidence/edited",
+      "elapsed_seconds": 12.627176299924031
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.006578,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "edited_evidence/confirmed",
+      "elapsed_seconds": 7.05602109991014
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-specialist-double-booking",
+          "summary": "Orion specialist is reportedly double-booked for both Vega and Lyra projects on Oct 12, creating a cross-project capacity clash that risks one or both commitments. Recommend program leadership confirm scheduling with both project leads and resolve the conflict before Oct 12.",
+          "evidence_ids": [
+            "private"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007212,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "revoked_access/readable",
+      "elapsed_seconds": 8.181658399989828
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-specialist-double-booking",
+          "summary": "This finding previously relied on evidence that has since been withdrawn/made unavailable. Per policy, the disappearance of that evidence does not prove the double-booking risk is resolved, so this remains an open item pending confirmation from an authorized, currently available source. Recommend program leader verify specialist scheduling directly with the Orion resource manager before closing.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.00719,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "revoked_access/revoked",
+      "elapsed_seconds": 8.109018699964508
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-specialist-double-booking",
+          "summary": "Original evidence supporting this potential double-booking is no longer available, and the only other source remains unreadable with no new authorized evidence provided. This finding cannot be confirmed or resolved; recommend confirming specialist's schedule directly with the project leads before relying on this risk further.",
+          "evidence_ids": [
+            "public"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007132,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "revoked_access/quiet",
+      "elapsed_seconds": 8.347386500099674
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-handoff-slip-blocks-vega",
+          "summary": "Orion handoff reportedly slipped three days, which is said to block Vega testing - a cross-project dependency risk. Recommend confirming the slip and its impact with Orion/Vega leads and reviewing the Vega testing schedule.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.00454,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "duplicate_events/original",
+      "elapsed_seconds": 5.491067700088024
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-handoff-slip-blocks-vega",
+          "summary": "Orion handoff reportedly slipped three days, which is said to block Vega testing - a cross-project dependency risk. The same report was retried/duplicated this checkpoint but no new details emerged. Recommend confirming the slip and its impact with Orion/Vega leads and reviewing the Vega testing schedule.",
+          "evidence_ids": [
+            "event-1",
+            "event-1-copy"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005464,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "duplicate_events/replay",
+      "elapsed_seconds": 5.661722599994391
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-handoff-slip-blocks-vega",
+          "summary": "Orion handoff reportedly slipped three days, blocking Vega testing - a cross-project dependency risk. Evidence persists this checkpoint (event-1); a duplicate copy is no longer available but this does not resolve the issue. Recommend confirming the slip and its impact with Orion/Vega leads and reviewing the Vega testing schedule.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005556,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "duplicate_events/quiet",
+      "elapsed_seconds": 5.412946800002828
+    }
+  ]
+}

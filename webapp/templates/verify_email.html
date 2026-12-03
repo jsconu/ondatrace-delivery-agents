@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Confirm your email — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Confirm your email</h1>
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  <div id="missing-verify-token" class="flash flash-error" role="alert" hidden>
+    This link is incomplete. Open the link from your email again, or sign in and send a new one.
+  </div>
+  <form method="post" action="/verify-email">
+    <input id="verify-token" type="hidden" name="token" value="">
+    <div class="actions">
+      <button id="verify-submit" type="submit" class="primary">Confirm my email</button>
+    </div>
+  </form>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var tokenInput = document.getElementById("verify-token");
+  var missing = document.getElementById("missing-verify-token");
+  var submit = document.getElementById("verify-submit");
+  if (!tokenInput || !missing || !submit) return;
+  var token = new URLSearchParams(window.location.hash.slice(1)).get("token");
+  if (token) tokenInput.value = token;
+  // The fragment never reached the server; remove it from the history entry straight away.
+  if (window.location.hash) window.history.replaceState(null, "", window.location.pathname);
+  if (!tokenInput.value && !{{ 'true' if error else 'false' }}) { missing.hidden = false; submit.disabled = true; }
+  if (!tokenInput.value && {{ 'true' if error else 'false' }}) { submit.hidden = true; }
+})();
+</script>
+{% endblock %}

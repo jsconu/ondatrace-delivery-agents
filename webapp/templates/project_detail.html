@@ -1,0 +1,588 @@
+{% extends "base.html" %}
+{% from "_macros.html" import collapse_all_controls %}
+{% from "_attention_card.html" import attention_card %}
+{% block title %}{{ project.project_name }} — Ondatrace{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/status-report.css?v=1">{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="/orgs/{{ org_id }}/projects">&larr; Back to projects</a></p>
+  <p class="eyebrow">Project</p>
+  <h1>{{ project.project_name }}</h1>
+  {# "finalized" is the normal state of a live project, so only the exceptions get a label. #}
+  <div class="facts">
+    {% if project.status != "finalized" %}
+      <span>State <b><span class="badge badge-{{ project.status }}">{{ project.status }}</span>{% if project.status == "closed" %} {{ project.closed_at | when }}{% endif %}</b></span>
+    {% endif %}
+  </div>
+  <section class="work-overview" aria-labelledby="project-overview-heading">
+    <h2 id="project-overview-heading">At a glance</h2>
+    <div class="facts">
+      <span>Health <b><span class="badge badge-{{ snapshot.bucket }}">{{ snapshot.health_label }}</span></b></span>
+      <span>Project lead <b>{{ snapshot.leads | join(', ') or 'Not assigned' }}</b></span>
+      <span>Target date <b>{{ project.target_completion_date | day if project.target_completion_date else 'Not set' }}</b></span>
+      <span>Tracked work <b>{% if snapshot.percent_complete is not none %}{{ snapshot.done_tasks }} of {{ snapshot.total_tasks }} tasks complete ({{ snapshot.percent_complete }}%){% else %}No tasks available{% endif %}</b></span>
+    </div>
+    <p>{% if snapshot.next_milestone %}<strong>Next milestone:</strong> {{ snapshot.next_milestone.name }} · {{ snapshot.next_milestone.target_date | day }}{% else %}<span class="muted">No dated milestone set.</span>{% endif %}</p>
+    <p class="muted small">{% if snapshot.analyzed_at %}Last analyzed {{ snapshot.analyzed_at | when }}{% if snapshot.confidence %} · {{ snapshot.confidence | capitalize }} confidence{% endif %}.{% else %}Not analyzed yet.{% endif %} {% if snapshot.needs_update %}Review the project information before reporting its health.{% endif %} Progress covers tasks tracked in Ondatrace.</p>
+    {% if can_report %}<a class="btn-link" href="/orgs/{{ org_id }}/projects/{{ project.id }}/status-draft">Draft status report</a>{% endif %}
+  </section>
+
+  {% if evidence_proposals and evidence_proposals not in ("0", "failed") %}
+    <section class="stat-card" role="status">
+      <p>
+        Ondatrace read the signals this project came from and proposed {{ evidence_proposals }}
+        change{{ '' if evidence_proposals == '1' else 's' }} (risks, issues or tasks), each with the quote
+        it's based on. <a href="/orgs/{{ org_id }}/today">Review them on Today &rarr;</a>
+      </p>
+    </section>
+  {% elif evidence_proposals == "0" %}
+    <p class="muted" role="status">Ondatrace read the signals this project came from and found nothing to propose yet.</p>
+  {% endif %}
+  {% if project.status != "draft" and unread_evidence_count and not plan.is_free %}
+    <section class="stat-card">
+      <p>
+        {% if evidence_proposals == "failed" %}Ondatrace is monitoring this project, but couldn't read its source signals just now.{% endif %}
+        {{ unread_evidence_count }} source signal{{ '' if unread_evidence_count == 1 else 's' }} linked to this
+        project {{ 'has' if unread_evidence_count == 1 else 'have' }} not been read for risks and tasks yet.
+      </p>
+      <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/evidence/read" class="inline-form">
+        <button type="submit" class="primary" data-loading-text="Reading the source signals…">Read source signals</button>
+      </form>
+    </section>
+  {% endif %}
+
+  {% if project.status == "draft" and discovery_evidence %}
+    <section class="stat-card">
+      <h2>Ondatrace reconstructed this project from your work</h2>
+      <p class="muted">
+        These fields came from connected or pasted source signals. Correct anything that is wrong;
+        you do not need to complete a full project setup before Ondatrace can start monitoring it.
+      </p>
+      <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/confirm-discovery">
+        <label>Project name
+          <input type="text" name="project_name" required value="{{ project.project_name or '' }}">
+        </label>
+        <label>Sponsor / owner
+          <input type="text" name="sponsor" value="{{ project.sponsor or '' }}">
+          <span class="muted">{{ project.intake_confidence.get('sponsor', 'unconfirmed') }}</span>
+        </label>
+        <label>Target date
+          <input type="text" name="target_completion_date" value="{{ project.target_completion_date or '' }}" placeholder="Date, month, or quarter">
+          <span class="muted">{{ project.intake_confidence.get('target_completion_date', 'unconfirmed') }}</span>
+        </label>
+        <label>What this work appears to be
+          <textarea name="problem_statement" rows="3">{{ project.problem_statement or '' }}</textarea>
+          <span class="muted">{{ project.intake_confidence.get('problem_statement', 'unconfirmed') }}</span>
+        </label>
+        <button type="submit" class="primary" data-loading-text="Starting monitoring…">Looks right — start monitoring</button>
+      </form>
+
+      <details>
+        <summary>See the source evidence Ondatrace used ({{ discovery_evidence|length }})</summary>
+        <ul class="list">
+          {% for evidence in discovery_evidence %}
+            <li>
+              <strong>{{ evidence.source|replace('_', ' ') }}</strong>
+              {% if evidence.author %} · {{ evidence.author }}{% endif %}
+              <p>{{ evidence.body }}</p>
+              <p class="muted">source confidence {{ (evidence.confidence * 100)|round|int }}%</p>
+            </li>
+          {% endfor %}
+        </ul>
+      </details>
+    </section>
+  {% endif %}
+
+  {% if project_attention %}
+    <section aria-labelledby="project-attention-heading">
+      <h2 id="project-attention-heading">Needs attention <span class="muted">({{ project_attention|length }})</span></h2>
+      <div class="stat-grid attention-list">
+        {% for item in project_attention %}
+          {{ attention_card(item, org_id, attention_kind_labels, show_projects=false) }}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if schedule.line_count or schedule.milestones %}
+    <section id="schedule" aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Schedule</h2>
+      {% include "_plan_home.html" %}
+      {% set schedule_full_link = "/orgs/" ~ org_id ~ "/projects/" ~ project.id ~ "/schedule?detail=" ~ schedule.detail %}
+      {% include "_layered_schedule.html" %}
+    </section>
+  {% endif %}
+
+  {% if plan.is_free or claude_saved %}
+  <details class="collapsible" id="claude-saved"{% if claude_saved %} open{% endif %}>
+    <summary><h2>What Claude saved <span class="muted">({{ claude_saved|length }})</span></h2></summary>
+    {% if claude_saved %}
+      <p class="muted small">Only you can read these saved notes. Delete a note to remove it from project memory.</p>
+      {% if not plan.is_free %}<p class="muted small">Ask Claude to review your notes for a project risk. Open the finding on Today to share its takeaway with your leaders or keep it private.</p>{% endif %}
+      <ul class="list">
+        {% for note in claude_saved %}
+          <li>
+            <span class="muted">{{ (note.occurred_at or note.submitted_at) | when }} · {{ note.provider|capitalize }}</span>
+            {{ note.quoted_source_data }}
+            <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/claude-saved/{{ note.evidence_id }}/delete" class="inline-form">
+              <button type="submit" class="btn-link">Delete</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">Nothing yet. Ask your Claude to check your tools and save what matters to this project.</p>
+    {% endif %}
+  </details>
+  {% endif %}
+
+  <details class="collapsible" id="risks" open>
+    <summary><h2>Open risks</h2></summary>
+    {% if open_risks %}
+      <div class="risk-list">
+        {% for r in open_risks %}
+          {% set tone = 'crit' if r.severity in ('high', 'critical') else ('watch' if r.severity == 'low' else 'warn') %}
+          <article class="risk-row">
+            <div class="finding-top">
+              <span class="pill pill-{{ tone }} badge-{{ r.severity }}">{{ r.severity|capitalize }}</span>
+              {% if r.category %}<span class="eyebrow">{{ r.category|replace('_', ' ') }}</span>{% endif %}
+              {% if r.customer_facing %}<span class="customer-facing-tag">customer-facing</span>{% endif %}
+              <span class="eyebrow">Since {{ r.first_detected_date | day }}</span>
+            </div>
+            <p class="risk-theme">{{ r.risk_description }}</p>
+            {% if r.suggested_action %}<p class="small"><strong>Suggested:</strong> {{ r.suggested_action }}</p>{% endif %}
+            <details>
+              <summary>Mitigation · {{ (r.mitigation_status or 'not_planned')|replace('_', ' ')|title }}</summary>
+              {% if r.mitigation_plan %}
+                <p class="small"><strong>Plan:</strong> {{ r.mitigation_plan }}{% if r.mitigation_owner %} · <strong>Owner:</strong> {{ r.mitigation_owner }}{% endif %}</p>
+              {% endif %}
+              <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/risks/{{ r.id }}/mitigation">
+                <label>Owner
+                  <input type="text" name="mitigation_owner" value="{{ r.mitigation_owner or '' }}" placeholder="Who owns the mitigation?">
+                </label>
+                <label>Plan
+                  <textarea name="mitigation_plan" rows="2" placeholder="What will reduce or contain this risk?">{{ r.mitigation_plan or '' }}</textarea>
+                </label>
+                <label>Status
+                  <select name="mitigation_status">
+                    {% for status in mitigation_statuses %}
+                      <option value="{{ status }}"{% if status == (r.mitigation_status or 'not_planned') %} selected{% endif %}>{{ status|replace('_', ' ')|title }}</option>
+                    {% endfor %}
+                  </select>
+                </label>
+                <button type="submit">Update mitigation</button>
+              </form>
+            </details>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No open risks for this project.</p>
+    {% endif %}
+  </details>
+
+  <details class="collapsible" id="issues" open>
+    <summary><h2>Open issues</h2></summary>
+    {% if open_issues %}
+      <div class="risk-list">
+        {% for i in open_issues %}
+          {% set tone = 'crit' if i.severity in ('high', 'critical') else ('watch' if i.severity == 'low' else 'warn') %}
+          <article class="risk-row">
+            <div class="finding-top">
+              <span class="pill pill-{{ tone }} badge-{{ i.severity }}">{{ i.severity|capitalize }}</span>
+              {% if i.category %}<span class="eyebrow">{{ i.category|replace('_', ' ') }}</span>{% endif %}
+              {% if i.customer_facing %}<span class="customer-facing-tag">customer-facing</span>{% endif %}
+              <span class="eyebrow">Since {{ i.first_detected_date | day }}</span>
+            </div>
+            <p class="risk-theme">{{ i.issue_description }}</p>
+            {% if i.suggested_action %}<p class="small"><strong>Suggested:</strong> {{ i.suggested_action }}</p>{% endif %}
+            <details>
+              <summary>Mitigation · {{ (i.mitigation_status or 'not_planned')|replace('_', ' ')|title }}</summary>
+              {% if i.mitigation_plan %}
+                <p class="small"><strong>Plan:</strong> {{ i.mitigation_plan }}{% if i.mitigation_owner %} · <strong>Owner:</strong> {{ i.mitigation_owner }}{% endif %}</p>
+              {% endif %}
+              <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/issues/{{ i.id }}/mitigation">
+                <label>Owner
+                  <input type="text" name="mitigation_owner" value="{{ i.mitigation_owner or '' }}" placeholder="Who owns the mitigation?">
+                </label>
+                <label>Plan
+                  <textarea name="mitigation_plan" rows="2" placeholder="What will resolve or contain this issue?">{{ i.mitigation_plan or '' }}</textarea>
+                </label>
+                <label>Status
+                  <select name="mitigation_status">
+                    {% for status in mitigation_statuses %}
+                      <option value="{{ status }}"{% if status == (i.mitigation_status or 'not_planned') %} selected{% endif %}>{{ status|replace('_', ' ')|title }}</option>
+                    {% endfor %}
+                  </select>
+                </label>
+                <button type="submit">Update mitigation</button>
+              </form>
+            </details>
+            <div class="finding-foot">
+              <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/issues/{{ i.id }}/resolve" class="inline-form">
+                <input type="text" name="resolved_by" placeholder="Resolved by" aria-label="Resolved by" required>
+                <button type="submit" class="primary">Resolve</button>
+              </form>
+              <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/issues/{{ i.id }}/wont-fix" class="inline-form">
+                <input type="text" name="resolved_by" placeholder="Marked by" aria-label="Marked by" required>
+                <button type="submit" class="danger">Won't fix</button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No open issues for this project.</p>
+    {% endif %}
+  </details>
+
+  {% if not (schedule.line_count or schedule.milestones) %}{% include "_plan_home.html" %}{% endif %}
+
+{% if not plan.is_free %}
+  <details class="collapsible" id="people"{% if project_people or org_members %} open{% endif %}>
+    <summary><h2>People on this project</h2></summary>
+    <p class="muted small">A manager's Today shows this project's items and its next 14 days.</p>
+    {% if project_people %}
+      <ul class="list">
+        {% for p in project_people %}
+          <li>
+            {{ p.email }} <span class="muted">· {{ member_roles[p.role] }}</span>
+            {% if org_members %}
+              <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/people/{{ p.user_id }}/remove" class="inline-form">
+                <button type="submit" aria-label="Remove {{ p.email }} from this project">Remove</button>
+              </form>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">Nobody is assigned yet{% if not org_members %}. An Owner can add people here{% endif %}.</p>
+    {% endif %}
+    {% if org_members %}
+      <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/people" class="inline-form">
+        <label>Person
+          <select name="user_id" required>
+            {% for m in org_members %}<option value="{{ m.user_id }}">{{ m.email }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Role
+          <select name="role">
+            {% for key, label in member_roles.items() %}<option value="{{ key }}"{% if key == "manager" %} selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+        </label>
+        <button type="submit" class="primary">Add to project</button>
+      </form>
+    {% endif %}
+  </details>
+{% endif %}
+
+  {% if not status and not plan.is_free %}
+    <p class="muted">This project hasn't been scanned yet — click Run scan below to get started.</p>
+  {% endif %}
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-label">Complete</span>
+      {% if completion.percent_complete is not none %}
+        <span class="stat-value">{{ completion.percent_complete }}%</span>
+        <span class="stat-sub">{{ completion.done_tasks }} of {{ completion.total_tasks }} tasks done</span>
+      {% else %}
+        <span class="stat-value">—</span>
+        <span class="stat-sub">No tasks scheduled yet</span>
+      {% endif %}
+    </div>
+    {# Budget and time cards only once there is something to show: a new or discovered project leading
+       with "$0 / 0.0h" reads as setup homework rather than insight. "Budget & time" below still links there. #}
+    {% if project.budget_amount is not none or spend.total_spend > 0 %}
+    <div class="stat-card{% if project.budget_amount is not none and spend.total_spend > project.budget_amount %} stat-warning{% endif %}">
+      <span class="stat-label">Budget</span>
+      {% if project.budget_amount is not none %}
+        <span class="stat-value">{{ spend.total_spend | money }} of {{ project.budget_amount | money }}</span>
+        {% if project.budget_amount > 0 %}
+          <span class="stat-sub">{{ "%.0f"|format((spend.total_spend / project.budget_amount) * 100) }}% used</span>
+        {% else %}
+          <span class="stat-sub">Budget set to $0</span>
+        {% endif %}
+      {% else %}
+        <span class="stat-value">${{ "%.0f"|format(spend.total_spend) }}</span>
+        <span class="stat-sub">No budget set{% if not paused("resources") %} &mdash; <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/resources">set one &rarr;</a>{% endif %}</span>
+      {% endif %}
+    </div>
+    {% endif %}
+    {% if spend.total_hours > 0 %}
+    <div class="stat-card">
+      <span class="stat-label">Time logged</span>
+      <span class="stat-value">{{ "%.1f"|format(spend.total_hours) }}h</span>
+      {% if not paused("resources") %}<span class="stat-sub"><a href="/orgs/{{ org_id }}/projects/{{ project.id }}/resources">Log time &rarr;</a></span>{% endif %}
+    </div>
+    {% endif %}
+    <div class="stat-card{% if status and status.overall_status in ('off_track', 'at_risk') %} stat-warning{% endif %}">
+      <span class="stat-label">Status</span>
+      {% if status %}
+        <span class="stat-value"><span class="badge badge-{{ snapshot.bucket }}">{{ snapshot.health_label }}</span></span>
+        <span class="stat-sub">{{ open_risks|length }} open risk{{ '' if open_risks|length == 1 else 's' }}, {{ open_issues|length }} open issue{{ '' if open_issues|length == 1 else 's' }}</span>
+      {% else %}
+        <span class="stat-value">—</span>
+        <span class="stat-sub">Not scanned yet</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="tool-row">
+    {% if plan.is_free %}
+    <p class="tool muted small">Your own Claude reads your tools and saves what matters to this project when you ask
+      it to. Ondatrace keeps the record and shows what Claude found.</p>
+    {% else %}
+    <p class="tool muted small">Ondatrace checks status and risks every morning when something has changed, and
+      drafts updates on your reporting schedule.</p>
+    {% endif %}
+    <div class="tool tool-end">{{ collapse_all_controls() }}</div>
+  </div>
+  {% if not plan.is_free %}
+  <details class="manual-options">
+    <summary>Run it now</summary>
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/run-scan" class="inline-form">
+      <button type="submit" data-loading-text="Running scan… this can take a few seconds">Check status and risks</button>
+    </form>
+    {% if not paused("reports") %}
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/generate-update" class="inline-form">
+      <button type="submit" data-loading-text="Generating…">Draft an update</button>
+    </form>
+    {% endif %}
+  </details>
+  {% endif %}
+
+{% if not plan.is_free %}
+  <details class="collapsible">
+    <summary><h2>Automation policy</h2></summary>
+    <p class="muted">
+      <span class="badge badge-{{ project.operating_mode }}">{{ project.operating_mode }}</span>
+      — this controls how readily Ondatrace can act on bounded changes. Consequential commitments still require review.
+    </p>
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/operating-mode" class="inline-form">
+      <select name="operating_mode" aria-label="Operating mode">
+        <option value="autonomous" {% if project.operating_mode == "autonomous" %}selected{% endif %}>autonomous</option>
+        <option value="coaching" {% if project.operating_mode == "coaching" %}selected{% endif %}>coaching (has a dedicated PM)</option>
+      </select>
+      <button type="submit">Update</button>
+    </form>
+  </details>
+{% endif %}
+
+
+  {% if status %}
+    <details class="collapsible" open>
+      <summary><h2>Latest status</h2></summary>
+      <p class="muted">
+        <span class="badge badge-{{ status.overall_status }}">{{ status.overall_status|humanize_status }}</span>
+        {{ status.confidence|capitalize }} confidence · generated {{ status.created_at | when }}
+      </p>
+      <p>{{ status.narrative_summary }}</p>
+    </details>
+
+    {% if status.status_citations %}
+      <details class="collapsible" open>
+        <summary><h2>Citations</h2></summary>
+        <ul class="list">
+          {% for c in status.status_citations %}<li>{{ c }}</li>{% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+
+    {% if status.blockers %}
+      <details class="collapsible" open>
+        <summary><h2>Blockers</h2></summary>
+        <ul class="list">
+          {% for b in status.blockers %}
+            <li>{{ b.item_type }} '{{ b.title }}' (owner: {{ b.owner or "unassigned" }}) — blocked {{ b.age_days }} day(s)</li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+
+    {% if status.stale_items %}
+      <details class="collapsible" open>
+        <summary><h2>Stale items</h2></summary>
+        <ul class="list">
+          {% for s in status.stale_items %}
+            <li>{{ s.title }} — {{ s.days_since_update }} day(s) since last update</li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+
+    {% if status.milestone_status %}
+      <details class="collapsible" open>
+        <summary><h2>Milestones</h2></summary>
+        <table class="table">
+          <thead><tr><th>Milestone</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for m in status.milestone_status %}
+              <tr>
+                <td>{{ m.name }}</td>
+                <td>{{ m.status|replace('_', ' ')|capitalize }}{% if m.changed and m.previous_status %} <span class="muted">(was {{ m.previous_status|replace('_', ' ') }})</span>{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </details>
+    {% endif %}
+
+    {% if status.accomplishments %}
+      <details class="collapsible" open>
+        <summary><h2>Accomplishments</h2></summary>
+        <ul class="list">
+          {% for a in status.accomplishments %}
+            <li>{% if a.title %}{{ a.title }}{% else %}{{ a.description }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+  {% else %}
+    <p class="muted">No status report has been run for this project yet.</p>
+  {% endif %}
+
+
+{% if not plan.is_free %}
+  <div class="quick-links">
+    {% if not paused("reports") %}<a href="/orgs/{{ org_id }}/projects/{{ project.id }}/reports">Reports &amp; Comms</a>{% endif %}
+    <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/connectors">Sources</a>
+    <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/task-updates">
+      Review actions{% if pending_task_update_count %} <span class="badge badge-pending">{{ pending_task_update_count }} pending</span>{% endif %}
+    </a>
+    <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/change-requests">
+      Commitments{% if pending_milestone_change_count %} <span class="badge badge-pending">{{ pending_milestone_change_count }} pending</span>{% endif %}
+    </a>
+  </div>
+{% endif %}
+
+
+{% if not plan.is_free %}
+  <details class="collapsible">
+    <summary><h2>Related projects</h2></summary>
+    <p class="muted">Relationships let Ondatrace reason about impacts that only appear across projects.</p>
+    {% if related_projects %}
+      <ul class="list">
+        {% for r in related_projects %}
+          <li>
+            <strong>{{ r.target_project_name }}</strong> — {{ r.relationship_type|replace('_', ' ') }}
+            {% if r.description %}: {{ r.description }}{% endif %}
+            <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/relationships/{{ r.id }}/remove" class="inline-form">
+              <button type="submit">Remove</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if relationship_targets %}
+      <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/relationships">
+        <label>Related project
+          <select name="target_project_id" required>
+            {% for p in relationship_targets %}
+              <option value="{{ p.id }}">{{ p.project_name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Relationship
+          <select name="relationship_type">
+            <option value="dependency">Depends on / affects</option>
+            <option value="sequence">Sequence</option>
+            <option value="shared_resource">Shared resource</option>
+            <option value="shared_commitment">Shared commitment</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>Why are they related?
+          <input type="text" name="description" placeholder="e.g. Testing waits on the API delivery">
+        </label>
+        <button type="submit">Add relationship</button>
+      </form>
+    {% elif not related_projects %}
+      <p class="muted">Add another active project before defining cross-project relationships.</p>
+    {% endif %}
+  </details>
+{% endif %}
+
+{% if not plan.is_free %}
+  <details class="collapsible">
+    <summary><h2>Work details</h2></summary>
+    <p class="muted">These views are available when Ondatrace is acting as the local system of record. If your team works in Jira, Smartsheet, Monday, or another connected tool, keep the detailed work there.</p>
+    <div class="quick-links">
+      {% if not paused("backlog") %}<a href="/orgs/{{ org_id }}/projects/{{ project.id }}/backlog">Backlog</a>{% endif %}
+      <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/schedule">Schedule</a>
+      {% if not paused("resources") %}<a href="/orgs/{{ org_id }}/projects/{{ project.id }}/resources">Budget &amp; time</a>{% endif %}
+      {% if not paused("metrics") %}<a href="/orgs/{{ org_id }}/projects/{{ project.id }}/metrics">Metrics</a>{% endif %}
+      {% if not paused("exports") %}<a href="/orgs/{{ org_id }}/projects/{{ project.id }}/export.pdf">Export summary PDF</a>{% endif %}
+    </div>
+  </details>
+{% endif %}
+
+  {% if doc_exported %}
+    <p class="muted" role="status">Exported! <a href="{{ doc_exported }}" target="_blank" rel="noopener">Open the document &rarr;</a></p>
+  {% endif %}
+  {% if not paused("exports") %}
+  <div class="quick-links">
+    {% if docs_connections %}
+      {% for c in docs_connections %}
+        <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/export-doc/{{ c.id }}" class="inline-form">
+          <button type="submit">Export status to {{ "Google Doc" if c.provider == "google" else "Word doc" }}</button>
+        </form>
+      {% endfor %}
+    {% else %}
+      <a href="/docs">Connect a docs account to export &rarr;</a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if project.status == "finalized" %}
+    <details class="collapsible" open>
+      <summary><h2>Closure</h2></summary>
+      {% if unaccepted_epics %}
+        <p class="muted">
+          {{ unaccepted_epics|length }} deliverable(s) still need acceptance before this project
+          can close:
+          {% for e in unaccepted_epics %}{{ e.title }}{% if not loop.last %}, {% endif %}{% endfor %}.
+          {% if not paused("backlog") %}Accept them from the <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/backlog">backlog page</a>.{% else %}Accept them in the tool your team tracks them in.{% endif %}
+        </p>
+      {% else %}
+        <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/close">
+          <button type="submit" class="primary">Close project</button>
+        </form>
+      {% endif %}
+    </details>
+  {% endif %}
+
+  {% if project.status == "closed" %}
+    <details class="collapsible" open>
+      <summary><h2>Retrospective</h2></summary>
+      {% if retrospective %}
+        <p>{{ retrospective.overview }}</p>
+        <h3>Lessons learned</h3>
+        <ul class="list">
+          {% for l in retrospective.lessons_learned %}<li>{{ l }}</li>{% endfor %}
+        </ul>
+        <p class="muted">Generated {{ retrospective.created_at | when }}</p>
+        {% if org_membership and org_membership.is_owner and retrospective.lessons_learned %}
+          <p class="muted">These lessons are waiting in <a href="/orgs/{{ org_id }}/memory">Agent memory</a> for your approval before agents use them on future projects.</p>
+        {% endif %}
+        {% if paused("exports") %}
+        {% elif docs_connections %}
+          <div class="quick-links">
+            {% for c in docs_connections %}
+              <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/retrospective/export-doc/{{ c.id }}" class="inline-form">
+                <button type="submit">Export retrospective to {{ "Google Doc" if c.provider == "google" else "Word doc" }}</button>
+              </form>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="muted"><a href="/docs">Connect a docs account</a> to export this retrospective.</p>
+        {% endif %}
+      {% else %}
+        <p class="muted">
+          No retrospective has been generated for this project yet. Run
+          <code>python -m pmo_agents.retrospective_agent.cli generate --org-id {{ org_id }} --project-id {{ project.id }}</code>.
+        </p>
+      {% endif %}
+    </details>
+  {% endif %}
+{% endblock %}
+

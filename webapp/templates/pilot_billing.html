@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Billing — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Billing</h1>
+  {% if invoices %}
+    <p>{{ org_name }} is billed by invoice. Stripe emails each invoice, and you can pay it by card or
+      bank transfer from the invoice page.</p>
+    <div class="table-scroll">
+      <table class="table">
+        <thead>
+          <tr><th>Invoice</th><th>Amount</th><th>Due</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for inv in invoices %}
+            <tr>
+              <td>{{ inv.number or "Pending" }}</td>
+              <td>{{ "%.2f"|format(inv.amount_due / 100) }} {{ inv.currency|upper }}</td>
+              <td>{{ inv.due_at.strftime("%d %b %Y") if inv.due_at else "" }}</td>
+              <td>
+                {% if inv.status == "paid" %}<span class="pill pill-ok">Paid</span>
+                {% elif inv.status == "void" %}<span class="pill">Cancelled</span>
+                {% elif inv.status == "uncollectible" %}<span class="pill pill-warn">Not collected</span>
+                {% elif inv.overdue %}<span class="pill pill-warn">Overdue</span>
+                {% else %}<span class="pill pill-watch">Due</span>{% endif %}
+              </td>
+              <td>
+                {% if inv.hosted_invoice_url %}
+                  <a href="{{ inv.hosted_invoice_url }}" rel="noopener noreferrer" target="_blank">
+                    {{ "View and pay" if inv.status == "open" else "View" }}</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>Billing for {{ org_name }} is arranged separately, so there's nothing to set up or change here.</p>
+  {% endif %}
+  <p class="muted">Questions about your invoice or plan? Ask your Ondatrace contact.</p>
+  <p><a href="/orgs/{{ org_id }}/today">Back to Today &rarr;</a></p>
+{% endblock %}

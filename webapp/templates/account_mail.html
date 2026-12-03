@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}What Ondatrace reads — Ondatrace{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="/account/connections">&larr; Sources</a></p>
+  {% if message %}<div class="flash flash-success" role="status">{{ message }}</div>{% endif %}
+  <h1>What Ondatrace reads from your {{ 'Gmail' if provider == 'google' else 'Outlook' }}</h1>
+  <p class="lede">Ondatrace reads your mail to spot what affects your projects. Tick anything it should skip.
+    {% if not confirmed and tabs | selectattr("skipped") | list %}We've ticked the kinds of mail that are rarely about
+    work.{% endif %} The text of your mail stays yours. Your organization's leaders see takeaways from it when it involves people on a project: what changed and where it came from, never the quotes or the message itself. You can switch to "ask me first" in Settings.</p>
+
+  <form method="post" action="/account/connections/{{ provider }}/mail" class="stacked-form">
+    <fieldset class="mail-choices">
+      <legend>Skip these {{ 'tabs' if provider == 'google' else 'kinds of mail' }}</legend>
+      {% for o in tabs %}
+        <label class="checkbox"><input type="checkbox" name="skip" value="{{ o.id }}|{{ o.name }}"{% if o.skipped %} checked{% endif %}>
+          {% if provider == 'microsoft' and o.id == 'other' %}
+            Mail Outlook puts under "Other" instead of "Focused"
+          {% else %}{{ o.name }}{% endif %}</label>
+      {% endfor %}
+    </fieldset>
+
+    {% if labels %}
+      <details class="manual-options"{% if labels | selectattr("skipped") | list %} open{% endif %}>
+        <summary>Skip mail with your own labels ({{ labels | length }})</summary>
+        {% for o in labels %}
+          <label class="checkbox"><input type="checkbox" name="skip" value="{{ o.id }}|{{ o.name }}"{% if o.skipped %} checked{% endif %}> {{ o.name }}</label>
+        {% endfor %}
+      </details>
+    {% endif %}
+
+    <div class="actions">
+      <button type="submit" class="primary">Save</button>
+      <span class="muted small">Applies to new mail from now on. Mail already read stays.</span>
+    </div>
+  </form>
+{% endblock %}
+

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ondatrace</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+<header><span class="logo">O</span><div><strong>Ondatrace</strong><small>Project intelligence, where you work</small></div></header>
+<main>
+<section class="intro"><h1>Capture evidence</h1><p>Select text on an HTTPS webpage, right-click and choose <strong>Review selection in Ondatrace</strong>.</p></section>
+<button type="button" id="captureCurrent">Capture selected text from active tab</button>
+<form id="draftForm" hidden>
+<label for="observation">Evidence to review</label>
+<textarea id="observation" maxlength="3000" rows="8" required></textarea>
+<label for="project">Project</label><input id="project" placeholder="Choose in Ondatrace after connecting" disabled>
+<label for="source">Source URL (review before sharing)</label><input id="source" readonly>
+<p class="note">This is a local draft only. Nothing has been sent to Ondatrace. Existing host evidence validation does not yet support browser submissions.</p>
+<div class="buttons"><button type="button" id="copy">Copy evidence</button><button type="button" id="discard" class="secondary">Discard</button></div>
+</form>
+<p id="empty" class="empty">No evidence selected yet.</p>
+<p id="status" role="status" aria-live="polite"></p>
+<hr><a id="webapp" href="https://ondatrace.com" target="_blank" rel="noopener noreferrer">Open Ondatrace website ↗</a>
+</main><script src="panel.js"></script></body></html>

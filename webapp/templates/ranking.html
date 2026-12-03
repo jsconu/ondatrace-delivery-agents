@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}My Ranking — Ondatrace{% endblock %}
+{% block content %}
+  <h1>My Ranking</h1>
+  <p class="muted">Personal only — this page shows your own progress, never a comparison against teammates.</p>
+
+  <section>
+    <h2>Level {{ user_level.unlocked_level }}: {{ theme_display[user_level.theme].label }}</h2>
+    <p><strong>{{ user_level.total_points }}</strong> total points</p>
+    {% if user_level.pending_level %}
+      <p>
+        You've earned enough points for Level {{ user_level.pending_level }}
+        ({{ theme_display[user_level.pending_theme].label }})!
+        <a href="/orgs/{{ org_id }}/quest">Play the quest to unlock it &rarr;</a>
+      </p>
+    {% endif %}
+    {% set level_span = (user_level.total_points + user_level.points_to_next) - user_level.level_start_points %}
+    {% set progress_pct = (100 * (user_level.total_points - user_level.level_start_points) / level_span)|round|int %}
+    <div class="intake-progress" role="status" aria-label="Points progress">
+      <div class="intake-progress-bar">
+        <div class="intake-progress-fill" style="width: {{ progress_pct }}%;"></div>
+      </div>
+      <p class="muted">{{ user_level.points_to_next }} point{{ "" if user_level.points_to_next == 1 else "s" }} until your next level is revealed. Leveling has no ceiling -- it just keeps getting a little harder each time.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Badges</h2>
+    {% if upcoming_badge %}
+      <p class="muted">Next up: <strong>{{ upcoming_badge.name }}</strong> — {{ upcoming_badge.description }}</p>
+    {% else %}
+      <p class="muted">Every badge in the current catalog has been earned.</p>
+    {% endif %}
+    <ul class="list">
+      {% for b in badges %}
+        <li>
+          <span class="badge {{ 'badge-approved' if b.earned else 'badge-draft' }}">{{ "Earned" if b.earned else "Not yet" }}</span>
+          <strong>{{ b.name }}</strong>
+          <span class="muted">{{ b.description }}</span>
+          {% if b.action %}
+            <br><a href="{{ b.action.url }}">{{ b.action.hint }} &rarr;</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Recent activity</h2>
+    {% if history %}
+      <table class="table">
+        <thead><tr><th>Event</th><th>Points</th><th>When</th></tr></thead>
+        <tbody>
+          {% for h in history %}
+            <tr>
+              <td>{{ h.event_type | replace("_", " ") | capitalize }}</td>
+              <td>+{{ h.points }}</td>
+              <td>{{ h.created_at | when }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No point-earning activity yet. Reviewing suggestions, logging time, resolving issues, and generating updates all count.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Bonus: Banana Duel</h2>
+    <p class="muted">A quick two-player artillery game -- no points, just for fun. Share the keyboard with someone and take turns lobbing exploding bananas across a destructible skyline.</p>
+    <p><a href="/orgs/{{ org_id }}/gorillas">Play Banana Duel &rarr;</a></p>
+  </section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Merch Fulfillment — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Merch Fulfillment</h1>
+  <p><a href="/admin/analytics">View analytics &rarr;</a> &middot; <a href="/admin/feedback">View page feedback &rarr;</a> &middot; <a href="/admin/jobs">View job runs &rarr;</a></p>
+
+  <nav class="filter-bar">
+    <a href="/admin/merch" class="{{ 'active' if not status_filter else '' }}">All</a>
+    <a href="/admin/merch?status=pending" class="{{ 'active' if status_filter == 'pending' else '' }}">Pending</a>
+    <a href="/admin/merch?status=submitted" class="{{ 'active' if status_filter == 'submitted' else '' }}">Submitted</a>
+    <a href="/admin/merch?status=shipped" class="{{ 'active' if status_filter == 'shipped' else '' }}">Shipped</a>
+    <a href="/admin/merch?status=failed" class="{{ 'active' if status_filter == 'failed' else '' }}">Failed</a>
+  </nav>
+
+  {% if orders %}
+    <table class="table">
+      <thead>
+        <tr><th>Item</th><th>Customer</th><th>Ship to</th><th>Status</th><th>Error</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td>{{ o.product_name }}</td>
+            <td>{{ o.user_email }}</td>
+            <td>{{ o.shipping_name }}, {{ o.shipping_city }}, {{ o.shipping_country }}</td>
+            <td><span class="badge badge-{{ o.fulfillment_status }}">{{ o.fulfillment_status }}</span></td>
+            <td>{{ o.fulfillment_error or "—" }}</td>
+            <td>
+              {% if o.fulfillment_status in ("pending", "failed") %}
+                <form method="post" action="/admin/merch/{{ o.id }}/submit" class="inline-form">
+                  <button type="submit" class="primary">Submit to fulfillment</button>
+                </form>
+              {% elif o.fulfillment_status == "submitted" %}
+                <form method="post" action="/admin/merch/{{ o.id }}/ship" class="inline-form">
+                  <button type="submit" class="primary">Mark shipped</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No orders{{ " matching that filter" if status_filter else "" }} yet.</p>
+  {% endif %}
+{% endblock %}

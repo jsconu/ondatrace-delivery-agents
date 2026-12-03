@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_earlier_suggestions.html" import earlier_suggestions %}
+{% block title %}Earlier suggestions — Ondatrace{% endblock %}
+{% block content %}
+<p class="back-link"><a href="/orgs/{{ org_id }}/today">&larr; Back to Today</a></p>
+<h1>Earlier suggestions{% if on_day %} · {{ on_day | day }}{% endif %}</h1>
+<p class="muted">Dates are in {{ review_timezone }}. <a href="/orgs/{{ org_id }}/today/history">History</a> has the ones you've completed or dismissed.</p>
+<div id="today-cards" data-detail="more">{{ earlier_suggestions(day_sections, org_id, attention_kind_labels, expanded=on_day is not none) }}</div>
+{% if not day_sections.earlier %}<p>No earlier suggestions match this view.</p>{% endif %}
+{% if on_day %}
+<nav class="history-nav" aria-label="Earlier suggestion pages">
+  {% if page > 1 %}<a href="?on={{ on_day }}&amp;page={{ page - 1 }}">&larr; Previous</a>{% endif %}
+  {% if day_sections.earlier_total > page * 25 %}<a href="?on={{ on_day }}&amp;page={{ page + 1 }}">Next &rarr;</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

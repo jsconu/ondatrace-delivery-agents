@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% from "_macros.html" import freshness_line %}
+{% block title %}Sources — Ondatrace{% endblock %}
+{% block content %}
+  <p class="eyebrow">Sources</p>
+  <h1>Where your work happens</h1>
+  {% set in_claude = paused('direct_connectors') %}
+  {% if in_claude %}
+  {% include "_connect_in_claude.html" %}
+  {% else %}
+  <p class="muted">Connect and manage your work tools here. Each connection shows whether it is your own or shared with the organization.</p>
+  {% endif %}
+  {% if coverage and coverage.gaps and not in_claude %}
+  <details class="collapsible">
+    <summary><h2>What Ondatrace can't see yet ({{ coverage.gaps | length }})</h2></summary>
+    <p class="muted">Findings only cover what's connected. Closing these gaps is the quickest way to make Today more complete.</p>
+    <ul class="list">{% for gap in coverage.gaps %}<li>{{ gap }}</li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+  {% if pilot_sources %}
+  <p class="lede">
+    This pilot reads {{ pilot_sources | join(", ") }}, plus meeting transcripts. There is no source limit.
+    {% if org_membership and org_membership.is_owner %}<a href="/orgs/{{ org_id }}/pilot-setup?change=sources">Change the pilot's sources</a>{% endif %}
+  </p>
+  <p class="muted">Changing sources stops new reads. Existing findings and history remain.</p>
+  {% endif %}
+  {% if not in_claude %}
+  <p class="lede">
+    Findings come from reading across these, so each one you connect makes Today more complete.
+    {% if connected_count %}<b>{{ connected_count }} connected.</b>{% else %}<b>Nothing is connected yet.</b>{% endif %}
+  </p>
+  {% endif %}
+  {% if message %}<div class="flash flash-success" role="status">{{ message }}</div>{% endif %}
+  {% set slack_notice_back = "sources" %}
+  {% include "_slack_channel_notice.html" %}
+
+  {% if not in_claude or connected_count %}
+  <section aria-labelledby="connected-heading">
+    <h2 id="connected-heading">{% if in_claude %}Tools connected earlier{% else %}Connections{% endif %}</h2>
+    {% if in_claude %}<p class="muted small">These were connected inside Ondatrace before tools moved to Claude. They keep working, and you can disconnect them here.</p>{% endif %}
+    <div class="source-grid">
+      {% if slack.present or (not in_claude and (not pilot_keys or "slack" in pilot_keys)) %}
+        <article class="source-card" aria-label="Slack source">
+          <span class="ev-dot source-dot" aria-hidden="true">S</span>
+          <div class="source-body"><b>Slack</b>
+            {% if slack.workspace_names %}<span class="muted small">{{ slack.workspace_names | join(', ') }}</span>{% endif %}
+            <span class="muted small">{{ slack.connected_count }} channel{{ '' if slack.connected_count == 1 else 's' }} selected{% if slack.workspace_count %} across {{ slack.workspace_count }} workspace{{ '' if slack.workspace_count == 1 else 's' }}{% endif %}</span>
+            {% if slack.needs_attention %}<span class="small freshness-bad">Some selected channels need attention. Review channel access and sync status.</span>{% endif %}
+          </div>
+          <span class="pill pill-{{ 'ok' if slack.connected_count else 'warn' }}">{{ 'Connected' if slack.connected_count else 'Setup incomplete' }}</span>
+          {% if org_membership and org_membership.is_owner %}<a class="btn-link" href="/orgs/{{ org_id }}/sources/slack">{{ 'Manage channels' if slack.present else 'Connect Slack' }}</a>{% else %}<span class="muted small">An Owner manages channels.</span>{% endif %}
+        </article>
+      {% endif %}
+      {% for c in signal_connectors if c.connector_type != "slack_signal" %}
+        <article class="source-card">
+          <span class="ev-dot source-dot" aria-hidden="true">S</span>
+          <div class="source-body">
+            <b>{{ {"teams_signal": "Teams", "salesforce_signal": "Salesforce", "smartsheet_signal": "Smartsheet", "kantata_signal": "Kantata", "slack_signal": "Slack"}.get(c.connector_type, c.connector_type) }}{% if c.channel_name %} · {% if c.connector_type == "teams_signal" %}{{ c.channel_name }}{% elif c.is_private %}🔒 {{ c.channel_name }}{% else %}#{{ c.channel_name }}{% endif %}{% endif %}</b>
+            <span class="muted small">{{ c.source_name }} · {{ "your own account" if c.personal else "organization-wide" }}</span>
+            {% if c.import_in_progress %}<span class="muted small">Import in progress. Already imported signals are available; the next sync continues from where it stopped.</span>{% endif %}
+            {% if c.enabled %}{{ freshness_line(freshness.get(c.id)) }}{% endif %}
+          </div>
+          <span class="pill pill-{{ 'ok' if c.enabled else 'warn' }}">{{ 'Connected' if c.enabled else 'Setup incomplete' }}</span>
+          {% if c.connector_type == "salesforce_signal" and c.personal %}
+            <a class="btn-link" href="/orgs/{{ org_id }}/sources/salesforce/{{ c.id }}/accounts">{{ 'Change accounts' if c.enabled else 'Choose accounts' }}</a>
+          {% endif %}
+          {% if c.needs_teams_channel and c.personal %}
+            <a class="btn-link" href="/orgs/{{ org_id }}/sources/teams/{{ c.id }}/channel">Choose a channel</a>
+          {% elif c.can_recover_import %}
+            <form method="post" action="/orgs/{{ org_id }}/sources/connectors/{{ c.id }}/continue">
+              <button type="submit" data-loading-text="Syncing…">Continue import</button>
+            </form>
+            <form method="post" action="/orgs/{{ org_id }}/sources/connectors/{{ c.id }}/restart">
+              <button type="submit" class="btn-link" title="Replay a stalled import from the last completed sync. Already imported evidence is kept.">Restart import</button>
+            </form>
+          {% elif c.personal %}
+            <form method="post" action="/orgs/{{ org_id }}/sources/connectors/{{ c.id }}/sync">
+              <button type="submit" data-loading-text="Syncing…">Sync now</button>
+            </form>
+          {% endif %}
+          {% if c.personal %}
+            <form method="post" action="/orgs/{{ org_id }}/sources/connectors/{{ c.id }}/disconnect-personal">
+              <button type="submit" class="btn-link">Disconnect my source</button>
+            </form>
+          {% endif %}
+        </article>
+      {% endfor %}
+      {% for j in jira_sites %}
+        <article class="source-card">
+          <span class="ev-dot source-dot" aria-hidden="true">J</span>
+          <div class="source-body"><b>Jira</b><span class="muted small">{{ j.config.site_url | replace('https://', '') }} · organization-wide{% if j.config.new_keys %} · <b>{{ j.config.new_keys | length }} new project{{ '' if j.config.new_keys | length == 1 else 's' }}</b>{% endif %}</span>{{ freshness_line(freshness.get(j.id)) }}</div>
+          <div class="source-actions">
+            <span class="pill pill-ok">Connected</span>
+            {% if org_membership and org_membership.is_owner %}<a class="btn-link" href="/orgs/{{ org_id }}/sources/jira/{{ j.id }}/import">Import projects</a>{% endif %}
+          </div>
+          {% if org_membership and org_membership.is_owner and loop.first %}
+            <details class="manual-options source-more">
+              <summary>Updating Jira: {{ 'on' if jira_write_back else 'off' }}</summary>
+              <p class="muted small">When on, approving a change to a Jira issue in Ondatrace can update it in Jira too. Each
+                approval asks first, the change goes to Jira as the person approving it, and it only happens where their
+                own Jira account may make it.</p>
+              <form method="post" action="/orgs/{{ org_id }}/sources/jira/write-back" class="inline-form">
+                <input type="hidden" name="enabled" value="{{ 'off' if jira_write_back else 'on' }}">
+                <button type="submit">{{ 'Stop updating Jira' if jira_write_back else 'Let approved changes update Jira' }}</button>
+              </form>
+            </details>
+          {% endif %}
+        </article>
+      {% else %}
+        {% if not in_claude and org_membership and org_membership.is_owner and (not pilot_keys or "jira" in pilot_keys) %}
+          <article class="source-card source-off">
+            <span class="ev-dot source-dot" aria-hidden="true">J</span>
+            <div class="source-body"><b>Jira</b><span class="muted small">Connect once, then pick which projects to bring in with their issues; read-only</span></div>
+            <a class="btn-link" href="/orgs/{{ org_id }}/sources/jira/connect">Connect</a>
+          </article>
+        {% endif %}
+      {% endfor %}
+      {% if not in_claude and (not pilot_keys or "teams" in pilot_keys) %}
+      <article class="source-card source-off">
+        <span class="ev-dot source-dot" aria-hidden="true">T</span>
+        <div class="source-body"><b>Teams channels</b><span class="muted small">Read a channel's messages as source evidence; no posting</span></div>
+        <a class="btn-link" href="/orgs/{{ org_id }}/sources/teams/connect">{{ 'Add a channel' if "teams_signal" in connected_signal_types else 'Connect' }}</a>
+      </article>
+      {% endif %}
+      {% if not in_claude and "salesforce_signal" not in connected_signal_types and (not pilot_keys or "salesforce" in pilot_keys) %}
+        <article class="source-card source-off">
+          <span class="ev-dot source-dot" aria-hidden="true">S</span>
+          <div class="source-body"><b>Salesforce</b><span class="muted small">Read Opportunities as source evidence; no write-back</span></div>
+          <a class="btn-link" href="/orgs/{{ org_id }}/sources/salesforce/oauth">Connect</a>
+        </article>
+      {% endif %}
+      {% if not in_claude and "smartsheet_signal" not in connected_signal_types and (not pilot_keys or "smartsheet" in pilot_keys) %}
+        <article class="source-card source-off">
+          <span class="ev-dot source-dot" aria-hidden="true">S</span>
+          <div class="source-body"><b>Smartsheet</b><span class="muted small">Read one sheet as source evidence; no write-back</span></div>
+          <a class="btn-link" href="/orgs/{{ org_id }}/sources/smartsheet/connect">Connect</a>
+        </article>
+      {% endif %}
+      {% if not in_claude and "kantata_signal" not in connected_signal_types and (not pilot_keys or "kantata" in pilot_keys) %}
+        <article class="source-card source-off">
+          <span class="ev-dot source-dot" aria-hidden="true">K</span>
+          <div class="source-body"><b>Kantata</b><span class="muted small">Read client projects, tasks and posts as source evidence; no write-back</span></div>
+          <a class="btn-link" href="/orgs/{{ org_id }}/sources/kantata/connect">Connect</a>
+        </article>
+      {% endif %}
+      {% if (not in_claude or meeting_providers) and (not org_membership or org_membership.can_access_projects) %}
+        <article class="source-card">
+          <span class="ev-dot source-dot" aria-hidden="true">M</span>
+          <div class="source-body"><b>Meeting transcripts</b>
+            {% if meeting_providers %}<span class="muted small">{{ meeting_providers | join(', ') }} · your own account{{ '' if meeting_providers | length == 1 else 's' }}</span>
+            {% else %}<span class="muted small">Teams, Zoom, Webex and Google Meet, read after each meeting for decisions and new dates</span>{% endif %}
+            {% if meeting_providers and not meeting_analysis_enabled %}<span class="muted small">Connected; meeting analysis is turned off for this organization.</span>{% endif %}
+          </div>
+          {% if meeting_providers %}<span class="pill pill-ok">Connected</span>{% endif %}
+          <a class="btn-link" href="/orgs/{{ org_id }}/meetings">{{ 'Manage connections' if meeting_providers else ('Connect' if meeting_analysis_enabled else 'Set up') }}</a>
+        </article>
+      {% endif %}
+
+      {% include "_workspace_account_cards.html" %}
+
+    </div>
+    {% if not in_claude %}
+    <p class="muted small">Email and calendar connections are your own; each person connects theirs. Syncing takes you to Today, where anything new appears.</p>
+    <p class="muted small">The text of your mail and calendar stays yours. Your organization's leaders can see project takeaways, never the quotes or message itself. You can switch to "ask me first" in Settings.</p>
+    <p class="muted small">New signals are organized into work you can confirm on Today on their own, at your organization's daily analysis time (or every 30 minutes if an Owner chose continuous analysis).</p>
+    {% endif %}
+    <details class="manual-options">
+      <summary>Organize now</summary>
+      <form id="organize-signals" method="post" action="/orgs/{{ org_id }}/discovery/run" class="inline-form">
+        <button type="submit" data-loading-text="Organizing… reading each signal, this can take a few seconds">Organize new signals</button>
+      </form>
+    </details>
+  </section>
+  {% endif %}
+
+  {# A free account has one person and no connectors in Ondatrace: no hand-added signals or sharing rules. #}
+  {% if not plan.is_free %}
+  <details class="manual-options" aria-labelledby="paste-heading">
+    <summary id="paste-heading">Add a signal by hand</summary>
+    <p class="muted">Paste an email, chat message or meeting note that isn't in a connected tool.</p>
+    <form method="post" action="/orgs/{{ org_id }}/suggestions" class="paste-form">
+      <div class="paste-row">
+        <label>Source
+          <select name="source">
+            <option value="email">Email</option>
+            <option value="chat">Chat</option>
+            <option value="meeting_transcript">Meeting transcript</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>Author (optional)<input type="text" name="author"></label>
+      </div>
+      <label>Paste the signal<textarea name="body" rows="5" required placeholder="Paste the imperfect email, chat message, or meeting note here."></textarea></label>
+      <button type="submit">Save source signal</button>
+    </form>
+  </details>
+
+  <section aria-labelledby="source-access-heading">
+    <h2 id="source-access-heading">Who can read source evidence</h2>
+    <p class="muted">Restrict a stored signal and the findings that rely on it. Personal signals remain yours.
+      These controls apply inside Ondatrace; they do not change access in the original service. Showing the latest 100 signals you manage.</p>
+    {% for source in source_controls %}
+      <details>
+        <summary>{{ source.source }} · {{ source.created_at }} · {{ source.access_mode }}{% if source.source_state != 'current' %} · {{ 'Replaced by a newer message' if source.source_state == 'superseded' else 'Deleted in source' }}{% endif %} · {{ source.id }}</summary>
+        {% if source.source_state != 'current' %}
+          <p class="muted small">This version no longer supports current findings. Changing access will not restore it.</p>
+        {% else %}
+        <form method="post" action="/orgs/{{ org_id }}/sources/messages/{{ source.id }}/access">
+          <label>Access <select name="mode">
+            <option value="org" {% if source.access_mode == 'org' %}selected{% endif %}>{{ 'Personal owner only' if source.is_personal else 'Organization members' }}</option>
+            {% if not source.is_personal %}<option value="restricted" {% if source.access_mode == 'restricted' %}selected{% endif %}>Selected members</option>{% endif %}
+            <option value="revoked" {% if source.access_mode == 'revoked' %}selected{% endif %}>Revoked: no readers</option>
+          </select></label>
+          {% if not source.is_personal %}<fieldset><legend>Readers when selected members is chosen</legend>
+            {% for member in source_members %}<label><input type="checkbox" name="reader_user_ids" value="{{ member.id }}" {% if member.id|string in source.reader_ids %}checked{% endif %}> {{ member.email }}</label>{% endfor %}
+          </fieldset>{% endif %}
+          <button type="submit">Save access</button>
+        </form>
+        {% endif %}
+      </details>
+    {% else %}<p class="muted">No stored signals to manage.</p>{% endfor %}
+  </section>
+  {% endif %}
+
+  {% if optimization_suggestions %}
+    <section aria-labelledby="gaps-heading">
+      <h2 id="gaps-heading">Data gaps</h2>
+      <p class="muted">Things projects are missing that would make their findings sharper.</p>
+      <div class="risk-list">
+        {% for s in optimization_suggestions %}
+          <article class="risk-row">
+            <p class="eyebrow">{{ s.project_name }}</p>
+            <p>{{ s.text|replace(' -- ', ' — ') }} <a href="{{ s.link }}">Fix &rarr;</a></p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}
+

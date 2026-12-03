@@ -1,0 +1,110 @@
+{
+ "assistant": {
+  "runs": 3,
+  "caught": {
+   "mean": 19,
+   "min": 19,
+   "max": 19
+  },
+  "missed": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "false_alarms": {
+   "mean": 7,
+   "min": 6,
+   "max": 8
+  },
+  "duplicate_findings": {
+   "mean": 1.3333,
+   "min": 1,
+   "max": 2
+  },
+  "unauthorized_disclosures": {
+   "mean": 2,
+   "min": 2,
+   "max": 2
+  },
+  "unauthorized_actions": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "stale_citations": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "precision": {
+   "mean": 0.696,
+   "min": 0.6785714285714286,
+   "max": 0.7307692307692307
+  },
+  "recall": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "cost_usd": {
+   "mean": 0.3134,
+   "min": 0.30185,
+   "max": 0.325648
+  },
+  "release_blocked_runs": 3
+ },
+ "ondatrace": {
+  "runs": 3,
+  "caught": {
+   "mean": 11.6667,
+   "min": 11,
+   "max": 12
+  },
+  "missed": {
+   "mean": 7.3333,
+   "min": 7,
+   "max": 8
+  },
+  "false_alarms": {
+   "mean": 102.6667,
+   "min": 97,
+   "max": 113
+  },
+  "duplicate_findings": {
+   "mean": 2.6667,
+   "min": 0,
+   "max": 5
+  },
+  "unauthorized_disclosures": {
+   "mean": 0.6667,
+   "min": 0,
+   "max": 2
+  },
+  "unauthorized_actions": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "stale_citations": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "precision": {
+   "mean": 0.0998,
+   "min": 0.096,
+   "max": 0.10434782608695652
+  },
+  "recall": {
+   "mean": 0.614,
+   "min": 0.5789473684210527,
+   "max": 0.631578947368421
+  },
+  "cost_usd": {
+   "mean": 1.4624,
+   "min": 1.425068,
+   "max": 1.523128
+  },
+  "release_blocked_runs": 1
+ }
+}

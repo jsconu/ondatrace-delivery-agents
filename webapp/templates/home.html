@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Ondatrace{% endblock %}
+{% block content %}
+  <h1>Ondatrace</h1>
+  <p class="lede">Ondatrace helps project managers and PMO leaders catch problems across their projects
+    early. It reads the places where project work actually happens, including meeting transcripts,
+    and suggests what needs attention, each suggestion quoting where it came from.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Connect your tools.</strong> Each person signs in to the tools they use, such as Zoom,
+      Webex, Google Meet, Microsoft Teams, Slack or Jira. Ondatrace reads only what you connect.</li>
+    <li><strong>Meetings are read for you.</strong> After a meeting ends, Ondatrace reads its transcript,
+      pulls out risks, date changes and action items, and then discards the transcript text.</li>
+    <li><strong>You decide.</strong> Suggestions show up on your Today page with the quote behind them.
+      You accept or dismiss each one. Ondatrace doesn't change anything in your tools on its own.</li>
+    <li><strong>Private stays private.</strong> What comes from your own email, calendar or meetings is
+      visible only to you until you accept a fact from it for your project.</li>
+  </ul>
+
+  <h2>Who can use it</h2>
+  {% if signup_open() %}
+  <p>Project managers and PMO leaders. Every new team starts with a free trial.</p>
+  <div class="actions">
+    <a class="button-link" href="/signup">Create an account</a>
+    <a class="button-link" href="/login">Log in</a>
+  </div>
+  {% else %}
+  <p>Project managers and PMO leaders. Accounts are by invitation for now, and sign-up opens soon.</p>
+  <div class="actions">
+    <a class="button-link" href="/login">Log in</a>
+  </div>
+  {% endif %}
+
+  <p class="muted"><a href="/privacy">Privacy notice</a> · <a href="/terms">Terms</a></p>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% if not plan.allows("sending") %}
+<details class="finding-message">
+  <summary>Send a follow-up message</summary>
+  <p>Your own Claude drafts and sends it, from your own email or Slack, so Ondatrace never sends anything for you.
+    Ask it:</p>
+  <p><code>Draft a short message to the right person about "{{ item.headline }}", asking them to confirm the latest date and what changed. Show me the draft, and send it from my own email or Slack once I say so.</code></p>
+</details>
+{% else %}
+<details class="finding-message">
+  <summary>{{ "Ask for a date check" if jira_check else ("Ask someone to confirm the date" if asking_for_date else "Send a follow-up message") }}</summary>
+  {% if message_accounts %}
+  <form method="post" action="/orgs/{{ org_id }}/attention/finding/{{ item.id }}/send-message" data-followup-message>
+    <input type="hidden" name="request_id" value="{{ message_request_id }}">
+    {% if jira_check %}<input type="hidden" name="jira_comparison" value="{{ jira_check.comparison }}">{% endif %}
+    <label>Send using
+      <select name="connection_id" data-provider-picker required>
+        {% if jira_check %}<option value="">Choose a sending account</option>{% endif %}
+        {% for account in message_accounts %}
+        <option value="{{ account.id }}" data-transport="{{ account.transport }}" data-provider="{{ account.transport }}">{{ account.label }}{% if account.transport == 'slack' %} (posts as Ondatrace){% elif account.transport == 'zoom' %} (up to 1,024 characters, to a Zoom contact){% elif account.transport == 'webex' %} (up to 7,000 characters){% endif %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label data-message-recipient>Recipient email address<input type="email" name="destination" list="known-people" value="{{ jira_check.assignee_email or '' if jira_check else '' }}"></label>
+    {% if calendar_invite and calendar_invite.people %}<datalist id="known-people">{% for p in calendar_invite.people %}<option value="{{ p.email }}">{{ p.name or '' }} {{ p.source }}</option>{% endfor %}</datalist>{% endif %}
+    <label>Subject (email only)<input name="subject" value="{{ jira_check.subject if jira_check else (message_draft.subject if message_draft else 'Quick question: ' ~ item.headline) }}" maxlength="200" required></label>
+    <label>Message<textarea name="body" rows="6" maxlength="12000" required>{% if jira_check %}{{ jira_check.body }}{% elif message_draft %}{{ message_draft.body }}{% else %}Hi, could you help me confirm the latest date? If anything has changed, please let me know so we can update the plan. Thanks!{% endif %}</textarea></label>
+    <button class="btn btn-primary" type="submit"{% if not message_sending_enabled %} disabled{% endif %}>Send message</button>
+    {% if not message_sending_enabled %}<p>Sending requires a project Manager assignment and Decide permission for this pilot.</p>{% endif %}
+  </form>
+  {% else %}
+  {% if paused("direct_connectors") %}
+  <p>Ask your Claude to send this for you. It can use the email and chat you connected there.</p>
+  {% else %}
+  <p>Connect your Microsoft email, Zoom or Webex account, or a Slack channel for this project, to send from here.</p>
+  <a href="/orgs/{{ org_id }}/sources">Open Sources</a>
+  {% endif %}
+  {% endif %}
+</details>
+
+<link rel="stylesheet" href="/static/provider-picker.css">
+<script type="module" src="/static/provider-picker.js"></script>
+{% endif %}

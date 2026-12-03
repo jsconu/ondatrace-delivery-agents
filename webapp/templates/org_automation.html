@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Automation — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Automation</h1>
+  {% if server_ai_on() %}
+  <p class="muted">
+    The background worker syncs your tools, analyzes what's new, and sends daily/weekly/monthly
+    digests. Analysis is skipped when nothing has changed, so a quiet project costs nothing. Turning automation off stops all of it for this org;
+    nothing is deleted, and turning it back on picks up where it left off.
+  </p>
+  {% else %}
+  <p class="muted">
+    Your Claude does the reading and analysis, on your own Claude plan. In the background, Ondatrace keeps
+    tools connected earlier in sync, checks the deadlines and dependencies it already knows about, and hides
+    anything whose source was changed, deleted or no longer shared. None of that uses AI or costs anything.
+    Turning automation off stops those checks for this org; nothing is deleted.
+  </p>
+  {% endif %}
+
+  {% if problems %}
+    <section class="alert alert-error" role="status">
+      <h2>Needs attention</h2>
+      <ul>
+        {% for p in problems %}<li>{{ p.text }}</li>{% endfor %}
+      </ul>
+      <p class="small">Ondatrace's team gets the same list by email.</p>
+    </section>
+  {% endif %}
+
+  <section>
+    <h2>Status</h2>
+    <p>
+      Automation is currently
+      <span class="badge badge-{{ 'succeeded' if org.automation_enabled else 'failed' }}">{{ 'on' if org.automation_enabled else 'off' }}</span>
+      for this org.
+    </p>
+    {% if not is_owner %}
+      <p class="muted small">Only an Owner can turn automation on or off.</p>
+    {% elif org.automation_enabled %}
+      <form method="post" action="/orgs/{{ org_id }}/automation/toggle" class="inline-form">
+        <input type="hidden" name="enabled" value="false">
+        <button type="submit" class="danger">Turn off automation</button>
+      </form>
+    {% else %}
+      <form method="post" action="/orgs/{{ org_id }}/automation/toggle" class="inline-form">
+        <input type="hidden" name="enabled" value="true">
+        <button type="submit" class="primary">Turn on automation</button>
+      </form>
+    {% endif %}
+  </section>
+
+  {% if server_ai_on() %}
+  <section aria-labelledby="analysis-heading">
+    <h2 id="analysis-heading">How often Ondatrace analyzes your work</h2>
+
+    <h3>All day, at no AI cost</h3>
+    <p>Ondatrace keeps collecting new messages, meetings and task updates from your connected tools.
+      It also checks the deadlines and dependencies it already knows about, and hides anything whose
+      source was changed, deleted or no longer shared. None of this uses AI.</p>
+
+    <h3>At your analysis time</h3>
+    <p>Ondatrace reads everything new since the last analysis, links it to your projects, looks for
+      risks and conflicts across the portfolio, and prepares Today. With the standard schedule this
+      happens once a day at {{ analysis.time_label }}, so Today is ready when people start the next morning.</p>
+
+    <h3>Why you might analyze more often</h3>
+    <p>Anything that arrives after {{ analysis.time_label }} waits until the next analysis. That's
+      usually fine. Analyzing more often helps when things change during the day, for example:
+      a launch week, deadlines a day or two away, an escalation that's still unfolding, or a team
+      spread across time zones.</p>
+
+    <p class="muted small">Every analysis beyond the standard schedule uses more AI and adds to your
+      organization's cost. Estimates are for your {{ estimates.people }} {{ 'person' if estimates.people == 1 else 'people' }}
+      at typical activity. Actual cost depends on how much your team writes and how many meetings are analyzed.</p>
+
+    <form method="post" action="/orgs/{{ org_id }}/automation/analysis" class="stack-form">
+      <fieldset class="choice-list">
+        <legend class="sr-only">Analysis schedule</legend>
+        <label><input type="radio" name="mode" value="daily"{% if org.analysis_mode == 'daily' %} checked{% endif %}>
+          <span><span><strong>Once a day</strong> at</span>
+            <input type="time" name="at" value="{{ org.analysis_time.strftime('%H:%M') }}" aria-label="Evening analysis time" step="900">
+            <span class="muted small">Standard. About ${{ estimates.daily }} a month.</span></span></label>
+        <label><input type="radio" name="mode" value="twice_daily"{% if org.analysis_mode == 'twice_daily' %} checked{% endif %}>
+          <span><span><strong>Twice a day</strong>, also at</span>
+            <input type="time" name="morning" value="{{ org.analysis_morning_time.strftime('%H:%M') }}" aria-label="Morning analysis time" step="900">
+            <span class="muted small">Picks up what came in overnight before the workday starts. About ${{ estimates.twice_extra }} more a month.</span></span></label>
+        <label><input type="radio" name="mode" value="continuous"{% if org.analysis_mode == 'continuous' %} checked{% endif %}>
+          <span><strong>Every 30 minutes</strong>
+            <span class="muted small">New information reaches Today within about half an hour. About ${{ estimates.continuous_extra }} more a month.</span></span></label>
+      </fieldset>
+
+      <label class="checkbox-row"><input type="checkbox" name="member_refresh" value="true"{% if org.member_refresh_enabled %} checked{% endif %}>
+        <span>Let everyone refresh the analysis from Today when they need it
+          <span class="muted small">Admins can always refresh. Each refresh shows its cost first, usually about ${{ '%.2f' % estimates.refresh }}.</span></span></label>
+      <p class="muted small">Times are in {{ org.timezone }}.</p>
+      <button type="submit">Save</button>
+    </form>
+  </section>
+
+  <section id="ai-usage" aria-labelledby="ai-usage-heading">
+    <h2 id="ai-usage-heading">AI usage</h2>
+    {% if usage.state in ('off', 'simulated', 'lite') %}
+      <p>{{ usage.message }}</p>
+    {% else %}
+      <p><strong>Last {{ usage.days }} days:</strong> about ${{ '%.2f' % usage.spend_usd }}{% if usage.budget_usd is not none %} of your ${{ '%.2f' % usage.budget_usd }} limit ({{ usage.percent }}%).{% else %}. No limit is set.{% endif %}</p>
+      {% if usage.budget_usd is not none %}<progress max="100" value="{{ usage.percent }}" aria-label="Share of the AI limit used">{{ usage.percent }}%</progress>{% endif %}
+      {% if usage.state == 'paused' %}<p class="flash flash-info" role="status">{{ usage.message }} It resumes when earlier use leaves the {{ usage.days }}-day window or the limit is raised.</p>
+      {% elif usage.state == 'near' %}<p class="muted">{{ usage.message }}</p>{% endif %}
+      <ul>
+        <li>Automatic analysis: about ${{ '%.2f' % usage.background_usd }}</li>
+        <li>Questions asked on the website: about ${{ '%.2f' % usage.website_usd }}</li>
+      </ul>
+      <p>Automatic analysis has used {{ usage.calls_used_24h }} of {{ usage.calls_limit_24h }} AI calls in the last 24 hours. This daily allowance applies to automatic analysis only; questions asked on the website are not stopped by it.</p>
+      {% if refresh_estimate and not refresh_estimate.simulated %}<p>A refresh now would add about ${{ '%.2f' % refresh_estimate.low_usd }}{% if refresh_estimate.low_usd != refresh_estimate.high_usd %}–${{ '%.2f' % refresh_estimate.high_usd }}{% endif %}.</p>{% endif %}
+      <p class="muted small">These are estimates from usage records. Your invoice may differ.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <section>
+    <h2>Timezone</h2>
+    <p class="muted">
+      {% if server_ai_on() %}The analysis times above, and the digests (08:00), use this timezone.{% else %}Dates and times in Ondatrace use this timezone.{% endif %} Use an IANA name such as <code>America/Denver</code> or
+      <code>Europe/London</code>.
+    </p>
+    {% if is_owner %}
+    <form method="post" action="/orgs/{{ org_id }}/automation/timezone" class="inline-form">
+      <input type="text" name="timezone" value="{{ org.timezone }}" aria-label="Timezone" required>
+      <button type="submit">Save</button>
+    </form>
+    {% else %}<p><code>{{ org.timezone }}</code> <span class="muted small">(an Owner can change it)</span></p>{% endif %}
+  </section>
+
+  <section>
+    <h2>Recent activity</h2>
+    {% if runs %}
+      <table class="table">
+        <thead><tr><th>Job</th><th>Status</th><th>Started</th><th>Error</th></tr></thead>
+        <tbody>
+          {% for r in runs %}
+            <tr>
+              <td>{{ r.job_name }}</td>
+              <td><span class="badge badge-{{ r.status }}">{{ r.status }}</span></td>
+              <td>{{ r.started_at | when }}</td>
+              <td>{{ r.error or '—' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">
+        {{ 'No activity yet — the next tick will pick up anything due.' if org.automation_enabled
+           else 'No activity yet, and automation is off — nothing will run until it\'s turned on.' }}
+      </p>
+    {% endif %}
+  </section>
+{% endblock %}

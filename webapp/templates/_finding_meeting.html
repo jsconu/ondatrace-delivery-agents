@@ -1,0 +1,50 @@
+{% if calendar_invite %}
+<details class="finding-meeting">
+  <summary>Set up a meeting</summary>
+  <p>Fills in who to invite and why, then opens your own calendar. You check when people are free, pick the time and send it from there. Ondatrace sends nothing.</p>
+  <form method="post" target="_blank" action="/orgs/{{ org_id }}/attention/finding/{{ item.id }}/calendar-invite">
+    <label>Meeting title<input name="title" value="{{ calendar_invite.title }}" maxlength="200" required></label>
+    {% if calendar_invite.people %}
+    <fieldset class="invite-people"><legend>Who to invite</legend>
+      {% for p in calendar_invite.people[:60] %}<label><input type="checkbox" name="person" value="{{ p.email }}"{% if p.suggested %} checked{% endif %}> {{ p.name or p.email }}{% if p.name %} · {{ p.email }}{% endif %} <span class="muted small">{{ p.source }}</span></label>{% endfor %}
+    </fieldset>
+    {% endif %}
+    <label>{% if calendar_invite.people %}Anyone else (email addresses, separated by commas){% else %}Who to invite (email addresses, separated by commas){% endif %}<textarea name="invitees" rows="2"></textarea></label>
+    <label>What the invite says<textarea name="purpose" rows="7" maxlength="1500">{{ calendar_invite.purpose }}</textarea></label>
+    {% for calendar in calendar_invite.calendars %}<button type="submit" class="btn btn-primary" name="provider" value="{{ calendar.provider }}">{{ calendar.label }}</button> {% endfor %}
+    <p class="muted small">If people aren't filled in when your calendar opens, paste the list from above.</p>
+  </form>
+</details>
+{% endif %}
+{% if plan.allows("sending") %}
+<details class="finding-meeting">
+  <summary>Already know the time? Create it in Zoom or Webex</summary>
+  {% for meeting in scheduled_meetings %}
+    <p>{{ meeting.title }} · {{ meeting.start_at }} · {{ meeting.status }}</p>
+    {% if meeting.join_url %}<p>{{ meeting.join_url }}</p>{% endif %}
+  {% endfor %}
+  {% set hosts = message_accounts | selectattr('transport', 'in', ['zoom','webex']) | list %}
+  {% if hosts %}
+  <form method="post" action="/orgs/{{ org_id }}/attention/finding/{{ item.id }}/schedule-meeting">
+    <input type="hidden" name="request_id" value="{{ message_request_id }}">
+    <label>Meeting host account<select name="connection_id" required>
+      {% for account in hosts %}<option value="{{ account.id }}">{{ account.label }}</option>{% endfor %}
+    </select></label>
+    <label>Meeting title<input name="title" value="{{ calendar_invite.title if calendar_invite else item.headline }}" maxlength="200" required></label>
+    <label>Agenda<textarea name="agenda" rows="4" maxlength="4000">{{ calendar_invite.purpose if calendar_invite else item.why }}</textarea></label>
+    <label>Start time ({{ review_timezone }})<input type="datetime-local" name="start_at" required></label>
+    <label>Duration in minutes<input type="number" name="duration" value="30" min="5" max="480" required></label>
+    <label>Invitee email addresses, separated by commas<textarea name="invitees" required></textarea></label>
+    <p>Zoom sends the link through Team Chat to your contacts. Webex requests email invitations.</p>
+    <button type="submit" class="btn btn-primary"{% if not meeting_scheduling_enabled %} disabled{% endif %}>Schedule and invite</button>
+    {% if not meeting_scheduling_enabled %}<p>Scheduling requires an assigned Manager with Decide in the enabled pilot.</p>{% endif %}
+  </form>
+  {% else %}
+  <p>Connect your own host account to schedule from here.</p>
+  {% if meeting_scheduling_enabled and not paused('direct_connectors') %}
+  <a href="/orgs/{{ org_id }}/meetings/connect/zoom?purpose=follow_up&amp;finding_id={{ item.id }}">Connect Zoom</a>
+  <a href="/orgs/{{ org_id }}/meetings/connect/webex?purpose=follow_up&amp;finding_id={{ item.id }}">Connect Webex</a>
+  {% else %}<p>Follow-up connections require Manager and Decide permission in the enabled pilot.</p>{% endif %}
+  {% endif %}
+</details>
+{% endif %}

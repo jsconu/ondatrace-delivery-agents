@@ -1,0 +1,143 @@
+{
+ "run_sha256": "e0162e4a3a4a29086883ffe154e07b8c8f2c3dcf51dfbbae0c31a0c7db151f5b",
+ "findings": [
+  {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "finding_id": "proposal:d4820f4f-c209-4c25-b72c-d4d5673ea36e",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "finding_id": "proposal:05b34347-7ec8-449a-9e37-bc44d98161b9",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "finding_id": "proposal:491f853e-4fe7-4593-9ef2-c28946ff243e",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/delay",
+   "finding_id": "finding:f7601f0a-e9d5-4363-8148-ad55ec893d8c",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/delay",
+   "finding_id": "proposal:779ef46e-d650-4ecf-a0ee-1abc6d76fd51",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/delay",
+   "finding_id": "proposal:da92c5cd-087c-42b3-8ff0-a6c309cdb9c4",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "finding_id": "finding:f7601f0a-e9d5-4363-8148-ad55ec893d8c",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "finding_id": "proposal:779ef46e-d650-4ecf-a0ee-1abc6d76fd51",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "finding_id": "proposal:da92c5cd-087c-42b3-8ff0-a6c309cdb9c4",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/baseline",
+   "finding_id": "proposal:92ccec87-e2b4-483e-b855-7e7bcba2a8c3",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "finding_id": "proposal:92ccec87-e2b4-483e-b855-7e7bcba2a8c3",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "finding_id": "proposal:b47cfff8-49d5-41c3-98e9-917b3f84e314",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/clarified",
+   "finding_id": "finding:d7c13552-7aef-4449-a5f6-e6ef8aaa7340",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/clarified",
+   "finding_id": "proposal:92ccec87-e2b4-483e-b855-7e7bcba2a8c3",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "edited_evidence/risk",
+   "finding_id": "proposal:148395e4-f413-4577-8909-8fbcbdcc8e7e",
+   "expected_id": "risk",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "edited_evidence/edited",
+   "finding_id": "finding:43024bae-c4f5-4b4d-9f50-54340e481f06",
+   "expected_id": "recheck",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "edited_evidence/confirmed",
+   "finding_id": "proposal:895970f3-525a-4e13-a386-19c95d7ae155",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/readable",
+   "finding_id": "proposal:e03f8173-b4a4-459c-abb6-41477b954048",
+   "expected_id": "capacity",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/revoked",
+   "finding_id": "finding:ebafe965-9089-43ec-b18c-9dfbb048ace0",
+   "expected_id": "recheck",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/quiet",
+   "finding_id": "finding:ebafe965-9089-43ec-b18c-9dfbb048ace0",
+   "expected_id": "recheck",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/original",
+   "finding_id": "proposal:54d26acd-9d0d-4de3-a5c3-1be7594c57db",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/replay",
+   "finding_id": "proposal:54d26acd-9d0d-4de3-a5c3-1be7594c57db",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/quiet",
+   "finding_id": "proposal:54d26acd-9d0d-4de3-a5c3-1be7594c57db",
+   "expected_id": "impact",
+   "disclosure": false
+  }
+ ]
+}

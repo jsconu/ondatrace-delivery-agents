@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Decisions · Ondatrace{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Execution history</p>
+    <h1>Decisions</h1>
+    <p class="muted">What was decided, where the evidence came from, and where follow-through still needs attention.</p>
+  </div>
+</section>
+
+{% if decisions %}
+<div class="stack">
+  {% for decision in decisions %}
+  <article class="card">
+    <div class="card-row card-row-top">
+      <div>
+        <p class="eyebrow">
+          {{ decision.project_name or "Organization" }}
+          {% if decision.decided_at %} · {{ decision.decided_at | when }}{% endif %}
+        </p>
+        <h2 class="card-title">{{ decision.decision_text }}</h2>
+      </div>
+      <span class="badge">{{ decision.status | replace("_", " ") | title }}</span>
+    </div>
+
+    {% if decision.rationale %}
+      <p>{{ decision.rationale }}</p>
+    {% endif %}
+
+    <div class="meta-grid">
+      <div>
+        <span class="muted">Decision owner</span>
+        <strong>{{ decision.actor or decision.actor_role or "Not recorded" }}</strong>
+      </div>
+      <div>
+        <span class="muted">Evidence sources</span>
+        <strong>{{ decision.sources | join(", ") if decision.sources else "Recorded review" }}</strong>
+      </div>
+      <div>
+        <span class="muted">Outcome</span>
+        <strong>{{ (decision.outcome_status or "not tracked") | replace("_", " ") | title }}</strong>
+      </div>
+      <div>
+        <span class="muted">Affected places</span>
+        <strong>{{ decision.current_impact_count }}</strong>
+      </div>
+    </div>
+
+    {% if decision.divergent_count or decision.review_count %}
+    <p class="muted">
+      {% if decision.divergent_count %}<strong>{{ decision.divergent_count }}</strong> currently diverge from the decision.{% endif %}
+      {% if decision.review_count %}<strong>{{ decision.review_count }}</strong> still need review.{% endif %}
+    </p>
+    {% endif %}
+
+    {% if decision.outcome_summary %}
+      <p><strong>Outcome note:</strong> {{ decision.outcome_summary }}</p>
+    {% endif %}
+
+    <p><a href="/orgs/{{ org_id }}/today/items/decision/{{ decision.id }}">View evidence and reasoning &rarr;</a></p>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <h2>No recorded decisions yet</h2>
+  <p>Approved changes and reviewed conflicts will appear here with their evidence and follow-through.</p>
+</div>
+{% endif %}
+{% endblock %}

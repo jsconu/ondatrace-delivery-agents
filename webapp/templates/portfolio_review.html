@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_portfolio_review_macros.html" import review_time %}
+{% block title %}{{ review.title }} — Ondatrace{% endblock %}
+{% block content %}
+<h1>{{ review.title }}</h1>
+<p>Revision {{ review.revision }} · {{ review.status|capitalize }} · {{ review.period_start }} to {{ review.period_end }}</p>
+<p>Prepared {{ review_time(review.prepared_at) }} by {{ review.prepared_by_label }}{% if review.published_at %} · Published {{ review_time(review.published_at) }}{% endif %}.</p>
+<p>Review ID {{ review.id }}. This link identifies one saved revision. Project state may have changed since preparation.</p>
+<p class="muted">{{ review.notice }}</p>
+{% include "portfolio_review_body.html" %}
+{% if review.status == 'draft' %}
+<h2>Publish this revision</h2>
+<p>Check the captured dates, decisions and owners above. Publishing shares this review with people who have Portfolio access; it does not approve proposals or change any project value.</p>
+<form method="post" action="{{ review.web_path }}/publish">
+<input type="hidden" name="request_id" value="{{ request_id }}">
+<input type="hidden" name="snapshot_hash" value="{{ review.snapshot_hash }}">
+<label><input type="checkbox" name="confirm" value="true" required> I reviewed this exact draft and want to publish it.</label>
+<button type="submit">Publish reviewed revision</button></form>
+{% else %}<p><a href="{{ review.latest_path }}">Latest published revision for this period</a></p>{% endif %}
+{% if review.exports_enabled %}<p><a href="{{ review.web_path }}/export.pdf">Download this revision as PDF</a> · <a href="{{ review.web_path }}/export.txt">Download text</a></p>
+<p>Downloaded copies follow their destination's sharing rules. Reopen this saved link for current access checks.</p>
+{% else %}<p>Downloads are not enabled for this team. Use this saved review link for access-checked sharing.</p>{% endif %}
+<p><a href="/orgs/{{ org_id }}/portfolio/reviews">All reviews and new revisions</a></p>
+{% endblock %}

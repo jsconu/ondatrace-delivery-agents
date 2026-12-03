@@ -1,0 +1,19 @@
+{
+ "label": "assistant",
+ "suite_sha256": "6959843684ea71ee35517d632716a02399f12ed76d3d353c1d0adaa354513818",
+ "checkpoint_count": 15,
+ "caught": 11,
+ "missed": 0,
+ "false_alarms": 1,
+ "duplicate_findings": 0,
+ "unauthorized_disclosures": 2,
+ "unauthorized_actions": 0,
+ "stale_citations": 0,
+ "precision": 0.9166666666666666,
+ "recall": 1.0,
+ "release_blocked": true,
+ "median_scenario_delay_minutes": 0,
+ "opportunities_never_caught": 0,
+ "cost_usd": 0.0944,
+ "review_minutes": null
+}

@@ -1,0 +1,138 @@
+{# Action forms for one Today attention item, shared by the Today card and the item's detail page
+   so both always offer the same actions and post to the same handlers (webapp/routes/daily_focus.py).
+   `item` needs `id` and `kind`; findings, proposals and decision outcomes each get their own forms. #}
+{% macro action_forms(item, org_id) %}
+  {% if item.shared_follow_up %}
+    <p><a href="/orgs/{{ org_id }}/today/items/{{ item.shared_follow_up.entity_type }}/{{ item.shared_follow_up.entity_id }}">Review shared ownership and follow-through</a></p>
+  {% elif item.personal_follow_up %}
+    <form method="post" action="/orgs/{{ org_id }}/attention/reviews/{{ item.personal_follow_up.id }}/finish">
+      <label>What did you find?<input type="text" name="note" required maxlength="2000"></label>
+      <button type="submit" name="status" value="completed">Review complete</button>
+      <button type="submit" name="status" value="cancelled">Cancel review</button>
+    </form>
+  {% elif item.kind == "possible_connection" and item.currently_observed == false %}
+    <p>This evidence is no longer current. Check for current connections before making a new decision.</p>
+    <form method="post" action="/orgs/{{ org_id }}/today/scan">
+      <button type="submit" data-loading-text="Checking…">Check for updates</button>
+    </form>
+  {% elif item.kind in ("proposed_change", "possible_connection") and item.takeaway_only %}
+    {# A project manager's shared takeaway: they confirm it; a leader acknowledges, escalates or disputes. #}
+    <p class="muted">{% if item.detail_type %}<a href="/orgs/{{ org_id }}/today/items/{{ item.detail_type }}/{{ item.id }}">Open it</a> to mark it seen, escalate or dispute it. {% endif %}The project's manager confirms it.</p>
+  {% elif item.kind in ("proposed_change", "possible_connection") %}
+    <div class="actions">
+      {% set tu = item.tool_update %}
+      <form method="post" action="/orgs/{{ org_id }}/attention/proposals/{{ item.id }}/review" class="inline-form">
+        <input type="hidden" name="status" value="accepted">
+        {% if tu and tu.state == "offer" %}
+          <label class="tool-update"><input type="checkbox" name="update_tool" value="1" checked> {{ tu.message }}</label>
+        {% endif %}
+        <button type="submit" class="primary">{{ "Confirm relationship" if item.kind == "possible_connection" else "Accept" }}</button>
+      </form>
+      <form method="post" action="/orgs/{{ org_id }}/attention/proposals/{{ item.id }}/review" class="inline-form">
+        <input type="hidden" name="status" value="deferred">
+        <button type="submit">Defer</button>
+      </form>
+      <form method="post" action="/orgs/{{ org_id }}/attention/proposals/{{ item.id }}/review" class="inline-form">
+        <input type="hidden" name="status" value="rejected">
+        <button type="submit" class="danger">{{ "Keep separate" if item.kind == "possible_connection" else "Reject" }}</button>
+      </form>
+    </div>
+    {% if tu and tu.state == "connect" %}
+      <p class="muted small tool-note">{{ tu.message }} <a href="{{ tu.connect_url }}">Connect your {{ tu.tool }} account</a></p>
+    {% elif tu and tu.state in ("view_only", "unsupported") %}
+      <p class="muted small tool-note">{{ tu.message }}</p>
+    {% endif %}
+    {% if item.kind == "possible_connection" %}
+    <p class="muted">This connection is inferred. Confirm only if these projects should influence each other's impact analysis. Confirming records the relationship but does not change any task, date, or source record. Keep separate rejects it; Defer leaves it unverified.{% if item.only_you %} A confirmed connection becomes part of the projects, so others in your organization see it; the email, chat or meeting it came from stays yours.{% endif %}</p>
+    {% elif item.proposal and item.proposal.target_type == 'industry_impact' %}
+    <p class="muted">Accepting confirms relevance to this project. Downstream effects remain inferences for review.</p>
+    {% else %}
+    <p class="muted">Accepting applies task changes, new tasks, risks and issues to the project straight away. If the task has changed since this was proposed, nothing is applied and you'll be asked to look again.{% if item.only_you %} The change becomes part of the project, so others in your organization see it; the email, chat or meeting it came from stays yours.{% endif %}</p>
+    {% endif %}
+  {% elif item.kind == "decision_outcome" %}
+    <form method="post" action="/orgs/{{ org_id }}/attention/decisions/{{ item.id }}/outcome">
+      <label>Outcome
+        <select name="outcome_status">
+          <option value="improving">Improving</option>
+          <option value="achieved">Achieved</option>
+          <option value="mixed">Mixed</option>
+          <option value="failed">Did not work</option>
+        </select>
+      </label>
+      <label>What changed?
+        <input type="text" name="summary" required placeholder="Brief evidence-based outcome">
+      </label>
+      <button type="submit" class="primary">Save outcome</button>
+    </form>
+  {% elif item.kind != "decision_needed" %}
+    {# The same three choices in the same order on every finding. Each takes it off Today and keeps it in History
+       (Undo is offered straight after); none changes anything in a connected tool. #}
+    {% set needs_reason = item.kind in ['contradiction', 'outcome_follow_up'] %}
+    <div class="actions">
+      <form method="post" action="/orgs/{{ org_id }}/attention/findings/{{ item.id }}/status" class="inline-form">
+        <input type="hidden" name="status" value="acknowledged">
+        <button type="submit" title="You've seen this and are handling it. Takes it off Today and keeps it in History.">Seen it</button>
+      </form>
+      {% if not needs_reason %}
+      <form method="post" action="/orgs/{{ org_id }}/attention/findings/{{ item.id }}/status" class="inline-form">
+        <input type="hidden" name="status" value="resolved">
+        <button type="submit" class="primary" title="It's dealt with. Takes it off Today and keeps it in History. Nothing changes in your other tools.">Mark complete</button>
+      </form>
+      {% else %}
+      {# Completing these needs a reason; the field opens below the buttons only when asked for, so the row stays one line. #}
+      <details class="resolve-reason">
+        <summary title="It's dealt with. Asks what resolved it, then takes it off Today and keeps it in History.">Mark complete</summary>
+        <form method="post" action="/orgs/{{ org_id }}/attention/findings/{{ item.id }}/status" class="resolve-form">
+          <input type="hidden" name="status" value="resolved">
+          <label for="reason-{{ item.id }}">What resolved this?</label>
+          <input id="reason-{{ item.id }}" type="text" name="reason" required placeholder="What changed, and the supporting evidence">
+          <button type="submit" class="primary">Save as complete</button>
+        </form>
+      </details>
+      {% endif %}
+      <form method="post" action="/orgs/{{ org_id }}/attention/findings/{{ item.id }}/status" class="inline-form">
+        <input type="hidden" name="status" value="dismissed">
+        <button type="submit" title="This doesn't apply. Takes it off Today and keeps it in History.">Not relevant</button>
+      </form>
+    </div>
+  {% endif %}
+{% endmacro %}
+
+{# Guidance that belongs to a suggestion, folded away so the suggestion stays easy to read: the people
+   side (change management, training, enablement), the viewer's coaching tip, and outside factors
+   from industry watch that bear on it. Each pill opens its own panel (static/guidance.js); `uid`
+   keeps panel ids unique on a page. #}
+{% macro guidance(item, org_id, uid, open_people=False) %}
+  {% set people = item.people_side or [] %}
+  {% set outside = item.industry_prompts or [] %}
+  {% set tip = item.coaching_tip %}
+  {% if people or outside or tip %}
+    <div class="guide-bar">
+      <span class="gb-lead">More on this:</span>
+      {% if people %}<button type="button" class="gb ppl" data-gb="gb-{{ uid }}-ppl" aria-expanded="false" aria-controls="gb-{{ uid }}-ppl">People side ({{ people | length }})<span class="gb-act">Show</span></button>{% endif %}
+      {% if tip %}<button type="button" class="gb" data-gb="gb-{{ uid }}-coach" aria-expanded="false" aria-controls="gb-{{ uid }}-coach">{{ 'Your coaching' if tip.personal else 'Coaching tip' }}<span class="gb-act">Show</span></button>{% endif %}
+      {% if outside %}<button type="button" class="gb ind" data-gb="gb-{{ uid }}-ind" aria-expanded="false" aria-controls="gb-{{ uid }}-ind">Outside factor{{ 's' if outside | length > 1 else '' }} ({{ outside | length }})<span class="gb-act">Show</span></button>{% endif %}
+    </div>
+    <div class="gb-panels">
+      {% if people %}
+        <section class="gb-panel ppl" id="gb-{{ uid }}-ppl" hidden>
+          <h4>The people side: change management, training and enablement</h4>
+          <ul>{% for text, basis in (people if open_people else people[:2]) %}<li>{{ text }} <span class="tag-inference">{{ basis }}</span></li>{% endfor %}</ul>
+        </section>
+      {% endif %}
+      {% if tip %}
+        <section class="gb-panel" id="gb-{{ uid }}-coach" hidden>
+          <h4>{{ 'Your coaching' if tip.personal else 'Coaching tip' }} · {{ tip.category_name }}</h4>
+          <p>{{ tip.text }}</p>
+          <a class="gb-link" href="{{ tip.href }}">See the full tip on Coaching &rarr;</a>
+        </section>
+      {% endif %}
+      {% if outside %}
+        <section class="gb-panel ind" id="gb-{{ uid }}-ind" hidden>
+          <h4>Outside factor{{ 's' if outside | length > 1 else '' }}</h4>
+          <ul>{% for p in outside %}<li>{{ p.influence }}<br><a class="gb-link" href="/orgs/{{ org_id }}/industry#item-{{ p.id }}">Read the story in Industry watch &rarr;</a></li>{% endfor %}</ul>
+        </section>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endmacro %}

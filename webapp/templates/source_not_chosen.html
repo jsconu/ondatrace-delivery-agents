@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ source.label }} — Ondatrace{% endblock %}
+{% block content %}
+  <h1>{{ source.label }} isn't one of this pilot's sources</h1>
+  <p>Your organization chose the sources Ondatrace reads during the pilot. To add {{ source.label }}, ask your organization's Owner to change the pilot's sources.</p>
+  <p>There is no source limit. The Owner can choose any or all supported tools from Sources.</p>
+  <p><a href="{{ back }}">Back to Sources</a></p>
+{% endblock %}
+

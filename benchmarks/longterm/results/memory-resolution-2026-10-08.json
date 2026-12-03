@@ -1,0 +1,169 @@
+{
+  "kind": "paired-memory-source-resolution",
+  "model_api_calls": 0,
+  "results": [
+    {
+      "records": 1000,
+      "years": 3,
+      "samples": {
+        "duplicate_resolution": [
+          {
+            "wall_ms": 419.618,
+            "sql_calls": 31,
+            "rows_fetched": 6001,
+            "sql_execute_ms": 294.959,
+            "approval_count": 1000,
+            "output_sha256": "dd4c7ac591c94723ba03de0b23b7e43c0274b62c0515853c1688a79ae3e64e73"
+          },
+          {
+            "wall_ms": 320.93,
+            "sql_calls": 31,
+            "rows_fetched": 6001,
+            "sql_execute_ms": 251.956,
+            "approval_count": 1000,
+            "output_sha256": "dd4c7ac591c94723ba03de0b23b7e43c0274b62c0515853c1688a79ae3e64e73"
+          }
+        ],
+        "single_resolution": [
+          {
+            "wall_ms": 280.899,
+            "sql_calls": 23,
+            "rows_fetched": 4001,
+            "sql_execute_ms": 225.081,
+            "approval_count": 1000,
+            "output_sha256": "dd4c7ac591c94723ba03de0b23b7e43c0274b62c0515853c1688a79ae3e64e73"
+          },
+          {
+            "wall_ms": 287.924,
+            "sql_calls": 23,
+            "rows_fetched": 4001,
+            "sql_execute_ms": 227.89,
+            "approval_count": 1000,
+            "output_sha256": "dd4c7ac591c94723ba03de0b23b7e43c0274b62c0515853c1688a79ae3e64e73"
+          }
+        ]
+      },
+      "median_wall_ms": {
+        "duplicate_resolution": 370.274,
+        "single_resolution": 284.4115
+      },
+      "outputs_identical": true,
+      "sql_calls_removed": 8,
+      "rows_not_refetched": 2000,
+      "latency_reduction_percent": 23.19
+    },
+    {
+      "records": 5000,
+      "years": 3,
+      "samples": {
+        "duplicate_resolution": [
+          {
+            "wall_ms": 2331.724,
+            "sql_calls": 127,
+            "rows_fetched": 30001,
+            "sql_execute_ms": 1784.445,
+            "approval_count": 5000,
+            "output_sha256": "2728c23af29976c5859afee05685f26b23882839000c27705bacf41510f9a5a7"
+          },
+          {
+            "wall_ms": 1934.956,
+            "sql_calls": 127,
+            "rows_fetched": 30001,
+            "sql_execute_ms": 1539.537,
+            "approval_count": 5000,
+            "output_sha256": "2728c23af29976c5859afee05685f26b23882839000c27705bacf41510f9a5a7"
+          }
+        ],
+        "single_resolution": [
+          {
+            "wall_ms": 1897.522,
+            "sql_calls": 87,
+            "rows_fetched": 20001,
+            "sql_execute_ms": 1498.624,
+            "approval_count": 5000,
+            "output_sha256": "2728c23af29976c5859afee05685f26b23882839000c27705bacf41510f9a5a7"
+          },
+          {
+            "wall_ms": 1781.767,
+            "sql_calls": 87,
+            "rows_fetched": 20001,
+            "sql_execute_ms": 1511.454,
+            "approval_count": 5000,
+            "output_sha256": "2728c23af29976c5859afee05685f26b23882839000c27705bacf41510f9a5a7"
+          }
+        ]
+      },
+      "median_wall_ms": {
+        "duplicate_resolution": 2133.34,
+        "single_resolution": 1839.6444999999999
+      },
+      "outputs_identical": true,
+      "sql_calls_removed": 40,
+      "rows_not_refetched": 10000,
+      "latency_reduction_percent": 13.77
+    },
+    {
+      "records": 20000,
+      "years": 3,
+      "samples": {
+        "duplicate_resolution": [
+          {
+            "wall_ms": 33506.611,
+            "sql_calls": 487,
+            "rows_fetched": 120001,
+            "sql_execute_ms": 30846.375,
+            "approval_count": 20000,
+            "output_sha256": "e02720b4fb85104b96e184f0d4db0ab387c871707b5dbb003e07328d8ffc716a"
+          },
+          {
+            "wall_ms": 26492.634,
+            "sql_calls": 487,
+            "rows_fetched": 120001,
+            "sql_execute_ms": 24524.034,
+            "approval_count": 20000,
+            "output_sha256": "e02720b4fb85104b96e184f0d4db0ab387c871707b5dbb003e07328d8ffc716a"
+          }
+        ],
+        "single_resolution": [
+          {
+            "wall_ms": 28800.845,
+            "sql_calls": 327,
+            "rows_fetched": 80001,
+            "sql_execute_ms": 27128.129,
+            "approval_count": 20000,
+            "output_sha256": "e02720b4fb85104b96e184f0d4db0ab387c871707b5dbb003e07328d8ffc716a"
+          },
+          {
+            "wall_ms": 26857.458,
+            "sql_calls": 327,
+            "rows_fetched": 80001,
+            "sql_execute_ms": 25218.352,
+            "approval_count": 20000,
+            "output_sha256": "e02720b4fb85104b96e184f0d4db0ab387c871707b5dbb003e07328d8ffc716a"
+          }
+        ]
+      },
+      "median_wall_ms": {
+        "duplicate_resolution": 29999.622499999998,
+        "single_resolution": 27829.1515
+      },
+      "outputs_identical": true,
+      "sql_calls_removed": 160,
+      "rows_not_refetched": 40000,
+      "latency_reduction_percent": 7.23
+    }
+  ],
+  "limitations": [
+    "Same local synthetic history and frozen clock, warmed reads, alternating variant order.",
+    "Baseline restores duplicate source resolution; all other reader behavior is held constant.",
+    "Two repetitions per variant by default; timings are descriptive, not statistical or production guarantees.",
+    "Counts cover actual fetched rows and statements; they are not invoice or infrastructure savings.",
+    "Both variants still traverse the entire approved history; the linked-decision scaling bottleneck remains."
+  ],
+  "base_runtime_commit": "17c4a79aaef6d5e0650dcfdd970b19a70ab5f645",
+  "database_engine": "local PGlite/PostgreSQL-compatible",
+  "reader_source_sha256": {
+    "src/pmo_agents/portfolio_intelligence/evidence_chain.py": "8b4523ac81132f8b1674fa94ef418c816c6b180429780d7fa34c9f529734c8e3",
+    "src/pmo_agents/portfolio_intelligence/longitudinal_memory.py": "c5a600ebdc1b7b325ddb05b44a624ad3c059ea0b9e9e76dab4c7ef5083a909f6"
+  }
+}

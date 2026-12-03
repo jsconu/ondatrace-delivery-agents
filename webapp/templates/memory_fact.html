@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Review remembered interpretation · Ondatrace{% endblock %}
+{% block content %}
+<p><a href="/orgs/{{ org_id }}/long-term-memory">Back to long-term memory</a></p>
+<h1>Review remembered interpretation</h1>
+{% if saved %}<p class="flash flash-success" role="status">Correction recorded. The previous interpretation remains in its accessible history.</p>{% endif %}
+<article class="card">
+  <p class="eyebrow">Inference · {{ fact.status }} · {{ fact.kind }}</p>
+  <h2>{{ fact.statement }}</h2>
+  <p>First recorded {{ fact.first_noted_at }}. This interpretation does not approve or change a project commitment.</p>
+  {% if fact.effective_from or fact.effective_until %}<p>Explicit effective period: {{ fact.effective_from or 'start unknown' }} through {{ fact.effective_until or 'end unknown' }}.</p>{% endif %}
+  <h2>Recorded revisions</h2>
+  <ol>{% for entry in history %}<li><p>{{ entry.recorded_at | when }} · {{ entry.event }} · {{ entry.statement }}</p>
+    {% if entry.correction_note %}<p>Correction reason: {{ entry.correction_note }}</p>{% endif %}
+    {% if entry.effective_from or entry.effective_until %}<p>Effective {{ entry.effective_from or 'start unknown' }} through {{ entry.effective_until or 'end unknown' }}.</p>{% endif %}
+  </li>{% endfor %}</ol>
+  <p class="muted">Only revisions whose source versions you can currently read are shown. Earlier unrecorded history is unknown.</p>
+</article>
+<details class="card"><summary>Inspect supporting evidence</summary>
+  {% for source in supporting_sources %}<article><h3>{{ source.source }} · {{ source.author or 'Author unknown' }}</h3>
+    {% if source.occurred_at %}<p>{{ source.occurred_at | when }}</p>{% endif %}
+    <blockquote>{{ source.body | truncate(1800) }}</blockquote></article>{% endfor %}
+</details>
+{% if fact.status == 'active' %}
+<section class="card"><h2>Correct this interpretation</h2>
+  <form method="post" action="/orgs/{{ org_id }}/long-term-memory/facts/{{ fact.id }}/correct">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="revision" value="{{ fact.revision_id }}">
+    <label>Corrected statement<textarea name="statement" required maxlength="400">{{ fact.statement }}</textarea></label>
+    <label>Supporting evidence<select name="evidence_id" required><option value="">Choose a readable source</option>{% for source in sources %}<option value="{{ source.id }}">{{ source.label }}</option>{% endfor %}</select></label>
+    <label>Why this correction is needed<textarea name="reason" required maxlength="1000"></textarea></label>
+    <details><summary>Explicit effective dates, if known</summary>
+      <p>Leave these empty when the evidence does not establish a period. These dates describe this interpretation; they do not change the plan.</p>
+      <label>Effective from<input type="date" name="effective_from" value="{{ fact.effective_from or '' }}"></label>
+      <label>Effective through<input type="date" name="effective_until" value="{{ fact.effective_until or '' }}"></label>
+    </details>
+    <button type="submit" class="btn">Record correction</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

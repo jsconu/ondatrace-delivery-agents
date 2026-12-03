@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Agent Memory — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Agent Memory</h1>
+  <p class="muted">
+    Short lessons, preferences and facts your agents carry from one run to the next. Right now the
+    Risk Agent uses approved lessons and facts when it suggests actions on a project. Lessons from
+    closing retrospectives wait here for your approval. Nothing reaches an agent until it's approved.
+  </p>
+
+  <section>
+    <h2>Waiting for review</h2>
+    {% if proposed %}
+      <table class="table">
+        <thead>
+          <tr><th>Memory</th><th>Kind</th><th>From</th><th>Proposed</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for m in proposed %}
+            <tr>
+              <td>{{ m.content }}</td>
+              <td><span class="badge">{{ m.kind }}</span></td>
+              <td>{{ m.source_project_name ~ " retrospective" if m.source_project_name else m.source | replace("_", " ") }}</td>
+              <td>{{ m.created_at | when }}</td>
+              <td>
+                <form method="post" action="/orgs/{{ org_id }}/memory/{{ m.id }}/approve" class="inline-form">
+                  <button type="submit" class="primary">Approve</button>
+                </form>
+                <form method="post" action="/orgs/{{ org_id }}/memory/{{ m.id }}/archive" class="inline-form">
+                  <button type="submit" class="danger">Dismiss</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">Nothing waiting. New lessons appear here when a closed project's retrospective is generated.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Active memories</h2>
+    {% if active %}
+      <table class="table">
+        <thead>
+          <tr><th>Memory</th><th>Kind</th><th>Tags</th><th>Used</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for m in active %}
+            <tr>
+              <td>{{ m.content }}</td>
+              <td><span class="badge">{{ m.kind }}</span></td>
+              <td>{{ m.tags | join(", ") or "—" }}</td>
+              <td>
+                {% if m.recall_count %}{{ m.recall_count }} time{{ "" if m.recall_count == 1 else "s" }}, last {{ m.last_recalled_at | when }}{% else %}Not yet{% endif %}
+              </td>
+              <td>
+                <form method="post" action="/orgs/{{ org_id }}/memory/{{ m.id }}/archive" class="inline-form">
+                  <button type="submit" class="danger">Forget</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No active memories yet.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Add a memory</h2>
+    <p class="muted">
+      One short, standalone statement. Tags are optional, comma-separated words that help it match
+      the right projects (for example <code>vendor, migration</code>).
+    </p>
+    <form method="post" action="/orgs/{{ org_id }}/memory">
+      <label>Kind
+        <select name="kind">
+          {% for k in kinds %}<option value="{{ k }}">{{ k }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Memory <textarea name="content" rows="2" maxlength="{{ max_length }}" required></textarea></label>
+      <label>Tags <input type="text" name="tags" placeholder="vendor, migration"></label>
+      <button type="submit" class="primary">Add memory</button>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ feature.label }} — Ondatrace{% endblock %}
+{% block content %}
+  {% if connect_in_claude %}
+  <h1>Tools now connect through Claude</h1>
+  {% include "_connect_in_claude.html" %}
+  {% else %}
+  <h1>{{ feature.label }} isn't available for this team</h1>
+  {% endif %}
+  {% if connect_in_claude %}
+  {% elif addon %}
+  <p>{{ feature.label }} is a paid add-on to the AI agent. Your team's Owner can add it.</p>
+  {% else %}
+  <p>This part of Ondatrace isn't switched on yet. Today shows what changed across your work, why it matters and what to do next.</p>
+  {% endif %}
+  <p><a href="{{ back }}">Back to Today</a></p>
+{% endblock %}

@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+{% block title %}Pilot analytics — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Pilot analytics</h1>
+  <p><a href="/admin/customers">Customers and accounts</a></p>
+  <p><a href="/admin/feedback">View page feedback &rarr;</a> &middot; <a href="/admin/jobs">View job runs &rarr;</a></p>
+
+  <section id="website">
+    <h2>Website and signup ({% if site.counting_since %}since {{ site.counting_since }}, when counting started{% else %}last {{ site.days }} days{% endif %})</h2>
+    <p class="muted">Counted without cookies. A visitor is a daily anonymous code, so one person on two days counts twice
+      and steps are only linked within the same day. Bots that say they are bots are left out.
+      {% for d in [7, 30, 90] %}{% if d != site.days %}<a href="?days={{ d }}#website">Last {{ d }} days</a> {% endif %}{% endfor %}</p>
+    <p>ondatrace.com: {{ site.home.visitors }} visitors, {{ site.home.views }} page views.
+      {{ site.home_to_signup }} of them opened the signup page the same day.</p>
+    <table class="table">
+      <thead><tr><th>Signup step</th><th>Visitors</th><th>Of the step before</th><th>Came through ondatrace.com</th><th>Went straight to signup</th></tr></thead>
+      <tbody>
+        {% for step in site.funnel %}<tr><td>{{ step.label }}</td><td>{{ step.visitors }}</td><td>{{ step.of_before or "" }}</td>
+          <td>{{ step.via_site }}</td><td>{{ step.direct }}</td></tr>{% endfor %}
+        <tr><td>Confirmed their email</td><td>{{ site.email_verified }}</td><td></td>
+          <td colspan="2" class="muted">Not split: the email link is often opened on another device or day.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Came through ondatrace.com: visited the site that day or clicked a signup link on it.
+      Went straight to signup: ads, shared links and other sites.
+      App sign-in and signup pages: {{ site.app.visitors }} visitors, {{ site.app.views }} page views.</p>
+
+    {% if site.errors %}
+    <h3>Why signup forms were sent back</h3>
+    <table class="table">
+      <thead><tr><th>Reason</th><th>Times</th><th>Visitors</th></tr></thead>
+      <tbody>{% for e in site.errors %}<tr><td>{{ e.label }}</td><td>{{ e.times }}</td><td>{{ e.visitors }}</td></tr>{% endfor %}</tbody>
+    </table>
+    {% endif %}
+
+    <details>
+      <summary>Where visitors came from</summary>
+      <table class="table">
+        <thead><tr><th>Source (first page of the day)</th><th>Visitors</th><th>Reached signup</th><th>Created an account</th></tr></thead>
+        <tbody>{% for r in site.sources %}<tr><td>{{ r.source }}</td><td>{{ r.visitors }}</td><td>{{ r.reached_signup }}</td><td>{{ r.signed_up }}</td></tr>
+        {% else %}<tr><td colspan="4" class="muted">No visits yet.</td></tr>{% endfor %}</tbody>
+      </table>
+      <h3>Signup links on ondatrace.com</h3>
+      <p class="muted">Each signup link carries a tag naming its page and spot. The tag stays on the link when someone
+        copies or shares it, so a tagged visit that didn't come from the site counts under "Opened elsewhere".</p>
+      <table class="table">
+        <thead><tr><th>Link</th><th>Clicked on the site</th><th>Opened elsewhere</th></tr></thead>
+        <tbody>{% for r in site.signup_refs %}<tr><td>{{ r.ref }}</td><td>{{ r.on_site }}</td><td>{{ r.elsewhere }}</td></tr>
+        {% else %}<tr><td colspan="3" class="muted">No tagged signup links opened yet.</td></tr>{% endfor %}</tbody>
+      </table>
+    </details>
+
+    <details>
+      <summary>Pages, devices and days</summary>
+      <table class="table">
+        <thead><tr><th>Site</th><th>Page</th><th>Visitors</th><th>Views</th></tr></thead>
+        <tbody>{% for r in site.pages %}<tr><td>{{ "ondatrace.com" if r.site == "home" else "app" }}</td><td>{{ r.path }}</td><td>{{ r.visitors }}</td><td>{{ r.views }}</td></tr>
+        {% else %}<tr><td colspan="4" class="muted">No visits yet.</td></tr>{% endfor %}</tbody>
+      </table>
+      <table class="table">
+        <thead><tr><th>Device</th><th>Visitors</th></tr></thead>
+        <tbody>{% for r in site.devices %}<tr><td>{{ r.device }}</td><td>{{ r.visitors }}</td></tr>{% endfor %}</tbody>
+      </table>
+      <table class="table">
+        <thead><tr><th>Day</th><th>ondatrace.com visitors</th><th>Signup page visitors</th><th>Accounts created</th></tr></thead>
+        <tbody>{% for r in site.daily %}<tr><td>{{ r.day }}</td><td>{{ r.home_visitors }}</td><td>{{ r.signup_visitors }}</td><td>{{ r.accounts }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </details>
+  </section>
+
+  <section>
+    <h2>Finding quality (last {{ lite_funnel.days }} days)</h2>
+    <p class="muted">What members said about each kind of finding. False alarm rate = not useful or wrong, out of all ratings and reports. Counts only.</p>
+    {% if finding_quality %}
+    <table class="table">
+      <thead><tr><th>Kind</th><th>Useful</th><th>Not useful</th><th>Reported wrong</th><th>False alarm rate</th></tr></thead>
+      <tbody>
+        {% for r in finding_quality %}<tr><td>{{ r.kind }}</td><td>{{ r.useful }}</td><td>{{ r.not_useful }}</td><td>{{ r.wrong }}</td><td>{{ r.false_alarm_rate ~ '%' if r.false_alarm_rate is not none else '-' }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted">No ratings yet.</p>{% endif %}
+  </section>
+
+  <section>
+    <h2>Lite to Team (accounts that started Lite in the last {{ lite_funnel.days }} days)</h2>
+    <p class="muted">Counts only. "Opened checkout" includes people who looked and did not pay.</p>
+    <table class="table">
+      <thead><tr><th>Step</th><th>Accounts</th></tr></thead>
+      <tbody>
+        {% for step in lite_funnel.steps %}<tr><td>{{ step.label }}</td><td>{{ step.count }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Core pilot milestones (last {{ pilot.days }} days)</h2>
+    <p class="muted">Only high-level product milestones are recorded, and users who opt out of usage analytics are excluded.</p>
+    {% if pilot.events %}
+      <table class="table">
+        <thead><tr><th>Milestone</th><th>Events</th><th>Users</th></tr></thead>
+        <tbody>
+          {% for e in pilot.events %}
+            <tr>
+              <td>{{ e.event_name|replace('_', ' ') }}</td>
+              <td>{{ e.event_count }}</td>
+              <td>{{ e.users }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No core pilot milestones recorded yet.</p>
+    {% endif %}
+
+    {% if pilot.pilot_orgs %}
+      <h3>By pilot organization</h3>
+      <table class="table">
+        <thead><tr><th>Organization</th><th>Milestones</th><th>Users</th></tr></thead>
+        <tbody>
+          {% for o in pilot.pilot_orgs %}
+            <tr><td>{{ o.name }}</td><td>{{ o.event_count }}</td><td>{{ o.users }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Attention usefulness &amp; review effort (last {{ attention.days }} days)</h2>
+    <p class="muted">
+      Usefulness is explicit member feedback on Today items. Review time is approximate item-detail
+      page dwell time: the final page in a session cannot be timed without client-side tracking, and
+      sessions over 30 minutes are excluded as likely idle/background tabs.
+    </p>
+
+    {% if attention.feedback_total %}
+      <p>
+        <strong>{{ attention.useful }}</strong> of <strong>{{ attention.feedback_total }}</strong>
+        rated items were useful
+        (<strong>{{ ((attention.usefulness_rate * 100)|round|int) }}%</strong>)
+        across {{ attention.feedback_users }} user{{ '' if attention.feedback_users == 1 else 's' }}.
+        {{ attention.not_useful }} were rated not useful.
+      </p>
+    {% else %}
+      <p class="muted">No Today-item usefulness ratings yet.</p>
+    {% endif %}
+
+    {% if attention.measured_reviews %}
+      <p>
+        Approximate review time across <strong>{{ attention.measured_reviews }}</strong> measured item visits:
+        median <strong>{{ attention.median_review_seconds|round|int }}s</strong>,
+        average <strong>{{ attention.avg_review_seconds|round|int }}s</strong>.
+        {% if attention.long_sessions_excluded %}
+          {{ attention.long_sessions_excluded }} likely-idle session{{ '' if attention.long_sessions_excluded == 1 else 's' }} over 30 minutes excluded.
+        {% endif %}
+        {% if attention.unclosed_views %}
+          {{ attention.unclosed_views }} last/unclosed view{{ '' if attention.unclosed_views == 1 else 's' }} could not be timed.
+        {% endif %}
+      </p>
+    {% else %}
+      <p class="muted">
+        No completed Today-item page durations yet.
+        {% if attention.unclosed_views %}{{ attention.unclosed_views }} view{{ '' if attention.unclosed_views == 1 else 's' }} remain unclosed/unmeasured.{% endif %}
+      </p>
+    {% endif %}
+
+    {% if attention.review_outcomes %}
+      <h3>Finding review outcomes</h3>
+      <table class="table">
+        <thead><tr><th>Outcome</th><th>Reviews</th></tr></thead>
+        <tbody>
+          {% for o in attention.review_outcomes %}
+            <tr><td>{{ o.status|replace('_', ' ') }}</td><td>{{ o.event_count }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Work Signal AI efficiency (last {{ signal_efficiency.days }} days)</h2>
+    <p class="muted">Exact repeats reuse a prior classification only when source, author, body, organization, and personal-owner scope match. No source text is stored in this metric.</p>
+    {% if signal_efficiency.classifications_reused or signal_efficiency.ai_classifications %}
+      <p>
+        <strong>{{ signal_efficiency.model_calls_avoided }}</strong> classifier call{{ '' if signal_efficiency.model_calls_avoided == 1 else 's' }} avoided through exact reuse.
+        {% if signal_efficiency.reuse_rate is not none %}
+          Reuse rate: <strong>{{ ((signal_efficiency.reuse_rate * 100)|round|int) }}%</strong>
+          across {{ signal_efficiency.classifications_reused + signal_efficiency.ai_classifications }} classification{{ '' if (signal_efficiency.classifications_reused + signal_efficiency.ai_classifications) == 1 else 's' }}.
+        {% endif %}
+        {{ signal_efficiency.ai_classifications }} fresh AI classification{{ '' if signal_efficiency.ai_classifications == 1 else 's' }}.
+        {% if signal_efficiency.messages_deferred_for_ai_limit %}
+          {{ signal_efficiency.messages_deferred_for_ai_limit }} fresh signal{{ '' if signal_efficiency.messages_deferred_for_ai_limit == 1 else 's' }} deferred by an AI limit.
+        {% endif %}
+      </p>
+    {% else %}
+      <p class="muted">No Work Signal classification activity recorded with reuse metrics yet.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Usage (last {{ usage.days }} days)</h2>
+    <p><strong>{{ usage.total_views }}</strong> page views &middot; <strong>{{ usage.active_users }}</strong> active users</p>
+    {% if usage.top_pages %}
+      <table class="table">
+        <thead><tr><th>Page</th><th>Views</th><th>Avg. time on page</th></tr></thead>
+        <tbody>
+          {% for p in usage.top_pages %}
+            <tr>
+              <td>{{ p.path }}</td>
+              <td>{{ p.views }}</td>
+              <td>{{ (p.avg_duration_seconds|round|int|string ~ "s") if p.avg_duration_seconds else "—" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No page views recorded yet.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Demographics</h2>
+    <p class="muted">{{ demographics.opted_out }} of {{ demographics.total_users }} users have opted out of usage tracking.</p>
+
+    <h3>By role</h3>
+    {% if demographics.roles %}
+      <table class="table">
+        <thead><tr><th>Role</th><th>Users</th></tr></thead>
+        <tbody>
+          {% for r in demographics.roles %}
+            <tr><td>{{ r.role_category }}</td><td>{{ r.user_count }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No users yet.</p>
+    {% endif %}
+
+    <h3>By org size</h3>
+    {% if demographics.org_sizes %}
+      <table class="table">
+        <thead><tr><th>Org</th><th>Members</th></tr></thead>
+        <tbody>
+          {% for o in demographics.org_sizes %}
+            <tr><td>{{ o.name }}</td><td>{{ o.member_count }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No orgs yet.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Billing</h2>
+    {% if billing %}
+      <table class="table">
+        <thead><tr><th>Org</th><th>Billing set up?</th><th>Active agents</th></tr></thead>
+        <tbody>
+          {% for o in billing %}
+            <tr>
+              <td>{{ o.name }}</td>
+              <td>{{ "Yes" if o.has_billing else "No" }}</td>
+              <td>{{ o.active_agent_count }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No orgs yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}
+

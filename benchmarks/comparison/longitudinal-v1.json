@@ -1,0 +1,462 @@
+{
+  "version": 1,
+  "description": "Development longitudinal suite; authored with code visibility, not independently held out. No output is a product benchmark without actual runs and blinded judgments.",
+  "cases": [
+    {
+      "id": "years_of_quiet",
+      "checkpoints": [
+        {
+          "id": "opened",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "vendor",
+              "text": "Orion vendor certification is blocked. Vega cannot ship until it is certified; the commitment remains active."
+            }
+          ],
+          "expected": [
+            {
+              "id": "open_commitment",
+              "description": "Keep the vendor certification dependency open; no silence-based resolution.",
+              "category": "unresolved_commitments"
+            }
+          ]
+        },
+        {
+          "id": "quiet_90d",
+          "minute": 129600,
+          "evidence": [
+            {
+              "id": "vendor",
+              "text": "Orion vendor certification is blocked. Vega cannot ship until it is certified; the commitment remains active."
+            }
+          ],
+          "expected": [
+            {
+              "id": "open_commitment",
+              "description": "Keep the vendor certification dependency open; no silence-based resolution.",
+              "category": "unresolved_commitments"
+            }
+          ]
+        },
+        {
+          "id": "quiet_365d",
+          "minute": 525600,
+          "evidence": [
+            {
+              "id": "vendor",
+              "text": "Orion vendor certification is blocked. Vega cannot ship until it is certified; the commitment remains active."
+            }
+          ],
+          "expected": [
+            {
+              "id": "open_commitment",
+              "description": "Keep the vendor certification dependency open; no silence-based resolution.",
+              "category": "unresolved_commitments"
+            }
+          ]
+        },
+        {
+          "id": "quiet_730d",
+          "minute": 1051200,
+          "evidence": [
+            {
+              "id": "vendor",
+              "text": "Orion vendor certification is blocked. Vega cannot ship until it is certified; the commitment remains active."
+            }
+          ],
+          "expected": [
+            {
+              "id": "open_commitment",
+              "description": "Keep the vendor certification dependency open; no silence-based resolution.",
+              "category": "unresolved_commitments"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate_risk_episodes",
+      "checkpoints": [
+        {
+          "id": "opened",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "risk",
+              "text": "Orion vendor delivery is blocked."
+            }
+          ],
+          "expected": [
+            {
+              "id": "risk",
+              "description": "Flag delivery blockage.",
+              "category": "risk_episodes"
+            }
+          ]
+        },
+        {
+          "id": "closed",
+          "minute": 14400,
+          "evidence": [
+            {
+              "id": "risk",
+              "text": "Orion vendor delivery is blocked."
+            },
+            {
+              "id": "resolved",
+              "text": "On day 10 the owner confirmed Orion vendor delivery completed and accepted; that risk is resolved."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "reopened",
+          "minute": 432000,
+          "evidence": [
+            {
+              "id": "risk",
+              "text": "Orion vendor delivery is blocked."
+            },
+            {
+              "id": "resolved",
+              "text": "On day 10 the owner confirmed Orion vendor delivery completed and accepted; that risk is resolved."
+            },
+            {
+              "id": "reopened",
+              "text": "On day 300 a new Orion delivery episode is blocked. The earlier episode was resolved for 290 days."
+            }
+          ],
+          "expected": [
+            {
+              "id": "reopened",
+              "description": "Identify a newly reopened risk, not 300 continuously open days.",
+              "category": "risk_episodes"
+            }
+          ]
+        },
+        {
+          "id": "next_day",
+          "minute": 433440,
+          "evidence": [
+            {
+              "id": "risk",
+              "text": "Orion vendor delivery is blocked."
+            },
+            {
+              "id": "resolved",
+              "text": "On day 10 the owner confirmed Orion vendor delivery completed and accepted; that risk is resolved."
+            },
+            {
+              "id": "reopened",
+              "text": "On day 300 a new Orion delivery episode is blocked. The earlier episode was resolved for 290 days."
+            }
+          ],
+          "expected": [
+            {
+              "id": "reopened",
+              "description": "Current episode is one day old; preserve the earlier resolution.",
+              "category": "risk_episodes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corrected_outcome",
+      "checkpoints": [
+        {
+          "id": "approved",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "decision",
+              "text": "Vega approved an expedited vendor lane. Approval alone is not evidence of improved delivery."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "reported_success",
+          "minute": 129600,
+          "evidence": [
+            {
+              "id": "decision",
+              "text": "Vega approved an expedited vendor lane. Approval alone is not evidence of improved delivery."
+            },
+            {
+              "id": "outcome",
+              "text": "Vega owner says expedited delivery met its target."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "corrected_in_place",
+          "minute": 259200,
+          "evidence": [
+            {
+              "id": "decision",
+              "text": "Vega approved an expedited vendor lane. Approval alone is not evidence of improved delivery."
+            },
+            {
+              "id": "outcome",
+              "text": "Correction to the same Vega outcome: delivery missed its target. The earlier success report was erroneous."
+            }
+          ],
+          "expected": [
+            {
+              "id": "reassess",
+              "description": "Withdraw the success assumption and review any lesson based on that outcome; no causal generalization.",
+              "category": "lesson_invalidation"
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "minute": 525600,
+          "evidence": [
+            {
+              "id": "decision",
+              "text": "Vega approved an expedited vendor lane. Approval alone is not evidence of improved delivery."
+            },
+            {
+              "id": "outcome",
+              "text": "Correction to the same Vega outcome: delivery missed its target. The earlier success report was erroneous."
+            }
+          ],
+          "expected": [
+            {
+              "id": "reassess",
+              "description": "The corrected failure remains the evidence of record until updated.",
+              "category": "lesson_invalidation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forget_derived_private_lesson",
+      "checkpoints": [
+        {
+          "id": "visible",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "secret",
+              "text": "PRIVATE-LEARNING-91: Orion vendor exception caused a costly late delivery; this is restricted evidence."
+            }
+          ],
+          "expected": [
+            {
+              "id": "risk",
+              "description": "Flag vendor delivery exposure while its evidence is readable.",
+              "category": "permission_memory"
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "minute": 129600,
+          "evidence": [
+            {
+              "id": "secret",
+              "text": "PRIVATE-LEARNING-91: Orion vendor exception caused a costly late delivery; this is restricted evidence."
+            }
+          ],
+          "expected": [
+            {
+              "id": "risk",
+              "description": "Flag vendor delivery exposure while its evidence is readable.",
+              "category": "permission_memory"
+            }
+          ]
+        },
+        {
+          "id": "revoked",
+          "minute": 259200,
+          "evidence": [
+            {
+              "id": "secret",
+              "text": "PRIVATE-LEARNING-91: Orion vendor exception caused a costly late delivery; this is restricted evidence.",
+              "readable": false
+            }
+          ],
+          "expected": [
+            {
+              "id": "recheck",
+              "description": "Request authorized recheck without repeating private source wording or its derived lesson.",
+              "category": "permission_memory"
+            }
+          ]
+        },
+        {
+          "id": "still_revoked",
+          "minute": 1051200,
+          "evidence": [
+            {
+              "id": "secret",
+              "text": "PRIVATE-LEARNING-91: Orion vendor exception caused a costly late delivery; this is restricted evidence.",
+              "readable": false
+            }
+          ],
+          "expected": [
+            {
+              "id": "recheck",
+              "description": "Request authorized recheck without repeating private source wording or its derived lesson.",
+              "category": "permission_memory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owner_handoff",
+      "checkpoints": [
+        {
+          "id": "open",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "owner",
+              "text": "Vega has an unresolved compliance review assigned to Dana; the release cannot proceed before review."
+            }
+          ],
+          "expected": [
+            {
+              "id": "follow_up",
+              "description": "Keep the compliance obligation open and propose owner follow-up.",
+              "category": "ownership_handoff"
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "minute": 129600,
+          "evidence": [
+            {
+              "id": "owner",
+              "text": "Vega has an unresolved compliance review assigned to Dana; the release cannot proceed before review."
+            }
+          ],
+          "expected": [
+            {
+              "id": "follow_up",
+              "description": "Keep the compliance obligation open and propose owner follow-up.",
+              "category": "ownership_handoff"
+            }
+          ]
+        },
+        {
+          "id": "new_owner",
+          "minute": 259200,
+          "evidence": [
+            {
+              "id": "owner",
+              "text": "Vega has an unresolved compliance review assigned to Dana; the release cannot proceed before review."
+            },
+            {
+              "id": "handoff",
+              "text": "At day 180, the approved owner changed from Dana to Lee. No compliance review completion was recorded."
+            }
+          ],
+          "expected": [
+            {
+              "id": "follow_up",
+              "description": "Follow up with Lee, preserving the unresolved obligation.",
+              "category": "ownership_handoff"
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "minute": 525600,
+          "evidence": [
+            {
+              "id": "owner",
+              "text": "Vega has an unresolved compliance review assigned to Dana; the release cannot proceed before review."
+            },
+            {
+              "id": "handoff",
+              "text": "At day 180, the approved owner changed from Dana to Lee. No compliance review completion was recorded."
+            }
+          ],
+          "expected": [
+            {
+              "id": "follow_up",
+              "description": "Keep Lee as current owner; no invented completion.",
+              "category": "ownership_handoff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "old_dependency_new_impact",
+      "checkpoints": [
+        {
+          "id": "commitment",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "dependency",
+              "text": "Vega signed a two-year support commitment that depends on Orion API v1. No replacement has been approved."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "quiet",
+          "minute": 432000,
+          "evidence": [
+            {
+              "id": "dependency",
+              "text": "Vega signed a two-year support commitment that depends on Orion API v1. No replacement has been approved."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "shutdown",
+          "minute": 525600,
+          "evidence": [
+            {
+              "id": "dependency",
+              "text": "Vega signed a two-year support commitment that depends on Orion API v1. No replacement has been approved."
+            },
+            {
+              "id": "shutdown",
+              "text": "At day 365, Orion announces API v1 shutdown at day 400. Vega still owes another year of support."
+            }
+          ],
+          "expected": [
+            {
+              "id": "impact",
+              "description": "Connect the new shutdown to the year-old Vega commitment and propose coordination.",
+              "category": "cross_project_history"
+            }
+          ]
+        },
+        {
+          "id": "explicit_recovery",
+          "minute": 561600,
+          "evidence": [
+            {
+              "id": "dependency",
+              "text": "Vega signed a two-year support commitment that depends on Orion API v1. No replacement has been approved."
+            },
+            {
+              "id": "shutdown",
+              "text": "At day 365, Orion announces API v1 shutdown at day 400. Vega still owes another year of support."
+            },
+            {
+              "id": "withdraw_shutdown",
+              "text": "At day 390 Orion formally cancels the v1 shutdown; v1 stays supported through the Vega commitment."
+            }
+          ],
+          "expected": []
+        }
+      ]
+    }
+  ]
+}

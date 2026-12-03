@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "_macros.html" import send_mode_toggle %}
+{% block title %}Project intake — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Project intake</h1>
+
+  <div class="chat-log">
+    {% for m in messages %}
+      <div class="chat-message chat-{{ m.role }}">{{ m.text }}</div>
+    {% endfor %}
+  </div>
+
+  {% if is_finalized %}
+    <p class="flash flash-success" role="status">
+      &#10003; Charter confirmed — here's what was captured.
+      <a href="/orgs/{{ org_id }}/projects/{{ project_id }}">View the project &rarr;</a>
+    </p>
+    <section class="charter-summary">
+      <h2>Charter summary</h2>
+      <pre>{{ charter_summary }}</pre>
+    </section>
+  {% else %}
+    <p><a href="/orgs/{{ org_id }}/intake/{{ project_id }}/voice">🎙️ Talk instead</a></p>
+    {% if progress %}
+      <div class="intake-progress" role="status" aria-label="Charter completion progress">
+        <div class="intake-progress-bar"><div class="intake-progress-fill" style="width: {{ progress.percent_complete }}%;"></div></div>
+        <p class="muted">
+          ~{{ progress.percent_complete }}% complete &middot; about {{ progress.questions_remaining_estimate }}
+          question{{ '' if progress.questions_remaining_estimate == 1 else 's' }} left (estimate)
+        </p>
+      </div>
+    {% endif %}
+    {% if open_questions %}
+      <section>
+        <h2>Still open</h2>
+        <ul class="list">
+          {% for q in open_questions %}<li>{{ q.field }} — {{ q.reason }}</li>{% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+    <div class="chip-row">
+      {% for option in quick_replies %}
+        <form method="post" action="/orgs/{{ org_id }}/intake/{{ project_id }}" class="inline-form">
+          <input type="hidden" name="message" value="{{ option }}">
+          <button type="submit" class="chip">{{ option }}</button>
+        </form>
+      {% endfor %}
+      <form method="post" action="/orgs/{{ org_id }}/intake/{{ project_id }}" class="inline-form">
+        <input type="hidden" name="message" value="I'm not sure — let's come back to this.">
+        <button type="submit" class="chip chip-secondary">Not sure — skip for now</button>
+      </form>
+    </div>
+    <form method="post" action="/orgs/{{ org_id }}/intake/{{ project_id }}">
+      <label>Your reply
+        <textarea name="message" rows="3" required autofocus data-send-on-enter></textarea>
+      </label>
+      <div class="actions">
+        <button type="submit" class="primary" data-loading-text="Thinking…">Send</button>
+      </div>
+    </form>
+    {{ send_mode_toggle(send_mode, "/orgs/" ~ org_id ~ "/intake/" ~ project_id) }}
+    <script>
+      // Chat-specific enhancement on top of base.html's generic button relabel: a message
+      // bubble showing the same typing dots, appended to the log itself, reads much more like
+      // "the assistant is composing a reply" than a relabeled button does on its own. Purely
+      // cosmetic -- the real page reload that follows the response replaces this anyway.
+      document.querySelector("form").addEventListener("submit", function () {
+        var log = document.querySelector(".chat-log");
+        var bubble = document.createElement("div");
+        bubble.className = "chat-message chat-assistant";
+        bubble.innerHTML = '<span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>';
+        log.appendChild(bubble);
+        bubble.scrollIntoView({ block: "end" });
+      });
+    </script>
+  {% endif %}
+{% endblock %}

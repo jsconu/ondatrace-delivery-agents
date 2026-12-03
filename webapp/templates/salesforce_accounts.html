@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Choose Salesforce accounts — Ondatrace{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="/orgs/{{ org_id }}/sources">&larr; Back to Sources</a></p>
+  <h1>Which customer accounts does this pilot cover?</h1>
+  <p class="lede">Ondatrace reads the opportunities on the accounts you tick, and only those. What changes on them
+    reaches your organization's leaders as takeaways: what changed and where it came from, not the record itself.</p>
+  {% if accounts %}
+    <form method="post" action="/orgs/{{ org_id }}/sources/salesforce/{{ connector_id }}/accounts" class="stacked-form">
+      <ul class="list">
+        {% for a in accounts %}
+          <li><label><input type="checkbox" name="account_ids" value="{{ a.id }}"{% if a.id in chosen %} checked{% endif %}> {{ a.name }}</label></li>
+        {% endfor %}
+      </ul>
+      <div class="actions">
+        <button type="submit" class="primary" data-loading-text="Reading…">Read these accounts</button>
+      </div>
+    </form>
+  {% else %}
+    <p class="muted">Salesforce didn't list any accounts with opportunities for your sign-in.</p>
+  {% endif %}
+{% endblock %}

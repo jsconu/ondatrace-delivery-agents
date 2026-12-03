@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Terms of service — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Terms of service</h1>
+  <div class="terms-text">
+    {% for heading, blocks in terms.sections %}
+      <h2>{{ heading }}</h2>
+      {% for block in blocks %}
+        {% if block is string %}<p>{{ block }}</p>
+        {% else %}<ul>{% for item in block %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+      {% endfor %}
+    {% endfor %}
+    <p class="muted">These terms are dated {{ terms.date }}. See also the <a href="/privacy">privacy notice</a>.</p>
+  </div>
+  {% if needs_acceptance %}
+  <form method="post" action="/terms/accept" class="terms-accept">
+    <input type="hidden" name="next" value="{{ next or '' }}">
+    <label class="checkbox-row">
+      <input type="checkbox" name="authorized_data" value="yes" required>
+      <span>I'll save only data I'm allowed to share, and I won't upload regulated or highly sensitive data.</span>
+    </label>
+    <label class="checkbox-row">
+      <input type="checkbox" name="ai_limitations" value="yes" required>
+      <span>I understand AI findings can be wrong, and I'll check the evidence before acting on them.</span>
+    </label>
+    <div class="actions">
+      <button type="submit" class="primary">Agree and continue</button>
+    </div>
+  </form>
+  {% elif not signed_in %}
+  <p><a href="/login">Log in</a></p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,85 @@
+{
+ "measured": {
+  "sorting": {
+   "calls": 61,
+   "avg_input_tokens": 1032,
+   "avg_cacheable_tokens": 0
+  },
+  "reading": {
+   "calls": 40,
+   "avg_input_tokens": 2570,
+   "avg_cacheable_tokens": 0
+  },
+  "reasoning": {
+   "calls": 43,
+   "avg_input_tokens": 1874,
+   "avg_cacheable_tokens": 1700
+  }
+ },
+ "assumptions": {
+  "output_tokens": {
+   "sorting": 80,
+   "reading": 400,
+   "reasoning": 1200,
+   "other": 300
+  },
+  "per_day": {
+   "sorting": 300,
+   "reading": 40,
+   "reasoning": 60,
+   "other": 20
+  },
+  "working_days_per_month": 22,
+  "cache_hit_rate": 0.6,
+  "input_tokens": {
+   "reasoning": 20000,
+   "sorting": 1300
+  }
+ },
+ "options": {
+  "all-sonnet (before the cost fixes)": {
+   "replay_usd": 1.197,
+   "month_usd": 93.74,
+   "month_by_kind_usd": {
+    "sorting": 22.44,
+    "reading": 8.04,
+    "reasoning": 61.93,
+    "other": 1.32
+   }
+  },
+  "haiku + sonnet (current)": {
+   "replay_usd": 1.1096,
+   "month_usd": 82.52,
+   "month_by_kind_usd": {
+    "sorting": 11.22,
+    "reading": 8.04,
+    "reasoning": 61.93,
+    "other": 1.32
+   }
+  },
+  "luna + sonnet": {
+   "replay_usd": 1.031,
+   "month_usd": 72.42,
+   "month_by_kind_usd": {
+    "sorting": 1.12,
+    "reading": 8.04,
+    "reasoning": 61.93,
+    "other": 1.32
+   }
+  },
+  "luna + sol": {
+   "replay_usd": 0.9726,
+   "month_usd": 53.26,
+   "month_by_kind_usd": {
+    "sorting": 1.12,
+    "reading": 8.04,
+    "reasoning": 42.78,
+    "other": 1.32
+   }
+  }
+ },
+ "suites": [
+  "C:\\Users\\nancy\\Documents\\pmo-agents\\benchmarks\\comparison\\v1.json",
+  "C:\\Users\\nancy\\Documents\\pmo-agents\\benchmarks\\comparison\\heldout-v1.json"
+ ]
+}

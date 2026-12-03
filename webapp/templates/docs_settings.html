@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}My Docs — Ondatrace{% endblock %}
+{% block content %}
+  <h1>My Docs</h1>
+  <p class="muted">
+    Personal, not org-scoped — connect once and it's available across every org you belong to.
+    A connected account lets you export already-generated reports (portfolio rollups, project
+    status, retrospectives, digests) as a real, editable Google Doc or Word document. Re-exporting
+    the same content updates the same document rather than creating a new one.
+  </p>
+
+  {% if just_connected %}
+    <p class="muted" role="status">Connected!</p>
+  {% endif %}
+
+  {% if connections %}
+    <table class="table">
+      <thead><tr><th>Provider</th><th>Account</th><th></th></tr></thead>
+      <tbody>
+        {% for c in connections %}
+          <tr>
+            <td>{{ "Google Docs" if c.provider == "google" else "Microsoft Word" }}</td>
+            <td>{{ c.provider_account_email or "—" }}</td>
+            <td>
+              <form method="post" action="/docs/{{ c.id }}/disconnect" class="inline-form">
+                <button type="submit" class="danger">Disconnect</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No docs account connected yet.</p>
+  {% endif %}
+
+  {% if paused('direct_connectors') %}
+  {% include "_connect_in_claude.html" %}
+  {% else %}
+  <section>
+    <h2>Connect your account</h2>
+    <p>Connect <a href="/account/connections">Google Workspace or Microsoft 365</a> once, and your mail, calendar and
+      documents are all connected.</p>
+    <details class="manual-options">
+      <summary>Connect only this service</summary>
+    {% if "google" not in connected_providers %}
+      {% if paused('google_zoom') %}<p class="muted">Google Calendar and Docs are coming soon: we're waiting for Google's approval.</p>{% else %}<p><a href="/docs/connect/google">Connect Google Docs &rarr;</a></p>{% endif %}
+    {% endif %}
+    {% if "microsoft" not in connected_providers %}
+      <p><a href="/docs/connect/microsoft">Connect Microsoft Word &rarr;</a></p>
+    {% endif %}
+    {% if "google" in connected_providers and "microsoft" in connected_providers %}
+      <p class="muted">Both providers are connected.</p>
+    {% endif %}
+    </details>
+  </section>
+  {% endif %}
+{% endblock %}

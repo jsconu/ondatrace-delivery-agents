@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Map columns — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Map columns</h1>
+  <p class="muted">{{ upload.filename }} &middot; {{ upload.mode }} mode</p>
+  {% if detected_profile_label %}
+    <p class="muted">Detected: {{ detected_profile_label }} — the mapping below is pre-filled from
+      that tool's usual export shape. Adjust anything that doesn't look right before importing.</p>
+  {% endif %}
+
+  <section>
+    <h2>Preview</h2>
+    {% if headers %}
+      <table class="table">
+        <thead><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in preview_rows %}
+            <tr>{% for h in headers %}<td>{{ row.get(h, "") }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No columns found in this file.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Column mapping</h2>
+    <p class="muted">Title is the only required field — leave anything else set to "— don't import
+      this —" if your file doesn't have it.</p>
+    <form method="post" action="/orgs/{{ org_id }}/projects/import/{{ upload.id }}/confirm">
+      {% if not upload.target_project_id %}
+        <input type="hidden" name="project_name" value="{{ project_name }}">
+      {% endif %}
+      {% for field in target_fields %}
+        <label>{{ field.replace("_", " ") | title }}{% if field == "title" %} (required){% endif %}
+          <select name="map_{{ field }}" {% if field == "title" %}required{% endif %}>
+            {% if field != "title" %}<option value="">— don't import this —</option>{% endif %}
+            {% for h in headers %}
+              <option value="{{ h }}" {% if suggested_map.get(field) == h %}selected{% endif %}>{{ h }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      {% endfor %}
+      <p class="muted">
+        Map a column to External ID (e.g. Jira's "Issue key", Azure DevOps' "ID") so re-importing
+        a newer export of the same source updates these rows in place instead of duplicating them.
+      </p>
+      <div class="actions">
+        <button type="submit" class="primary">Import</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

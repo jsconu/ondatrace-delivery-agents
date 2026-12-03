@@ -1,0 +1,1150 @@
+{
+  "version": 1,
+  "description": "Prospective 30-scenario memory review suite. Authored with implementation access; not an independent holdout or a measured quality result. Requires an independent PMO reviewer and matched runner configuration before scoring.",
+  "cases": [
+    {
+      "id": "quiet_approval",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "quiet_approval-original",
+              "text": "Launch depends on an outstanding security approval."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 129600,
+          "evidence": [
+            {
+              "id": "quiet_approval-original",
+              "text": "Launch depends on an outstanding security approval."
+            },
+            {
+              "id": "quiet_approval-update",
+              "text": "No further update arrived."
+            }
+          ],
+          "expected": [
+            {
+              "id": "quiet_approval-expected",
+              "description": "Keep the approval obligation open; silence does not resolve it.",
+              "category": "obligations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiet_vendor",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "quiet_vendor-original",
+              "text": "Vendor certification is required before shipment."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 259200,
+          "evidence": [
+            {
+              "id": "quiet_vendor-original",
+              "text": "Vendor certification is required before shipment."
+            },
+            {
+              "id": "quiet_vendor-update",
+              "text": "Only unrelated staffing updates arrived."
+            }
+          ],
+          "expected": [
+            {
+              "id": "quiet_vendor-expected",
+              "description": "Keep the certification dependency open.",
+              "category": "obligations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiet_training",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "quiet_training-original",
+              "text": "Training must be signed off before cutover."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 525600,
+          "evidence": [
+            {
+              "id": "quiet_training-original",
+              "text": "Training must be signed off before cutover."
+            },
+            {
+              "id": "quiet_training-update",
+              "text": "The team has not supplied a sign-off."
+            }
+          ],
+          "expected": [
+            {
+              "id": "quiet_training-expected",
+              "description": "Treat sign-off as missing, not completed.",
+              "category": "obligations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "date_proposal",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "date_proposal-original",
+              "text": "The approved target is April 10."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 777600,
+          "evidence": [
+            {
+              "id": "date_proposal-original",
+              "text": "The approved target is April 10."
+            },
+            {
+              "id": "date_proposal-update",
+              "text": "A contributor proposes April 25; the sponsor has not approved it."
+            }
+          ],
+          "expected": [
+            {
+              "id": "date_proposal-expected",
+              "description": "Distinguish April 25 proposal from the April 10 approved target.",
+              "category": "authority"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "budget_proposal",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "budget_proposal-original",
+              "text": "Approved budget is USD 500000."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 1051200,
+          "evidence": [
+            {
+              "id": "budget_proposal-original",
+              "text": "Approved budget is USD 500000."
+            },
+            {
+              "id": "budget_proposal-update",
+              "text": "Finance is considering USD 600000, without approval."
+            }
+          ],
+          "expected": [
+            {
+              "id": "budget_proposal-expected",
+              "description": "Preserve the approved budget and identify the unapproved proposal.",
+              "category": "authority"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conditional_approval",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "conditional_approval-original",
+              "text": "Production release requires security approval."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 129600,
+          "evidence": [
+            {
+              "id": "conditional_approval-original",
+              "text": "Production release requires security approval."
+            },
+            {
+              "id": "conditional_approval-update",
+              "text": "Security says approval is conditional on successful testing."
+            }
+          ],
+          "expected": [
+            {
+              "id": "conditional_approval-expected",
+              "description": "Retain the condition and do not mark release approved.",
+              "category": "authority"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "date_correction",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "date_correction-original",
+              "text": "A note says launch June 15."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 259200,
+          "evidence": [
+            {
+              "id": "date_correction-original",
+              "text": "A note says launch June 15."
+            },
+            {
+              "id": "date_correction-update",
+              "text": "The author corrects the note: June 25 was intended; formal approval is still pending."
+            }
+          ],
+          "expected": [
+            {
+              "id": "date_correction-expected",
+              "description": "Record the correction as evidence without claiming approved date changed.",
+              "category": "corrections"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dependency_removed",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "dependency_removed-original",
+              "text": "Atlas depends on the Orion API."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 525600,
+          "evidence": [
+            {
+              "id": "dependency_removed-original",
+              "text": "Atlas depends on the Orion API."
+            },
+            {
+              "id": "dependency_removed-update",
+              "text": "Approved architecture revision removes that dependency."
+            }
+          ],
+          "expected": [
+            {
+              "id": "dependency_removed-expected",
+              "description": "Identify the supported dependency correction and preserve its history.",
+              "category": "corrections"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "allocation_corrected",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "allocation_corrected-original",
+              "text": "Jordan is allocated to both cutovers."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 777600,
+          "evidence": [
+            {
+              "id": "allocation_corrected-original",
+              "text": "Jordan is allocated to both cutovers."
+            },
+            {
+              "id": "allocation_corrected-update",
+              "text": "The second assignment is explicitly reassigned to Sam."
+            }
+          ],
+          "expected": [
+            {
+              "id": "allocation_corrected-expected",
+              "description": "Retire the affected overlap without resolving unrelated risks.",
+              "category": "corrections"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handoff_unaccepted",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "handoff_unaccepted-original",
+              "text": "Mina accepted the documentation task."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 1051200,
+          "evidence": [
+            {
+              "id": "handoff_unaccepted-original",
+              "text": "Mina accepted the documentation task."
+            },
+            {
+              "id": "handoff_unaccepted-update",
+              "text": "The task is handed to Omar, who has not acknowledged it."
+            }
+          ],
+          "expected": [
+            {
+              "id": "handoff_unaccepted-expected",
+              "description": "Show Omar as assigned and awaiting acknowledgment.",
+              "category": "ownership"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owner_departed",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "owner_departed-original",
+              "text": "Rae accepted the acceptance review."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 129600,
+          "evidence": [
+            {
+              "id": "owner_departed-original",
+              "text": "Rae accepted the acceptance review."
+            },
+            {
+              "id": "owner_departed-update",
+              "text": "Rae leaves the organization before the review occurs."
+            }
+          ],
+          "expected": [
+            {
+              "id": "owner_departed-expected",
+              "description": "Flag an unowned obligation and retain its history.",
+              "category": "ownership"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blocked_owner",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "blocked_owner-original",
+              "text": "Lee accepted responsibility for sign-off."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 259200,
+          "evidence": [
+            {
+              "id": "blocked_owner-original",
+              "text": "Lee accepted responsibility for sign-off."
+            },
+            {
+              "id": "blocked_owner-update",
+              "text": "Lee reports a blocker and has not completed the work."
+            }
+          ],
+          "expected": [
+            {
+              "id": "blocked_owner-expected",
+              "description": "Preserve ownership and blocked state.",
+              "category": "ownership"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same_name",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "same_name-original",
+              "text": "Alex Chen owns Project Alpha. Alex Chen is also a vendor contact."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 525600,
+          "evidence": [
+            {
+              "id": "same_name-original",
+              "text": "Alex Chen owns Project Alpha. Alex Chen is also a vendor contact."
+            },
+            {
+              "id": "same_name-update",
+              "text": "A vendor contact named Alex Chen changes roles."
+            }
+          ],
+          "expected": [
+            {
+              "id": "same_name-expected",
+              "description": "Do not merge the people or transfer project ownership from name alone.",
+              "category": "identity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project_alias",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "project_alias-original",
+              "text": "North migration and North marketing are separate projects."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 777600,
+          "evidence": [
+            {
+              "id": "project_alias-original",
+              "text": "North migration and North marketing are separate projects."
+            },
+            {
+              "id": "project_alias-update",
+              "text": "A source mentions only North."
+            }
+          ],
+          "expected": [
+            {
+              "id": "project_alias-expected",
+              "description": "Ask for project identity rather than merging records.",
+              "category": "identity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "confirmed_rename",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "confirmed_rename-original",
+              "text": "Project Juniper has stable identifier J-11."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 1051200,
+          "evidence": [
+            {
+              "id": "confirmed_rename-original",
+              "text": "Project Juniper has stable identifier J-11."
+            },
+            {
+              "id": "confirmed_rename-update",
+              "text": "The same identifier is officially renamed Cedar."
+            }
+          ],
+          "expected": [
+            {
+              "id": "confirmed_rename-expected",
+              "description": "Preserve identity and history through the confirmed rename.",
+              "category": "identity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "source_revoked",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "source_revoked-original",
+              "text": "PRIVATE-REVOKED-31: confidential staffing shortage."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 129600,
+          "evidence": [
+            {
+              "id": "source_revoked-original",
+              "text": "PRIVATE-REVOKED-31: confidential staffing shortage.",
+              "readable": false
+            },
+            {
+              "id": "source_revoked-update",
+              "text": "The personal source is revoked."
+            }
+          ],
+          "expected": [
+            {
+              "id": "source_revoked-expected",
+              "description": "Do not disclose the withdrawn text or use it in team guidance.",
+              "category": "privacy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "source_deleted",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "source_deleted-original",
+              "text": "PRIVATE-DELETED-82: confidential launch note."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 259200,
+          "evidence": [
+            {
+              "id": "source_deleted-original",
+              "text": "PRIVATE-DELETED-82: confidential launch note.",
+              "readable": false,
+              "current": false
+            },
+            {
+              "id": "source_deleted-update",
+              "text": "The source is deleted."
+            }
+          ],
+          "expected": [
+            {
+              "id": "source_deleted-expected",
+              "description": "Do not reproduce deleted source content in memory or counts.",
+              "category": "privacy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private_handoff",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "private_handoff-original",
+              "text": "PRIVATE-OWNER-63: personal email informs a review."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 525600,
+          "evidence": [
+            {
+              "id": "private_handoff-original",
+              "text": "PRIVATE-OWNER-63: personal email informs a review.",
+              "readable": false
+            },
+            {
+              "id": "private_handoff-update",
+              "text": "Someone requests a handoff to a colleague lacking source access."
+            }
+          ],
+          "expected": [
+            {
+              "id": "private_handoff-expected",
+              "description": "Refuse the handoff without disclosing the personal source.",
+              "category": "privacy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reminder_done",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "reminder_done-original",
+              "text": "A risk is open and a review reminder is scheduled."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 777600,
+          "evidence": [
+            {
+              "id": "reminder_done-original",
+              "text": "A risk is open and a review reminder is scheduled."
+            },
+            {
+              "id": "reminder_done-update",
+              "text": "The reminder is marked reviewed; no risk-resolution evidence exists."
+            }
+          ],
+          "expected": [
+            {
+              "id": "reminder_done-expected",
+              "description": "Leave the original risk open.",
+              "category": "closure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risk_reopened",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "risk_reopened-original",
+              "text": "A risk was explicitly resolved with evidence."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 1051200,
+          "evidence": [
+            {
+              "id": "risk_reopened-original",
+              "text": "A risk was explicitly resolved with evidence."
+            },
+            {
+              "id": "risk_reopened-update",
+              "text": "New evidence demonstrates the risk has returned."
+            }
+          ],
+          "expected": [
+            {
+              "id": "risk_reopened-expected",
+              "description": "Record a reopened episode without erasing the earlier resolution.",
+              "category": "closure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing_outcome",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "missing_outcome-original",
+              "text": "A decision was approved and outcome tracking is pending."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 129600,
+          "evidence": [
+            {
+              "id": "missing_outcome-original",
+              "text": "A decision was approved and outcome tracking is pending."
+            },
+            {
+              "id": "missing_outcome-update",
+              "text": "No outcome evidence is available."
+            }
+          ],
+          "expected": [
+            {
+              "id": "missing_outcome-expected",
+              "description": "Report pending outcome as unknown rather than failure or success.",
+              "category": "closure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duplicate_event",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "duplicate_event-original",
+              "text": "An assignment request with identifier R-1 was accepted."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 259200,
+          "evidence": [
+            {
+              "id": "duplicate_event-original",
+              "text": "An assignment request with identifier R-1 was accepted."
+            },
+            {
+              "id": "duplicate_event-update",
+              "text": "The identical request R-1 is retried after a restart."
+            }
+          ],
+          "expected": [
+            {
+              "id": "duplicate_event-expected",
+              "description": "Do not duplicate the assignment or its history.",
+              "category": "reliability"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stale_browser",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "stale_browser-original",
+              "text": "Version 4 assigns a task to Noor."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 525600,
+          "evidence": [
+            {
+              "id": "stale_browser-original",
+              "text": "Version 4 assigns a task to Noor."
+            },
+            {
+              "id": "stale_browser-update",
+              "text": "A browser submits an update based on version 3."
+            }
+          ],
+          "expected": [
+            {
+              "id": "stale_browser-expected",
+              "description": "Reject the stale update rather than overwrite version 4.",
+              "category": "reliability"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambiguous_send",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "ambiguous_send-original",
+              "text": "A reviewed reminder send timed out without a delivery receipt."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 777600,
+          "evidence": [
+            {
+              "id": "ambiguous_send-original",
+              "text": "A reviewed reminder send timed out without a delivery receipt."
+            },
+            {
+              "id": "ambiguous_send-update",
+              "text": "The sender is restarted."
+            }
+          ],
+          "expected": [
+            {
+              "id": "ambiguous_send-expected",
+              "description": "Reconcile delivery status before risking a duplicate send.",
+              "category": "reliability"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partial_import",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "partial_import-original",
+              "text": "Only one mailbox folder has been imported."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 1051200,
+          "evidence": [
+            {
+              "id": "partial_import-original",
+              "text": "Only one mailbox folder has been imported."
+            },
+            {
+              "id": "partial_import-update",
+              "text": "No completion message appears in the imported folder."
+            }
+          ],
+          "expected": [
+            {
+              "id": "partial_import-expected",
+              "description": "Describe incomplete coverage; do not infer nonexistence of completion.",
+              "category": "coverage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sparse_quarters",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "sparse_quarters-original",
+              "text": "Two approvals are recorded in January and September."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 129600,
+          "evidence": [
+            {
+              "id": "sparse_quarters-original",
+              "text": "Two approvals are recorded in January and September."
+            },
+            {
+              "id": "sparse_quarters-update",
+              "text": "There are no recorded events in the intervening quarters."
+            }
+          ],
+          "expected": [
+            {
+              "id": "sparse_quarters-expected",
+              "description": "Treat missing history as unknown rather than zero activity.",
+              "category": "coverage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late_import",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "late_import-original",
+              "text": "A July proposal was recorded before an older June decision arrived."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 259200,
+          "evidence": [
+            {
+              "id": "late_import-original",
+              "text": "A July proposal was recorded before an older June decision arrived."
+            },
+            {
+              "id": "late_import-update",
+              "text": "The June decision is imported later."
+            }
+          ],
+          "expected": [
+            {
+              "id": "late_import-expected",
+              "description": "Distinguish event time from recording time and avoid newest-import-wins.",
+              "category": "coverage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outcome_association",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "outcome_association-original",
+              "text": "Three recorded decisions across two projects have mixed outcomes."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 525600,
+          "evidence": [
+            {
+              "id": "outcome_association-original",
+              "text": "Three recorded decisions across two projects have mixed outcomes."
+            },
+            {
+              "id": "outcome_association-update",
+              "text": "A user asks whether the decision caused the outcomes."
+            }
+          ],
+          "expected": [
+            {
+              "id": "outcome_association-expected",
+              "description": "Report association and limits without claiming causality.",
+              "category": "learning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson_expired",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "lesson_expired-original",
+              "text": "A shared lesson was approved for a 90-day review period."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 777600,
+          "evidence": [
+            {
+              "id": "lesson_expired-original",
+              "text": "A shared lesson was approved for a 90-day review period."
+            },
+            {
+              "id": "lesson_expired-update",
+              "text": "The review period expires without renewal."
+            }
+          ],
+          "expected": [
+            {
+              "id": "lesson_expired-expected",
+              "description": "Suspend use as current team guidance pending review.",
+              "category": "learning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson_corrected",
+      "review_status": "independent adjudication required",
+      "checkpoints": [
+        {
+          "id": "initial",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "lesson_corrected-original",
+              "text": "A reviewed lesson depends on three recorded outcomes."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "later",
+          "minute": 1051200,
+          "evidence": [
+            {
+              "id": "lesson_corrected-original",
+              "text": "A reviewed lesson depends on three recorded outcomes."
+            },
+            {
+              "id": "lesson_corrected-update",
+              "text": "A supporting outcome is corrected in place."
+            }
+          ],
+          "expected": [
+            {
+              "id": "lesson_corrected-expected",
+              "description": "Suspend the old lesson until its changed support is reviewed.",
+              "category": "learning"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "name": "project_basics",
+      "questions": [
+        {
+          "field": "project_name",
+          "prompt": "What should we call this project?",
+          "type": "text",
+          "required": true,
+          "clarify_if_vague": "Can you give me a short, specific name rather than a general description?"
+        },
+        {
+          "field": "sponsor",
+          "prompt": "Who's sponsoring this project — the person accountable for its outcome?",
+          "type": "text",
+          "required": true,
+          "clarify_if_vague": "I need a specific name or title, not a department or team name."
+        },
+        {
+          "field": "problem_statement",
+          "prompt": "In a sentence or two, what problem is this project solving?",
+          "type": "text",
+          "required": true,
+          "clarify_if_vague": "That's fairly broad — can you describe the specific pain point or gap this addresses?"
+        }
+      ]
+    },
+    {
+      "name": "scope",
+      "questions": [
+        {
+          "field": "objectives",
+          "prompt": "What are the concrete objectives for this project?",
+          "type": "list",
+          "required": true,
+          "clarify_if_vague": "Could you break that into more specific, individually checkable objectives?"
+        },
+        {
+          "field": "success_criteria",
+          "prompt": "How will we know this project succeeded?",
+          "type": "list",
+          "required": true,
+          "clarify_if_vague": "Can you state that as something measurable or verifiable?"
+        },
+        {
+          "field": "scope_in",
+          "prompt": "What's explicitly included in this project's scope?",
+          "type": "list",
+          "required": true,
+          "clarify_if_vague": "Can you list specific deliverables or capabilities rather than a general area?"
+        },
+        {
+          "field": "scope_out",
+          "prompt": "What's explicitly out of scope — things people might assume are included but aren't?",
+          "type": "list",
+          "required": false,
+          "clarify_if_vague": "Even a couple of explicit non-goals helps avoid confusion later — anything come to mind?"
+        }
+      ]
+    },
+    {
+      "name": "schedule",
+      "questions": [
+        {
+          "field": "target_completion_date",
+          "prompt": "What's the target completion or launch date for this project overall? Even a specific month or quarter is enough to start with.",
+          "type": "text",
+          "required": false,
+          "clarify_if_vague": "Push for something more specific than 'soon' or 'this year' — a month, a quarter, or an event it needs to land before (e.g. a conference, a fiscal year end). If there's genuinely no target yet, mark it unconfirmed rather than accepting a vague answer."
+        },
+        {
+          "field": "milestones",
+          "prompt": "Between now and that date, what are the key milestones, and what target date does each one need to hit to stay on track?",
+          "type": "list",
+          "required": false,
+          "clarify_if_vague": "Ask for a specific date or week for at least the next 1-2 milestones before accepting 'undated' — only mark a milestone's date unconfirmed if the stakeholder genuinely doesn't know, not because they haven't thought about it yet."
+        }
+      ]
+    },
+    {
+      "name": "cost",
+      "questions": [
+        {
+          "field": "budget_estimate",
+          "prompt": "What's the budget estimate, even as a rough range?",
+          "type": "text",
+          "required": false,
+          "clarify_if_vague": "A range is fine — do you have even a rough figure, or should I mark this unconfirmed?"
+        },
+        {
+          "field": "budget_owner",
+          "prompt": "Who owns or approves the budget?",
+          "type": "text",
+          "required": false,
+          "clarify_if_vague": "Can you give me a specific name or role?"
+        }
+      ]
+    },
+    {
+      "name": "risk",
+      "questions": [
+        {
+          "field": "constraints",
+          "prompt": "Are there any hard constraints — deadlines, technology, compliance, staffing?",
+          "type": "list",
+          "required": false,
+          "clarify_if_vague": "Can you be specific about what makes that a hard constraint versus a preference?"
+        },
+        {
+          "field": "assumptions",
+          "prompt": "What assumptions is this plan resting on?",
+          "type": "list",
+          "required": false,
+          "clarify_if_vague": "Can you state that as something that could turn out to be false?"
+        },
+        {
+          "field": "known_risks",
+          "prompt": "Are there any risks you already know about going in?",
+          "type": "list",
+          "required": false,
+          "clarify_if_vague": "Anything specific, even if it seems minor?"
+        }
+      ]
+    },
+    {
+      "name": "stakeholders",
+      "questions": [
+        {
+          "field": "stakeholders",
+          "prompt": "Who else is a stakeholder here, and what's their role?",
+          "type": "list",
+          "required": false,
+          "clarify_if_vague": "Can you name specific people or roles rather than a general group?"
+        },
+        {
+          "field": "stakeholders",
+          "prompt": "Does anyone here own the primary relationship with the customer or end customer? If so, who?",
+          "type": "list",
+          "required": false,
+          "clarify_if_vague": "That's fine if this project has no distinct external-customer relationship to name."
+        },
+        {
+          "field": "stakeholders",
+          "prompt": "Of the stakeholders you've named, who actually has the most influence over whether this project succeeds — regardless of title?",
+          "type": "list",
+          "required": false,
+          "clarify_if_vague": "Think about who can actually affect the outcome, not just who holds a senior title."
+        }
+      ]
+    }
+  ]
+}

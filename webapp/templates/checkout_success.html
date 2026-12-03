@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Setting up your account — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Thanks — setting up your account</h1>
+  <p class="flash flash-success" role="status">
+    Your payment is being processed. This usually takes just a moment.
+  </p>
+  <p><a href="/orgs/{{ org_id }}/projects">Continue to your projects &rarr;</a></p>
+{% endblock %}

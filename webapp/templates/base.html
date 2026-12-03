@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-theme="{{ theme }}" data-text-size="{{ text_size }}" data-send-mode="{{ send_mode }}"{% if secret_trigger_word %} data-secret-word="{{ secret_trigger_word }}"{% endif %} data-csrf-token="{{ csrf_token }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Ondatrace{% endblock %}</title>
+  {# Installable as an app (webapp/routes/app_install.py). #}
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0f766e">
+  {# The compass O, as on ondatrace.com. ?v= busts browsers' long-lived icon caches when the mark changes. #}
+  <link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png?v=2">
+  <meta name="apple-mobile-web-app-title" content="Ondatrace">
+  {# ?v= is a plain cache-busting version bump, not a build hash -- confirmed live (2026-09-09)
+     that this file has the exact same browser-HTTP-disk-cache risk quest.js was fixed for: a
+     returning tab kept serving a stale copy even after a JS-triggered location.reload(true) and
+     a fresh server restart, because this stylesheet had never carried a version param before.
+     Bump this whenever style.css changes -- otherwise a returning user's browser can keep
+     serving an old cached copy indefinitely after an update. #}
+  <link rel="stylesheet" href="/static/style.css?v=67">
+  {% if active_nav == 'today' %}<link rel="stylesheet" href="/static/today-history.css?v=2">{% endif %}
+  {% block styles %}{% endblock %}
+  {# Marks that scripts run, so the phone menu folds only when its button can open it again. #}
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));</script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  {# setup_mode: first-visit pages (terms, pilot setup) show no menu, since every link would lead back here. #}
+  {% set show_menu = (user or org_id) and not setup_mode %}
+  <div class="app-shell{% if not show_menu %} app-shell-bare{% endif %}">
+  {% if show_menu %}
+  <aside class="rail" aria-label="Main">
+    <div class="rail-top">
+    <a href="{{ '/orgs/' ~ (org_id or nav_org_id) ~ '/today' if (org_id or nav_org_id) else '/orgs' }}" class="rail-brand">
+      {% set mark_class = "rail-mark" %}{% include "_brand_mark.html" %}
+      <span>Ondatrace</span>
+    </a>
+    {# Phones only: the menu folds behind this button so pages start with their content. #}
+    <button type="button" class="rail-menu-toggle" aria-expanded="false" aria-controls="rail-menu">
+      Menu{% if attention_count %} <span class="rail-count" aria-label="{{ attention_count }} open on Today">{{ attention_count }}</span>{% endif %}
+      <span class="rail-menu-chev" aria-hidden="true">&#9662;</span>
+    </button>
+    </div>
+    <div class="rail-menu" id="rail-menu">
+    {# The page's organization, or on a page with none (My Docs, account pages) the one the person was last in. #}
+    {% set nav_org = org_id or nav_org_id %}{% set nav_m = org_membership or nav_membership %}
+    {% if nav_org %}
+      {# Five destinations (docs/implementation/pilot-scope.md). Each group's own pages show beneath it
+         only while you're in that group, so the menu stays short. #}
+      {% set work_pages = ('projects', 'portfolio') %}
+      {% set history_pages = ('history', 'decisions', 'long-term-memory') %}
+      {# Sources is not a destination: tools connect in the person's Claude. Tools connected earlier are reached from Settings. #}
+      {% set settings_pages = ('settings', 'automation', 'members', 'memory', 'claude-access', 'sources') %}
+      {% set the_plan = plan or nav_plan %}
+      {% macro nav_link(href, key, label, sub=False) -%}
+        <a href="{{ href }}" class="{{ 'rail-sub' if sub else '' }}{{ ' active' if active_nav == key else '' }}" {{ 'aria-current=page' if active_nav == key else '' }}>{{ label }}{{ caller() if caller else '' }}</a>
+      {%- endmacro %}
+      <nav class="rail-nav" aria-label="Organization">
+        {% call nav_link("/orgs/" ~ nav_org ~ "/today", "today", "Today") %}{% if attention_count %} <span class="rail-count" aria-label="{{ attention_count }} open">{{ attention_count }}</span>{% endif %}{% endcall %}
+        {% if not nav_m or nav_m.can_access_projects %}
+          {% set work_subs = active_nav in work_pages and (not nav_m or nav_m.can_access_portfolio) and not (the_plan and the_plan.is_free) %}
+          <a href="/orgs/{{ nav_org }}/projects" class="{{ ('open' if work_subs else 'active') if active_nav in work_pages else '' }}">{{ "My project" if the_plan and the_plan.is_free else "Work" }}</a>
+          {% if work_subs %}
+            {{ nav_link("/orgs/" ~ nav_org ~ "/projects", "projects", "Projects", sub=True) }}
+            {{ nav_link("/orgs/" ~ nav_org ~ "/portfolio", "portfolio", "Portfolio", sub=True) }}
+          {% endif %}
+        {% elif not nav_m or nav_m.can_access_portfolio %}
+          <a href="/orgs/{{ nav_org }}/portfolio" class="{{ 'active' if active_nav in work_pages else '' }}" {{ 'aria-current=page' if active_nav == 'portfolio' else '' }}>Work</a>
+        {% endif %}
+        <a href="/orgs/{{ nav_org }}/today/history" class="{{ 'open' if active_nav in history_pages else '' }}">History</a>
+        {% if active_nav in history_pages and not (the_plan and the_plan.is_free) %}
+          {{ nav_link("/orgs/" ~ nav_org ~ "/today/history", "history", "Reviewed items", sub=True) }}
+          {{ nav_link("/orgs/" ~ nav_org ~ "/decisions", "decisions", "Decisions", sub=True) }}
+          {{ nav_link("/orgs/" ~ nav_org ~ "/long-term-memory", "long-term-memory", "Long-term memory", sub=True) }}
+        {% endif %}
+        <a href="/orgs/{{ nav_org }}/settings" class="{{ 'active' if active_nav in settings_pages else '' }}" {{ 'aria-current=page' if active_nav == 'settings' else '' }}>Settings</a>
+        {# Paid add-ons require a team entitlement even when globally unpaused. #}
+        {% if (not nav_m or nav_m.can_access_projects) and (nav_m and "industry_watch" in (nav_m.addons or [])) %}
+          {{ nav_link("/orgs/" ~ nav_org ~ "/industry", "industry", "Industry watch") }}
+        {% endif %}
+        {% if nav_m and "coaching" in (nav_m.addons or []) %}
+          {{ nav_link("/orgs/" ~ nav_org ~ "/coaching", "coaching", "Coaching") }}
+        {% endif %}
+      </nav>
+      {% if nav_org_count > 1 %}
+        <nav class="rail-nav rail-nav-secondary" aria-label="Other organizations"><a href="/orgs">All organizations</a></nav>
+      {% endif %}
+    {% else %}
+      <nav class="rail-nav" aria-label="Organizations">
+        <a href="/orgs" class="{{ 'active' if active_nav != 'sources' else '' }}">Organizations</a>
+      </nav>
+    {% endif %}
+    <div class="rail-foot">
+      <a href="/help" class="rail-link">Help</a>
+      {% if user %}
+      {% if user.is_operator %}
+      <nav aria-label="Operator">
+        <a href="/admin" class="rail-link">Owner dashboard</a>
+      </nav>
+      {% endif %}
+      <div class="rail-user">
+        <span class="rail-email" title="{{ user.email }}">{{ user.email }}</span>
+        {% if org_membership %}<span class="rail-role badge badge-{{ 'owner' if org_membership.is_owner else ('admin' if org_membership.is_admin else 'member') }}" title="Your membership in this organization">{{ 'Owner' if org_membership.is_owner else ('Admin' if org_membership.is_admin else 'Member') }}</span>{% endif %}
+      </div>
+      <a href="/account/password" class="rail-link">Change password</a>
+      <a href="/account/security" class="rail-link">Two-factor login</a>
+      <form method="post" action="/logout" class="rail-logout">
+        <button type="submit">Log out</button>
+      </form>
+      {% elif org_membership %}
+      <div class="rail-user"><span class="rail-role badge badge-{{ 'owner' if org_membership.is_owner else ('admin' if org_membership.is_admin else 'member') }}" title="Your membership in this organization">{{ 'Owner' if org_membership.is_owner else ('Admin' if org_membership.is_admin else 'Member') }}</span></div>
+      {% endif %}
+    </div>
+    </div>
+  </aside>
+  {% endif %}
+  <div class="main-col">
+  <main class="container" id="main-content" tabindex="-1">
+    {% if not show_menu %}
+      {# Logged-out pages (log in, password reset, sign-up) carry the brand the menu shows once signed in,
+         plus a way back to the marketing site people usually arrive from. #}
+      <p class="public-back"><a href="https://ondatrace.com/">&larr; Back to ondatrace.com</a></p>
+      <a href="/" class="public-brand" aria-label="Ondatrace home">
+        {% set mark_class = "public-mark" %}{% include "_brand_mark.html" %}
+        <span>Ondatrace</span>
+      </a>
+    {% endif %}
+    {% if error %}
+      <div class="flash flash-error" role="alert">{{ error }}</div>
+    {% endif %}
+    {% if billing_warning %}
+      <div class="flash flash-billing-warning" role="status">
+        This organization hasn't set up billing yet.
+        {% if billing_warning.grace_period_ends_at %}Access continues until {{ billing_warning.grace_period_ends_at | when }}.{% endif %}
+        <a href="/orgs/{{ billing_warning.org_id }}/billing/setup">Set up billing &rarr;</a>
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <a href="/terms">Terms of use</a>
+    <a href="/privacy">Privacy</a>
+    <form method="post" action="/theme" class="theme-toggle-form">
+      <input type="hidden" name="next" value="{{ request.url.path }}">
+      <input type="hidden" name="theme" value="{{ 'light' if theme == 'dark' else 'dark' }}">
+      <button type="submit">{{ 'Switch to light mode' if theme == 'dark' else 'Switch to dark mode' }}</button>
+    </form>
+    <form method="post" action="/text-size" class="theme-toggle-form">
+      <input type="hidden" name="next" value="{{ request.url.path }}">
+      <input type="hidden" name="text_size" value="{{ 'normal' if text_size == 'large' else 'large' }}">
+      <button type="submit">{{ 'Switch to normal text' if text_size == 'large' else 'Switch to larger text' }}</button>
+    </form>
+    {% if user %}
+      <form method="post" action="/analytics-opt-out" class="theme-toggle-form">
+        <input type="hidden" name="next" value="{{ request.url.path }}">
+        <input type="hidden" name="opt_out" value="{{ 'false' if user.analytics_opt_out else 'true' }}">
+        <button type="submit">{{ 'Share usage data' if user.analytics_opt_out else 'Stop sharing usage data' }}</button>
+      </form>
+      {% if request.query_params.get("feedback_sent") %}
+        <p class="muted" role="status">Thanks for the feedback!</p>
+      {% endif %}
+      <form method="post" action="/feedback" class="feedback-form">
+        <input type="hidden" name="page_path" value="{{ request.url.path }}">
+        <label>Feedback on this page
+          <textarea name="message" rows="2" placeholder="What's working, what's not, what's missing…"></textarea>
+        </label>
+        <button type="submit" data-loading-text="Sending">Send feedback</button>
+      </form>
+    {% endif %}
+  </footer>
+  </div>
+  </div>
+  {% block scripts %}{% endblock %}
+  <script>
+    document.addEventListener("submit", function (event) {
+      var button = event.target.querySelector("button[type=submit][data-loading-text]");
+      if (button) {
+        button.disabled = true;
+        button.innerHTML = button.getAttribute("data-loading-text") +
+          ' <span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>';
+      }
+    }, true);
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" || event.shiftKey) return;
+      var textarea = event.target;
+      if (!(textarea instanceof HTMLTextAreaElement) || !textarea.hasAttribute("data-send-on-enter")) return;
+      if (document.documentElement.dataset.sendMode !== "enter") return;
+      event.preventDefault();
+      if (textarea.form) textarea.form.requestSubmit();
+    });
+
+  </script>
+  <script>
+    (function () {
+      var toggle = document.querySelector(".rail-menu-toggle");
+      if (!toggle) return;
+      var rail = toggle.closest(".rail");
+      function setOpen(open) {
+        rail.classList.toggle("menu-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      toggle.addEventListener("click", function () { setOpen(!rail.classList.contains("menu-open")); });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && rail.classList.contains("menu-open")) { setOpen(false); toggle.focus(); }
+      });
+    })();
+  </script>
+  <script src="/static/guidance.js?v=1" defer></script>
+</body>
+</html>
+
+

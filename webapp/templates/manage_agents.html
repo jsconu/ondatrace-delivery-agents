@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import agent_checkbox_list %}
+{% block title %}Manage agents — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Manage your agents</h1>
+  <p class="muted">Check the agents you want active. Changes take a moment to sync after Stripe confirms them.</p>
+  <form method="post" action="/orgs/{{ org_id }}/billing/manage-agents">
+    {{ agent_checkbox_list(plans, seeded_agent_names) }}
+    <div class="actions">
+      <button type="submit" class="primary">Save changes</button>
+    </div>
+  </form>
+  <form method="post" action="/orgs/{{ org_id }}/billing/portal" class="inline-form">
+    <button type="submit">Manage payment method, invoices, or cancel &rarr;</button>
+  </form>
+{% endblock %}

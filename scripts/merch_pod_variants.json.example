@@ -1,0 +1,13 @@
+{
+  "_comment": "Copy this file to merch_pod_variants.json (gitignored) and fill in REAL Printful catalog variant ids from your own Printful account (test-mode/sandbox first if available). Every product key below must exist in src/pmo_agents/merch/catalog.py::MERCH_CATALOG -- run scripts/seed_merch_pod_variants.py once filled in. Until a real variant id is set for a product, ordering that item fails closed with a clear error (merch/tools.py::submit_order_to_pod) rather than submitting a broken order to the vendor.",
+  "variants": [
+    {"product_key": "tshirt_robot", "pod_variant_id": "REPLACE_ME"},
+    {"product_key": "tshirt_action_figure", "pod_variant_id": "REPLACE_ME"},
+    {"product_key": "tshirt_arcade", "pod_variant_id": "REPLACE_ME"},
+    {"product_key": "tshirt_superhero", "pod_variant_id": "REPLACE_ME"},
+    {"product_key": "tshirt_fantasy", "pod_variant_id": "REPLACE_ME"},
+    {"product_key": "tshirt_pop_star", "pod_variant_id": "REPLACE_ME"},
+    {"product_key": "tshirt_philosopher", "pod_variant_id": "REPLACE_ME"},
+    {"product_key": "mug_logo", "pod_variant_id": "REPLACE_ME"}
+  ]
+}

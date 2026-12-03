@@ -1,0 +1,22 @@
+{% from "_attention_card.html" import attention_card %}
+{% macro earlier_suggestions(sections, org_id, labels, expanded=false) %}
+{% if sections.earlier %}
+<section class="earlier-suggestions" aria-labelledby="earlier-heading">
+  <h2 id="earlier-heading">Earlier suggestions <span class="muted">({{ sections.earlier_total }})</span></h2>
+  {% if sections.earlier_urgent %}<p><span class="pill pill-crit">{{ sections.earlier_urgent }} high or critical across earlier days</span></p>{% endif %}
+  <p class="muted">Older suggestions you haven't handled yet, by day. They stay here until you complete or dismiss them.</p>
+  {% for group in sections.earlier %}
+    <details class="earlier-day"{% if expanded %} open{% endif %}>
+      <summary><span>{{ group.day | day }}</span> <span class="muted">· {{ group.count }} {{ 'item' if group.count == 1 else 'items' }}</span>{% if group.urgent %} <span class="pill pill-crit">{{ group.urgent }} high or critical</span>{% endif %}</summary>
+      <div class="stat-grid attention-list">
+        {% for item in group['items'] %}{{ attention_card(item, org_id, labels, earlier=true) }}{% endfor %}
+      </div>
+      {% if not expanded and group.count > group['items']|length %}
+        <p><a href="/orgs/{{ org_id }}/today/earlier?on={{ group.day }}">View all {{ group.count }} suggestions from this day &rarr;</a></p>
+      {% endif %}
+    </details>
+  {% endfor %}
+  {% if sections.older_before %}<p><a href="/orgs/{{ org_id }}/today/earlier?before={{ sections.older_before }}">View older days &rarr;</a></p>{% endif %}
+</section>
+{% endif %}
+{% endmacro %}

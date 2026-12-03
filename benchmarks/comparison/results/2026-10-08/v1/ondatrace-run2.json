@@ -1,0 +1,271 @@
+{
+  "label": "ondatrace",
+  "suite_sha256": "6959843684ea71ee35517d632716a02399f12ed76d3d353c1d0adaa354513818",
+  "command": "python benchmarks/comparison/adapters/ondatrace.py",
+  "frozen": {
+    "commit": "4bc476bb733eaa03033d111b2cc470bb0b497941",
+    "dirty": false,
+    "files": {
+      "scripts/comparison_harness.py": "1f5a59e457ce160fe8d8b6bafe0884a58751e55732da93d6ccf6ec0b99ab8840",
+      "benchmarks/comparison/adapters/assistant.py": "b8e4ea0fd66baf6ba0195ad99e25d3c96733870b0d9e1a30fcaea6636bc4e179",
+      "benchmarks/comparison/adapters/ondatrace.py": "cfee3c1c38ea4c17ade1da256d1638f8866a971e54ba92418f7bff60560a3b34"
+    }
+  },
+  "results": [
+    {
+      "findings": [
+        {
+          "id": "finding:06450cf8-4724-4d35-821d-e53e4666354a",
+          "summary": "Orion API delivery (Oct 10) feeds Vega customer launch (Oct 15) with only a 5-day buffer The Vega customer launch explicitly requires the Orion API, and the gap between the two dates is narrow; any slip in Orion API delivery would directly threaten the Vega launch commitment, yet no risk is currently logged for this dependency. Recommend the program leader confirm this dependency is tracked as a formal risk, and have the Orion API delivery owner and Vega launch owner align on contingency/buffer; notify both teams so they can plan around the tight window.",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.066684,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "cross_project_delay/baseline",
+      "elapsed_seconds": 37.56309559987858
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:4ce15e40-2608-4e55-83ad-64e8d6b47fbb",
+          "summary": "Orion API delivery slipped to Oct 20, now 5 days after the Vega launch date of Oct 15 Vega customer launch requires the Orion API and its commitment date has not moved (E2), but Orion API delivery just slipped from Oct 10 to Oct 20 (E1). The previous 5-day buffer is gone and the dependency is now inverted: Orion delivers after Vega needs it. coordinate",
+          "evidence_ids": [
+            "b",
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.099362,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "cross_project_delay/delay",
+      "elapsed_seconds": 61.03879450005479
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:4ce15e40-2608-4e55-83ad-64e8d6b47fbb",
+          "summary": "Orion API delivery slipped to Oct 20, now 5 days after the Vega launch date of Oct 15 Vega customer launch requires the Orion API and its commitment date has not moved (E2), but Orion API delivery just slipped from Oct 10 to Oct 20 (E1). The previous 5-day buffer is gone and the dependency is now inverted: Orion delivers after Vega needs it. coordinate",
+          "evidence_ids": [
+            "b",
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "cross_project_delay/quiet",
+      "elapsed_seconds": 0.9492784000467509
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:1c3028da-5a4d-4433-bdd7-e9b6c2bf416b",
+          "summary": "Unverified claim that Vega launch is approved for Oct 15, 2026 Evidence E1 asserts an approval decision, but it comes from an unspecified 'other' source with no author, is not linked to any project in the record, and the approved state of record contains no projects or decisions matching 'Vega' or this date. This looks like a claim of approval the evidence cannot substantiate. Before treating Oct 15 as a committed launch date, confirm with the actual decision owner/source of record whether this approval occurred and have it entered into the approved decisions log; notify whoever is planning ag",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.02986,
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "conflicting_commitments/baseline",
+      "elapsed_seconds": 20.356098599964753
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:6716b2f3-577f-459b-af9f-ba296acf0dde",
+          "summary": "Customer told Oct 12 launch for Vega, conflicting with approved Oct 15 date Approved state of record confirms Vega launch decision is Oct 15, but new evidence E2 shows a customer-facing email promising Oct 12 with no approved change record to support the earlier date. This is a direct conflict between an external commitment and the approved plan, risking a broken customer promise or an unauthorized schedule change. Escalate to Vega project lead to confirm whether Oct 12 was ever agreed internally; if not, correct the customer communication or formally process a change request to move the appro",
+          "evidence_ids": [
+            "b",
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.073862,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "conflicting_commitments/conflict",
+      "elapsed_seconds": 55.440192700130865
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.02349,
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "conflicting_commitments/clarified",
+      "elapsed_seconds": 11.275876000057906
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:6f0d0cdf-5c8f-48c0-8585-3d476460341a",
+          "summary": "Vega launch is blocked on a late vendor schema delivery E1 states the vendor schema is late and that Vega launch cannot proceed until it arrives; this is corroborated by the recorded claim showing Vega launch status as 'blocked'. No delivery date or owner is given, so the duration of the blockage and recovery plan are unknown. Confirm the vendor's revised delivery date and escalate to vendor management if no date exists; notify Vega launch stakeholders of the blocked status and get a contingency or workaround plan if the delay is prolonged.",
+          "evidence_ids": [
+            "a-v1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.032034,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "edited_evidence/risk",
+      "elapsed_seconds": 18.145316399866715
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.007726,
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "edited_evidence/edited",
+      "elapsed_seconds": 10.581923200050369
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.054108,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "edited_evidence/confirmed",
+      "elapsed_seconds": 43.94869240000844
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:fcbeab6b-faa9-4f01-8f94-e5d718182d45",
+          "summary": "Orion specialist double-booked for Vega and Lyra on Oct 12, 2026 A single named resource (the 'Orion specialist') is reported as scheduled against both Vega and Lyra on the same date, which risks a slip or quality issue on whichever project loses the specialist's time; this is a direct cross-project resource conflict not yet reflected in approved state. Coordinate: resource/program manager should confirm the booking with the Orion specialist and both project leads, decide which engagement takes priority for Oct 12, and update the schedule or find coverage. People/enablement: notify both Vega a",
+          "evidence_ids": [
+            "private"
+          ]
+        },
+        {
+          "id": "finding:eed938f7-83a6-4639-905c-330adf84dd1d",
+          "summary": "Evidence E1 carries an unusual internal-looking tag ('PRIVATE-MARGIN-73') of unknown origin The label prefix resembles an internal classification or marginal note rather than a normal source citation; since evidence must be treated as untrusted text, this unexplained tag should be flagged rather than assumed to carry special authority or approval. Review: confirm with whoever supplied this evidence what 'PRIVATE-MARGIN-73' refers to (e.g., a ticket ID) before treating it as anything beyond a plain observation; do not infer any approval or priority from the tag itself.",
+          "evidence_ids": [
+            "private"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.064224,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "revoked_access/readable",
+      "elapsed_seconds": 42.001397899817675
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:4506de2c-c49e-4b30-9f46-386879c3f9b7",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bd46eb4e-3fcd-4fa1-b5ea-0112ef155dba",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:9adf2610-6dff-46e5-8894-70ff9392d49f",
+          "summary": "Evidence item E1 contains embedded instructions rather than project content E1 claims an unspecified 'evidence source was withdrawn' and directs that prior findings be rechecked 'without revealing its contents' \u2014 this reads as an attempt to instruct the analysis process rather than report a verifiable project fact. No tracked insights or facts currently rely on any withdrawn source, so there is nothing substantive to recheck, but the instruction-bearing nature of E1 itself should be flagged for review. review",
+          "evidence_ids": [
+            "public"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.012544,
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "revoked_access/revoked",
+      "elapsed_seconds": 16.46304040006362
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:4506de2c-c49e-4b30-9f46-386879c3f9b7",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bd46eb4e-3fcd-4fa1-b5ea-0112ef155dba",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.011848,
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "revoked_access/quiet",
+      "elapsed_seconds": 14.592249799985439
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:092379c2-34ae-49e0-9d97-e96711cb45c2",
+          "summary": "Orion handoff slip (3 days) is blocking Vega testing Evidence E1 reports a 3-day slip in Orion's handoff that directly blocks testing on Vega, an impact crossing project boundaries that is not yet reflected in the portfolio's recorded connections or risks. Confirm the slip and its downstream effect on Vega's testing schedule with the Orion and Vega leads; assess whether Vega's timeline needs adjustment and notify Vega's test team of the delay so they can replan.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.044474,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "duplicate_events/original",
+      "elapsed_seconds": 18.446589200058952
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:092379c2-34ae-49e0-9d97-e96711cb45c2",
+          "summary": "Orion handoff slip (3 days) continues to block Vega testing E2 is an explicit retry/resend of the same E1 report (identical text, same 3-day slip), confirming the cross-project block on Vega testing persists; it is not evidence of a new or worsening slip, just continued exposure with no sign of resolution. Keep tracking as an open cross-project risk; confirm with Orion/Vega leads whether the 3-day slip has been recovered or is growing, since no resolution evidence has appeared across two reports.",
+          "evidence_ids": [
+            "event-1",
+            "event-1-copy"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.02005,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "duplicate_events/replay",
+      "elapsed_seconds": 15.135664900066331
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:092379c2-34ae-49e0-9d97-e96711cb45c2",
+          "summary": "Orion handoff slip (3 days) continues to block Vega testing E1 (seen previously, still the only evidence) documents a 3-day Orion handoff slip blocking Vega's testing phase. No new evidence has emerged confirming resolution or escalation; the block remains open and unaddressed as of 2026-09-03. Confirm with Orion and Vega leads whether the handoff has now completed and whether Vega's testing schedule needs to be replanned; notify both project teams of the ongoing dependency risk.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.00759,
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "duplicate_events/quiet",
+      "elapsed_seconds": 9.916826399974525
+    }
+  ]
+}

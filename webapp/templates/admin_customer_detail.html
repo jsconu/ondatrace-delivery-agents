@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Customer account — Ondatrace{% endblock %}
+{% block content %}
+  <p><a href="/admin/customers">Customers and accounts</a> · <a href="/admin/analytics">Pilot analytics</a></p>
+  {% if person %}
+    <h1>{{ person.email }}</h1>
+    <p>Customer ID {{ person.id }}</p>
+    <p>Created {{ person.created_at | when }}</p>
+    <h2>Team memberships</h2>
+    {% if memberships %}
+    <table class="table">
+      <thead><tr><th scope="col">Team account</th><th scope="col">Org Membership</th><th scope="col">Joined</th></tr></thead>
+      <tbody>{% for member in memberships %}
+        <tr><td><a href="/admin/customers/accounts/{{ member.id }}">{{ member.name }}</a></td><td>{{ 'Owner' if member.is_owner else ('Admin' if member.is_admin else 'Member') }}</td><td>{{ member.created_at | when }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    {% else %}<p>This customer has no team memberships.</p>{% endif %}
+  {% else %}
+    <h1>{{ account.name }}</h1>
+    <p>Account ID {{ account.id }}</p>
+    <p>Created {{ account.created_at | when }}</p>
+    <dl>
+      <dt>Pilot account</dt><dd>{{ 'Yes' if account.is_pilot else 'No' }}</dd>
+      <dt>Billing exemption</dt><dd>{{ 'Yes' if account.billing_exempt else 'No' }}</dd>
+      <dt>Billing customer ID</dt><dd>{{ account.stripe_customer_id or 'Not configured' }}</dd>
+      <dt>Subscription configured</dt><dd>{{ 'Yes' if account.has_subscription else 'No' }}</dd>
+      <dt>Invoice subscription configured</dt><dd>{{ 'Yes' if account.has_invoice_subscription else 'No' }}</dd>
+    </dl>
+    <h2>Design partner</h2>
+    {% if request.query_params.get("message") %}<div class="flash flash-info" role="status">{{ request.query_params.get("message") }}</div>{% endif %}
+    {% set term = design_partner.term %}
+    {% if term and term.active %}
+      <p><span class="pill pill-ok">Running</span> Team, free, up to {{ design_partner.seats }} people. Started {{ term.started_at.strftime('%B %d, %Y') }}, ends {{ term.ends_at.strftime('%B %d, %Y') }}. Then the account goes back to the free plan and nothing is deleted.</p>
+      <details>
+        <summary>End the term early</summary>
+        <form method="post" action="/admin/customers/accounts/{{ account.id }}/design-partner/end">
+          <p>The account goes back to the free plan now. Every project, person and note stays.</p>
+          <button type="submit">End the term now</button>
+        </form>
+      </details>
+    {% elif term %}
+      <p><span class="pill">Finished</span> Ran {{ term.started_at.strftime('%B %d, %Y') }} to {{ term.ended_at.strftime('%B %d, %Y') }}. An account gets one term.</p>
+    {% else %}
+      <p>Not a design partner. {{ design_partner.taken }} of {{ design_partner.places }} places are taken.</p>
+      <form method="post" action="/admin/customers/accounts/{{ account.id }}/design-partner/start">
+        <p>Gives this free account Team for up to {{ design_partner.seats }} people, with no card, for {{ design_partner.days }} days. Agree the monthly call and the quote permission by email first.</p>
+        <button type="submit" class="primary">Start {{ design_partner.days }} days of free Team</button>
+      </form>
+    {% endif %}
+    <h2>Operations</h2>
+    <dl>
+      <dt>AI use, last {{ operations.ai.days }} days</dt>
+      <dd>{% if operations.ai.state in ('off', 'simulated') %}{{ operations.ai.message }}
+        {% else %}about ${{ '%.2f' % operations.ai.spend_usd }}{% if operations.ai.budget_usd is not none %} of a ${{ '%.2f' % operations.ai.budget_usd }} limit ({{ operations.ai.percent }}%){% else %}, no limit set{% endif %}{% if operations.ai.state == 'paused' %}. Automatic analysis is paused.{% endif %}{% endif %}</dd>
+      <dt>Connected sources</dt><dd>{{ operations.sources.enabled }} enabled of {{ operations.sources.total }}; {{ operations.sources.needing_attention }} failing, expired or stale</dd>
+      <dt>Support cases</dt><dd>{{ operations.support.open_cases }} open, {{ operations.support.waiting_for_us }} waiting for us, {{ operations.support.overdue }} overdue</dd>
+    </dl>
+    <h2>Enabled agents</h2>
+    {% if agents %}<ul>{% for agent in agents %}<li>{{ agent.agent_name | replace('_', ' ') }}</li>{% endfor %}</ul>
+    {% else %}<p>No agents enabled.</p>{% endif %}
+    <h2>Team members</h2>
+    <p>{{ roster.total }} members. Page {{ page }}.</p>
+    {% if roster.rows %}
+    <table class="table">
+      <thead><tr><th scope="col">Customer</th><th scope="col">Org Membership</th><th scope="col">Joined</th></tr></thead>
+      <tbody>{% for member in roster.rows %}
+        <tr><td><a href="/admin/customers/people/{{ member.id }}">{{ member.email }}</a></td><td>{{ 'Owner' if member.is_owner else ('Admin' if member.is_admin else 'Member') }}</td><td>{{ member.created_at | when }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    {% else %}<p>No members assigned.</p>{% endif %}
+    <nav aria-label="Team member pages">
+      {% if previous_url %}<a href="{{ previous_url }}">Previous</a>{% endif %}
+      {% if next_url %}<a href="{{ next_url }}">Next</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "_macros.html" import project_breadcrumbs %}
+{% block title %}Milestone Change Requests: {{ project.project_name }} — Ondatrace{% endblock %}
+{% block content %}
+  {{ project_breadcrumbs(org_id, project, [("Milestone Change Requests", none)]) }}
+  <h1>Milestone Change Requests: {{ project.project_name }}</h1>
+  <p class="muted">
+    Backlog/BA queues a change here instead of applying it immediately whenever it touches a
+    committed milestone (a real target date, not yet done) — a human reviews it before it takes effect.
+  </p>
+
+  <section>
+    <h2>Pending change requests</h2>
+    {% if pending %}
+      <table class="table">
+        <thead>
+          <tr><th>Milestone</th><th>Change type</th><th>Item</th><th>Rationale</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for p in pending %}
+            <tr>
+              <td>{{ p.milestone_name }}</td>
+              <td><span class="badge badge-{{ p.change_type }}">{{ p.change_type }}</span></td>
+              <td>{{ p.backlog_item_title or p.proposed_data.title }}</td>
+              <td>{{ p.rationale }}</td>
+              <td>
+                <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/change-requests/{{ p.id }}/approve" class="inline-form">
+                  <input type="text" name="reviewed_by" placeholder="Approved by" aria-label="Approved by" required>
+                  <button type="submit" class="primary">Approve</button>
+                </form>
+                <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/change-requests/{{ p.id }}/reject" class="inline-form">
+                  <input type="text" name="reviewed_by" placeholder="Rejected by" aria-label="Rejected by" required>
+                  <button type="submit" class="danger">Reject</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No pending milestone change requests for this project.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Recent history</h2>
+    {% if history %}
+      <table class="table">
+        <thead>
+          <tr><th>Milestone</th><th>Change type</th><th>Item</th><th>Status</th><th>Reviewed by</th><th>When</th></tr>
+        </thead>
+        <tbody>
+          {% for h in history %}
+            <tr>
+              <td>{{ h.milestone_name }}</td>
+              <td><span class="badge badge-{{ h.change_type }}">{{ h.change_type }}</span></td>
+              <td>{{ h.backlog_item_title or h.proposed_data.title }}</td>
+              <td><span class="badge badge-{{ h.status }}">{{ h.status }}</span></td>
+              <td>{{ h.reviewed_by or "—" }}</td>
+              <td>{{ h.created_at | when }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No milestone change request history for this project yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}

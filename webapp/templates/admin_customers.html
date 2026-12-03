@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Customers and accounts — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Customers and accounts</h1>
+  <p><a href="/admin/analytics">Pilot analytics</a></p>
+  <p class="muted">Registered people and team accounts. Billing setup and enabled agents are shown from the current account records.</p>
+  <form method="get" action="/admin/customers">
+    <label for="directory-view">Show</label>
+    <select id="directory-view" name="view">
+      <option value="people" {% if view == "people" %}selected{% endif %}>Customers</option>
+      <option value="accounts" {% if view == "accounts" %}selected{% endif %}>Team accounts</option>
+    </select>
+    <label for="customer-search">Search email, team name or ID</label>
+    <input id="customer-search" name="q" value="{{ query }}" maxlength="200" type="search">
+    <button type="submit">Search</button>
+    <a href="/admin/customers?view={{ view }}">Clear</a>
+  </form>
+  <p role="status">{{ directory.total }} matching {{ 'customers' if view == 'people' else 'team accounts' }}. Page {{ page }}.</p>
+  {% if directory.rows %}
+  <table class="table">
+    {% if view == "people" %}
+    <thead><tr><th scope="col">Customer</th><th scope="col">Created</th><th scope="col">Team memberships</th></tr></thead>
+    <tbody>{% for person in directory.rows %}
+      <tr><td><a href="/admin/customers/people/{{ person.id }}">{{ person.email }}</a></td><td>{{ person.created_at | when }}</td><td>{{ person.team_count }}</td></tr>
+    {% endfor %}</tbody>
+    {% else %}
+    <thead><tr><th scope="col">Team account</th><th scope="col">Members</th><th scope="col">Pilot</th><th scope="col">Billing</th></tr></thead>
+    <tbody>{% for account in directory.rows %}
+      <tr><td><a href="/admin/customers/accounts/{{ account.id }}">{{ account.name }}</a></td><td>{{ account.member_count }}</td><td>{{ 'Yes' if account.is_pilot else 'No' }}</td><td>{{ 'Exempt' if account.billing_exempt else ('Configured' if account.has_billing else 'Needs setup') }}</td></tr>
+    {% endfor %}</tbody>
+    {% endif %}
+  </table>
+  {% else %}
+    <p>No matches. Try another email, team name or ID.</p>
+  {% endif %}
+  <nav aria-label="Directory pages">
+    {% if previous_url %}<a href="{{ previous_url }}">Previous</a>{% endif %}
+    {% if next_url %}<a href="{{ next_url }}">Next</a>{% endif %}
+  </nav>
+{% endblock %}

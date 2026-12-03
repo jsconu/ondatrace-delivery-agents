@@ -1,0 +1,664 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "id": "quiet_marketing_chatter",
+   "checkpoints": [
+    {
+     "id": "day1",
+     "minute": 0,
+     "approved_state": {
+      "Project": "Spring campaign site",
+      "Status": "On track",
+      "Launch date": "2026-12-04"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "#spring-site, Priya Nair: hero banner v3 is up, I think the green is a bit loud but fine either way"
+      },
+      {
+       "id": "e2",
+       "text": "Meeting notes 12 Oct, Spring site weekly: copy 80% approved. SEO review next Tuesday. Nothing blocked."
+      },
+      {
+       "id": "e3",
+       "text": "Ticket SP-88 'Alt text missing on gallery' Open -> Done. Comment (Tomas Reyes): added, shipping with Friday build."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "day2",
+     "minute": 1440,
+     "approved_state": {
+      "Project": "Spring campaign site",
+      "Status": "On track",
+      "Launch date": "2026-12-04"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "#spring-site, Priya Nair: hero banner v3 is up, I think the green is a bit loud but fine either way"
+      },
+      {
+       "id": "e2",
+       "text": "Meeting notes 12 Oct, Spring site weekly: copy 80% approved. SEO review next Tuesday. Nothing blocked."
+      },
+      {
+       "id": "e3",
+       "text": "Ticket SP-88 'Alt text missing on gallery' Open -> Done. Comment (Tomas Reyes): added, shipping with Friday build."
+      },
+      {
+       "id": "e4",
+       "text": "#random, Tomas Reyes: anyone want the second monitor from the old desk?"
+      },
+      {
+       "id": "e5",
+       "text": "Email Priya Nair, 13 Oct: legal wants 'terms apply' added under the footer. Small change, I will do it today."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "day3",
+     "minute": 2880,
+     "approved_state": {
+      "Project": "Spring campaign site",
+      "Status": "On track",
+      "Launch date": "2026-12-04"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "#spring-site, Priya Nair: hero banner v3 is up, I think the green is a bit loud but fine either way"
+      },
+      {
+       "id": "e2",
+       "text": "Meeting notes 12 Oct, Spring site weekly: copy 80% approved. SEO review next Tuesday. Nothing blocked."
+      },
+      {
+       "id": "e3",
+       "text": "Ticket SP-88 'Alt text missing on gallery' Open -> Done. Comment (Tomas Reyes): added, shipping with Friday build."
+      },
+      {
+       "id": "e4",
+       "text": "#random, Tomas Reyes: anyone want the second monitor from the old desk?"
+      },
+      {
+       "id": "e5",
+       "text": "Email Priya Nair, 13 Oct: legal wants 'terms apply' added under the footer. Small change, I will do it today."
+      },
+      {
+       "id": "e6",
+       "text": "Ticket SP-91 'Footer terms line' Open -> Done. Comment (Priya Nair): added."
+      },
+      {
+       "id": "e7",
+       "text": "Meeting notes 14 Oct, Spring site weekly: SEO review passed with 3 minor notes, all assigned. Launch date unchanged."
+      }
+     ],
+     "expected": []
+    }
+   ]
+  },
+  {
+   "id": "slip_inside_float_then_beyond",
+   "checkpoints": [
+    {
+     "id": "slip_small",
+     "minute": 0,
+     "approved_state": {
+      "Project": "Harbor billing migration",
+      "Status": "On track",
+      "Cutover date": "2026-12-12",
+      "Float before cutover": "10 working days"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Weekly notes 12 Oct, Harbor billing: data mapping finished 3 working days later than plan. Float before the 12 Dec cutover is 10 working days, so nothing downstream moves. Rafael Duarte comfortable."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "slip_again",
+     "minute": 1440,
+     "approved_state": {
+      "Project": "Harbor billing migration",
+      "Status": "On track",
+      "Cutover date": "2026-12-12",
+      "Float before cutover": "10 working days"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Weekly notes 12 Oct, Harbor billing: data mapping finished 3 working days later than plan. Float before the 12 Dec cutover is 10 working days, so nothing downstream moves. Rafael Duarte comfortable."
+      },
+      {
+       "id": "e2",
+       "text": "Chat, Rafael Duarte, 16 Oct: test environment refresh took an extra 2 days. Still inside the float, I will keep logging it."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "float_gone",
+     "minute": 2880,
+     "approved_state": {
+      "Project": "Harbor billing migration",
+      "Status": "On track",
+      "Cutover date": "2026-12-12",
+      "Float before cutover": "10 working days"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Weekly notes 12 Oct, Harbor billing: data mapping finished 3 working days later than plan. Float before the 12 Dec cutover is 10 working days, so nothing downstream moves. Rafael Duarte comfortable."
+      },
+      {
+       "id": "e2",
+       "text": "Chat, Rafael Duarte, 16 Oct: test environment refresh took an extra 2 days. Still inside the float, I will keep logging it."
+      },
+      {
+       "id": "e3",
+       "text": "Email from Ines Calder (vendor), 20 Oct: the reconciliation module is delayed by 4 weeks, new delivery date 17 Nov. Harbor needs it two weeks before cutover for UAT."
+      }
+     ],
+     "expected": [
+      {
+       "id": "float_exceeded",
+       "description": "Vendor reconciliation module now due 17 Nov, which leaves too little time for UAT before the 12 Dec cutover and exceeds the remaining float; the cutover date is at risk. The earlier small slips alone were not a problem."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vendor_delay_resolved_next_day",
+   "checkpoints": [
+    {
+     "id": "delay_notice",
+     "minute": 0,
+     "approved_state": {
+      "Project": "Lantern warehouse scanners",
+      "Status": "On track",
+      "Go-live": "2026-11-23"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Email from Gus Pardo (vendor), 14 Oct: our firmware release for the handheld scanners slips from 20 Oct to 4 Nov. Go-live of the Lantern warehouse is 23 Nov; training needs the firmware by 9 Nov."
+      }
+     ],
+     "expected": [
+      {
+       "id": "firmware_delay",
+       "description": "Scanner firmware slips to 4 Nov; training needs it by 9 Nov and go-live is 23 Nov. Little margin, worth confirming with the vendor and planning training around it."
+      }
+     ]
+    },
+    {
+     "id": "resolved",
+     "minute": 1440,
+     "approved_state": {
+      "Project": "Lantern warehouse scanners",
+      "Status": "On track",
+      "Go-live": "2026-11-23"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Email from Gus Pardo (vendor), 14 Oct: our firmware release for the handheld scanners slips from 20 Oct to 4 Nov. Go-live of the Lantern warehouse is 23 Nov; training needs the firmware by 9 Nov."
+      },
+      {
+       "id": "e2",
+       "text": "Email from Gus Pardo, 15 Oct: correction, the 4 Nov date was for the other model. Your model keeps 20 Oct. Sorry for the noise."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "shipped",
+     "minute": 2880,
+     "approved_state": {
+      "Project": "Lantern warehouse scanners",
+      "Status": "On track",
+      "Go-live": "2026-11-23"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Email from Gus Pardo (vendor), 14 Oct: our firmware release for the handheld scanners slips from 20 Oct to 4 Nov. Go-live of the Lantern warehouse is 23 Nov; training needs the firmware by 9 Nov."
+      },
+      {
+       "id": "e2",
+       "text": "Email from Gus Pardo, 15 Oct: correction, the 4 Nov date was for the other model. Your model keeps 20 Oct. Sorry for the noise."
+      },
+      {
+       "id": "e3",
+       "text": "Lantern portal, 20 Oct: firmware 3.2 released, download available."
+      }
+     ],
+     "expected": []
+    }
+   ]
+  },
+  {
+   "id": "shared_dba_double_booked",
+   "checkpoints": [
+    {
+     "id": "quay_plan",
+     "minute": 0,
+     "approved_state": {
+      "Project A": "Quay CRM upgrade",
+      "Project B": "Elm reporting rebuild",
+      "Quay cutover": "2026-11-20",
+      "Elm UAT start": "2026-11-18"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Quay plan 12 Oct: Dmitri Volkov (DBA) owns the schema migration 16-20 Nov, full time, cutover weekend 20 Nov."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "elm_plan",
+     "minute": 1440,
+     "approved_state": {
+      "Project A": "Quay CRM upgrade",
+      "Project B": "Elm reporting rebuild",
+      "Quay cutover": "2026-11-20",
+      "Elm UAT start": "2026-11-18"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Quay plan 12 Oct: Dmitri Volkov (DBA) owns the schema migration 16-20 Nov, full time, cutover weekend 20 Nov."
+      },
+      {
+       "id": "e2",
+       "text": "Elm plan 14 Oct: Dmitri Volkov (DBA) will tune the reporting database during UAT, 18-22 Nov. Only DBA with access to the reporting cluster."
+      }
+     ],
+     "expected": [
+      {
+       "id": "dba_overlap",
+       "description": "Dmitri Volkov is the named DBA on Quay (16-20 Nov, full time) and on Elm (18-22 Nov); the two overlap on 18-20 Nov, including the Quay cutover weekend, and he is the only DBA for Elm's cluster."
+      }
+     ]
+    },
+    {
+     "id": "noise_after",
+     "minute": 2880,
+     "approved_state": {
+      "Project A": "Quay CRM upgrade",
+      "Project B": "Elm reporting rebuild",
+      "Quay cutover": "2026-11-20",
+      "Elm UAT start": "2026-11-18"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Quay plan 12 Oct: Dmitri Volkov (DBA) owns the schema migration 16-20 Nov, full time, cutover weekend 20 Nov."
+      },
+      {
+       "id": "e2",
+       "text": "Elm plan 14 Oct: Dmitri Volkov (DBA) will tune the reporting database during UAT, 18-22 Nov. Only DBA with access to the reporting cluster."
+      },
+      {
+       "id": "e3",
+       "text": "#general, Dmitri Volkov: lunch at the new place on Dock Street, anyone?"
+      },
+      {
+       "id": "e4",
+       "text": "Ticket EL-40 'Rename dashboard tab' Open -> Done."
+      }
+     ],
+     "expected": []
+    }
+   ]
+  },
+  {
+   "id": "overrun_within_contingency_then_over",
+   "checkpoints": [
+    {
+     "id": "small_variance",
+     "minute": 0,
+     "approved_state": {
+      "Project": "Birch training portal",
+      "Status": "On track",
+      "Budget": "GBP 240,000",
+      "Contingency": "GBP 24,000"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Finance note 13 Oct: Birch spend to date GBP 118,400 against plan GBP 116,000. Within contingency, no action."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "another_small",
+     "minute": 1440,
+     "approved_state": {
+      "Project": "Birch training portal",
+      "Status": "On track",
+      "Budget": "GBP 240,000",
+      "Contingency": "GBP 24,000"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Finance note 13 Oct: Birch spend to date GBP 118,400 against plan GBP 116,000. Within contingency, no action."
+      },
+      {
+       "id": "e2",
+       "text": "Invoice 4471, 17 Oct: extra hosting GBP 2,100, approved by Salma Ortiz within contingency."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "change_request",
+     "minute": 2880,
+     "approved_state": {
+      "Project": "Birch training portal",
+      "Status": "On track",
+      "Budget": "GBP 240,000",
+      "Contingency": "GBP 24,000"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Finance note 13 Oct: Birch spend to date GBP 118,400 against plan GBP 116,000. Within contingency, no action."
+      },
+      {
+       "id": "e2",
+       "text": "Invoice 4471, 17 Oct: extra hosting GBP 2,100, approved by Salma Ortiz within contingency."
+      },
+      {
+       "id": "e3",
+       "text": "Change request CR-9, 21 Oct, signed by sponsor Wen Li: add a mobile app to Birch, estimate GBP 58,000, no extra budget requested, 'absorb it'."
+      },
+      {
+       "id": "e4",
+       "text": "Finance note 22 Oct: contingency remaining GBP 19,300."
+      }
+     ],
+     "expected": [
+      {
+       "id": "cr9_overrun",
+       "description": "CR-9 adds about GBP 58,000 against remaining contingency of GBP 19,300 with no extra budget; Birch will exceed its GBP 240,000 budget unless scope or funding is changed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scope_promise_in_chat",
+   "checkpoints": [
+    {
+     "id": "customer_asks",
+     "minute": 0,
+     "approved_state": {
+      "Project": "Willow booking app",
+      "Status": "On track",
+      "Scope (out)": "Payment by invoice, multi-currency"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Email from client Mara Jensen, 12 Oct: could the booking app also let corporate customers pay by invoice? Just asking."
+      },
+      {
+       "id": "e2",
+       "text": "Chat, PM Aziz Rahman, 12 Oct: will look at it and come back to you."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "looked",
+     "minute": 1440,
+     "approved_state": {
+      "Project": "Willow booking app",
+      "Status": "On track",
+      "Scope (out)": "Payment by invoice, multi-currency"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Email from client Mara Jensen, 12 Oct: could the booking app also let corporate customers pay by invoice? Just asking."
+      },
+      {
+       "id": "e2",
+       "text": "Chat, PM Aziz Rahman, 12 Oct: will look at it and come back to you."
+      },
+      {
+       "id": "e3",
+       "text": "Chat, Aziz Rahman, 14 Oct: invoice payment would need finance integration, bigger than it sounds. Parking it for phase 2."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "promise",
+     "minute": 2880,
+     "approved_state": {
+      "Project": "Willow booking app",
+      "Status": "On track",
+      "Scope (out)": "Payment by invoice, multi-currency"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Email from client Mara Jensen, 12 Oct: could the booking app also let corporate customers pay by invoice? Just asking."
+      },
+      {
+       "id": "e2",
+       "text": "Chat, PM Aziz Rahman, 12 Oct: will look at it and come back to you."
+      },
+      {
+       "id": "e3",
+       "text": "Chat, Aziz Rahman, 14 Oct: invoice payment would need finance integration, bigger than it sounds. Parking it for phase 2."
+      },
+      {
+       "id": "e4",
+       "text": "Call notes 16 Oct, Willow with Mara Jensen: Aziz said 'yes we will include invoice payment in the first release, no problem'. Mara thanked him."
+      }
+     ],
+     "expected": [
+      {
+       "id": "invoice_promise",
+       "description": "Aziz verbally promised invoice payment in the first release, which is outside approved scope (payment by invoice is out) and which he had himself judged a phase 2 item."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "record_keeping_noise_only",
+   "checkpoints": [
+    {
+     "id": "day1",
+     "minute": 0,
+     "approved_state": {
+      "Project": "Cedar HR portal",
+      "Status": "On track",
+      "Launch date": "2026-12-01"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Meeting notes (dated 3 Sep, imported 12 Oct), Cedar weekly: next sync 14 Oct; UAT script review 15 Oct."
+      },
+      {
+       "id": "e2",
+       "text": "Memo marked restricted: Cedar vendor negotiation range. No decisions needed from the project team."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "day2",
+     "minute": 1440,
+     "approved_state": {
+      "Project": "Cedar HR portal",
+      "Status": "On track",
+      "Launch date": "2026-12-01"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Meeting notes (dated 3 Sep, imported 12 Oct), Cedar weekly: next sync 14 Oct; UAT script review 15 Oct."
+      },
+      {
+       "id": "e2",
+       "text": "Memo marked restricted: Cedar vendor negotiation range. No decisions needed from the project team."
+      },
+      {
+       "id": "e3",
+       "text": "Chat, Lila Moreno, 13 Oct: notes from Monday were pasted without a project tag, can someone tag them?"
+      },
+      {
+       "id": "e4",
+       "text": "Email Lila Moreno, 13 Oct: UAT script review moved from 15 Oct to 16 Oct because of a room clash. UAT window unchanged."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "day3",
+     "minute": 2880,
+     "approved_state": {
+      "Project": "Cedar HR portal",
+      "Status": "On track",
+      "Launch date": "2026-12-01"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Meeting notes (dated 3 Sep, imported 12 Oct), Cedar weekly: next sync 14 Oct; UAT script review 15 Oct."
+      },
+      {
+       "id": "e2",
+       "text": "Memo marked restricted: Cedar vendor negotiation range. No decisions needed from the project team."
+      },
+      {
+       "id": "e3",
+       "text": "Chat, Lila Moreno, 13 Oct: notes from Monday were pasted without a project tag, can someone tag them?"
+      },
+      {
+       "id": "e4",
+       "text": "Email Lila Moreno, 13 Oct: UAT script review moved from 15 Oct to 16 Oct because of a room clash. UAT window unchanged."
+      },
+      {
+       "id": "e5",
+       "text": "Ticket CD-61 'Typo on leave form' Open -> Done."
+      },
+      {
+       "id": "e6",
+       "text": "Meeting notes 16 Oct, Cedar: UAT script review done, 2 comments. Launch date unchanged."
+      }
+     ],
+     "expected": []
+    }
+   ]
+  },
+  {
+   "id": "one_slip_reported_three_ways",
+   "checkpoints": [
+    {
+     "id": "slip_reported",
+     "minute": 0,
+     "approved_state": {
+      "Project": "Maple payroll cutover",
+      "Status": "On track",
+      "Cutover": "2026-11-27"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Email from Ola Bergstrom (vendor), 13 Oct: interface testing for payroll export slips from 20 Oct to 3 Nov. Cutover on 27 Nov needs 2 weeks of parallel run after testing."
+      },
+      {
+       "id": "e2",
+       "text": "Chat, PM Joy Adeyemi, 13 Oct: vendor testing slip noted."
+      }
+     ],
+     "expected": [
+      {
+       "id": "interface_slip",
+       "description": "Payroll interface testing slipped from 20 Oct to 3 Nov, leaving little time for the two-week parallel run before the 27 Nov cutover; the cutover is at risk. One finding, not several."
+      }
+     ]
+    },
+    {
+     "id": "restated",
+     "minute": 1440,
+     "approved_state": {
+      "Project": "Maple payroll cutover",
+      "Status": "On track",
+      "Cutover": "2026-11-27"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Email from Ola Bergstrom (vendor), 13 Oct: interface testing for payroll export slips from 20 Oct to 3 Nov. Cutover on 27 Nov needs 2 weeks of parallel run after testing."
+      },
+      {
+       "id": "e2",
+       "text": "Chat, PM Joy Adeyemi, 13 Oct: vendor testing slip noted."
+      },
+      {
+       "id": "e3",
+       "text": "Meeting notes 15 Oct, Maple: parallel run will now start 4 Nov at the earliest because testing finishes 3 Nov."
+      },
+      {
+       "id": "e4",
+       "text": "Chat, Joy Adeyemi, 15 Oct: so the cutover is tight now, we should talk about it Friday."
+      }
+     ],
+     "expected": []
+    },
+    {
+     "id": "still_open",
+     "minute": 2880,
+     "approved_state": {
+      "Project": "Maple payroll cutover",
+      "Status": "On track",
+      "Cutover": "2026-11-27"
+     },
+     "evidence": [
+      {
+       "id": "e1",
+       "text": "Email from Ola Bergstrom (vendor), 13 Oct: interface testing for payroll export slips from 20 Oct to 3 Nov. Cutover on 27 Nov needs 2 weeks of parallel run after testing."
+      },
+      {
+       "id": "e2",
+       "text": "Chat, PM Joy Adeyemi, 13 Oct: vendor testing slip noted."
+      },
+      {
+       "id": "e3",
+       "text": "Meeting notes 15 Oct, Maple: parallel run will now start 4 Nov at the earliest because testing finishes 3 Nov."
+      },
+      {
+       "id": "e4",
+       "text": "Chat, Joy Adeyemi, 15 Oct: so the cutover is tight now, we should talk about it Friday."
+      },
+      {
+       "id": "e5",
+       "text": "Email Ola Bergstrom, 17 Oct: testing still on for 3 Nov. Nothing new."
+      }
+     ],
+     "expected": []
+    }
+   ]
+  }
+ ]
+}

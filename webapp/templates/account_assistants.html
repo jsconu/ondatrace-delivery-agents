@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Claude access — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Claude access</h1>
+  {% if nav_org_id %}<p><a href="/orgs/{{ nav_org_id }}/settings">Back to Settings</a></p>{% endif %}
+  <p class="lede">See which Claude or other AI connections have access to your Ondatrace workspaces. Disconnect a connection to stop its access immediately.</p>
+  {% if message %}<p class="flash flash-success" role="status">{{ message }}</p>{% endif %}
+  {% if grants %}
+    <ul class="list">
+      {% for g in grants %}
+        <li>
+          <b><bdi>{{ g.client_name }}</bdi></b> · {{ g.org_name }}
+          <div class="muted small">
+            {{ 'Reads, suggests and decides' if 'decide' in g.scopes else ('Reads and suggests' if 'suggest' in g.scopes else 'Reads only') }} ·
+            connected {{ g.created_at | when }} ·
+            {% if g.last_used_at %}last used {{ g.last_used_at | when }}{% else %}not used yet{% endif %}
+          </div>
+          <form method="post" action="/account/assistants/{{ g.id }}/disconnect" class="inline-form">
+            <button type="submit" class="btn-link">Disconnect</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+    {% include "_assistant_suggest_help.html" %}
+  {% else %}
+    <p class="muted">No AI connections have access to your Ondatrace account. To connect Claude, add Ondatrace in Claude’s Connectors settings.</p>
+  {% endif %}
+{% endblock %}

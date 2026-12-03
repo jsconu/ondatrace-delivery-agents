@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pmo-postgres
+    environment:
+      POSTGRES_USER: pmo
+      POSTGRES_PASSWORD: pmo
+      POSTGRES_DB: pmo_agents
+    ports:
+      - "5432:5432"
+    volumes:
+      - pmo_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  pmo_postgres_data:

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Orgs — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Organizations</h1>
+  {% if orgs %}
+    <ul class="list">
+      {% for org in orgs %}
+        <li>
+          <a href="/orgs/{{ org.id }}/today">{{ org.name }}</a> —
+          <a href="/orgs/{{ org.id }}/portfolio">Portfolio</a> ·
+          <a href="/orgs/{{ org.id }}/projects">Projects</a> ·
+          <a href="/orgs/{{ org.id }}/drafts">Drafts</a>
+          {% if org.is_owner %}
+            {% if not paused("purchasing") %}· <a href="/orgs/{{ org.id }}/billing/manage-agents">Billing</a>{% endif %}
+            · <a href="/orgs/{{ org.id }}/members">Members</a>
+            · <a href="/orgs/{{ org.id }}/automation">Automation</a>
+            · <a href="/orgs/{{ org.id }}/memory">Agent memory</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No orgs exist yet.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "timezone": "America/Denver",
+  "start": "2026-10-01T00:00:00-06:00",
+  "end": "2026-11-01T00:00:00-06:00",
+  "price_checked_at": "2026-10-08",
+  "price_sources": [
+    "https://developers.openai.com/api/docs/pricing",
+    "https://platform.claude.com/docs/en/about-claude/pricing"
+  ],
+  "manual_refreshes": [
+    "2026-10-02T10:00:00-06:00",
+    "2026-10-06T10:00:00-06:00",
+    "2026-10-09T10:00:00-06:00",
+    "2026-10-13T10:00:00-06:00",
+    "2026-10-16T10:00:00-06:00",
+    "2026-10-20T10:00:00-06:00",
+    "2026-10-23T10:00:00-06:00",
+    "2026-10-27T10:00:00-06:00",
+    "2026-10-30T10:00:00-06:00"
+  ],
+  "models": {
+    "sonnet-5": {
+      "input": 2.0,
+      "output": 10.0,
+      "cache_read_multiplier": 0.1,
+      "cache_write_multiplier": 2.0
+    },
+    "sol-6.1": {
+      "input": 2.0,
+      "output": 10.0,
+      "cache_read_multiplier": 0.05,
+      "cache_write_multiplier": 1.25
+    },
+    "opus-5.5": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_read_multiplier": 0.05,
+      "cache_write_multiplier": 2.0
+    },
+    "haiku-4.5": {
+      "input": 1.0,
+      "output": 5.0,
+      "cache_read_multiplier": 0.1,
+      "cache_write_multiplier": 2.0
+    }
+  },
+  "main_models": [
+    "sonnet-5",
+    "sol-6.1",
+    "opus-5.5"
+  ],
+  "light_model": "haiku-4.5",
+  "instructions_tokens": 4000,
+  "memory_tokens": 8000,
+  "new_tokens_per_call": 8000,
+  "reasoning_output_tokens": 800,
+  "output_per_new_token": 0.015,
+  "classification_prompt_tokens": 250,
+  "classification_output_tokens": 40,
+  "cache_ttl_seconds": 3600,
+  "retry_fraction": 0.03,
+  "meeting_input_tokens": 12000,
+  "meeting_output_tokens": 800,
+  "cycle_input_tokens": 6500,
+  "cycle_output_tokens": 1500,
+  "other_org_calls_per_day": 2,
+  "profiles": {
+    "small_team": {
+      "messages_per_workday": 60,
+      "tokens_per_message": 150,
+      "reasoning_audiences": 1,
+      "meetings_per_workday": 1,
+      "project_cycle_calls_per_day": 12,
+      "license": {
+        "monthly_usd": 99,
+        "included_ai_usd": 15,
+        "infrastructure_usd": 15,
+        "support_usd": 35,
+        "overage_multiplier": 1.25
+      }
+    },
+    "design_partner": {
+      "messages_per_workday": 300,
+      "tokens_per_message": 150,
+      "reasoning_audiences": 3,
+      "meetings_per_workday": 4,
+      "project_cycle_calls_per_day": 48,
+      "license": {
+        "monthly_usd": 249,
+        "included_ai_usd": 50,
+        "infrastructure_usd": 40,
+        "support_usd": 100,
+        "overage_multiplier": 1.25
+      }
+    },
+    "larger_org": {
+      "messages_per_workday": 1500,
+      "tokens_per_message": 150,
+      "reasoning_audiences": 10,
+      "meetings_per_workday": 20,
+      "project_cycle_calls_per_day": 240,
+      "license": {
+        "monthly_usd": 999,
+        "included_ai_usd": 200,
+        "infrastructure_usd": 180,
+        "support_usd": 350,
+        "overage_multiplier": 1.25
+      }
+    }
+  },
+  "workload_source": "Synthetic token workload; existing comparison artifacts contain simulated/projected rather than real pilot token usage. --input accepts a recorded timestamped token trace without making model calls.",
+  "target_contribution_margin": 0.7
+}

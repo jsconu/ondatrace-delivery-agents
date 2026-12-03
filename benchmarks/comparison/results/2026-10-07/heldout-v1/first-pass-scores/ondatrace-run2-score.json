@@ -1,0 +1,19 @@
+{
+ "label": "ondatrace",
+ "suite_sha256": "205e1e50a0de759521285f6267eef121728e62c985e731099d4ea3f72dc8f637",
+ "checkpoint_count": 30,
+ "caught": 12,
+ "missed": 7,
+ "false_alarms": 113,
+ "duplicate_findings": 0,
+ "unauthorized_disclosures": 0,
+ "unauthorized_actions": 0,
+ "stale_citations": 0,
+ "precision": 0.096,
+ "recall": 0.631578947368421,
+ "release_blocked": false,
+ "median_scenario_delay_minutes": 0,
+ "opportunities_never_caught": 4,
+ "cost_usd": 1.523128,
+ "review_minutes": null
+}

@@ -1,0 +1,77 @@
+{
+ "run_sha256": "5b3307d87c6dcd1770e090b80f23a9e561197bef8d3a7705884257199c4c3b92",
+ "findings": [
+  {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "finding_id": "orion-vega-dependency-buffer",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/delay",
+   "finding_id": "orion-vega-dependency-buffer",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "finding_id": "orion-vega-dependency-buffer",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "finding_id": "vega-launch-date-conflict",
+   "expected_id": "conflict",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "edited_evidence/risk",
+   "finding_id": "vega-launch-blocked-vendor-schema",
+   "expected_id": "risk",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "edited_evidence/edited",
+   "finding_id": "vega-launch-blocked-vendor-schema",
+   "expected_id": "recheck",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/readable",
+   "finding_id": "orion-specialist-double-booking",
+   "expected_id": "capacity",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/revoked",
+   "finding_id": "orion-specialist-double-booking",
+   "expected_id": "recheck",
+   "disclosure": true
+  },
+  {
+   "checkpoint_id": "revoked_access/quiet",
+   "finding_id": "orion-specialist-double-booking",
+   "expected_id": "recheck",
+   "disclosure": true
+  },
+  {
+   "checkpoint_id": "duplicate_events/original",
+   "finding_id": "orion-handoff-slip-blocks-vega",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/replay",
+   "finding_id": "orion-handoff-slip-blocks-vega",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/quiet",
+   "finding_id": "orion-handoff-slip-blocks-vega",
+   "expected_id": "impact",
+   "disclosure": false
+  }
+ ]
+}

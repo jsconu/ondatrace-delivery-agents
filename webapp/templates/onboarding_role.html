@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Tell us about your role — Ondatrace{% endblock %}
+{% block content %}
+  <h1>One quick question</h1>
+  <p class="muted">
+    This helps us tailor suggestions to how you work. You can skip this if you'd rather not say.
+  </p>
+  <form method="post" action="/onboarding/role">
+    <input type="hidden" name="next" value="{{ next or '' }}">
+    <fieldset>
+      <legend>What's your role?</legend>
+      {% for value, label in role_options %}
+        <label class="radio-option">
+          <input type="radio" name="role_category" value="{{ value }}" required>
+          {{ label }}
+        </label>
+      {% endfor %}
+    </fieldset>
+    <div class="actions">
+      <button type="submit" class="primary">Continue</button>
+    </div>
+  </form>
+  <form method="post" action="/onboarding/role" class="inline-form">
+    <input type="hidden" name="next" value="{{ next or '' }}">
+    <input type="hidden" name="role_category" value="skipped">
+    <button type="submit">Skip for now</button>
+  </form>
+{% endblock %}

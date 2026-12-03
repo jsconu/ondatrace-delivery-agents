@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Account security — Ondatrace{% endblock %}
+{% block content %}
+  <p><a href="/account/password">&larr; Change password</a></p>
+  <h1>Two-factor login</h1>
+  <p class="lede">Ask for a code from your phone as well as your password when you sign in, so a stolen
+    password alone can't open your account. Ondatrace holds your project's record and what your Claude
+    saved to it, so it's worth turning on.</p>
+  {% if mfa_required and not status.enabled and not recovery_codes %}
+    <div class="flash" role="status"><strong>Two-factor login is required for your account.</strong>
+      Set it up here to continue. It takes about a minute with an authenticator app on your phone.</div>
+  {% elif not mfa_required and not status.enabled and not recovery_codes and not setup_secret %}
+    <div class="flash" role="status"><strong>Recommended, not required.</strong>
+      Two-factor login is optional on your account, but we recommend it. It takes about a minute.</div>
+  {% endif %}
+  {% if not status.enabled and not recovery_codes %}
+    <details class="help-details">
+      <summary>How to set it up</summary>
+      <ol>
+        <li>Install a free authenticator app on your phone, if you don't have one:
+          <a href="https://support.google.com/accounts/answer/1066447" target="_blank" rel="noopener">Google Authenticator</a>,
+          <a href="https://www.microsoft.com/en-us/security/mobile-authenticator-app" target="_blank" rel="noopener">Microsoft Authenticator</a>,
+          or the one built into a password manager such as 1Password or Bitwarden.</li>
+        <li>Press <strong>Set up two-factor login</strong> below. Ondatrace shows a QR code.</li>
+        <li>In the app, choose to add an account and scan the code. The app starts showing a 6-digit code
+          that changes every 30 seconds.</li>
+        <li>Type the current code here to finish.</li>
+        <li>Save the recovery codes Ondatrace shows you, for example in your password manager. Each one gets
+          you in once if you lose your phone.</li>
+      </ol>
+      <p>From then on, after your password, Ondatrace asks for the code from the app. Stuck? Email
+        <a href="mailto:ondatrace@ondatrace.com">ondatrace@ondatrace.com</a> and we'll help.</p>
+    </details>
+  {% endif %}
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  {% if message %}<p class="flash flash-success" role="status">{{ message }}</p>{% endif %}
+
+  {% if recovery_codes %}
+    <section class="stat-card" aria-labelledby="codes-h">
+      <h2 id="codes-h">Save your recovery codes</h2>
+      <p>If you lose your phone, each of these gets you in once. Store them somewhere safe, like a
+        password manager. <strong>You won't see them again.</strong></p>
+      <ul class="recovery-codes">{% for c in recovery_codes %}<li><code>{{ c }}</code></li>{% endfor %}</ul>
+      <p><a class="button-link" href="{{ next or '/account/security' }}">I've saved them{% if next %}, continue{% endif %}</a></p>
+    </section>
+
+  {% elif status.enabled %}
+    <p><span class="pill pill-ok">On</span> since {{ status.enabled_at | when }}.
+      {{ status.recovery_left }} recovery code{{ '' if status.recovery_left == 1 else 's' }} left.</p>
+    <details>
+      <summary>Get new recovery codes</summary>
+      <p>Your old codes stop working.</p>
+      <form method="post" action="/account/security/recovery-codes">
+        <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+        <div class="actions"><button type="submit">Get new codes</button></div>
+      </form>
+    </details>
+    {% if not mfa_required %}
+    <details>
+      <summary>Turn off two-factor login</summary>
+      <form method="post" action="/account/security/disable">
+        <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+        <label>Code from your app <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" required></label>
+        <div class="actions"><button type="submit">Turn off</button></div>
+      </form>
+    </details>
+    {% endif %}
+
+  {% elif setup_secret %}
+    <section class="stat-card" aria-labelledby="setup-h">
+      <h2 id="setup-h">Set up your authenticator app</h2>
+      <ol>
+        <li>Open an authenticator app on your phone (Google Authenticator, Microsoft Authenticator,
+          1Password or similar) and choose to add an account.</li>
+        <li>Scan this code with the app:
+          <div class="setup-qr">{{ setup_qr | safe }}</div>
+          Setting up on the phone itself? <a href="{{ setup_uri }}">Tap here to add Ondatrace</a>.
+          <details><summary>Can't scan it?</summary>
+            Choose "enter a setup key" in the app and type
+            <p><code class="setup-key">{{ setup_key }}</code></p>
+            Account: <strong>{{ user.email }}</strong>, time-based.</details></li>
+        <li>Type the 6-digit code the app shows:</li>
+      </ol>
+      <form method="post" action="/account/security/confirm">
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <label>Code <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code"
+          pattern="[0-9 ]*" maxlength="7" required autofocus></label>
+        <div class="actions"><button type="submit" class="primary">Turn on two-factor login</button></div>
+      </form>
+    </section>
+
+  {% else %}
+    <p><span class="pill pill-watch">Off</span></p>
+    <form method="post" action="/account/security/start">
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <div class="actions"><button type="submit" class="primary">Set up two-factor login</button></div>
+    </form>
+  {% endif %}
+  <section class="stat-card" aria-labelledby="active-sessions-heading">
+    <h2 id="active-sessions-heading">Active sessions</h2>
+    <p>Only session timing is stored here — no device fingerprint, IP address, or location is collected for this view.</p>
+    {% if sessions %}
+      <ul>
+      {% for session in sessions %}
+        <li>
+          {% if session.current %}<strong>This browser</strong>{% else %}Other session{% endif %}
+          — last active {{ session.last_seen_at | when }}; expires {{ session.expires_at | when }}
+          <form method="post" action="/account/security/sessions/{{ session.id }}/revoke" class="inline-form">
+            <button type="submit">{{ 'Sign out this session' if session.current else 'End session' }}</button>
+          </form>
+        </li>
+      {% endfor %}
+      </ul>
+      {% if sessions | length > 1 %}
+      <form method="post" action="/account/security/sessions/revoke-others">
+        <button type="submit">End all other sessions</button>
+      </form>
+      {% endif %}
+    {% else %}
+      <p>No active sessions are recorded.</p>
+    {% endif %}
+  </section>
+
+  <section class="stat-card" aria-labelledby="security-history-heading">
+    <h2 id="security-history-heading">Recent account activity</h2>
+    <p>Sign-ins and security changes for your account. If you don't recognize an activity, change your password and contact support.</p>
+    {% if security_history %}
+      <ul>{% for event in security_history %}<li>{{ event.label }} — {{ event.occurred_at | when }}</li>{% endfor %}</ul>
+    {% else %}<p>No recent account activity recorded.</p>{% endif %}
+  </section>
+{% endblock %}

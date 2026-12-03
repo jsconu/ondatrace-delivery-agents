@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Support case — Ondatrace{% endblock %}
+{% block content %}
+<h1>{{ case.summary }}</h1>
+<p>Case {{ case.id }} · Reported {{ case.created_at | when }}</p>
+{% if operator %}<p>Reporter {{ case.reporter_email or 'Account removed' }} · Organization {{ case.org_id }}</p>{% endif %}
+<p>First response due {{ case.first_response_due_at | when }}.</p>
+{% if case.resolved_at %}<p>You confirmed this issue is resolved. Send another update to reopen it.</p>
+{% elif case.needs_reply_since %}<p>Awaiting a human response. Current response due {{ case.response_due_at | when }}.</p>
+{% else %}<p>A human response has been recorded. Next update {{ case.next_update_at | when }}.</p>{% endif %}
+{% for event in events %}<article><h2>{{ event.kind.replace('_',' ').capitalize() }}</h2>
+<p>{{ event.occurred_at | when }}</p><p class="pre-wrap">{{ event.body }}</p>
+{% if event.resolution_reviewed %}<p>An operator reviewed this possible incident and allowed reporter confirmation of resolution.</p>{% endif %}
+{% if operator and event.delivery_reference %}<p>Delivery reference {{ event.delivery_reference }}</p>{% endif %}</article>{% endfor %}
+{% if operator %}
+<h2>Record a response already sent</h2>
+<p>Send a substantive reply through the agreed support channel first. Record its reference and next update here.</p>
+<form method="post" action="/admin/support/{{ case.id }}/record-response">
+<input type="hidden" name="request_id" value="{{ request_id }}">
+<label>Response summary<textarea name="body" maxlength="4000" required></textarea></label>
+<label>Delivery reference<input name="delivery_reference" maxlength="500" required></label>
+<label>Sent time with timezone<input name="sent_at" placeholder="2026-11-05T14:00:00-07:00" required></label>
+<label>Next update with timezone<input name="next_update_at" placeholder="2026-11-06T10:00:00-07:00" required></label>
+{% if case.priority == 'critical' %}<label><input type="checkbox" name="allow_resolution" value="true"> I reviewed the possible incident and the reporter may confirm resolution. The recorded response includes that review.</label>{% endif %}
+<button type="submit">Record human response</button></form>
+<p><a href="/admin/support">Back to operator queue</a></p>
+{% else %}
+<h2>Add information or request another response</h2>
+<form method="post" action="/support/cases/{{ case.org_id }}/{{ case.id }}/reply">
+<input type="hidden" name="request_id" value="{{ request_id }}">
+<label>Update<textarea name="body" maxlength="4000" required></textarea></label>
+<button type="submit">Send update</button></form>
+{% if not case.resolved_at and (case.priority != 'critical' or case.reporter_can_resolve) %}
+<form method="post" action="/support/cases/{{ case.org_id }}/{{ case.id }}/resolve">
+<input type="hidden" name="request_id" value="{{ request_id }}">
+<button type="submit">I confirm this issue is resolved</button></form>
+{% elif not case.resolved_at and case.priority == 'critical' %}<p>A possible incident needs an operator's recorded review before you can confirm resolution.</p>
+{% endif %}
+<p><a href="/support/cases">Back to your cases</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Connect an assistant — Ondatrace{% endblock %}
+{% block content %}
+  {% if expired %}
+    <h1>This sign-in has expired</h1>
+    <p class="lede">The link was already used, or more than ten minutes have passed. Start again from your AI assistant.</p>
+  {% elif not_enabled %}
+    <h1>Assistants aren't enabled for your team yet</h1>
+    <p class="lede">Connecting an AI assistant is limited to the teams in the current pilot. Nothing was connected.
+      To ask for access, email <a href="mailto:ondatrace@ondatrace.com">ondatrace@ondatrace.com</a>.</p>
+  {% else %}
+    <h1>Connect <bdi>{{ pending.client_name }}</bdi> to Ondatrace?</h1>
+    <p class="lede"><bdi>{{ pending.client_name }}</bdi> will act as you in Ondatrace. Approve only if you just started this from
+      your assistant. It will send you back to <b><bdi dir="ltr">{{ pending.redirect_host }}</bdi></b>.</p>
+    <form method="post" action="/mcp/approve/{{ request_id }}" class="stacked-form">
+      {% if pending.metadata_host %}
+        <p>This assistant describes itself using a document hosted at <b><bdi dir="ltr">{{ pending.metadata_host }}</bdi></b>.
+          Its name is supplied by that host; it is not an Ondatrace endorsement.</p>
+        {% if pending.redirect_host in ['localhost', '127.0.0.1', '::1'] %}
+          <p>Its return address is on your computer. Approve only if you started this connection in a local app you trust.</p>
+        {% endif %}
+      {% endif %}
+      {% if orgs|length == 1 %}
+        <input type="hidden" name="org_id" value="{{ orgs[0].id }}">
+        <p>Organization: <b>{{ orgs[0].name }}</b></p>
+      {% else %}
+        <label>Organization
+          <select name="org_id" required>
+            {% for o in orgs %}<option value="{{ o.id }}">{{ o.name }}</option>{% endfor %}
+          </select>
+        </label>
+      {% endif %}
+      <fieldset>
+        <legend>It may</legend>
+        <label class="check-line"><input type="checkbox" checked disabled><span>{{ scope_labels.read }}</span></label>
+        {% if "suggest" in pending.requested_scopes %}
+          <label class="check-line"><input type="checkbox" name="suggest" value="yes" checked><span>Suggest: {{ scope_labels.suggest }}</span></label>
+          <p class="muted small">Keep this ticked so your Claude can set up your project and save updates to it. Without it Claude can only read. Nothing it saves approves or changes a project.</p>
+        {% endif %}
+        {% if decide_offered and "decide" in pending.requested_scopes %}
+          <label class="check-line"><input type="checkbox" name="decide" value="yes"><span>Decide: {{ scope_labels.decide }}</span></label>
+          <p class="muted small">Optional, and off unless you tick it. Only a button you press can approve or decline: the assistant
+            cannot do it on its own, and every decision is recorded under your name.</p>
+        {% endif %}
+      </fieldset>
+      {% include "_assistant_suggest_help.html" %}
+      <p class="muted small">{% if decide_offered %}Unless you tick Decide, it{% else %}It{% endif %} can never approve or reject changes, close anything, or change your other tools. It sees
+        only what you can see. You can disconnect it any time under Settings → Claude access.</p>
+      <div class="actions">
+        <button type="submit" name="decision" value="approve" class="primary">Connect</button>
+        <button type="submit" name="decision" value="deny">Cancel</button>
+      </div>
+    </form>
+  {% endif %}
+{% endblock %}

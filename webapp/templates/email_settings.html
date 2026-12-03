@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}My Email — Ondatrace{% endblock %}
+{% block content %}
+  <h1>My Email</h1>
+  <p class="muted">
+    Personal, not org-scoped — connect once and it's available across every org you belong to.
+    A connected account lets Today pull in real emails as candidate new-project signals and lets an
+    approved Comms draft be sent via your own inbox.
+  </p>
+
+  {% if just_connected %}
+    <p class="muted" role="status">Connected!</p>
+  {% endif %}
+
+  {% if connections %}
+    <table class="table">
+      <thead><tr><th>Provider</th><th>Account</th><th>Last synced</th><th></th></tr></thead>
+      <tbody>
+        {% for c in connections %}
+          <tr>
+            <td>{{ "Gmail" if c.provider == "google" else "Microsoft / Outlook" }}</td>
+            <td>{{ c.provider_account_email or "—" }}</td>
+            <td>{{ c.last_synced_at or "never" }}</td>
+            <td>
+              <form method="post" action="/email/{{ c.id }}/disconnect" class="inline-form">
+                <button type="submit" class="danger">Disconnect</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No email account connected yet.</p>
+  {% endif %}
+
+  {% if paused('direct_connectors') %}
+  {% include "_connect_in_claude.html" %}
+  {% else %}
+  <section>
+    <h2>Connect your account</h2>
+    <p>Connect <a href="/account/connections">Google Workspace or Microsoft 365</a> once, and your mail, calendar and
+      documents are all connected.</p>
+    <details class="manual-options">
+      <summary>Connect only this service</summary>
+    {% if "google" not in connected_providers %}
+      {% if not paused("gmail") %}<p><a href="/email/connect/google">Connect Gmail &rarr;</a></p>{% endif %}
+    {% endif %}
+    {% if "microsoft" not in connected_providers %}
+      <p><a href="/email/connect/microsoft">Connect Microsoft / Outlook &rarr;</a></p>
+    {% endif %}
+    {% if "google" in connected_providers and "microsoft" in connected_providers %}
+      <p class="muted">Both providers are connected.</p>
+    {% endif %}
+    </details>
+  </section>
+  {% endif %}
+
+{% endblock %}

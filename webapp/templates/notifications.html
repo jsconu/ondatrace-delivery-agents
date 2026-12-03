@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Notifications — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Notifications</h1>
+
+  <nav class="filter-bar">
+    <a href="/orgs/{{ org_id }}/notifications" class="{{ 'active' if not current_filter else '' }}">All</a>
+    <a href="/orgs/{{ org_id }}/notifications?status=unread" class="{{ 'active' if current_filter == 'unread' else '' }}">Unread</a>
+    <a href="/orgs/{{ org_id }}/notifications?status=read" class="{{ 'active' if current_filter == 'read' else '' }}">Read</a>
+    <a href="/orgs/{{ org_id }}/notifications?status=dismissed" class="{{ 'active' if current_filter == 'dismissed' else '' }}">Dismissed</a>
+  </nav>
+
+  {% if notifications %}
+    <ul class="list">
+      {% for n in notifications %}
+        <li>
+          <span class="badge badge-{{ n.kind }}">{{ n.kind }}</span>
+          <span class="badge badge-{{ n.status }}">{{ n.status }}</span>
+          <strong>{{ n.title }}</strong>
+          <span class="muted">({{ n.created_at | when }})</span>
+          <p>{{ n.body }}</p>
+          <div class="actions">
+            {% if n.status != "read" and n.status != "dismissed" %}
+              <form method="post" action="/orgs/{{ org_id }}/notifications/{{ n.id }}/read" class="inline-form">
+                <button type="submit">Mark read</button>
+              </form>
+            {% endif %}
+            {% if n.status != "dismissed" %}
+              <form method="post" action="/orgs/{{ org_id }}/notifications/{{ n.id }}/dismiss" class="inline-form">
+                <button type="submit" class="danger">Dismiss</button>
+              </form>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">
+      No notifications for this org{{ " matching that filter" if current_filter else "" }} yet.
+      Notifications appear from milestone stress/success alerts (via the Orchestrator's
+      <code>scheduled-cycle</code> job, or marking a milestone completed on a project's Schedule
+      page) and from periodic digests (<code>python -m pmo_agents.digest.cli generate</code>) —
+      see this project's README for scheduling either one automatically.
+    </p>
+  {% endif %}
+{% endblock %}

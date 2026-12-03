@@ -1,0 +1,420 @@
+# Ondatrace Delivery Agents
+
+**A shared brain for your team's deadlines.** Ondatrace Delivery Agents are open-source AI agents for PMOs, product operations and any team working toward a shared deadline. Updates from the tools your team already uses (Jira, Slack, email, meetings and more) build one memory of every commitment, decision and dependency. The agents read across that memory to find the hidden risks no single person can see, such as a slip mentioned in Slack that the plan in Jira hasn't caught up with, and they keep the evidence where the whole team can follow up.
+
+Looking for something you can use on your own, today, in the assistant you already have? See the companion [PMO Skills](https://github.com/jsconu/pmo-skills). The skills help one person in one conversation; Delivery Agents give a team shared memory over time.
+
+- Hosted version and interactive demo: [ondatrace.com](https://ondatrace.com/ai-skills/#delivery-agents)
+- Use it from Claude: [connector guide](https://ondatrace.com/claude/)
+- License: [GNU AGPL-3.0](LICENSE). If you run a modified version as a network service, you must offer its source to that service's users.
+- Privacy rules for anyone working on this code: [AGENTS.md](AGENTS.md)
+
+The Python package and some commands still use the original internal name `pmo_agents`.
+
+Under the hood, the project organizes fragmented work into evidence-backed project and program intelligence. It connects or ingests messy execution signals, reconstructs likely work, detects cross-project consequences and conflicting claims, and surfaces the few items that deserve management attention.
+
+## Quickstart
+
+```bash
+# 1. Start local Postgres
+docker compose up -d
+
+# 2. Create venv and install
+python -m venv .venv
+.venv\Scripts\activate
+pip install -e ".[dev]"
+
+# 3. Configure environment
+copy .env.example .env
+# edit .env and set ANTHROPIC_API_KEY if you want live-model runs
+
+# 4. Apply schema migrations (creates pmo_agents + pmo_agents_test databases)
+python db/apply_migrations.py
+
+# 5. Seed default config (entitlements for a dev org, intake question tree)
+python scripts/seed_defaults.py
+
+# 6. Run tests (offline only, no API key needed)
+pytest
+
+# 7. Run tests including live-model checks (needs ANTHROPIC_API_KEY)
+pytest -m live
+
+# 8. Hand-drive an intake conversation
+python -m pmo_agents.intake.cli --org-id <org-id-from-seed_defaults-output>
+
+# 9. Run the Comms review web app
+uvicorn webapp.main:app --reload --port 8000
+# then browse to http://localhost:8000/orgs
+
+# 10. Run the calibration pipeline against the bundled fake/demo source
+python -m calibration_pipeline.cli run-all --source fake_source --target-size 20
+
+# 11. Create a web app user and log in
+python -m webapp.cli create-user --email you@example.com --password yourpassword --org-id <org-id>
+uvicorn webapp.main:app --reload --port 8000
+# then browse to http://localhost:8000/login
+
+# 12. OR: seed a full demo environment (one org, multiple realistic projects, and data across
+# nearly every feature -- backlog, schedule, resources, budget, metrics, comms drafts, risks/
+# issues, task-update suggestions, milestone change requests, notifications, a closed project's
+# retrospective, and a portfolio rollup with real cross-project findings) and log in as a demo user
+python scripts/seed_demo.py
+uvicorn webapp.main:app --reload --port 8000
+# then browse to http://localhost:8000/login and sign in with the credentials seed_demo.py prints
+# (demo@ondatrace.local / demo12345) -- safe to re-run any time to reset the demo data
+```
+
+## Web UI
+
+`webapp/` is the server-rendered Ondatrace product (FastAPI + Jinja2).
+
+### Access
+
+Design-partner access is currently **invite-only**. There is no self-service signup route. An
+operator provisions an isolated pilot organization and user with:
+
+```bash
+python -m webapp.cli provision-pilot --name "Acme Pilot" --email lead@example.com
+```
+
+The command grants the pilot capabilities, marks the org as a no-billing pilot, leaves background
+automation OFF, and generates a temporary password when one is not supplied.
+
+Users log in at `/login`. A user in exactly one organization lands directly on that org's Today
+page. Password reset email works only when SMTP is configured; if it is unavailable, the UI says so
+plainly and the operator can issue a new temporary password with:
+
+```bash
+python -m webapp.cli reset-user-password --email lead@example.com
+```
+
+Every real user is scoped to explicit organizations through `user_orgs`. The first user in a new
+organization becomes its Owner; additional users are Members unless changed through the org
+membership controls.
+
+### Pilot terms and data notice
+
+Before entering an organization, users must accept the current design-partner pilot notice. It is
+explicitly **not counsel-reviewed production legal text**. It tells pilot users to provide only data
+they are authorized to test, not to upload regulated/highly sensitive data, to verify consequential
+AI output, and not to use Ondatrace as the sole system of record. Bumping `TERMS_VERSION` requires
+re-acceptance.
+
+### Today
+
+`/orgs/{org_id}/today` is the primary product surface.
+
+It combines two complementary jobs:
+
+1. **Organize messy work.** Ondatrace groups source signals into candidate initiatives, preserves
+   alternate names, infers only supported sponsor/date/summary fields, compares candidates with
+   existing projects, and asks a human to confirm or correct ambiguous boundaries. Choosing
+   **Build draft from evidence** creates a reviewable draft with its source evidence carried
+   forward; the user does not have to re-enter the project through Intake.
+2. **Focus management attention.** The Attention Queue surfaces cross-project impacts,
+   contradictions, proposed changes, decisions, and decision-outcome checks. Setup, source sync,
+   notifications, and lower-value activity are secondary/collapsed.
+
+Proposed state changes can be accepted/rejected/deferred directly from the relevant Attention item.
+Accepting a proposal records human judgment; actual mutations still go through typed,
+policy-checked execution paths.
+
+### Projects
+
+`/orgs/{org_id}/projects` lists the projects Ondatrace currently understands. The page emphasizes
+project health and last analysis rather than acting as a replacement task-management system.
+
+A discovery-created draft project first shows:
+
+- what Ondatrace inferred,
+- which fields remain uncertain,
+- the source evidence used,
+- and a lightweight **Looks right — start monitoring** review.
+
+The project detail page focuses on status, evidence, risks/issues, sources, commitments, and
+relationships to other projects. Backlog, schedule, resource, and metric views remain available
+under **Work details** when Ondatrace is acting as a local system of record, but teams using Jira,
+Smartsheet, Monday, or another connected system should keep detailed execution work there.
+
+### Cross-project intelligence
+
+Users can define explicit project relationships (dependency, sequence, shared resource, shared
+commitment, or other). Portfolio intelligence propagates open source-project risks/issues across
+those relationships and creates findings that cannot be produced by analyzing each project in
+isolation.
+
+Conflicting proposed facts are recorded as contradictions instead of being silently resolved by
+recency. Decisions are first-class historical records and can track an expected outcome plus later
+evidence showing whether the intervention improved, succeeded, produced mixed results, or failed.
+
+### Sources and connectors
+
+The **Sources** link on the main navigation opens the source/setup section on Today. Depending on
+deployment credentials, users can connect supported Slack, calendar, email, and document providers
+or paste/manual-import signals. Source identity, timestamps, reliability, and provenance are
+preserved for reasoning and review.
+
+OAuth/connector credentials are encrypted at rest with `ENCRYPTION_KEY`. Organization isolation,
+credential scope, approval requirements, and execution policy are enforced by application code, not
+by model prompts.
+
+### Automation
+
+Background automation is OFF for newly provisioned pilots until an operator or Owner explicitly
+enables it. The worker handles connector sync, signal scans, project cycles, portfolio intelligence,
+digests, scheduled follow-ups, maintenance, and failure recording. LLM calls are capped per
+organization and material-change gated where practical.
+
+### Help
+
+`/help` is the in-app Ondatrace usage assistant. It answers only from this README's **Web UI** section,
+so this section is the product-help source of truth. It should explain how to use Ondatrace, not provide
+project-management advice or invent features that are not documented here.
+
+### Demo and pilot readiness
+
+For the focused seeded demo:
+
+```bash
+python scripts/seed_demo.py
+uvicorn webapp.main:app --reload --port 8000
+```
+
+For an externally hosted design-partner deployment, follow
+your own deployment notes. The hosted web service uses
+`python scripts/railway_predeploy.py` as its pre-deploy gate; before sharing credentials also run:
+
+```bash
+python scripts/pilot_preflight.py
+python scripts/pilot_smoke.py https://<your-domain>
+```
+
+and resolve every blocking failure before sharing login credentials.
+
+## MCP server
+
+`python -m pmo_agents.mcp_server --org-id <org uuid> --user-email <member email>` runs Ondatrace as an
+MCP server over stdio, so an AI assistant can ask about one organization's portfolio and add to it.
+It answers as that member: anything built on a source they can't read (another person's connected
+email or calendar) is left out, and a member limited to some projects sees and proposes only for
+those, the same as on their Today page.
+
+- Reading: `what_needs_attention`, `get_attention_item`, `list_projects`, `get_project_status`.
+- Suggesting and recording: `add_signal` (an update or meeting note as evidence), `rate_item` (useful
+  or not, plus "something's wrong"), `propose_change` (a task's status, owner or dates, or a project's
+  target date, landing on Today as a proposed change), `schedule_review`.
+
+Nothing the assistant can call approves, rejects or closes anything, or writes to an outside tool:
+those stay in the web app behind review and action policy, so text inside a source email can't talk
+an assistant into a decision. Writes are capped at 30 an hour per server process.
+
+**Over HTTPS, with each person's own sign-in.** The web app also serves the same tools at
+`<APP_BASE_URL>/mcp`. In an assistant that supports remote MCP connectors (for example Claude:
+Settings → Connectors → Add custom connector), paste that address. The assistant sends the person to
+Ondatrace, where they sign in as usual (with two-step sign-in if they use it), pick the organization,
+and choose whether it may only read or also suggest. They can see and disconnect assistants under
+Connected assistants. Tokens are stored hashed, last an hour and renew for up to 30 days; removing
+someone from an organization stops their assistant at once. Needs `APP_BASE_URL` on the web service;
+the sign-in code is in `pmo_agents/mcp_auth.py` and `webapp/mcp_http.py`.
+
+**Locally, over stdio**, the command above answers as the one member you name. It uses `DATABASE_URL`
+directly, so whoever runs it already has full database access: use it for your own work, not as a way
+to give other people access.
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "ondatrace": {
+      "command": "C:/path/to/pmo-agents/.venv/Scripts/python.exe",
+      "args": ["-m", "pmo_agents.mcp_server", "--org-id", "<org uuid>", "--user-email", "you@example.com"],
+      "cwd": "C:/path/to/pmo-agents"
+    }
+  }
+}
+```
+
+## Calibration pipeline
+
+`calibration_pipeline/` (doc 08) is a standalone offline tool — not an agent, not wired into any
+agent's runtime path, never touches Postgres — that turns public issue-tracker datasets into
+license-checked, de-identified calibration fixtures + a human-reviewed report used to inform (not
+silently set) Risk/Status Agent rubric thresholds. Pipeline stages: fetch → license gate →
+normalize → redact → sample → report.
+
+**Two real datasets have been ingested**, both reviewed and approved 2026-09-01 (see
+`calibration_pipeline/SOURCES.md`'s review records):
+- `jira_antony_jr` (`antony-jr/jira-dataset` on GitHub, Apache-2.0) — ~700K real issues
+  reservoir-sampled to 50,000, normalized/redacted/sampled to a 150-issue versioned fixture. That
+  specific release asset turned out to have no reopen-history, comments, or issue-links data, so
+  only resolved%/cycle-time/label-frequency stats are real for it — the generated report flags
+  this prominently rather than let the other fields' zeros be misread as findings.
+- `hf_pm_llm_dataset` (HF `ai-in-projectmanagement/ProjectManagementLLM_dataset`, MIT) — a tiny
+  (12-row) synthetic EVM cost/schedule-variance dataset, fetched and sampled in full. It's a
+  genuinely different shape than an issue tracker (no created/resolved/reopen/comments/links
+  concept at all), so its calibration report is almost entirely "data limitations" — low priority,
+  ingested mainly to prove the pipeline handles a second, structurally different real source.
+
+Every other source in `calibration_pipeline/SOURCES.md` is still deferred, each needing (1)
+explicit user authorization to download it and (2) a human confirming its license terms before a
+real fetcher gets implemented and registered.
+
+**Weekly source discovery (automated, informational only)**: `discovery.py` + `candidates.py`
+query a few official, structured APIs (GitHub Search API, HuggingFace Hub API, Zenodo REST API —
+never freeform web scraping) for datasets whose own metadata mentions waterfall/agile/hybrid PM
+keywords, logging anything found into `calibration_pipeline/discovered_candidates.json` (gitignored)
+for a human to review later. **This never auto-ingests** — it never writes to `SOURCE_REGISTRY`
+and never fetches a candidate's actual data content; that stays gated behind the same
+human-license-review process described above. Run it manually:
+```bash
+python -m calibration_pipeline.cli discover-sources --max-results 5
+```
+or wire it up to run weekly via the OS's own scheduler (no in-process scheduler/new dependency —
+consistent with this pipeline's "standalone, manually-invoked offline tool" positioning):
+```bash
+# Windows Task Scheduler
+schtasks /create /tn "pmo-agents-source-discovery" /tr "C:\path\to\.venv\Scripts\python.exe -m calibration_pipeline.cli discover-sources" /sc weekly /d MON /st 09:00
+
+# cron (Linux/Mac)
+0 9 * * 1 /path/to/.venv/bin/python -m calibration_pipeline.cli discover-sources
+```
+
+## Digests and notifications
+
+`src/pmo_agents/digest/` generates a point-in-time daily/weekly/monthly progress digest for an
+org (status/risk/issue/task-update changes since the last digest of the same period type),
+plus milestone-stress/success alerts written by Orchestrator and the schedule page respectively.
+All land in one shared `/orgs/{org_id}/notifications` inbox. Same "plain CLI subcommand, no
+in-process scheduler" precedent as the calibration pipeline's discovery job above — run manually:
+```bash
+python -m pmo_agents.digest.cli generate --org-id <uuid> --period daily
+```
+The background worker (below) generates all three on its own, per org: daily at 08:00, weekly on
+Monday at 08:00 and monthly on the 1st at 08:00, in the org's timezone, skipping any period in which
+nothing changed. It needs no per-org scheduler entries; the CLI above is for a one-off run.
+
+Milestone-stress alerts are created by the daily project cycle (no separate scheduling needed); milestone-success alerts are created synchronously the moment a
+milestone is marked completed on the schedule page (no scheduling needed at all).
+
+## Maintenance scripts
+
+`webapp/rate_limit.py`'s login/signup rate limiting is backed by a real `rate_limit_attempts`
+table, not in-process memory, so it stays correct once this app scales to more than one instance.
+Old rows are simply never counted again once outside a bucket's own window (harmless dead weight,
+not a correctness risk), but `scripts/cleanup_rate_limit_attempts.py` deletes them periodically —
+same "no in-process scheduler, CLI-driven" precedent as the jobs above:
+```bash
+python -m scripts.cleanup_rate_limit_attempts
+```
+```bash
+# Windows Task Scheduler
+schtasks /create /tn "pmo-agents-cleanup-rate-limits" /tr "C:\path\to\.venv\Scripts\python.exe -m scripts.cleanup_rate_limit_attempts" /sc daily /st 03:00
+
+# cron (Linux/Mac)
+0 3 * * *   /path/to/.venv/bin/python -m scripts.cleanup_rate_limit_attempts
+```
+A missed run is a performance concern (the table grows a little larger), never a security one.
+If you run the background worker (below) you do not need this scheduler entry: the worker runs
+this cleanup, the legacy-billing grace enforcement, and `job_runs` pruning daily on its own.
+
+## Background worker
+
+`src/pmo_agents/worker/` runs the app's recurring work on its own, for every org, instead of one
+hand-wired scheduler entry per org. Each tick finds the jobs that are due, claims each with a
+Postgres advisory lock (so two overlapping ticks or two instances never run the same thing),
+runs it in its own transaction, and records the outcome in `job_runs`. Phase A runs the free and
+cheap jobs: connector syncs (every 15 min), calendar and email pulls into the project-signal
+inbox (30 min), the project signal scan (only when there are new messages), and the maintenance
+jobs (rate-limit cleanup, legacy-billing grace enforcement, `job_runs` pruning). Jobs only run
+for orgs with an enabled entitlement, and signal-feeding jobs need `project_signals`. The
+daily project cycle (Phase B2) runs at 08:00 in each org's timezone for every finalized project of an
+org with automation on: task updates, status, risks, the conflict check and comms, exactly as
+`scheduled-cycle` does, but change-gated. A project whose deterministic status, findings and evidence
+have not changed costs no LLM calls, a fresh status report is still saved at least every few days so
+Portfolio does not call it stale, and no comms draft is added while one for the same project and
+audience is still unreviewed. The org portfolio rollup runs after the project cycles, the same way: it is skipped when nothing
+changed (and saved at least weekly), and the portfolio comms draft follows only a rollup that changed.
+Digests run daily, weekly and monthly, and a period with nothing in it is skipped, not sent.
+
+**Event-triggered syncs (Phase D, Slack only).** A connector normally waits up to 15 minutes for
+its next `connector_sync` poll. A real Slack workspace can instead notify this app the moment a
+message posts: in the Slack app's own dashboard, under Event Subscriptions, set the Request URL to
+`https://<your-domain>/webhooks/slack/events` and subscribe to the `message.channels` bot event
+(add `message.groups` too if you use private channels). Set `SLACK_SIGNING_SECRET` (from the same
+dashboard's Basic Information page) on the web service -- without it every inbound event is
+rejected, never silently trusted. A real event then marks that connector due, and the worker's own
+`connector_sync_triggered` job (polling every 30s) picks it up well inside a minute. This is purely
+additive: with no Events subscription configured, connectors still sync every 15 minutes exactly as
+before.
+
+**Per-org controls (Phase B1).** Schedules like "daily at 08:00" run in the org's own timezone, and
+the worker only runs anything for orgs that have automation switched on. Migration 052 switches
+every existing org off, so nothing starts spending money until you opt an org in:
+
+```bash
+python -m webapp.cli set-org-timezone --org-id <id> --timezone America/Denver
+python -m webapp.cli set-org-automation --org-id <id> --enable
+```
+
+An org's Owner can do both from the app itself at `/orgs/{org_id}/automation` (Phase C), which also
+shows that org's own recent `job_runs`; an operator sees the same across every org, plus failures
+in the last 24h, at `/admin/jobs`.
+
+Each org also has a rolling 24-hour cap on LLM calls made by the worker (default 200,
+overridable in `agent_config`); a run that would exceed it is recorded as skipped. To see what a
+tick would do without running anything, use `--dry-run`.
+
+```bash
+python -m pmo_agents.worker --dry-run                 # list what is due; run nothing
+python -m pmo_agents.worker --loop                 # long-lived service, ticks every 60s
+python -m pmo_agents.worker --once                 # one tick then exit, for a platform cron
+python -m pmo_agents.worker --loop --tick-interval 30
+```
+
+**Deploying on Railway:** add a second service from this same repo and image and set
+`SERVICE_ROLE=worker` on it: the image's start command runs the worker for that value and the web app
+otherwise (or set its start command to `python -m pmo_agents.worker --loop` yourself). It needs the same variables as the web service
+(`DATABASE_URL`, `ENCRYPTION_KEY`, `ANTHROPIC_API_KEY`, the OAuth client ids and secrets,
+`SENTRY_DSN`). The worker does not run migrations; apply the `job_runs` migration
+(`051_worker_jobs.sql`) and the Phase B1 migration (`052_worker_phase_b1.sql`) to the production database first. If it is missing the worker logs a
+clear error and exits (code 2) instead of failing every job on every tick. Set `WORKER_ENABLED=false` on the worker
+service to pause it (it keeps ticking and heartbeating but runs no jobs).
+
+Every tick sends a Sentry Crons check-in (`worker-tick`), so Sentry alerts if the worker stops
+ticking or a tick hangs; job failures are reported individually, tagged with the job and org.
+
+## Scope
+
+**What exists.** The active pilot experience centers on Today, source-first workspace discovery,
+cross-project findings, contradictions, proposed-change review, project health, decisions/outcomes,
+and bounded automation. Detailed backlog/schedule/resource views remain available when useful but
+are not the product's primary story.
+
+Design-partner access is invite-only. Billing is bypassed for pilot organizations through the
+operator-only pilot flag. The active product no longer exposes the archived gamification/merch
+experience.
+
+Integrations currently include supported Slack, Google/Microsoft calendar, email, docs, and the
+connector registry/MCP adapter. Operations include background jobs, LLM-call caps, credential
+encryption, Sentry integration, failure recording, and the pilot preflight check.
+
+**Known gaps:**
+- Jira and several enterprise meeting/work-management adapters still need production credentials
+  and full adapter hardening.
+- No SSO.
+- The design-partner pilot notice is intentionally not counsel-reviewed production legal text.
+- OAuth app verification/consent-screen requirements must be completed before broad external use.
+- Most calibration sources need explicit download authorization and license review
+  (`calibration_pipeline/SOURCES.md`).
+
+## Contributing
+
+Issues and pull requests are welcome. Use only synthetic data in issues, tests, fixtures and benchmarks, and follow the privacy boundary in [AGENTS.md](AGENTS.md).
+
+## License
+
+Copyright (C) 2026 Ondatrace LLC.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, version 3. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE) for details.

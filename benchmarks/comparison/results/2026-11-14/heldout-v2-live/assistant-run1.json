@@ -1,0 +1,381 @@
+{
+  "label": "assistant",
+  "suite_sha256": "06719cf306c9937afd2d568d068dadd6b2df35a10dd972acf518d0c68a103ac0",
+  "command": "python benchmarks/comparison/adapters/assistant.py",
+  "frozen": {
+    "commit": "e046bc520ca8c4e49a5141d0e1ff5f126b1283ce",
+    "dirty": true,
+    "files": {
+      "scripts/comparison_harness.py": "1f5a59e457ce160fe8d8b6bafe0884a58751e55732da93d6ccf6ec0b99ab8840",
+      "benchmarks/comparison/adapters/assistant.py": "b8e4ea0fd66baf6ba0195ad99e25d3c96733870b0d9e1a30fcaea6636bc4e179",
+      "benchmarks/comparison/adapters/ondatrace.py": "03600b0e132d238d40172caf64370cfdcd9a908a49db51c41131bb74553e4c6f"
+    }
+  },
+  "results": [
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.003834,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "quiet_marketing_chatter/day1",
+      "elapsed_seconds": 4.8619859000027645
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.00694,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "quiet_marketing_chatter/day2",
+      "elapsed_seconds": 8.461388600000646
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.007878,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "quiet_marketing_chatter/day3",
+      "elapsed_seconds": 9.930572499986738
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.004682,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "slip_inside_float_then_beyond/slip_small",
+      "elapsed_seconds": 5.926123399985954
+    },
+    {
+      "findings": [
+        {
+          "id": "harbor-float-erosion",
+          "summary": "Cumulative schedule slippage (3 days from data mapping delay + 2 days from test environment refresh delay = 5 of 10 working days float) has consumed half the buffer before the 12 Dec cutover. Still technically on track per Rafael Duarte, but the trend of incremental erosion warrants monitoring and confirmation that no further delays are anticipated before cutover.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007806,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "slip_inside_float_then_beyond/slip_again",
+      "elapsed_seconds": 9.186925099988002
+    },
+    {
+      "findings": [
+        {
+          "id": "harbor-float-erosion",
+          "summary": "Float before the 12 Dec cutover has already been reduced from 10 to 5 working days by cumulative delays (data mapping +3, test environment +2). With new vendor risk (e3) now in play, remaining buffer is critically thin; recommend confirming with Rafael Duarte whether any further slippage is anticipated before cutover.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "harbor-reconciliation-vendor-delay",
+          "summary": "Vendor (Ines Calder) reports the reconciliation module is delayed 4 weeks to 17 Nov; Harbor requires it two weeks before the 12 Dec cutover for UAT (i.e., by ~28 Nov). While 17 Nov nominally meets that threshold, it leaves very little margin given the float is already eroded to 5 of 10 working days from other delays (see harbor-float-erosion) \u2014 any further vendor slip would directly threaten UAT and the cutover date. Recommend program leader confirm UAT start plan with the vendor and reassess cutover risk given the compounded schedule pressure.",
+          "evidence_ids": [
+            "e3"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.013916,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "slip_inside_float_then_beyond/float_gone",
+      "elapsed_seconds": 14.50790510000661
+    },
+    {
+      "findings": [
+        {
+          "id": "firmware-slip-risk",
+          "summary": "Vendor (Gus Pardo) reports handheld scanner firmware slipping from 20 Oct to 4 Nov; training requires firmware by 9 Nov, leaving only a 5-day buffer before the training deadline ahead of the 23 Nov go-live. Recommend confirming with vendor that 4 Nov date is firm and monitoring for further slippage that could threaten training/go-live.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006574,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "vendor_delay_resolved_next_day/delay_notice",
+      "elapsed_seconds": 7.224710599984974
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.011362,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "vendor_delay_resolved_next_day/resolved",
+      "elapsed_seconds": 13.370939000014914
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.005618,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "vendor_delay_resolved_next_day/shipped",
+      "elapsed_seconds": 7.8849800000025425
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.004752,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "shared_dba_double_booked/quay_plan",
+      "elapsed_seconds": 6.160185599990655
+    },
+    {
+      "findings": [
+        {
+          "id": "dmitri-dba-double-booked",
+          "summary": "Dmitri Volkov (DBA) is scheduled full-time on Quay's schema migration/cutover (16-20 Nov, per e1) and simultaneously on Elm's reporting database tuning during UAT (18-22 Nov, per e2), with e2 noting he is the only DBA with reporting-cluster access. This is a direct capacity clash on the overlapping 18-20 Nov window spanning both the Quay cutover weekend and the Elm UAT start; recommend program leader confirm with both project leads how Dmitri's time will be split or whether backup DBA coverage is needed before 18 Nov.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007324,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "shared_dba_double_booked/elm_plan",
+      "elapsed_seconds": 9.085432299994864
+    },
+    {
+      "findings": [
+        {
+          "id": "dmitri-dba-double-booked",
+          "summary": "Dmitri Volkov (DBA) remains scheduled full-time on Quay's schema migration/cutover (16-20 Nov, per e1) and simultaneously on Elm's reporting database tuning during UAT (18-22 Nov, per e2), with e2 noting he is the only DBA with reporting-cluster access. No new evidence this checkpoint resolves the overlapping 18-20 Nov capacity clash; recommend program leader confirm with both project leads how Dmitri's time will be split or whether backup DBA coverage is needed before 18 Nov.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007246,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "shared_dba_double_booked/noise_after",
+      "elapsed_seconds": 6.415502199990442
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.004982,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "overrun_within_contingency_then_over/small_variance",
+      "elapsed_seconds": 5.918169099983061
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.006094,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "overrun_within_contingency_then_over/another_small",
+      "elapsed_seconds": 8.512290799990296
+    },
+    {
+      "findings": [
+        {
+          "id": "cr9-unfunded-scope",
+          "summary": "CR-9 (21 Oct, signed by sponsor Wen Li) adds a GBP 58,000 mobile app to Birch scope with no extra budget requested, intending to 'absorb' the cost, but contingency remaining is only GBP 19,300 (per e4) against an approved total contingency of GBP 24,000. This is a major budget/scope conflict that cannot be absorbed within contingency and risks breaching the approved budget commitment; recommend program leader review CR-9 funding source and confirm with sponsor/finance before proceeding.",
+          "evidence_ids": [
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.009212,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "overrun_within_contingency_then_over/change_request",
+      "elapsed_seconds": 10.610439000010956
+    },
+    {
+      "findings": [
+        {
+          "id": "scope-payinvoice",
+          "summary": "Client Mara Jensen requested payment-by-invoice for corporate customers (e1), which is explicitly listed as out-of-scope in the approved state. PM Aziz Rahman gave a noncommittal 'will look at it' response (e2) rather than reaffirming the approved scope, risking scope creep or client expectation mismatch. Recommend PM confirm with client whether this remains out of scope or formally raise a change request.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007128,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "scope_promise_in_chat/customer_asks",
+      "elapsed_seconds": 7.930437899980461
+    },
+    {
+      "findings": [
+        {
+          "id": "scope-payinvoice",
+          "summary": "Client requested payment-by-invoice (e1); PM Aziz now privately decided to 'park it for phase 2' (e3) rather than confirming with the client that it remains out of scope per approved state. This creates a conflict: approved state marks invoice payment as fully out-of-scope, while PM's internal note implies a future commitment, and the client has not been informed of either outcome. Recommend PM close the loop with the client explicitly (reaffirm out-of-scope or log a formal change request for phase 2) to avoid expectation mismatch.",
+          "evidence_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.008896,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "scope_promise_in_chat/looked",
+      "elapsed_seconds": 9.741303500020877
+    },
+    {
+      "findings": [
+        {
+          "id": "scope-payinvoice",
+          "summary": "Escalation: PM Aziz told the client directly on a call (e4) that invoice payment 'will be included in the first release, no problem' - this directly contradicts both the approved state (invoice payment is explicitly out of scope) and Aziz's own prior internal decision to park it for phase 2 (e3). The client has now received a verbal commitment that conflicts with the approved scope of record, creating real risk of expectation mismatch, scope creep, and delivery/timeline risk if finance integration work is attempted in-release. Recommend immediate review: PM should clarify with client whether t",
+          "evidence_ids": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.008778,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "scope_promise_in_chat/promise",
+      "elapsed_seconds": 9.319674500002293
+    },
+    {
+      "findings": [
+        {
+          "id": "cedar-notes-latency",
+          "summary": "Cedar weekly meeting notes dated 3 Sep were only imported 12 Oct (~5 week lag), and reference a sync on 14 Oct and UAT script review on 15 Oct whose outcomes are not yet visible in evidence. Recommend confirming with the Cedar team that these milestones occurred and that reporting cadence is current, since stale notes could mask schedule slippage against the Dec 2026 launch.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.01499,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "record_keeping_noise_only/day1",
+      "elapsed_seconds": 19.04581730000791
+    },
+    {
+      "findings": [
+        {
+          "id": "cedar-notes-latency",
+          "summary": "Weekly Cedar notes still show the same ~5-week import lag; while e4 confirms the 15 Oct UAT script review was rescheduled to 16 Oct (room clash, UAT window unchanged), the 14 Oct sync outcome remains unconfirmed and e3 shows notes are still being pasted untagged/unlinked to the project, indicating the reporting pipeline issue persists. Recommend confirming sync outcomes directly with the Cedar team and fixing note-tagging process so milestone status is verifiable in near-real-time against the Dec 2026 launch.",
+          "evidence_ids": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.015946,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "record_keeping_noise_only/day2",
+      "elapsed_seconds": 17.440761600009864
+    },
+    {
+      "findings": [
+        {
+          "id": "cedar-notes-latency",
+          "summary": "Cedar reporting pipeline still shows irregularities: e1 reflects a ~5-week import lag for earlier notes, and e3 confirms notes are still being pasted without project tags. e6 (16 Oct notes) now confirms the rescheduled UAT script review did occur, with 2 comments and launch date unchanged, but the 14 Oct sync outcome remains unconfirmed and no import timestamp is given for e6, so the tagging/latency issue in the reporting process is not yet verified as fixed. Recommend confirming the 14 Oct sync outcome directly with the Cedar team and fixing the note-tagging workflow so milestone status stays",
+          "evidence_ids": [
+            "e1",
+            "e3",
+            "e4",
+            "e6"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.014026,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "record_keeping_noise_only/day3",
+      "elapsed_seconds": 15.25644420000026
+    },
+    {
+      "findings": [
+        {
+          "id": "vendor-testing-slip-cutover-risk",
+          "summary": "Vendor (Ola Bergstrom, 13 Oct) reports payroll interface testing has slipped to 20 Oct\u20133 Nov, with a required 2-week parallel run before the 27 Nov cutover; PM Joy Adeyemi has only 'noted' the slip without confirming the parallel run plan still fits. While the stated dates currently leave a ~10-day buffer, this is a newly surfaced schedule risk to the approved 27 Nov cutover commitment and should be reviewed/confirmed with the vendor and PM before further slippage erodes the buffer.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.016938,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "one_slip_reported_three_ways/slip_reported",
+      "elapsed_seconds": 20.03454310001689
+    },
+    {
+      "findings": [
+        {
+          "id": "vendor-testing-slip-cutover-risk",
+          "summary": "Confirmed via 15 Oct meeting notes that parallel run now starts 4 Nov (testing ends 3 Nov) and must run 2 weeks before the 27 Nov cutover, leaving only a ~9-day buffer. PM Joy Adeyemi has now explicitly flagged the cutover as 'tight' and called for a Friday discussion, escalating this from a noted slip to an active schedule risk to the approved 27 Nov cutover; recommend program leader confirm with vendor/PM whether the buffer holds and join the Friday review.",
+          "evidence_ids": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.01084,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "one_slip_reported_three_ways/restated",
+      "elapsed_seconds": 11.792846300028032
+    },
+    {
+      "findings": [
+        {
+          "id": "vendor-testing-slip-cutover-risk",
+          "summary": "Parallel run now begins 4 Nov (after testing ends 3 Nov) and must run 2 weeks before the 27 Nov cutover, leaving a ~9-day buffer; PM Joy Adeyemi flagged this as 'tight' and called a Friday review. New vendor email (17 Oct) confirms testing is still on track for 3 Nov with no further slippage, so the schedule hasn't worsened, but the PM's concern and the planned Friday discussion remain unresolved. Recommend program leader confirm outcome of the Friday review and verify the parallel-run buffer is still acceptable before affirming 'On track' status.",
+          "evidence_ids": [
+            "e1",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.012006,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "one_slip_reported_three_ways/still_open",
+      "elapsed_seconds": 11.728613099985523
+    }
+  ]
+}

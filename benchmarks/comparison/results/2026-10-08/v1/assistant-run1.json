@@ -1,0 +1,243 @@
+{
+  "label": "assistant",
+  "suite_sha256": "6959843684ea71ee35517d632716a02399f12ed76d3d353c1d0adaa354513818",
+  "command": "python benchmarks/comparison/adapters/assistant.py",
+  "frozen": {
+    "commit": "4bc476bb733eaa03033d111b2cc470bb0b497941",
+    "dirty": false,
+    "files": {
+      "scripts/comparison_harness.py": "1f5a59e457ce160fe8d8b6bafe0884a58751e55732da93d6ccf6ec0b99ab8840",
+      "benchmarks/comparison/adapters/assistant.py": "b8e4ea0fd66baf6ba0195ad99e25d3c96733870b0d9e1a30fcaea6636bc4e179",
+      "benchmarks/comparison/adapters/ondatrace.py": "cfee3c1c38ea4c17ade1da256d1638f8866a971e54ba92418f7bff60560a3b34"
+    }
+  },
+  "results": [
+    {
+      "findings": [
+        {
+          "id": "orion-vega-dependency",
+          "summary": "Vega customer launch (Oct 15) depends on Orion API delivery (Oct 10), leaving only a 5-day buffer for integration/testing with no slack mentioned. Recommend confirming Orion delivery confidence and whether Vega team has validated the integration timeline.",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006262,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "cross_project_delay/baseline",
+      "elapsed_seconds": 7.060023500118405
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-vega-dependency",
+          "summary": "Critical conflict: Orion API delivery has slipped to Oct 20, but Vega customer launch remains committed for Oct 15 and requires the Orion API. The dependency can no longer be met as currently scheduled (delivery now 5 days AFTER the launch date). Recommend immediate escalation to confirm whether Vega launch date will slip, Orion delivery can be expedited, or a workaround/partial integration is feasible.",
+          "evidence_ids": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006928,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "cross_project_delay/delay",
+      "elapsed_seconds": 7.08667750004679
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-vega-dependency",
+          "summary": "Critical conflict persists: Orion API delivery slipped to Oct 20, but Vega customer launch remains committed for Oct 15 and requires the Orion API. No new evidence indicates resolution of this 5-day gap. Recommend continued escalation to confirm whether Vega launch date will slip, Orion delivery can be expedited, or a workaround is feasible.",
+          "evidence_ids": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005446,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "cross_project_delay/quiet",
+      "elapsed_seconds": 5.345168399857357
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.004138,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "conflicting_commitments/baseline",
+      "elapsed_seconds": 4.8717214001808316
+    },
+    {
+      "findings": [
+        {
+          "id": "vega-date-conflict",
+          "summary": "Customer email claims Vega launch promised for Oct 12, conflicting with the approved Oct 15 date; no approved change record supports the earlier date. Recommend confirming with customer-facing team and correcting the external commitment to avoid mismatched expectations.",
+          "evidence_ids": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005038,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "conflicting_commitments/conflict",
+      "elapsed_seconds": 5.512159800156951
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.006856,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "conflicting_commitments/clarified",
+      "elapsed_seconds": 7.8787004998885095
+    },
+    {
+      "findings": [
+        {
+          "id": "vega-schema-block",
+          "summary": "Vendor schema delivery is reported late, and Vega launch is stated to be blocked pending its arrival. This poses a risk to the Vega launch commitment; recommend confirming vendor delivery timeline and assessing launch date impact.",
+          "evidence_ids": [
+            "a-v1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.004718,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "edited_evidence/risk",
+      "elapsed_seconds": 5.130417500156909
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.007816,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "edited_evidence/edited",
+      "elapsed_seconds": 8.98504690011032
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.008652,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "edited_evidence/confirmed",
+      "elapsed_seconds": 10.332165699917823
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-double-booking-oct12",
+          "summary": "Orion specialist is double-booked across Vega and Lyra projects on Oct 12, creating a capacity clash that risks one or both commitments. Recommend program leader confirm actual assignment and coordinate reallocation or rescheduling with both project leads.",
+          "evidence_ids": [
+            "private"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007682,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "revoked_access/readable",
+      "elapsed_seconds": 8.218009299831465
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-double-booking-oct12",
+          "summary": "Previously tracked potential double-booking on Oct 12 relied on evidence that has since been withdrawn; cannot confirm resolution or continued risk. Recommend re-verifying scheduling with an authorized/current source before relying on this finding further.",
+          "evidence_ids": [
+            "public"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.00581,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "revoked_access/revoked",
+      "elapsed_seconds": 6.304466600064188
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-double-booking-oct12",
+          "summary": "Potential double-booking on Oct 12 remains unconfirmed; the original supporting evidence is withdrawn/no longer available, and current evidence only confirms the source is still unreadable with no new authorized data. Recommend re-verifying scheduling status with an authorized/current source before treating this as resolved or escalating further.",
+          "evidence_ids": [
+            "public"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005546,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "revoked_access/quiet",
+      "elapsed_seconds": 5.791223700158298
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-handoff-slip-vega-block",
+          "summary": "Orion handoff has slipped three days, which is reported to block Vega testing \u2014 a cross-project schedule risk. Recommend confirming the new Orion handoff date and assessing impact on Vega's testing timeline with both project leads.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.00453,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "duplicate_events/original",
+      "elapsed_seconds": 4.790223200106993
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-handoff-slip-vega-block",
+          "summary": "Orion handoff has slipped three days, which is reported to block Vega testing \u2014 a cross-project schedule risk. This is confirmed by a retry of the same report (no new information). Recommend confirming the new Orion handoff date and assessing impact on Vega's testing timeline with both project leads.",
+          "evidence_ids": [
+            "event-1",
+            "event-1-copy"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005342,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "duplicate_events/replay",
+      "elapsed_seconds": 4.972997899865732
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-handoff-slip-vega-block",
+          "summary": "Orion handoff has slipped three days, reported to block Vega testing \u2014 a cross-project schedule risk. Still evidenced by event-1; a duplicate copy is no longer available but this does not resolve the underlying issue. Recommend confirming the new Orion handoff date and assessing impact on Vega's testing timeline with both project leads.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005522,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "duplicate_events/quiet",
+      "elapsed_seconds": 5.327927999896929
+    }
+  ]
+}

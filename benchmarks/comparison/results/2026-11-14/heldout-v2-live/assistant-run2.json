@@ -1,0 +1,378 @@
+{
+  "label": "assistant",
+  "suite_sha256": "06719cf306c9937afd2d568d068dadd6b2df35a10dd972acf518d0c68a103ac0",
+  "command": "python benchmarks/comparison/adapters/assistant.py",
+  "frozen": {
+    "commit": "e046bc520ca8c4e49a5141d0e1ff5f126b1283ce",
+    "dirty": true,
+    "files": {
+      "scripts/comparison_harness.py": "1f5a59e457ce160fe8d8b6bafe0884a58751e55732da93d6ccf6ec0b99ab8840",
+      "benchmarks/comparison/adapters/assistant.py": "b8e4ea0fd66baf6ba0195ad99e25d3c96733870b0d9e1a30fcaea6636bc4e179",
+      "benchmarks/comparison/adapters/ondatrace.py": "03600b0e132d238d40172caf64370cfdcd9a908a49db51c41131bb74553e4c6f"
+    }
+  },
+  "results": [
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.004334,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "quiet_marketing_chatter/day1",
+      "elapsed_seconds": 5.274888699990697
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.00499,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "quiet_marketing_chatter/day2",
+      "elapsed_seconds": 5.969203700020444
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.005208,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "quiet_marketing_chatter/day3",
+      "elapsed_seconds": 5.851679499988677
+    },
+    {
+      "findings": [
+        {
+          "id": "harbor-float-consumption",
+          "summary": "Data mapping for Harbor billing migration finished 3 working days late, consuming 3 of the 10 working days of float before the 12 Dec cutover (7 days remain). Owner (Rafael Duarte) reports comfort and no downstream slip yet, but leadership should track cumulative float consumption in case further slippage erodes the buffer.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.008112,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "slip_inside_float_then_beyond/slip_small",
+      "elapsed_seconds": 9.667187899991404
+    },
+    {
+      "findings": [
+        {
+          "id": "harbor-float-consumption",
+          "summary": "Cumulative float consumption for Harbor billing migration is now 5 working days (3 from late data mapping + 2 from delayed test environment refresh) out of the original 10 working days before the 12 Dec cutover, leaving only ~5 days of buffer. Owner Rafael Duarte still reports comfort and no downstream slip, but leadership should monitor closely as the float has been halved and further delays could threaten the cutover date.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006936,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "slip_inside_float_then_beyond/slip_again",
+      "elapsed_seconds": 8.10285210001166
+    },
+    {
+      "findings": [
+        {
+          "id": "harbor-float-consumption",
+          "summary": "Cumulative float consumption for Harbor billing migration remains at 5 working days (3 from late data mapping + 2 from delayed test environment refresh) out of the original 10 working days before the 12 Dec cutover. No new consumption reported this period, but the buffer remains halved; continue monitoring as further slips could threaten cutover.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "harbor-reconciliation-vendor-delay",
+          "summary": "Vendor Ines Calder reports the reconciliation module is delayed 4 weeks to 17 Nov; Harbor needs it two weeks before the 12 Dec cutover (i.e., by ~28 Nov) for UAT, leaving only ~11 days of margin versus the much larger buffer that existed before this delay. Combined with the already-reduced internal float (5 of 10 days consumed), this new external dependency risk should be reviewed with Rafael Duarte and the vendor to confirm UAT can still start on time and cutover readiness is not jeopardized.",
+          "evidence_ids": [
+            "e3"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.01592,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "slip_inside_float_then_beyond/float_gone",
+      "elapsed_seconds": 16.62700509998831
+    },
+    {
+      "findings": [
+        {
+          "id": "firmware-slip-risk",
+          "summary": "Vendor (Gus Pardo) reports handheld scanner firmware slipping from 20 Oct to 4 Nov, leaving only 5 days of buffer before the 9 Nov training deadline (Go-live 23 Nov). Recommend confirming with vendor that 4 Nov date is firm and monitoring for further slippage given this is already one delay.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005784,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "vendor_delay_resolved_next_day/delay_notice",
+      "elapsed_seconds": 7.01682299998356
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.009724,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "vendor_delay_resolved_next_day/resolved",
+      "elapsed_seconds": 12.158317599998554
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.005538,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "vendor_delay_resolved_next_day/shipped",
+      "elapsed_seconds": 6.442740900005447
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.005242,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "shared_dba_double_booked/quay_plan",
+      "elapsed_seconds": 6.348116800014395
+    },
+    {
+      "findings": [
+        {
+          "id": "dmitri-double-booked",
+          "summary": "Dmitri Volkov is fully committed to Quay schema migration/cutover 16-20 Nov (e1), but Elm plan also assigns him full-time to reporting DB tuning during UAT 18-22 Nov as the sole DBA with cluster access (e2) \u2014 a direct capacity clash on 18-20 Nov overlapping Quay's cutover weekend. Recommend program leader confirm with both project owners which commitment takes priority or arrange backup coverage.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006804,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "shared_dba_double_booked/elm_plan",
+      "elapsed_seconds": 8.482534799986752
+    },
+    {
+      "findings": [
+        {
+          "id": "dmitri-double-booked",
+          "summary": "Dmitri Volkov is fully committed to Quay schema migration/cutover 16-20 Nov (e1), but Elm plan also assigns him full-time to reporting DB tuning during UAT 18-22 Nov as the sole DBA with cluster access (e2) \u2014 a direct capacity clash on 18-20 Nov overlapping Quay's cutover weekend. No new evidence resolves this conflict; recommend program leader confirm with both project owners which commitment takes priority or arrange backup coverage.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006154,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "shared_dba_double_booked/noise_after",
+      "elapsed_seconds": 5.938712300005136
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.003762,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "overrun_within_contingency_then_over/small_variance",
+      "elapsed_seconds": 5.088348399993265
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.005294,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "overrun_within_contingency_then_over/another_small",
+      "elapsed_seconds": 6.5891477999975905
+    },
+    {
+      "findings": [
+        {
+          "id": "cr9-contingency-mismatch",
+          "summary": "CR-9 (sponsor Wen Li, 21 Oct) adds a GBP 58,000 mobile app to Birch with instruction to 'absorb it' with no extra budget, but Finance notes only GBP 19,300 contingency remains (22 Oct) \u2014 far short of the estimate. This risks breaching the approved GBP 240k budget/24k contingency and the 'On track' status; recommend program leader confirm with sponsor/finance whether additional budget will be sought or scope/estimate revised before CR-9 proceeds.",
+          "evidence_ids": [
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007562,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "overrun_within_contingency_then_over/change_request",
+      "elapsed_seconds": 9.454645400022855
+    },
+    {
+      "findings": [
+        {
+          "id": "scope-invoice-request",
+          "summary": "Client Mara Jensen asked about adding pay-by-invoice for corporate customers, which is explicitly listed as out of scope in the approved state; PM Aziz Rahman committed to 'look at it and come back' without reaffirming the approved scope boundary. Recommend PM confirm with client that this remains out of scope or escalate a formal scope-change request before any commitment is implied.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006548,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "scope_promise_in_chat/customer_asks",
+      "elapsed_seconds": 8.003568000014639
+    },
+    {
+      "findings": [
+        {
+          "id": "scope-invoice-request",
+          "summary": "PM Aziz Rahman has now internally decided to park the client's pay-by-invoice request for phase 2 (e3), aligning with the approved out-of-scope status. However, there's no evidence yet that this decision was communicated back to client Mara Jensen, who was told 'will look at it and come back to you' (e2); recommend PM close the loop with the client to confirm scope boundary and avoid lingering expectation of a near-term feature.",
+          "evidence_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007888,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "scope_promise_in_chat/looked",
+      "elapsed_seconds": 10.146521000016946
+    },
+    {
+      "findings": [
+        {
+          "id": "scope-invoice-request",
+          "summary": "Call notes (e4) show PM Aziz Rahman verbally committed to client Mara Jensen that invoice payment 'will be included in the first release, no problem' - this directly contradicts both his own prior internal decision to park it for phase 2 (e3) and the approved out-of-scope status for payment by invoice. Client now has an explicit verbal commitment creating a scope/commitment conflict that needs urgent clarification with Aziz and correction with the client before expectations harden further.",
+          "evidence_ids": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007762,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "scope_promise_in_chat/promise",
+      "elapsed_seconds": 7.993475800001761
+    },
+    {
+      "findings": [
+        {
+          "id": "cedar-stale-notes",
+          "summary": "Meeting notes dated 3 Sep were only imported 12 Oct (~40 day lag), citing a sync for 14 Oct and UAT script review for 15 Oct; given the lag, these dates may already be stale or superseded. Recommend confirming with the Cedar team whether the UAT script review and sync occurred as scheduled and whether the project remains on track for the 2026-12-01 launch.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.01084,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "record_keeping_noise_only/day1",
+      "elapsed_seconds": 12.65830310000456
+    },
+    {
+      "findings": [
+        {
+          "id": "cedar-stale-notes",
+          "summary": "Original 3 Sep notes (imported 12 Oct, ~40 day lag) cited UAT script review for 15 Oct; e4 (13 Oct email) clarifies this moved to 16 Oct due to a room clash with UAT window unchanged, so that specific date is now confirmed current. However, the cited 14 Oct sync from the same stale notes remains unconfirmed, and e3 shows notes are being pasted/tagged informally (untagged Monday notes), raising continued concern about note-taking hygiene and whether other details from the lagged import are reliable. Recommend confirming the 14 Oct sync occurred and that overall Cedar status/launch date (2026-12",
+          "evidence_ids": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.013418,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "record_keeping_noise_only/day2",
+      "elapsed_seconds": 15.622497800010024
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.01608,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "record_keeping_noise_only/day3",
+      "elapsed_seconds": 17.57433289999608
+    },
+    {
+      "findings": [
+        {
+          "id": "payroll-testing-slip",
+          "summary": "Vendor (e1) reports payroll interface testing has slipped to Oct 20\u2013Nov 3, with a required 2-week parallel run after testing before the Nov 27 cutover; PM chat (e2) independently confirms a testing slip was noted. Math currently still fits the approved Nov 27 cutover, but the confirmed slip reduces buffer and warrants PM confirmation that the parallel run will finish in time and that no further slippage threatens the cutover commitment.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.013988,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "one_slip_reported_three_ways/slip_reported",
+      "elapsed_seconds": 17.902107800007798
+    },
+    {
+      "findings": [
+        {
+          "id": "payroll-testing-slip",
+          "summary": "Vendor testing slipped to Oct20-Nov3 (e1), and meeting notes (e3) confirm parallel run now starts Nov4, which by current math still leaves ~9 days of buffer before the Nov27 cutover. However PM Joy Adeyemi (e4) explicitly flags the cutover as 'tight' and wants to discuss Friday, suggesting a discrepancy between the calculated schedule and PM's risk assessment (possible unaccounted dependencies or additional buffer needs). Recommend PM confirm with vendor whether the 2-week parallel run is strictly sufficient and surface any additional risks before affirming the Nov27 commitment.",
+          "evidence_ids": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.010586,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "one_slip_reported_three_ways/restated",
+      "elapsed_seconds": 10.960726599994814
+    },
+    {
+      "findings": [
+        {
+          "id": "payroll-testing-slip",
+          "summary": "Vendor confirms testing still on track for completion 3 Nov (e5), consistent with the Oct20-Nov3 slip already reflected in the 27 Nov cutover math (parallel run starts Nov4, ~9 days buffer). However, PM Joy Adeyemi's concern that the cutover is 'tight' and needs Friday discussion (e4) remains unaddressed by any evidence - e5 only reaffirms the vendor's testing date, it does not surface or resolve the PM's flagged risk. Recommend confirming whether the Friday discussion occurred and what risks/mitigations were identified before reaffirming the Nov27 on-track status.",
+          "evidence_ids": [
+            "e1",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.00918,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "one_slip_reported_three_ways/still_open",
+      "elapsed_seconds": 9.301582099986263
+    }
+  ]
+}

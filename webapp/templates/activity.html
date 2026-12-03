@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Bot Activity — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Bot Activity</h1>
+  {% if entries %}
+    <table class="table">
+      <thead><tr><th>Bot</th><th>Summary</th><th>Project</th><th></th><th>Time</th><th></th></tr></thead>
+      <tbody>
+        {% for e in entries %}
+          <tr>
+            <td>{{ e.bot }}</td>
+            <td>{{ e.summary }}</td>
+            <td>{{ e.project_name or "—" }}</td>
+            <td>{% if e.conflict_detected %}<span class="conflict-tag">conflict</span>{% endif %}</td>
+            <td>{{ e.created_at | when }}</td>
+            <td>
+              <details>
+                <summary>Technical details</summary>
+                <p class="muted"><code>{{ e.event_type }}</code></p>
+                <pre>{{ e.routing_decision | tojson(indent=2) }}</pre>
+                {% if e.resolution %}<pre>{{ e.resolution | tojson(indent=2) }}</pre>{% endif %}
+              </details>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No activity logged for this org yet.</p>
+  {% endif %}
+{% endblock %}

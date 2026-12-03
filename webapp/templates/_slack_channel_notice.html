@@ -1,0 +1,14 @@
+{% if slack and slack.pending_count and not paused("direct_connectors") %}
+<aside class="flash flash-warning" role="status" aria-label="Unconnected Slack channels">
+  <p>You have unconnected Slack channels.</p>
+  {% if org_membership and org_membership.is_owner %}
+  <p><a href="/orgs/{{ org_id }}/sources/slack">Review Slack channels</a></p>
+  <form method="post" action="/orgs/{{ org_id }}/sources/slack/acknowledge">
+    <input type="hidden" name="back" value="{{ slack_notice_back | default('sources') }}">
+    {% for channel in slack.pending %}<input type="hidden" name="channel_keys" value="{{ channel.key }}">{% endfor %}
+    <button type="submit" class="btn-link">I've connected the channels I want</button>
+  </form>
+  <p class="muted small">This notice returns when a new channel is discovered.</p>
+  {% else %}<p class="muted small">An Owner can review the channel choices.</p>{% endif %}
+</aside>
+{% endif %}

@@ -1,0 +1,21 @@
+{# Today's setup checklist for a free account: what Ondatrace can record about the person's Claude. #}
+{% if not lite_setup.complete %}
+<section class="stat-card setup-card" aria-labelledby="lite-setup-heading">
+  <h2 id="lite-setup-heading">Set up in Claude</h2>
+  <ul class="setup-list">
+    {% for step in lite_setup.steps %}
+      <li><span>{% if step.done %}&#10003;{% else %}&#9675;{% endif %} {{ step.label }}{% if step.done and step.last_at %} <span class="muted">· {{ step.last_at | when }}</span>{% endif %}</span>
+        {% if not step.done and step.href %}<a class="btn-link" href="{{ step.href }}">Show me how</a>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  <p>Then ask Claude, in the same chat where your tools are connected:</p>
+  <p><code id="lite-prompt">{{ lite_setup.prompt }}</code></p>
+  <p class="muted">Your Claude reads Slack, email or whatever else you connected there. Ondatrace only sees what it saves.</p>
+</section>
+{% else %}
+<p class="analysis-line">Your Claude checks your tools when you ask it to. To check again, ask:
+  <i>{{ lite_setup.prompt }}</i></p>
+{% endif %}
+{% if not lite_setup.two_factor_on %}
+<p class="muted">Recommended: <a href="/account/security">turn on two-factor login</a> so a stolen password alone can't open your account. It takes about a minute with an authenticator app on your phone.</p>
+{% endif %}

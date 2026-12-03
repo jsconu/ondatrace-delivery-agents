@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Not available — Ondatrace{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="/orgs/{{ org_id }}/today">&larr; Back to Today</a></p>
+  <section class="stat-card">
+    <h1>This item isn't available</h1>
+    <p class="muted">It may have been resolved or removed, or it may not be something you can see. Everything that needs your attention is on Today.</p>
+    <p><a class="button-link" href="/orgs/{{ org_id }}/today">Go to Today</a></p>
+  </section>
+{% endblock %}

@@ -1,0 +1,26 @@
+name: Chrome extension checks
+on:
+  pull_request:
+    paths:
+      - 'chrome-extension/**'
+      - '.github/workflows/chrome-extension.yml'
+  push:
+    branches:
+      - 'master'
+    paths:
+      - 'chrome-extension/**'
+      - '.github/workflows/chrome-extension.yml'
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate manifest
+        run: node -e "const m=require('./chrome-extension/manifest.json'); if(m.manifest_version!==3 || m.host_permissions) process.exit(1)"
+      - name: Test capture guards
+        run: node --test chrome-extension/tests/*.test.cjs

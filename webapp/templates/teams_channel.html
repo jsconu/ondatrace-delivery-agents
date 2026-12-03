@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Choose a Teams channel — Ondatrace{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="/orgs/{{ org_id }}/sources">&larr; Back to Sources</a></p>
+  <h1>Choose a Teams channel</h1>
+  <p class="lede">Ondatrace reads this channel's messages and replies as evidence. To add another channel later, connect Teams again.</p>
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  {% if channels %}
+    <form method="post" action="/orgs/{{ org_id }}/sources/teams/{{ connector_id }}/channel" class="stacked-form">
+      <ul class="list">
+        {% for c in channels %}
+          <li>
+            <label>
+              <input type="radio" name="channel" value="{{ c.team_id }}|{{ c.channel_id }}" required>
+              <b>{{ c.team_name }}</b> · {{ c.channel_name }}
+            </label>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="actions">
+        <button type="submit" class="primary" data-loading-text="Connecting…">Connect and read this channel</button>
+      </div>
+    </form>
+  {% else %}
+    <p class="muted">Microsoft didn't list any channels for your account. Check that you belong to a team in Teams.</p>
+  {% endif %}
+{% endblock %}

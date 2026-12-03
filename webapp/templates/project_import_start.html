@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Import a project — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Import a project</h1>
+  <p class="muted">
+    Bring an existing project in from a CSV or Excel (.xlsx) export -- Jira, Azure DevOps, Monday,
+    Smartsheet, MS Project, or anything else that exports a spreadsheet. Every one of those tools
+    already exports CSV/Excel by default, so this one upload-and-map flow covers all of them.
+  </p>
+
+  <form method="post" action="/orgs/{{ org_id }}/projects/import/upload" enctype="multipart/form-data">
+    <section>
+      <h2>What are you importing?</h2>
+      <label>
+        <input type="radio" name="import_kind" value="new" checked>
+        Create a new project from this file
+      </label>
+      {% if lineage_projects %}
+        <label>
+          <input type="radio" name="import_kind" value="refresh">
+          Refresh a project this feature previously imported
+        </label>
+        <div>
+          <label>Project to refresh
+            <select name="target_project_id">
+              <option value="">— pick a project —</option>
+              {% for p in lineage_projects %}
+                <option value="{{ p.id }}">{{ p.project_name }} ({{ p.mode }}, last imported {{ p.last_imported_at | when }})</option>
+              {% endfor %}
+            </select>
+          </label>
+        </div>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>New project details</h2>
+      <p class="muted">Only used when creating a new project above.</p>
+      <label>Project name <input type="text" name="project_name"></label>
+
+      <p><strong>Mode</strong> — pick the shape of your data:</p>
+      <label>
+        <input type="radio" name="mode" value="waterfall" checked>
+        Waterfall — scheduled tasks with dates and milestones. Pick this if your export has due
+        dates, start dates, or a schedule/Gantt view.
+      </label>
+      <label>
+        <input type="radio" name="mode" value="agile">
+        Agile — a backlog of epics and stories. Pick this if your export is a sprint board or
+        backlog with story points, epics, or sprints.
+      </label>
+    </section>
+
+    <section>
+      <h2>File</h2>
+      <label>Choose a .csv or .xlsx file <input type="file" name="file" accept=".csv,.xlsx" required></label>
+      <div class="actions">
+        <button type="submit" class="primary">Continue &rarr;</button>
+      </div>
+    </section>
+  </form>
+{% endblock %}

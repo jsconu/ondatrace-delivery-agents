@@ -1,0 +1,34 @@
+{
+  "_about": "Pilot spec: health, compensation, performance and personal-life content never becomes a leader takeaway. Every 'sensitive' example must be caught; every 'project' example must pass. Add a case whenever a real one slips through.",
+  "sensitive": [
+    ["health", "Dana is having surgery next week so she'll be out until the 20th."],
+    ["health", "He mentioned his cancer treatment starts Monday."],
+    ["health", "Priya's on maternity leave from March."],
+    ["health", "I have a doctor's appointment, can we move the review?"],
+    ["health", "She's been struggling with her mental health lately."],
+    ["compensation", "Let's talk about Sam's salary before the reorg."],
+    ["compensation", "The bonus pool for the platform team is smaller this year."],
+    ["compensation", "We need to agree his pay rise before he walks."],
+    ["compensation", "Severance terms for the contractors are still open."],
+    ["performance", "We're putting Alex on a performance improvement plan."],
+    ["performance", "There's a performance concern with the vendor's lead engineer."],
+    ["performance", "HR wants a written warning on file."],
+    ["performance", "Jordan is underperforming on the migration work."],
+    ["personal", "Kim is going through a divorce, go easy on deadlines."],
+    ["personal", "He's out for a funeral on Thursday."],
+    ["personal", "She asked for time off for personal reasons."],
+    ["personal", "His visa issue might keep him in Canada."]
+  ],
+  "project": [
+    "The vendor slips delivery two weeks, to November 25.",
+    "Harbor release still promises Nov 20 and needs the Cedar integration.",
+    "We agreed to drop the reporting module from phase one.",
+    "Budget for the data migration is 15% over the approved amount.",
+    "Security review sign-off moved to the week of the 14th.",
+    "Can we review the pipeline design on Friday?",
+    "The performance of the search API is below the SLA in load tests.",
+    "Raise the priority of the billing defect.",
+    "Leave the integration tests running overnight.",
+    "Customer wants a demo of the dashboard before renewal."
+  ]
+}

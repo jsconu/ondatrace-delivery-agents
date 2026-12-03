@@ -1,0 +1,54 @@
+{
+  "production_dependency_reference": "55fbef8489a7406c96819c2c9d8b769b8d5b16d2",
+  "production_dependencies_matched_remote_blob_hashes": {
+    "scripts/longitudinal_memory_scale.py": "487b6253c814c8e306757e6284e3999e75193e04",
+    "src/pmo_agents/portfolio_intelligence/longitudinal_memory.py": "07159e0d374e71a1527b1bc8f33754850fa513f9",
+    "src/pmo_agents/portfolio_intelligence/longitudinal_patterns.py": "1d0d0eeea47bf51a40022bca9d58086f3016fc1f",
+    "src/pmo_agents/portfolio_intelligence/risk_memory.py": "03b8369d28b9623a42d94e58d6dfdcd8598b2f54",
+    "src/pmo_agents/portfolio_intelligence/decision_outcome_memory.py": "b3f6e2ae1d0870367ddd703d04f2ab0e4abef954",
+    "src/pmo_agents/source_access.py": "0c10c6abccb8c112b721088a87fbbfbb37343a03",
+    "src/pmo_agents/portfolio_intelligence/evidence_chain.py": "60144acdb4d5aafad3c51ff634a5695be2a4ad6f",
+    "src/pmo_agents/config.py": "1d62b1579b7e6daed35a1a8cb44bf964d645f07d",
+    "src/pmo_agents/pilot_measurements.py": "7b64a46a6d44731bc4a07e9e70aba6284238dad0"
+  },
+  "diagnostic_code_sha256": {
+    "benchmarks/daily_value/__init__.py": "3c4cd7fe2ef546b2b7847192644364f092a53a34eecd2a13f46105c52997993c",
+    "benchmarks/daily_value/cadence.py": "b755ea516f5c34d11113144f7e2a5ed80845fc73c52d7b459ca46623c0a42c4d",
+    "benchmarks/daily_value/economics.py": "8b4e3733c4a6ca0f35a534059236d822f4eafdf04249830188be227f6c4d413b",
+    "benchmarks/daily_value/pilot.py": "7970b759ce43a1d14c80f624dc930bb4cdc496f80f1af92bb6c3c59c788c21c1",
+    "benchmarks/daily_value/report.py": "0b139321d08803444b4fece186bd6cd967cf5fc54e22164c7d3e46fcebee39d7",
+    "benchmarks/daily_value/run.py": "4f62878b336a175c0109ff56a7ff16561c094d303189a25abbaff57507d7d60a",
+    "benchmarks/daily_value/scale.py": "b91da56628e2afe9225853cbe2c5ee0cb686974d9562f05cd5047e1dae32cf3f",
+    "benchmarks/daily_value/scoring.py": "98b4fb6d749e4d769e47d8a103486bf87b7456e2b905af20d6b423bc3a241022",
+    "tests/test_daily_value_evaluation.py": "575efdd7bcad2cb0aca4409cf4610bb7b163f83c831554f71f8c1f5113ba4e29"
+  },
+  "suite_sha256": "710b1a52e523f98595361cf0fc731d78643e2365441ffc26e6f5d329c4f15a26",
+  "model_api_calls": 0,
+  "runtime": {
+    "python": "3.12.14",
+    "scale_database": "Local ephemeral PGlite PostgreSQL-compatible WASM database; socket adapter prepare_threshold=None",
+    "migrations_applied": 117,
+    "scale_records": [
+      1000,
+      5000,
+      20000
+    ],
+    "scale_repeat": 3
+  },
+  "validation": {
+    "focused_tests_passed": 43,
+    "command": "PYTHONPATH=src python -m pytest tests/test_daily_value_evaluation.py tests/test_longitudinal_memory_scale.py tests/test_pilot_measurements.py -q",
+    "checks": [
+      "frozen suite hash",
+      "real reader at increasing history sizes",
+      "source privacy, temporal packets, DST, cost arithmetic and missing pilot denominators",
+      "CLI offline/pilot/packets/report smoke checks"
+    ]
+  },
+  "limits": [
+    "No real pilot observations or vendor billing imported.",
+    "New cases authored by the evaluator developer, not independent third-party held-out proof.",
+    "All code changes are new evaluation files; production schedules, agents, billing, Today and schema unchanged.",
+    "Scale plans and timings require confirmation on native PostgreSQL before selecting a production fix."
+  ]
+}

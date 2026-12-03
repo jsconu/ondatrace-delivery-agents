@@ -1,0 +1,83 @@
+{% extends "_pdf_base.html" %}
+{% block content %}
+  {% if report %}
+    <p class="muted">Trend: {{ report.trend }} · Rolled up {{ report.created_at | when }}</p>
+
+    <h2>Health</h2>
+    <table>
+      <thead><tr><th>Status</th><th>Count</th><th>Share</th></tr></thead>
+      <tbody>
+        {% for bucket in buckets %}
+          <tr>
+            <td>{{ bucket }}</td>
+            <td>{{ report.portfolio_health[bucket].count }}</td>
+            <td>{{ "%.0f"|format(report.portfolio_health[bucket].pct * 100) }}%</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted">Total projects: {{ report.portfolio_health.total_projects }}</p>
+
+    <h2>Attention needed</h2>
+    {% if report.attention_needed %}
+      <table>
+        <thead><tr><th>Project</th><th>Score</th><th>Reasons</th></tr></thead>
+        <tbody>
+          {% for item in report.attention_needed %}
+            <tr>
+              <td>{{ item.project_name }}</td>
+              <td>{{ item.score }}</td>
+              <td>{{ item.reason_summary or (item.reasons|join("; ")) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No projects currently need attention.</p>
+    {% endif %}
+
+    <h2>Top risks across the portfolio</h2>
+    {% if report.top_risks %}
+      <table>
+        <thead><tr><th>Severity</th><th>Theme</th><th>Projects</th></tr></thead>
+        <tbody>
+          {% for group in report.top_risks %}
+            <tr>
+              <td>{{ group.severity }}</td>
+              <td>{{ group.theme }}</td>
+              <td>{{ group.project_count }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No portfolio-level risks identified.</p>
+    {% endif %}
+
+    <h2>Budget</h2>
+    {% if report.budget_rollup.available %}
+      <p class="muted">
+        Total budget: {{ report.budget_rollup.total_budget if report.budget_rollup.total_budget is not none else "—" }}
+        · Total spend: {{ report.budget_rollup.total_spend }}
+      </p>
+      <table>
+        <thead><tr><th>Project</th><th>Budget</th><th>Spend</th><th>% used</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for p in report.budget_rollup.projects %}
+            <tr>
+              <td>{{ p.project_name }}</td>
+              <td>{{ p.budget_amount if p.budget_amount is not none else "—" }}</td>
+              <td>{{ p.total_spend }}</td>
+              <td>{{ "%.0f"|format(p.pct_used * 100) + "%" if p.pct_used is not none else "—" }}</td>
+              <td>{{ p.status }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">{{ report.budget_rollup.reason or "No budget rollup available." }}</p>
+    {% endif %}
+  {% else %}
+    <p class="muted">No portfolio rollup has been run for this org yet.</p>
+  {% endif %}
+{% endblock %}

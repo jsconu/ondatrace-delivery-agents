@@ -1,0 +1,69 @@
+{# One Attention Queue item as a card: Today's list and a project page's "Needs attention" both
+   render it, so the two always look and act the same. Its buttons come from _attention.html's
+   action_forms, which the item's detail page (today_item.html) uses too. #}
+{% from "_attention.html" import action_forms, guidance %}
+{% from "_source_mark.html" import chips as source_chips %}
+{% macro attention_card(item, org_id, attention_kind_labels, show_projects=true, earlier=false) %}
+          {% set tone = 'crit' if item.severity in ('high', 'critical') else ('watch' if item.severity == 'low' else 'warn') %}
+          {% set detail_url = '/orgs/' ~ org_id ~ '/today/items/' ~ item.detail_type ~ '/' ~ item.id %}
+          <article data-today-card="{{ item.detail_type }}-{{ item.id }}" class="stat-card finding sev-{{ item.severity }}{% if item.severity in ('high', 'critical') %} stat-warning{% endif %}">
+            <div class="finding-top">
+              <span class="pill pill-{{ tone }}">{% if item.decision_needed %}Needs a decision{% elif item.severity == 'low' %}Worth a look{% else %}Needs attention{% endif %}</span>
+              <span class="eyebrow">{{ attention_kind_labels.get(item.kind, item.kind|replace('_', ' ')) }}</span>
+              {% if item.only_you and item.shared_with_leaders %}<span class="badge badge-private" title="Your leaders see what changed, not the quotes.">shared with your leaders</span>
+              {% elif item.only_you %}<span class="badge badge-private" title="Source access or personal review ownership restricts this item to you.">only you can see this</span>{% endif %}
+              {% if item.opened_at and item.opened_at | days_ago >= 3 %}<span class="muted small item-age">open {{ item.opened_at | days_ago }} days</span>{% endif %}
+            </div>
+            <h3><a class="finding-link card-title-link" href="{{ detail_url }}">{{ item.headline }}</a></h3>
+            {{ source_chips(item.source_tools) }}
+            <div class="card-body">
+            <p class="why">{{ item.why }}</p>
+
+            {% if item.action %}
+              <p class="next-step"><strong>Next step:</strong> {{ item.action }}</p>
+            {% endif %}
+            {% if earlier %}
+              <p class="earlier-tip small">{% if item.personal_follow_up %}Record the outcome of your review or cancel it if it no longer applies.{% elif item.kind in ('proposed_change', 'possible_connection') %}Check the evidence, then accept, defer, or reject this suggestion.{% elif item.kind == 'decision_outcome' %}Record what happened after this decision.{% elif item.kind == 'decision_needed' %}Review the decision and record the agreed next step.{% else %}Mark it complete when it's dealt with, or not relevant if it no longer applies.{% endif %}
+                <a href="{{ detail_url }}#follow-up-heading">Set a follow-up</a> if it needs another check.</p>
+            {% endif %}
+            {{ guidance(item, org_id, item.detail_type ~ "-" ~ item.id) }}
+
+            {% if item.kind in ("proposed_change", "possible_connection") and item.proposal %}
+              <details class="opens-with-all">
+                <summary>Review evidence and proposed change</summary>
+                {% if item.detail %}<p>{{ item.detail }}</p>{% endif %}
+                {% if item.proposal.impact_time and item.proposal.impact_time.upstream_milestones %}
+                  <p><strong>Could affect:</strong> {{ item.proposal.impact_time.upstream_milestones | select | join(', ') or 'a milestone' }}</p>
+                {% endif %}
+                {% for ref in item.proposal.evidence_refs if ref.excerpt and not item.takeaway_only %}
+                  <blockquote class="muted">&ldquo;{{ ref.excerpt }}&rdquo;{% if ref.meeting_title %} &mdash; {{ ref.meeting_title }}{% elif ref.author %} &mdash; {{ ref.author }}{% if ref.source %} ({{ ref.source | replace('_', ' ') }}){% endif %}{% endif %}</blockquote>
+                {% else %}
+                  {% if item.proposal.evidence_refs %}
+                    <p class="muted">Evidence references: {{ item.proposal.evidence_refs|length }}</p>
+                  {% endif %}
+                {% endfor %}
+                {{ action_forms(item, org_id) }}
+              </details>
+            {% elif item.kind == "decision_outcome" %}
+              <details>
+                <summary>Record what happened</summary>
+                {{ action_forms(item, org_id) }}
+              </details>
+            {% endif %}
+            </div>
+
+            <div class="finding-foot">
+              <div class="finding-projects">
+                {% for p in (item.projects if show_projects else []) %}
+                  <a class="project-chip" href="/orgs/{{ org_id }}/projects/{{ p.id }}">{{ p.name }}</a>
+                {% endfor %}
+              </div>
+              <div class="foot-actions">
+                <a class="btn-link" href="{{ detail_url }}">Review {{ 'change' if item.detail_type == 'proposal' else item.detail_type }} &rarr;</a>
+                {% if item.kind not in ("proposed_change", "possible_connection", "decision_needed", "decision_outcome") %}
+                  {{ action_forms(item, org_id) }}
+                {% endif %}
+              </div>
+            </div>
+          </article>
+{% endmacro %}

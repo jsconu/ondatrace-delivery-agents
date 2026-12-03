@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ report.title }} — Ondatrace{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/status-report.css?v=1">{% endblock %}
+{% block content %}
+  <div class="report-controls">
+    <p class="back-link"><a href="{{ back }}">&larr; Back to work</a></p>
+    <p class="eyebrow">Status report · draft</p>
+    <h1>{{ report.title }}</h1>
+    <p class="lede">Review the facts, add your next steps, and share when ready.</p>
+    <p class="muted">Built from shared project records and confirmed updates from the last seven days. Missing information is marked; suggestions and private source text are excluded.</p>
+    {% if report.gaps %}<details class="collapsible" open>
+      <summary><h2>Check before sharing ({{ report.gaps|length }})</h2></summary>
+      <ul class="list">{% for gap in report.gaps %}<li>{{ gap }}</li>{% endfor %}</ul>
+    </details>{% endif %}
+    <div class="quick-links">
+      <button type="button" data-report-copy>Copy report</button>
+      <button type="button" data-report-download>Download text</button>
+      <button type="button" data-report-print>Print / save PDF</button>
+    </div>
+    <p role="status" aria-live="polite" id="report-feedback"></p>
+    <label for="report-text"><strong>Edit your report</strong></label>
+    <p class="muted small" id="report-editor-note">Edits stay on this page. Copy or download to keep them before leaving. Editing this draft does not change project records.</p>
+  </div>
+  <textarea class="report-editor" id="report-text" rows="28" aria-describedby="report-editor-note" spellcheck="true">{{ report.text }}</textarea>
+  <pre class="report-print" id="report-print">{{ report.text }}</pre>
+{% endblock %}
+{% block scripts %}<script src="/static/status-report.js?v=1" defer></script>{% endblock %}

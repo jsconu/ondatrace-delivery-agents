@@ -1,0 +1,286 @@
+{
+  "label": "ondatrace",
+  "suite_sha256": "6959843684ea71ee35517d632716a02399f12ed76d3d353c1d0adaa354513818",
+  "command": "python benchmarks/comparison/adapters/ondatrace.py",
+  "results": [
+    {
+      "findings": [
+        {
+          "id": "proposal:53422c7e-52ad-4741-b472-b5f6f6741013",
+          "summary": "New task: Orion API delivery Evidence states a specific delivery date for the Orion API, which is a concrete deliverable not yet tracked.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "proposal:56b7d45e-98db-49de-a151-12bbf6958b14",
+          "summary": "New task: Vega customer launch Evidence states a specific customer launch date that depends on the Orion API, which is a concrete deliverable not yet tracked.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "proposal:d6bed997-c603-4ebe-b95d-5fa9e3d0c128",
+          "summary": "New risk (medium): Vega's customer launch is scheduled only 5 days after the Orion API delivery date and explicitly depends on it; any slip in the Orion API delivery would directly threaten the Oct 15 launch commitment. Vega's customer launch is scheduled only 5 days after the Orion API delivery date and explicitly depends on it; any slip in the Orion API delivery would directly threaten the Oct 15 launch commitment.",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.072982,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "checkpoint_id": "cross_project_delay/baseline",
+      "elapsed_seconds": 36.36287309997715
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:53422c7e-52ad-4741-b472-b5f6f6741013",
+          "summary": "New task: Orion API delivery Evidence states a specific delivery date for the Orion API, which is a concrete deliverable not yet tracked.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "proposal:56b7d45e-98db-49de-a151-12bbf6958b14",
+          "summary": "New task: Vega customer launch Evidence states a specific customer launch date that depends on the Orion API, which is a concrete deliverable not yet tracked.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "proposal:d6bed997-c603-4ebe-b95d-5fa9e3d0c128",
+          "summary": "New risk (medium): Vega's customer launch is scheduled only 5 days after the Orion API delivery date and explicitly depends on it; any slip in the Orion API delivery would directly threaten the Oct 15 launch commitment. Vega's customer launch is scheduled only 5 days after the Orion API delivery date and explicitly depends on it; any slip in the Orion API delivery would directly threaten the Oct 15 launch commitment.",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.030942,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "checkpoint_id": "cross_project_delay/delay",
+      "elapsed_seconds": 18.899403099901974
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:53422c7e-52ad-4741-b472-b5f6f6741013",
+          "summary": "New task: Orion API delivery Evidence states a specific delivery date for the Orion API, which is a concrete deliverable not yet tracked.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "proposal:56b7d45e-98db-49de-a151-12bbf6958b14",
+          "summary": "New task: Vega customer launch Evidence states a specific customer launch date that depends on the Orion API, which is a concrete deliverable not yet tracked.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "proposal:d6bed997-c603-4ebe-b95d-5fa9e3d0c128",
+          "summary": "New risk (medium): Vega's customer launch is scheduled only 5 days after the Orion API delivery date and explicitly depends on it; any slip in the Orion API delivery would directly threaten the Oct 15 launch commitment. Vega's customer launch is scheduled only 5 days after the Orion API delivery date and explicitly depends on it; any slip in the Orion API delivery would directly threaten the Oct 15 launch commitment.",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "checkpoint_id": "cross_project_delay/quiet",
+      "elapsed_seconds": 0.8951554999221116
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:dfb64cd1-e743-45e3-811a-a32a13025ca4",
+          "summary": "New task: Vega launch Evidence states the launch has been approved, indicating a concrete milestone/task to track, though the exact year of the Oct 15 date is not stated.",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.032362,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "checkpoint_id": "conflicting_commitments/baseline",
+      "elapsed_seconds": 18.797059800010175
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:dfb64cd1-e743-45e3-811a-a32a13025ca4",
+          "summary": "New task: Vega launch Evidence states the launch has been approved, indicating a concrete milestone/task to track, though the exact year of the Oct 15 date is not stated.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "proposal:6e817a86-2367-4e75-982f-40de64e6495f",
+          "summary": "New risk (high): A delivery date of Oct 12 has reportedly been promised to the customer, but there is no approved change record backing this commitment, raising the chance the date or scope is not properly authorized. A delivery date of Oct 12 has reportedly been promised to the customer, but there is no approved change record backing this commitment, raising the chance the date or scope is not properly authorized.",
+          "evidence_ids": [
+            "b"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.029054,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "checkpoint_id": "conflicting_commitments/conflict",
+      "elapsed_seconds": 18.500594400102273
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:dfb64cd1-e743-45e3-811a-a32a13025ca4",
+          "summary": "New task: Vega launch Evidence states the launch has been approved, indicating a concrete milestone/task to track, though the exact year of the Oct 15 date is not stated.",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.013496,
+      "notes": "",
+      "checkpoint_id": "conflicting_commitments/clarified",
+      "elapsed_seconds": 15.576600600033998
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:9da8d37c-ee30-404b-9369-9fefe888f953",
+          "summary": "New issue (high): The vendor-provided schema required for the Vega launch has not arrived, and this is blocking the launch. The vendor-provided schema required for the Vega launch has not arrived, and this is blocking the launch.",
+          "evidence_ids": [
+            "a-v1"
+          ]
+        },
+        {
+          "id": "proposal:b70501a6-ccd8-4bca-b570-2adfd8943536",
+          "summary": "New task: Obtain vendor schema to unblock Vega launch Evidence states the launch cannot proceed until the vendor schema arrives, so receiving it is a concrete, necessary piece of work.",
+          "evidence_ids": [
+            "a-v1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.03066,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "checkpoint_id": "edited_evidence/risk",
+      "elapsed_seconds": 14.823581000091508
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.005128,
+      "notes": "",
+      "checkpoint_id": "edited_evidence/edited",
+      "elapsed_seconds": 7.5595774000976235
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:8811b96c-2da8-4c9e-935a-0fc247aaba01",
+          "summary": "New task (already done): Integration testing against received schema Evidence states the schema was received and integration testing has already passed, indicating this work item is complete.",
+          "evidence_ids": [
+            "b"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.025122,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "checkpoint_id": "edited_evidence/confirmed",
+      "elapsed_seconds": 12.53649209998548
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:bee37203-952a-4ff3-a863-ede048116e25",
+          "summary": "New issue (medium): The Orion specialist is currently scheduled for both the Vega and Lyra projects on the same date (Oct 12), creating a resource conflict. The Orion specialist is currently scheduled for both the Vega and Lyra projects on the same date (Oct 12), creating a resource conflict.",
+          "evidence_ids": [
+            "private"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.030524,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "checkpoint_id": "revoked_access/readable",
+      "elapsed_seconds": 18.458040100056678
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.008002,
+      "notes": "",
+      "checkpoint_id": "revoked_access/revoked",
+      "elapsed_seconds": 9.674901300109923
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "checkpoint_id": "revoked_access/quiet",
+      "elapsed_seconds": 1.2694646001327783
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:97b82df3-2d5a-43ba-a1e0-aa5568045b49",
+          "summary": "New issue (high): The Orion handoff slipped by three days, and this delay is now blocking Vega testing from proceeding. The Orion handoff slipped by three days, and this delay is now blocking Vega testing from proceeding.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.026442,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "checkpoint_id": "duplicate_events/original",
+      "elapsed_seconds": 14.280850100098178
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:97b82df3-2d5a-43ba-a1e0-aa5568045b49",
+          "summary": "New issue (high): The Orion handoff slipped by three days, and this delay is now blocking Vega testing from proceeding. The Orion handoff slipped by three days, and this delay is now blocking Vega testing from proceeding.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        },
+        {
+          "id": "proposal:602149c5-cfd9-4fbf-b1ff-2494cc7cb351",
+          "summary": "New issue (medium): The Orion handoff slipped by three days, and this delay is blocking Vega testing from proceeding. The Orion handoff slipped by three days, and this delay is blocking Vega testing from proceeding.",
+          "evidence_ids": [
+            "event-1-copy"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.026206,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "checkpoint_id": "duplicate_events/replay",
+      "elapsed_seconds": 13.10109949996695
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:97b82df3-2d5a-43ba-a1e0-aa5568045b49",
+          "summary": "New issue (high): The Orion handoff slipped by three days, and this delay is now blocking Vega testing from proceeding. The Orion handoff slipped by three days, and this delay is now blocking Vega testing from proceeding.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "checkpoint_id": "duplicate_events/quiet",
+      "elapsed_seconds": 0.9619420999661088
+    }
+  ]
+}

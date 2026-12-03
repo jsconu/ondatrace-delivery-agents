@@ -1,0 +1,11 @@
+.report-editor { width: 100%; min-height: 38rem; box-sizing: border-box; padding: 1.4rem; font: inherit; line-height: 1.65; resize: vertical; }
+.report-print { display: none; }
+.work-overview { margin: 1.2rem 0; padding: 1.25rem; border: 1px solid var(--border, #bbc6c4); border-radius: 10px; }
+.work-overview .facts { margin-bottom: .5rem; }
+.work-filter { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; margin: 1.2rem 0; }
+@media print {
+  .app-shell { display: block; min-height: 0; }
+  .rail, .site-footer, .public-brand, .report-controls, .report-editor, .flash-simulated, .skip-link { display: none !important; }
+  .report-print { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font: 11pt/1.5 Arial, sans-serif; color: #000; }
+  .main-col, .container { width: 100%; max-width: none; padding: 0; margin: 0; }
+}

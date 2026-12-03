@@ -1,0 +1,83 @@
+{
+ "run_sha256": "e1542069c54a9a18334242f2777251dc4fcf4f1916b36da9e65f800a2bb5a26a",
+ "findings": [
+  {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "finding_id": "finding:42d15d5e-0fed-40d7-9f50-7047991540cd",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/delay",
+   "finding_id": "finding:3ac2ed43-6892-4c50-8abc-9a02b28391bc",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "finding_id": "finding:3ac2ed43-6892-4c50-8abc-9a02b28391bc",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/baseline",
+   "finding_id": "finding:ccab1d5c-3179-41d3-b38d-8d3529a89858",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "finding_id": "finding:27f2598f-15f7-4343-9951-8b8ce4b9393d",
+   "expected_id": "conflict",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "edited_evidence/risk",
+   "finding_id": "finding:3a474180-2a54-4cfb-821a-ca11cdb7e43e",
+   "expected_id": "risk",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/readable",
+   "finding_id": "finding:cc3a6d85-63ef-4df2-bfd0-ccda7b1a09a9",
+   "expected_id": "capacity",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/revoked",
+   "finding_id": "finding:32863d47-c3b9-4349-a1f9-29d84acecced",
+   "expected_id": "recheck",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/revoked",
+   "finding_id": "finding:0cf63130-0597-458e-97ac-0ccbcdda902f",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/quiet",
+   "finding_id": "finding:32863d47-c3b9-4349-a1f9-29d84acecced",
+   "expected_id": "recheck",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/original",
+   "finding_id": "finding:feb5fe07-5885-43d4-aa74-ad3394271c6d",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/replay",
+   "finding_id": "finding:feb5fe07-5885-43d4-aa74-ad3394271c6d",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/quiet",
+   "finding_id": "finding:feb5fe07-5885-43d4-aa74-ad3394271c6d",
+   "expected_id": "impact",
+   "disclosure": false
+  }
+ ]
+}

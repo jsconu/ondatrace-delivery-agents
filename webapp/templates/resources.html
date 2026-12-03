@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% from "_macros.html" import project_breadcrumbs %}
+{% block title %}Resources: {{ project.project_name }} — Ondatrace{% endblock %}
+{% block content %}
+  {{ project_breadcrumbs(org_id, project, [("Resources", none)]) }}
+  <h1>Resources: {{ project.project_name }}</h1>
+
+  <section>
+    <h2>Allocations (planned)</h2>
+    <p class="muted">Hours/week a person is committed to this project — feeds cross-project capacity-conflict detection on the Portfolio dashboard.</p>
+    {% if allocations %}
+      <table class="table">
+        <thead><tr><th>Person</th><th>Email</th><th>Hours/week</th><th>Start</th><th>End</th></tr></thead>
+        <tbody>
+          {% for a in allocations %}
+            <tr>
+              <td>{{ a.person_name }}</td>
+              <td>{{ a.person_email or "—" }}</td>
+              <td>{{ a.hours_per_week }}</td>
+              <td>{{ a.start_date }}</td>
+              <td>{{ a.end_date or "ongoing" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No allocations recorded for this project yet.</p>
+    {% endif %}
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/resources/allocations">
+      <label>Person <input type="text" name="person_name" required></label>
+      <label>Email (optional) <input type="email" name="person_email" placeholder="alex@example.com"></label>
+      <label>Hours/week <input type="number" name="hours_per_week" step="0.5" min="0.5" required></label>
+      <label>Start date <input type="date" name="start_date" required></label>
+      <label>End date (optional) <input type="date" name="end_date"></label>
+      <button type="submit" class="primary">Add allocation</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Time entries (actual)</h2>
+    <p class="muted">Hours actually logged — a lighter timesheet-style record for later cost/budget tracking.</p>
+    {% if time_entries %}
+      <table class="table">
+        <thead><tr><th>Person</th><th>Hours</th><th>Date</th><th>Notes</th></tr></thead>
+        <tbody>
+          {% for t in time_entries %}
+            <tr>
+              <td>{{ t.person_name }}</td>
+              <td>{{ t.hours }}</td>
+              <td>{{ t.entry_date }}</td>
+              <td>{{ t.notes or "—" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No time entries recorded for this project yet.</p>
+    {% endif %}
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/resources/time-entries">
+      <label>Person <input type="text" name="person_name" required></label>
+      <label>Hours <input type="number" name="hours" step="0.25" min="0.25" required></label>
+      <label>Date <input type="date" name="entry_date" required></label>
+      <label>Notes (optional) <input type="text" name="notes"></label>
+      <button type="submit" class="primary">Log time</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Budget</h2>
+    <p class="muted">
+      {% if project.budget_amount %}
+        Budget: {{ project.budget_amount }} — actual spend so far: {{ actual_spend.total_spend }}
+        ({{ actual_spend.total_hours }} hours logged + expenses).
+      {% else %}
+        No budget amount set for this project yet.
+      {% endif %}
+    </p>
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/resources/budget" class="inline-form">
+      <label>Budget amount
+        <input type="number" name="budget_amount" step="0.01" min="0"
+               value="{{ project.budget_amount or '' }}" required>
+      </label>
+      <button type="submit" class="primary">Set budget</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Expenses</h2>
+    <p class="muted">Direct, non-labor spend (vendor invoices, licenses, etc.) — feeds actual-spend tracking above and org-wide budget rollup on the Portfolio dashboard.</p>
+    {% if expense_entries %}
+      <table class="table">
+        <thead><tr><th>Description</th><th>Amount</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for e in expense_entries %}
+            <tr>
+              <td>{{ e.description }}</td>
+              <td>{{ e.amount }}</td>
+              <td>{{ e.entry_date }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No expenses recorded for this project yet.</p>
+    {% endif %}
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/resources/expenses">
+      <label>Description <input type="text" name="description" required></label>
+      <label>Amount <input type="number" name="amount" step="0.01" min="0.01" required></label>
+      <label>Date <input type="date" name="entry_date" required></label>
+      <button type="submit" class="primary">Add expense</button>
+    </form>
+  </section>
+{% endblock %}

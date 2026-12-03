@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Tutorial — Ondatrace{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/tutorial.css?v=1">{% endblock %}
+{% block content %}
+<div class="tutorial" data-lesson="{{ lesson_version }}">
+  <div class="tutorial-bar" role="region" aria-label="Tutorial controls">
+    <span class="tutorial-badge">Tutorial · practice data</span>
+    <span class="tutorial-progress" aria-live="polite"></span>
+    <button type="button" class="link-button" data-action="restart">Restart</button>
+    <a href="{{ '/orgs/' ~ org_id ~ '/today' if org_id else 'https://ondatrace.com/agent/' }}" class="link-button" data-action="exit">Exit</a>
+  </div>
+
+  <p class="muted">Larkfield Services is a made-up company. Its refund requests move from an emailed form into the CRM on 1 February. Nothing you do here is saved to a real team, sent to anyone or uses AI.</p>
+
+  <section class="tutorial-step" data-step="1" hidden aria-labelledby="t1">
+    <p class="eyebrow">Step 1 of 4</p>
+    <h1 id="t1" tabindex="-1">Find the impact</h1>
+    <p>On 1 February, overnight agents start entering refunds in the CRM with no trainer on site. Supervisors take over overnight escalations. Finance starts approving refunds above $1,000.</p>
+    <p><strong>Your task:</strong> select the three groups this change affects most.</p>
+    <fieldset class="choice-list" data-answer="ENT-001,ENT-003,ENT-004">
+      <legend class="sr-only">Affected groups</legend>
+      <label class="checkbox-row"><input type="checkbox" value="ENT-001"><span>Overnight agents <span class="muted">Individual · lead Dana Ortiz</span></span></label>
+      <label class="checkbox-row"><input type="checkbox" value="ENT-007"><span>Quality assurance team <span class="muted">Team · lead Alex Kim</span></span></label>
+      <label class="checkbox-row"><input type="checkbox" value="ENT-003"><span>Supervisors <span class="muted">Team · lead Morgan Lee</span></span></label>
+      <label class="checkbox-row"><input type="checkbox" value="ENT-006"><span>CRM platform <span class="muted">Enterprise · owner Chris Wong</span></span></label>
+      <label class="checkbox-row"><input type="checkbox" value="ENT-004"><span>Finance controls <span class="muted">Enterprise · lead Jordan Reyes</span></span></label>
+    </fieldset>
+    <details class="tutorial-hint"><summary>Hint</summary><p>Look for one group of people, one team and one company-wide control.</p></details>
+    <p class="tutorial-feedback" role="status"></p>
+    <div class="tutorial-learn" hidden><p><strong>What this shows:</strong> individual, team and enterprise impacts stay separate. Each one gets its own owner and its own evidence, so a gap in one isn't hidden by the others.</p></div>
+  </section>
+
+  <section class="tutorial-step" data-step="2" hidden aria-labelledby="t2">
+    <p class="eyebrow">Step 2 of 4</p>
+    <h1 id="t2" tabindex="-1">Build the plan</h1>
+    <p><strong>Your task:</strong> link each action to the group it supports.</p>
+    <div class="tutorial-links">
+      <label>CRM practice session, overnight shift
+        <select data-answer="ENT-001"><option value="">Choose a group</option><option value="ENT-001">Overnight agents</option><option value="ENT-003">Supervisors</option><option value="ENT-004">Finance controls</option></select></label>
+      <label>Approval and handoff rehearsal
+        <select data-answer="ENT-003"><option value="">Choose a group</option><option value="ENT-001">Overnight agents</option><option value="ENT-003">Supervisors</option><option value="ENT-004">Finance controls</option></select></label>
+      <label>Refund policy review
+        <select data-answer="ENT-004"><option value="">Choose a group</option><option value="ENT-001">Overnight agents</option><option value="ENT-003">Supervisors</option><option value="ENT-004">Finance controls</option></select></label>
+    </div>
+    <details class="tutorial-hint"><summary>Hint</summary><p>The policy review changes who approves large refunds.</p></details>
+    <p class="tutorial-feedback" role="status"></p>
+    <div class="tutorial-learn" hidden><p><strong>What this shows:</strong> each linked action becomes a proposed task on the schedule. The rehearsal also covers the on-call handoff, so it appears once on the schedule even though it supports two impacts.</p></div>
+  </section>
+
+  <section class="tutorial-step" data-step="3" hidden aria-labelledby="t3">
+    <p class="eyebrow">Step 3 of 4</p>
+    <h1 id="t3" tabindex="-1">Handle a risk</h1>
+    <div class="card tutorial-suggestion">
+      <p class="eyebrow">Suggested by Ondatrace</p>
+      <h2>Overnight agents may not have CRM access in time</h2>
+      <p>Overnight training is on <strong>20 January</strong>. The access request (ACT-003) is still only proposed, and the overnight roster it depends on isn't confirmed.</p>
+      <p><strong>Proposed response:</strong> request CRM access for overnight agents by <strong>11 January</strong>.</p>
+      <p class="muted">Missing evidence: the confirmed overnight roster (due 4 December).</p>
+    </div>
+    <p><strong>Your task:</strong> decide what to do with the suggestion.</p>
+    <div class="actions tutorial-choices">
+      <button type="button" data-choice="accept">Accept</button>
+      <button type="button" data-choice="edit">Change the date to 8 January</button>
+      <button type="button" data-choice="dismiss">Dismiss</button>
+    </div>
+    <p class="tutorial-feedback" role="status"></p>
+    <div class="tutorial-learn" hidden><p><strong>What this shows:</strong> you accept, edit or dismiss every suggestion. Nothing changes the plan until you decide. The missing roster stays flagged until someone adds it.</p></div>
+  </section>
+
+  <section class="tutorial-step" data-step="4" hidden aria-labelledby="t4">
+    <p class="eyebrow">Step 4 of 4</p>
+    <h1 id="t4" tabindex="-1">Return to the decision</h1>
+    <p><em>Six months later.</em> A new project manager takes over a follow-on rollout and asks why overnight training was scheduled after 11 January.</p>
+    <div class="card tutorial-memory">
+      <p class="eyebrow">Long-term memory · Larkfield refunds in CRM</p>
+      <ul>
+        <li><strong>Decision (approved by Taylor Brooks):</strong> train overnight agents only after their CRM access is in place.</li>
+        <li><strong>Reason:</strong> overnight agents work with no trainer on site, so they practise in the live screen during their own shift.</li>
+        <li><strong>Outcome:</strong> access was granted 11 January; training ran 20 January.</li>
+        <li><strong>Open follow-up:</strong> Priya Shah still owes the final refund policy approval for the $1,000 Finance limit.</li>
+      </ul>
+    </div>
+    <fieldset class="choice-list" data-answer="access">
+      <legend><strong>Why was training scheduled after 11 January?</strong></legend>
+      <label class="checkbox-row"><input type="radio" name="why" value="peak"><span>To avoid the January sales peak</span></label>
+      <label class="checkbox-row"><input type="radio" name="why" value="access"><span>Agents needed CRM access before they could practise</span></label>
+      <label class="checkbox-row"><input type="radio" name="why" value="trainer"><span>The trainer wasn't available earlier</span></label>
+    </fieldset>
+    <fieldset class="choice-list" data-answer="priya">
+      <legend><strong>Who owes the next action?</strong></legend>
+      <label class="checkbox-row"><input type="radio" name="who" value="dana"><span>Dana Ortiz</span></label>
+      <label class="checkbox-row"><input type="radio" name="who" value="priya"><span>Priya Shah</span></label>
+      <label class="checkbox-row"><input type="radio" name="who" value="alex"><span>Alex Kim</span></label>
+    </fieldset>
+    <p class="tutorial-feedback" role="status"></p>
+    <div class="tutorial-learn" hidden><p><strong>What this shows:</strong> the memory keeps each decision with its reason, outcome and owner, so a new project manager can explain the plan months later.</p></div>
+  </section>
+
+  <section class="tutorial-step" data-step="done" hidden aria-labelledby="tdone">
+    <h1 id="tdone" tabindex="-1">You've finished the tutorial</h1>
+    <p>You found the impacts, built the plan, handled a risk and recovered a past decision.</p>
+    <div class="actions">
+      {% if org_id %}
+        <a class="button-link" href="/orgs/{{ org_id }}/today">Return to Today</a>
+        {% if not paused("direct_connectors") %}<a class="button-link" href="/orgs/{{ org_id }}/sources">Connect your tools</a>{% endif %}
+        {% if can_manage_team %}<a class="button-link" href="/orgs/{{ org_id }}/settings">Manage my team</a>{% endif %}
+      {% elif signed_in %}
+        <a class="button-link" href="/orgs">Open Ondatrace</a>
+      {% else %}
+        <a class="button-link" href="https://ondatrace.com/agent/#pricing">See pricing</a>
+        <a class="button-link" href="https://ondatrace.com/try/">Try the sample company</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <nav class="actions tutorial-nav" aria-label="Tutorial steps">
+    <button type="button" data-action="back">Back</button>
+    <button type="button" data-action="skip">Skip this step</button>
+    <button type="button" class="primary" data-action="next" disabled>Next</button>
+  </nav>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/tutorial.js?v=1" defer></script>{% endblock %}

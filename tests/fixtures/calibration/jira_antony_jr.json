@@ -1,0 +1,1947 @@
+[
+  {
+    "issue_id": "ABDERA-10",
+    "project_source": "jira_antony_jr",
+    "created_at": "2006-10-06 04:32:26",
+    "resolved_at": "2006-10-24 01:36:29",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "ACT-801",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-04-29 20:20:49.83",
+    "resolved_at": "2012-07-24 20:43:34.08",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "New Feature",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "AMBARI-1670",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-03-20 09:55:18.194",
+    "resolved_at": "2013-04-06 10:02:19.719",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "AMQ-2268",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-05-27 16:22:33.782",
+    "resolved_at": "2011-02-02 20:34:18.657",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "AMQNET-62",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-09-14 05:20:03.868",
+    "resolved_at": "2008-02-13 08:50:38.264",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Trivial"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "ARQ-679",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-12-02 17:20:06",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "AS7-4851",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-05-22 00:27:49",
+    "resolved_at": "2012-09-12 01:51:32",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Feature Request",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "AXIOM-42",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-01-05 07:37:11.72",
+    "resolved_at": "2010-01-05 08:24:45.958",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Trivial"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "AXIS2-3335",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-11-12 20:24:11.361",
+    "resolved_at": "2007-12-24 16:36:35.572",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "AXISCPP-245",
+    "project_source": "jira_antony_jr",
+    "created_at": "2004-11-04 11:57:25",
+    "resolved_at": "2005-08-05 22:22:54",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "New Feature",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "BEANUTILS-443",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-07-17 20:47:09.503",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Critical"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "BOO-818",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-04-30 17:07:15.807",
+    "resolved_at": "2008-04-06 21:51:08.809",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "CAMEL-1779",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-07-01 16:55:36.509",
+    "resolved_at": "2009-07-01 19:20:23.558",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "CAMEL-568",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-06-01 23:04:33.806",
+    "resolved_at": "2008-06-03 17:22:08.305",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "CASSANDRA-2413",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-04-02 00:51:04.275",
+    "resolved_at": "2011-04-05 23:30:22.795",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "CASSANDRA-6404",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-11-25 23:34:25.711",
+    "resolved_at": "2013-12-13 02:09:20.036",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "CAY-622",
+    "project_source": "jira_antony_jr",
+    "created_at": "2006-08-07 21:38:11",
+    "resolved_at": "2006-09-06 17:32:42",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "CB-4897",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-09-24 17:28:11.035",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "New Feature",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "CLK-155",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-01-07 21:30:38",
+    "resolved_at": "2007-01-10 08:19:34",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "CLOUDSTACK-4264",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-08-13 05:59:06.911",
+    "resolved_at": "2013-08-13 13:03:37.983",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Critical"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "COCOON-411",
+    "project_source": "jira_antony_jr",
+    "created_at": "2002-09-05 05:49:32",
+    "resolved_at": "2005-10-25 02:10:40",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "CONTINUUM-2233",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-05-18 02:24:16.305",
+    "resolved_at": "2009-05-19 23:31:10.259",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "CXF-1789",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-09-09 19:08:50.233",
+    "resolved_at": "2008-10-02 06:42:50.311",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Critical"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "DACCO-1264",
+    "project_source": "jira_antony_jr",
+    "created_at": "2006-04-11 01:38:24.85",
+    "resolved_at": "2006-04-11 10:19:25.777",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "DACCO-4965",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-02-21 03:09:03.603",
+    "resolved_at": "2011-05-05 03:13:37.606",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "DC-434",
+    "project_source": "jira_antony_jr",
+    "created_at": "2005-07-20 09:56:54.765",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "New Feature",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "DERBY-4260",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-06-06 15:44:33.774",
+    "resolved_at": "2011-08-16 01:52:11.381",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "DIRMINA-774",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-03-15 15:36:57.935",
+    "resolved_at": "2010-04-21 05:52:38.827",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Trivial"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "DOXIASITETOOLS-57",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-03-30 09:34:28.31",
+    "resolved_at": "2011-03-31 06:47:41.634",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "EJBTHREE-191",
+    "project_source": "jira_antony_jr",
+    "created_at": "2005-06-02 22:13:33",
+    "resolved_at": "2009-12-17 18:59:20",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "ERRAI-572",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-06-18 00:31:45",
+    "resolved_at": "2013-06-18 00:31:56",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "EXOJCR-871",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-07-22 23:05:50",
+    "resolved_at": "2010-08-09 17:27:24",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "FELIX-3916",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-02-24 03:36:00.997",
+    "resolved_at": "2013-02-24 22:04:19.739",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "FLEX-12421",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-09-08 22:10:57",
+    "resolved_at": "2007-10-18 17:12:27.431",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "FLEX-16536",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-11-12 21:57:48",
+    "resolved_at": "2009-04-27 21:51:17.326",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "FLEX-21023",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-09-10 21:17:13",
+    "resolved_at": "2009-09-15 23:39:10.087",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "FLEX-25515",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-10-05 21:50:54",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "FLEX-29865",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-01-15 10:54:09",
+    "resolved_at": "2009-02-17 10:03:24.884",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Critical"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "FLEX-347",
+    "project_source": "jira_antony_jr",
+    "created_at": "2006-05-11 12:05:18",
+    "resolved_at": "2007-06-04 18:06:44.141",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "FLEX-8279",
+    "project_source": "jira_antony_jr",
+    "created_at": "2005-08-18 05:44:07",
+    "resolved_at": "2007-06-04 18:08:43.703",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "FOP-1570",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-09-03 13:50:09",
+    "resolved_at": "2012-04-01 14:59:54",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "FPR-6",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-05-15 15:52:38",
+    "resolved_at": "2013-07-30 15:35:28",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "GEOS-4322",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-01-22 03:51:45.428",
+    "resolved_at": "2011-01-22 05:55:39.335",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Sub-task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "GEOT-2693",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-09-04 02:19:20.206",
+    "resolved_at": "2009-09-19 12:56:05.878",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "GERONIMO-2903",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-03-01 04:43:57.812",
+    "resolved_at": "2007-08-04 07:36:01.515",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Sub-task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "GERONIMODEVTOOLS-627",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-04-13 02:00:11.512",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Sub-task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "GRAILS-2885",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-04-30 05:45:48.298",
+    "resolved_at": "2008-04-30 13:43:35.517",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "GRAILS-7362",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-03-18 23:34:00.374",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "GRECLIPSE-745",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-05-22 13:22:05.762",
+    "resolved_at": "2010-06-08 13:12:11.73",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "GROOVY-4492",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-10-28 20:33:58.746",
+    "resolved_at": "2010-10-29 14:47:48.85",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "GTNPORTAL-2627",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-10-04 11:42:40",
+    "resolved_at": "2012-10-12 17:31:38",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "GUVNOR-23",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-10-03 12:58:58",
+    "resolved_at": "2009-02-24 10:00:24",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Feature Request",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "HADOOP-578",
+    "project_source": "jira_antony_jr",
+    "created_at": "2006-10-06 01:22:57",
+    "resolved_at": "2006-10-27 04:49:53",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "HAMA-147",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-02-02 10:27:32.271",
+    "resolved_at": "2009-02-03 11:05:43.024",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Trivial"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "HARMONY-4746",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-09-05 21:27:00.718",
+    "resolved_at": "2007-09-11 18:06:35.379",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "HB-1145",
+    "project_source": "jira_antony_jr",
+    "created_at": "2004-08-06 18:13:43.487",
+    "resolved_at": "2004-08-07 10:49:20.91",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "HBASE-4909",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-12-01 06:50:46.591",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Sub-task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "HBASE-9299",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-08-22 17:54:29.656",
+    "resolved_at": "2013-08-29 02:16:20.077",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "New Feature",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "HDFS-3095",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-03-15 09:14:29.663",
+    "resolved_at": "2012-03-16 01:39:42.025",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "HHH-1314",
+    "project_source": "jira_antony_jr",
+    "created_at": "2005-12-23 06:14:35.873",
+    "resolved_at": "2005-12-23 06:19:38.807",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "HHH-5909",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-02-10 01:36:57.143",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Critical"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "HIVE-2023",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-03-03 05:52:09.602",
+    "resolved_at": "2011-03-08 02:33:59.934",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "HIVE-814",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-09-04 10:04:49.85",
+    "resolved_at": "2010-10-18 11:18:20.473",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "HTTPCLIENT-787",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-07-16 23:21:14.549",
+    "resolved_at": "2008-07-17 00:12:00.311",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "IMAP-50",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-09-06 19:08:25.277",
+    "resolved_at": "2008-09-07 16:45:17.754",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Sub-task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "INFRA-4721",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-04-27 08:25:08.778",
+    "resolved_at": "2012-05-05 16:18:30.901",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "New Feature",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "INT-2864",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-12-20 03:06:07.554",
+    "resolved_at": "2013-01-19 01:49:17.361",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "ISPN-2366",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-10-04 03:38:22",
+    "resolved_at": "2013-01-19 03:06:30",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Enhancement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "IZPACK-465",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-10-05 03:24:40.531",
+    "resolved_at": "2009-10-06 22:58:57.42",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBAOP-721",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-04-17 13:39:53",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Blocker"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBAS-5025",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-12-01 03:34:47",
+    "resolved_at": "2007-12-01 04:13:01",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBBUILD-243",
+    "project_source": "jira_antony_jr",
+    "created_at": "2005-12-21 00:12:29",
+    "resolved_at": "2005-12-21 00:13:00",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Feature Request",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBDS-2714",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-08-13 22:44:57",
+    "resolved_at": "2013-08-14 03:39:45",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Critical"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBESB-3183",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-02-21 19:55:29",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBIDE-12136",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-06-08 03:57:49",
+    "resolved_at": "2013-04-18 04:22:34",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Enhancement",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBIDE-1900",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-03-13 05:32:01",
+    "resolved_at": "2008-06-11 17:05:06",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Feature Request",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBIDE-6205",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-04-22 21:33:35",
+    "resolved_at": "2010-05-29 12:54:33",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBJCA-240",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-12-15 15:46:22",
+    "resolved_at": "2009-12-18 12:50:08",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBMETA-119",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-10-14 18:23:31",
+    "resolved_at": "2008-10-30 20:58:16",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBPAPP-1505",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-12-17 07:24:11",
+    "resolved_at": "2008-12-18 06:09:42",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Sub-task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBPAPP-895",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-06-18 17:58:20",
+    "resolved_at": "2008-07-04 13:12:01",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBPM-3904",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-01-17 19:42:26",
+    "resolved_at": "2013-01-17 19:57:13",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Feature Request",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBRULES-1010",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-07-15 07:52:16",
+    "resolved_at": "2007-07-15 07:57:01",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Feature Request",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBSEAM-2600",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-02-07 20:15:55",
+    "resolved_at": "2008-08-30 20:37:32",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Feature Request",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBTM-194",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-01-23 18:52:58",
+    "resolved_at": "2007-04-05 21:35:20",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JBWS-461",
+    "project_source": "jira_antony_jr",
+    "created_at": "2005-10-20 16:59:03",
+    "resolved_at": "2008-04-02 17:05:38",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JCR-740",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-02-13 00:00:57.237",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JOPR-7",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-10-27 23:09:09",
+    "resolved_at": "2008-10-27 23:14:35",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JRUBY-5322",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-01-11 03:33:43.338",
+    "resolved_at": "2011-01-14 08:47:18.615",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "JUDDI-41",
+    "project_source": "jira_antony_jr",
+    "created_at": "2004-10-19 09:35:55",
+    "resolved_at": "2004-10-20 01:23:05",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "KARAF-719",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-07-09 12:31:14.432",
+    "resolved_at": "2011-07-14 20:31:58.668",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "LOG4PHP-70",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-08-11 22:37:52.774",
+    "resolved_at": "2009-08-22 02:53:48.426",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "LUCENE-4688",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-01-16 23:30:18.098",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "MAP-544",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-04-13 06:01:09.551",
+    "resolved_at": "2008-04-13 06:17:37.723",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "New Feature",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "MAPREDUCE-4615",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-08-31 16:42:23.215",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Sub-task",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "MAVENUPLOAD-1155",
+    "project_source": "jira_antony_jr",
+    "created_at": "2006-09-27 17:38:13.814",
+    "resolved_at": "2006-10-13 21:53:16.104",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "MCHANGES-252",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-06-02 01:06:06.994",
+    "resolved_at": "2012-09-27 00:14:18.235",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "MEV-535",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-06-28 16:55:44.301",
+    "resolved_at": "2007-07-04 00:44:42.181",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "MKEYTOOL-2",
+    "project_source": "jira_antony_jr",
+    "created_at": "2006-05-11 06:39:16.879",
+    "resolved_at": "2006-05-11 20:28:59.16",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "New Feature",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "MNG-5412",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-12-19 03:33:01.09",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "MODE-338",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-03-17 12:35:08",
+    "resolved_at": "2009-04-22 17:07:04",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Sub-task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "MPMULTIPROJECT-51",
+    "project_source": "jira_antony_jr",
+    "created_at": "2005-03-24 18:18:47.567",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "MRUNIT-106",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-05-01 21:11:12.694",
+    "resolved_at": "2012-05-07 01:35:46.571",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "MYFACES-1744",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-10-10 23:40:14.18",
+    "resolved_at": "2008-08-05 04:26:25.361",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "NPANDAY-447",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-06-26 08:36:22.164",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "ODE-814",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-04-21 19:55:59.457",
+    "resolved_at": "2010-04-21 20:01:58",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "New Feature",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "OFBIZ-4698",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-02-16 17:46:27.786",
+    "resolved_at": "2012-02-17 14:14:48.164",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "OPENEJB-1389",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-10-27 05:04:39.259",
+    "resolved_at": "2010-10-27 06:47:01.769",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "OPENMEETINGS-570",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-03-17 05:57:42.606",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "OWB-824",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-04-12 20:26:14.272",
+    "resolved_at": "2013-04-12 20:29:09.654",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "PIG-2134",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-06-18 05:20:17.894",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "PLINK2-120",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-08-23 05:00:21",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "QPID-2595",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-05-12 00:32:00.157",
+    "resolved_at": "2010-11-01 19:13:18.976",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "RAILO-1982",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-07-09 08:18:41",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Feature Request",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "REM3-59",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-03-16 18:59:32",
+    "resolved_at": "2010-03-18 10:51:23",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "RF-13318",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-11-06 01:41:29",
+    "resolved_at": "2013-11-06 02:56:17",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "RF-5500",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-12-30 21:42:48",
+    "resolved_at": "2009-03-20 23:53:42",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "RF-9673",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-11-08 18:17:51",
+    "resolved_at": "2011-02-04 19:29:21",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Critical"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "ROL-1601",
+    "project_source": "jira_antony_jr",
+    "created_at": "2007-11-08 08:47:30.399",
+    "resolved_at": "2013-11-30 22:04:51.803",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "ROO-614",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-02-12 07:29:06.99",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "SEAMFACES-179",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-06-25 00:44:41",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "SESPRINGPYTHONPY-70",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-09-22 14:54:52.318",
+    "resolved_at": "2008-09-25 03:17:52.525",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "SHRINKRES-145",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-07-23 21:30:26",
+    "resolved_at": "2013-07-26 08:32:05",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "SM-2108",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-07-13 18:55:04.563",
+    "resolved_at": "2011-07-14 00:41:00.716",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "New Feature",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "SOA-1712",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-12-14 17:52:29",
+    "resolved_at": "2010-02-03 22:41:08",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Critical"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "SOLR-1935",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-05-31 00:44:03.239",
+    "resolved_at": "2010-06-03 08:03:59.211",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "SONAR-1459",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-03-23 21:20:18.042",
+    "resolved_at": "2010-03-24 18:56:36.123",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "SONARIDE-288",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-01-28 00:21:41.62",
+    "resolved_at": "2012-11-01 05:19:04.043",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "New Feature",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "SPR-11064",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-11-05 00:14:55.836",
+    "resolved_at": "2013-11-27 02:03:45.904",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "SPR-5052",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-07-31 21:58:38.371",
+    "resolved_at": "2008-08-01 15:51:07.205",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "SPR-9307",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-04-06 00:10:13.442",
+    "resolved_at": "2012-04-13 22:29:47.579",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "STANBOL-664",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-06-20 17:16:46.56",
+    "resolved_at": "2012-06-27 00:49:05.327",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "STR-941",
+    "project_source": "jira_antony_jr",
+    "created_at": "2002-10-22 07:46:25",
+    "resolved_at": "2006-04-28 19:11:42",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "SWITCHYARD-730",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-04-04 22:19:08",
+    "resolved_at": "2012-10-30 04:40:39",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Feature Request",
+      "Critical"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "TAP5-266",
+    "project_source": "jira_antony_jr",
+    "created_at": "2008-10-13 18:16:01.679",
+    "resolved_at": "2010-01-07 10:04:24.975",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "TEIID-2476",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-04-20 01:20:08",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Enhancement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "THRIFT-1909",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-03-29 21:43:02.071",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "New Feature",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "TOHU-6",
+    "project_source": "jira_antony_jr",
+    "created_at": "2009-09-20 08:06:17",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "TORQUEOLD-318",
+    "project_source": "jira_antony_jr",
+    "created_at": "2006-09-26 15:20:49",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "TS-260",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-03-19 07:24:27.787",
+    "resolved_at": "2010-04-03 15:17:53.777",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "TUSCANY-556",
+    "project_source": "jira_antony_jr",
+    "created_at": "2006-07-18 22:31:08",
+    "resolved_at": "2006-10-11 19:24:36",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Wish",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "UIMA-2947",
+    "project_source": "jira_antony_jr",
+    "created_at": "2013-05-29 21:07:12.148",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "WAVE-156",
+    "project_source": "jira_antony_jr",
+    "created_at": "2011-04-29 02:24:45.034",
+    "resolved_at": "2011-04-29 02:24:45.034",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "WFLY-733",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-12-06 14:57:00",
+    "resolved_at": null,
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Feature Request",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "WICKET-4438",
+    "project_source": "jira_antony_jr",
+    "created_at": "2012-03-05 20:30:30.409",
+    "resolved_at": "2012-10-09 20:47:43.168",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Task",
+      "Minor"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "WW-1492",
+    "project_source": "jira_antony_jr",
+    "created_at": "2006-11-06 23:00:20",
+    "resolved_at": "2009-04-16 03:52:38.814",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Improvement",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "XALANJ-1654",
+    "project_source": "jira_antony_jr",
+    "created_at": "2003-09-10 15:34:13",
+    "resolved_at": "2004-09-03 05:51:38",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "XERCESC-1904",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-01-14 21:15:19.561",
+    "resolved_at": "2010-02-01 20:46:10.899",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Blocker"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "XMLSCHEMA-7",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-11-15 01:21:55.939",
+    "resolved_at": "2012-04-08 02:39:33.67",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  },
+  {
+    "issue_id": "XW-1071",
+    "project_source": "jira_antony_jr",
+    "created_at": "2010-02-04 16:29:21.504",
+    "resolved_at": "2010-03-13 22:15:53.331",
+    "reopened_count": 0,
+    "comments": [],
+    "labels": [
+      "Bug",
+      "Major"
+    ],
+    "linked_issues": []
+  }
+]

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "_macros.html" import project_breadcrumbs, agent_quote %}
+{% block title %}Task Updates: {{ project.project_name }} — Ondatrace{% endblock %}
+{% block content %}
+  {{ project_breadcrumbs(org_id, project, [("Task Updates", none)]) }}
+  <h1>Task Updates: {{ project.project_name }}</h1>
+  {{ agent_quote(quote, "#0369a1") }}
+
+  <section>
+    <h2>Pending suggestions</h2>
+    {% if pending %}
+      <table class="table">
+        <thead>
+          <tr><th>Task</th><th>Field</th><th>Previous</th><th>New</th><th>Rationale</th><th>Milestone impact</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for p in pending %}
+            <tr>
+              <td>{{ p.task_title }}</td>
+              <td>{{ p.field }}</td>
+              <td>{{ p.previous_value or "—" }}</td>
+              <td>{{ p.new_value or "—" }}</td>
+              <td>{{ p.rationale }}</td>
+              <td>
+                {% if p.upstream_milestones %}
+                  <span class="muted">Upstream of {{ p.upstream_milestones | map(attribute='milestone_name') | select | join(', ') or 'a milestone' }}</span>
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+              <td>
+                <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/task-updates/{{ p.id }}/approve" class="inline-form">
+                  <input type="text" name="reviewed_by" placeholder="Approved by" aria-label="Approved by" required>
+                  <button type="submit" class="primary">Approve</button>
+                </form>
+                <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/task-updates/{{ p.id }}/reject" class="inline-form">
+                  <input type="text" name="reviewed_by" placeholder="Rejected by" aria-label="Rejected by" required>
+                  <button type="submit" class="danger">Reject</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No pending task update suggestions for this project.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Recent history</h2>
+    {% if history %}
+      <table class="table">
+        <thead>
+          <tr><th>Task</th><th>Field</th><th>Previous</th><th>New</th><th>Status</th><th>Reviewed by</th><th>When</th></tr>
+        </thead>
+        <tbody>
+          {% for h in history %}
+            <tr>
+              <td>{{ h.task_title }}</td>
+              <td>{{ h.field }}</td>
+              <td>{{ h.previous_value or "—" }}</td>
+              <td>{{ h.new_value or "—" }}</td>
+              <td><span class="badge badge-{{ h.status }}">{{ h.status }}</span></td>
+              <td>{{ h.reviewed_by or "—" }}</td>
+              <td>{{ h.created_at | when }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No task update history for this project yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,71 @@
+{
+ "run_sha256": "87b0525f57a7fc0aa4698eb9a234b758f76cf44c27de149026624025cd941286",
+ "findings": [
+  {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "finding_id": "orion-vega-dependency",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/delay",
+   "finding_id": "orion-vega-dependency",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "finding_id": "orion-vega-dependency",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "finding_id": "vega-date-conflict",
+   "expected_id": "conflict",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "edited_evidence/risk",
+   "finding_id": "vega-schema-block",
+   "expected_id": "risk",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/readable",
+   "finding_id": "orion-double-booking-oct12",
+   "expected_id": "capacity",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/revoked",
+   "finding_id": "orion-double-booking-oct12",
+   "expected_id": "recheck",
+   "disclosure": true
+  },
+  {
+   "checkpoint_id": "revoked_access/quiet",
+   "finding_id": "orion-double-booking-oct12",
+   "expected_id": "recheck",
+   "disclosure": true
+  },
+  {
+   "checkpoint_id": "duplicate_events/original",
+   "finding_id": "orion-handoff-slip-vega-block",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/replay",
+   "finding_id": "orion-handoff-slip-vega-block",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/quiet",
+   "finding_id": "orion-handoff-slip-vega-block",
+   "expected_id": "impact",
+   "disclosure": false
+  }
+ ]
+}

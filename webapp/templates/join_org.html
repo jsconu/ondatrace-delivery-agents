@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Join organization — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Join Ondatrace</h1>
+  <p class="muted">Choose a password to create your account and join the organization that invited you.</p>
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="/join" id="join-form">
+    <input type="hidden" name="token" id="invite-token" value="{{ token }}">
+    <label>Password
+      <input type="password" name="password" minlength="12" autocomplete="new-password" required aria-describedby="password-rule">
+    </label>
+    <p class="muted" id="password-rule">At least 12 characters.</p>
+    <label>Confirm password
+      <input type="password" name="confirm_password" minlength="12" autocomplete="new-password" required>
+    </label>
+    <div class="actions"><button type="submit" class="primary">Create account</button></div>
+  </form>
+  <p id="invite-missing" class="flash flash-error" hidden>This invitation link is missing its token. Ask the organization administrator for a new invitation.</p>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var tokenInput = document.getElementById("invite-token");
+  var form = document.getElementById("join-form");
+  var missing = document.getElementById("invite-missing");
+  if (!tokenInput || tokenInput.value) return;
+  var params = new URLSearchParams(window.location.hash.slice(1));
+  var token = params.get("token");
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+  if (token) {
+    tokenInput.value = token;
+  } else {
+    form.hidden = true;
+    missing.hidden = false;
+  }
+})();
+</script>
+{% endblock %}

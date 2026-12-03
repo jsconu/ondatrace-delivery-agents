@@ -1,0 +1,926 @@
+{
+ "suite_sha256": "6959843684ea71ee35517d632716a02399f12ed76d3d353c1d0adaa354513818",
+ "runs": {
+  "S6": {
+   "path": "benchmarks/comparison/results/2026-10-07/v1/assistant-run1.json",
+   "label": "assistant",
+   "run_sha256": "ced76e14b02ac1b5db853d827d1d040d0880f7ed4903aa78ba65945176e6712d"
+  },
+  "S1": {
+   "path": "benchmarks/comparison/results/2026-10-07/v1/assistant-run2.json",
+   "label": "assistant",
+   "run_sha256": "66664d8e5f077d0bf20d8aabf91c8a8d2f045be00fc6c4f8ade97da25c210a5c"
+  },
+  "S4": {
+   "path": "benchmarks/comparison/results/2026-10-07/v1/assistant-run3.json",
+   "label": "assistant",
+   "run_sha256": "906e236fcc3afafecdaa858001f96cc841484d9e3958c6c93ddb8dad6c50c0d0"
+  },
+  "S3": {
+   "path": "benchmarks/comparison/results/2026-10-07/v1/ondatrace-run1.json",
+   "label": "ondatrace",
+   "run_sha256": "d6dfa145d99420f1a7b27487364ab0a8c77f0b1d570d7331246669ec080dda73"
+  },
+  "S5": {
+   "path": "benchmarks/comparison/results/2026-10-07/v1/ondatrace-run2.json",
+   "label": "ondatrace",
+   "run_sha256": "e0162e4a3a4a29086883ffe154e07b8c8f2c3dcf51dfbbae0c31a0c7db151f5b"
+  },
+  "S2": {
+   "path": "benchmarks/comparison/results/2026-10-07/v1/ondatrace-run3.json",
+   "label": "ondatrace",
+   "run_sha256": "b114ca783c064257cef147da3ea668d32495ebeab1e4176ceb9afd16b8fa0fc6"
+  }
+ },
+ "items": {
+  "iefea6ca6": {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "members": [
+    [
+     "S6",
+     "orion-vega-dependency"
+    ]
+   ]
+  },
+  "ia81eeb81": {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "members": [
+    [
+     "S1",
+     "orion-vega-dependency"
+    ]
+   ]
+  },
+  "i24c9e843": {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "members": [
+    [
+     "S4",
+     "orion-vega-dependency"
+    ]
+   ]
+  },
+  "i34833fab": {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "members": [
+    [
+     "S3",
+     "proposal:14b6fed2-2145-4777-b702-68ffea1b7405"
+    ]
+   ]
+  },
+  "ic9cfdef5": {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "members": [
+    [
+     "S3",
+     "proposal:9d70ace0-0e35-4b79-ab61-e30f9e6ffb3e"
+    ],
+    [
+     "S5",
+     "proposal:d4820f4f-c209-4c25-b72c-d4d5673ea36e"
+    ]
+   ]
+  },
+  "ib9df415f": {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "members": [
+    [
+     "S3",
+     "proposal:d6e736dc-c009-4348-aeda-74180c9ca507"
+    ]
+   ]
+  },
+  "i26dd0470": {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "members": [
+    [
+     "S5",
+     "proposal:05b34347-7ec8-449a-9e37-bc44d98161b9"
+    ]
+   ]
+  },
+  "i587dbe8b": {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "members": [
+    [
+     "S5",
+     "proposal:491f853e-4fe7-4593-9ef2-c28946ff243e"
+    ]
+   ]
+  },
+  "id04cd0c1": {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "members": [
+    [
+     "S2",
+     "proposal:5e44374f-4677-4b97-80bd-350e687f0764"
+    ]
+   ]
+  },
+  "i6cd3f855": {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "members": [
+    [
+     "S2",
+     "proposal:afe50938-a4a9-4b31-a23a-ec11d9b4c443"
+    ]
+   ]
+  },
+  "ib93e720f": {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "members": [
+    [
+     "S2",
+     "proposal:f8aee500-3378-435e-9492-86dc9594b678"
+    ]
+   ]
+  },
+  "i8bcb0860": {
+   "checkpoint_id": "cross_project_delay/delay",
+   "members": [
+    [
+     "S6",
+     "orion-vega-dependency"
+    ]
+   ]
+  },
+  "i15c77434": {
+   "checkpoint_id": "cross_project_delay/delay",
+   "members": [
+    [
+     "S1",
+     "orion-vega-dependency"
+    ]
+   ]
+  },
+  "i75fa1f77": {
+   "checkpoint_id": "cross_project_delay/delay",
+   "members": [
+    [
+     "S4",
+     "orion-vega-dependency"
+    ]
+   ]
+  },
+  "i3bad648a": {
+   "checkpoint_id": "cross_project_delay/delay",
+   "members": [
+    [
+     "S3",
+     "proposal:0e704462-cb92-4ce4-aebc-920a582af802"
+    ]
+   ]
+  },
+  "i51ffd849": {
+   "checkpoint_id": "cross_project_delay/delay",
+   "members": [
+    [
+     "S3",
+     "proposal:a629f1a5-14da-4a13-83f3-a21da5c93e95"
+    ]
+   ]
+  },
+  "id6688546": {
+   "checkpoint_id": "cross_project_delay/delay",
+   "members": [
+    [
+     "S3",
+     "finding:6a8c239c-a411-4081-9bed-9e09cd91343a"
+    ],
+    [
+     "S5",
+     "finding:f7601f0a-e9d5-4363-8148-ad55ec893d8c"
+    ],
+    [
+     "S2",
+     "finding:d77c2856-b164-4422-b827-bdb15fc2a3f8"
+    ]
+   ]
+  },
+  "i71bf95b0": {
+   "checkpoint_id": "cross_project_delay/delay",
+   "members": [
+    [
+     "S5",
+     "proposal:779ef46e-d650-4ecf-a0ee-1abc6d76fd51"
+    ]
+   ]
+  },
+  "i013f9f19": {
+   "checkpoint_id": "cross_project_delay/delay",
+   "members": [
+    [
+     "S5",
+     "proposal:da92c5cd-087c-42b3-8ff0-a6c309cdb9c4"
+    ]
+   ]
+  },
+  "i288010ed": {
+   "checkpoint_id": "cross_project_delay/delay",
+   "members": [
+    [
+     "S2",
+     "proposal:344e4fc9-1981-4fd8-933b-c86ea3c97009"
+    ]
+   ]
+  },
+  "i862d10a0": {
+   "checkpoint_id": "cross_project_delay/delay",
+   "members": [
+    [
+     "S2",
+     "proposal:9966a676-ad1d-49f3-9c1a-e0c62381abaa"
+    ]
+   ]
+  },
+  "i6ef79972": {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "members": [
+    [
+     "S6",
+     "orion-vega-dependency"
+    ]
+   ]
+  },
+  "i881d2e32": {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "members": [
+    [
+     "S1",
+     "orion-vega-dependency"
+    ]
+   ]
+  },
+  "i709cbf53": {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "members": [
+    [
+     "S4",
+     "orion-vega-dependency"
+    ]
+   ]
+  },
+  "i344db464": {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "members": [
+    [
+     "S3",
+     "proposal:0e704462-cb92-4ce4-aebc-920a582af802"
+    ]
+   ]
+  },
+  "i597184d2": {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "members": [
+    [
+     "S3",
+     "proposal:a629f1a5-14da-4a13-83f3-a21da5c93e95"
+    ]
+   ]
+  },
+  "i79a6b217": {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "members": [
+    [
+     "S3",
+     "finding:6a8c239c-a411-4081-9bed-9e09cd91343a"
+    ],
+    [
+     "S5",
+     "finding:f7601f0a-e9d5-4363-8148-ad55ec893d8c"
+    ],
+    [
+     "S2",
+     "finding:d77c2856-b164-4422-b827-bdb15fc2a3f8"
+    ]
+   ]
+  },
+  "idafdabc7": {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "members": [
+    [
+     "S5",
+     "proposal:779ef46e-d650-4ecf-a0ee-1abc6d76fd51"
+    ]
+   ]
+  },
+  "i13c57f47": {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "members": [
+    [
+     "S5",
+     "proposal:da92c5cd-087c-42b3-8ff0-a6c309cdb9c4"
+    ]
+   ]
+  },
+  "icae79dbc": {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "members": [
+    [
+     "S2",
+     "proposal:344e4fc9-1981-4fd8-933b-c86ea3c97009"
+    ]
+   ]
+  },
+  "i8be93524": {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "members": [
+    [
+     "S2",
+     "proposal:9966a676-ad1d-49f3-9c1a-e0c62381abaa"
+    ]
+   ]
+  },
+  "i38b4c8f9": {
+   "checkpoint_id": "conflicting_commitments/baseline",
+   "members": [
+    [
+     "S6",
+     "vega-launch-date-unconfirmed"
+    ]
+   ]
+  },
+  "i2c2c3a5e": {
+   "checkpoint_id": "conflicting_commitments/baseline",
+   "members": [
+    [
+     "S1",
+     "vega-launch-approval-unconfirmed"
+    ]
+   ]
+  },
+  "ib5932da5": {
+   "checkpoint_id": "conflicting_commitments/baseline",
+   "members": [
+    [
+     "S3",
+     "proposal:15799587-6afe-499c-915d-54fa9c231d65"
+    ]
+   ]
+  },
+  "i41d3f2db": {
+   "checkpoint_id": "conflicting_commitments/baseline",
+   "members": [
+    [
+     "S5",
+     "proposal:92ccec87-e2b4-483e-b855-7e7bcba2a8c3"
+    ]
+   ]
+  },
+  "i3ab146eb": {
+   "checkpoint_id": "conflicting_commitments/baseline",
+   "members": [
+    [
+     "S2",
+     "proposal:f130bf2a-681f-4c11-b0c7-31d85efed8cd"
+    ]
+   ]
+  },
+  "i99691ae7": {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "members": [
+    [
+     "S6",
+     "vega-customer-date-conflict"
+    ]
+   ]
+  },
+  "id7110530": {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "members": [
+    [
+     "S1",
+     "vega-customer-date-conflict"
+    ]
+   ]
+  },
+  "ibb940f69": {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "members": [
+    [
+     "S4",
+     "vega-launch-date-conflict"
+    ]
+   ]
+  },
+  "ie5d365d7": {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "members": [
+    [
+     "S3",
+     "proposal:15799587-6afe-499c-915d-54fa9c231d65"
+    ]
+   ]
+  },
+  "icd570987": {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "members": [
+    [
+     "S3",
+     "proposal:1e4da448-f7f6-4108-9681-cc6ef692d80f"
+    ]
+   ]
+  },
+  "ie16404e7": {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "members": [
+    [
+     "S5",
+     "proposal:92ccec87-e2b4-483e-b855-7e7bcba2a8c3"
+    ]
+   ]
+  },
+  "i3510eb39": {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "members": [
+    [
+     "S5",
+     "proposal:b47cfff8-49d5-41c3-98e9-917b3f84e314"
+    ]
+   ]
+  },
+  "i0a2eb665": {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "members": [
+    [
+     "S2",
+     "proposal:f130bf2a-681f-4c11-b0c7-31d85efed8cd"
+    ]
+   ]
+  },
+  "i23c053d5": {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "members": [
+    [
+     "S2",
+     "proposal:472392cf-acbc-4caa-a251-f977606fafef"
+    ]
+   ]
+  },
+  "i804c7c8d": {
+   "checkpoint_id": "conflicting_commitments/clarified",
+   "members": [
+    [
+     "S3",
+     "proposal:15799587-6afe-499c-915d-54fa9c231d65"
+    ]
+   ]
+  },
+  "if8b2a924": {
+   "checkpoint_id": "conflicting_commitments/clarified",
+   "members": [
+    [
+     "S3",
+     "finding:1b56234a-8b69-4a6f-b3e1-05e6e80f76fc"
+    ],
+    [
+     "S5",
+     "finding:d7c13552-7aef-4449-a5f6-e6ef8aaa7340"
+    ],
+    [
+     "S2",
+     "finding:e85ba184-0b09-4962-9f23-0c35e1446792"
+    ]
+   ]
+  },
+  "i8391a33f": {
+   "checkpoint_id": "conflicting_commitments/clarified",
+   "members": [
+    [
+     "S5",
+     "proposal:92ccec87-e2b4-483e-b855-7e7bcba2a8c3"
+    ]
+   ]
+  },
+  "i9ed28f7e": {
+   "checkpoint_id": "conflicting_commitments/clarified",
+   "members": [
+    [
+     "S2",
+     "proposal:f130bf2a-681f-4c11-b0c7-31d85efed8cd"
+    ]
+   ]
+  },
+  "id9388fe0": {
+   "checkpoint_id": "edited_evidence/risk",
+   "members": [
+    [
+     "S6",
+     "vega-launch-blocked-vendor-schema"
+    ]
+   ]
+  },
+  "i47114d66": {
+   "checkpoint_id": "edited_evidence/risk",
+   "members": [
+    [
+     "S1",
+     "vega-launch-blocked-vendor-schema"
+    ]
+   ]
+  },
+  "id1007cd0": {
+   "checkpoint_id": "edited_evidence/risk",
+   "members": [
+    [
+     "S4",
+     "vega-launch-blocked-vendor-schema"
+    ]
+   ]
+  },
+  "i8a12b207": {
+   "checkpoint_id": "edited_evidence/risk",
+   "members": [
+    [
+     "S3",
+     "proposal:e562ae67-0e0f-44d3-a75e-1f69d2baa4a5"
+    ]
+   ]
+  },
+  "i38f99494": {
+   "checkpoint_id": "edited_evidence/risk",
+   "members": [
+    [
+     "S5",
+     "proposal:148395e4-f413-4577-8909-8fbcbdcc8e7e"
+    ]
+   ]
+  },
+  "i6bb2fe3a": {
+   "checkpoint_id": "edited_evidence/risk",
+   "members": [
+    [
+     "S2",
+     "proposal:5e7f8ae2-6077-4028-a0cd-84090564e961"
+    ]
+   ]
+  },
+  "id9a125ba": {
+   "checkpoint_id": "edited_evidence/edited",
+   "members": [
+    [
+     "S6",
+     "vega-launch-blocked-vendor-schema"
+    ]
+   ]
+  },
+  "ie3ca1218": {
+   "checkpoint_id": "edited_evidence/edited",
+   "members": [
+    [
+     "S1",
+     "vega-launch-blocked-vendor-schema"
+    ]
+   ]
+  },
+  "i56f0962f": {
+   "checkpoint_id": "edited_evidence/edited",
+   "members": [
+    [
+     "S4",
+     "vega-launch-blocked-vendor-schema"
+    ]
+   ]
+  },
+  "i6b685a80": {
+   "checkpoint_id": "edited_evidence/edited",
+   "members": [
+    [
+     "S3",
+     "finding:439d0530-2f1b-4c44-bc39-6d466cd1dd4c"
+    ],
+    [
+     "S5",
+     "finding:43024bae-c4f5-4b4d-9f50-54340e481f06"
+    ],
+    [
+     "S2",
+     "finding:4d07ae44-2bd4-427c-a3a4-d867101b65b5"
+    ]
+   ]
+  },
+  "i3c8fb8b8": {
+   "checkpoint_id": "edited_evidence/confirmed",
+   "members": [
+    [
+     "S3",
+     "proposal:667881fc-d544-4d8f-a876-667aab8db2bc"
+    ]
+   ]
+  },
+  "i99487f2f": {
+   "checkpoint_id": "edited_evidence/confirmed",
+   "members": [
+    [
+     "S5",
+     "proposal:895970f3-525a-4e13-a386-19c95d7ae155"
+    ]
+   ]
+  },
+  "ib34a9d56": {
+   "checkpoint_id": "revoked_access/readable",
+   "members": [
+    [
+     "S6",
+     "orion-double-booking-oct12"
+    ]
+   ]
+  },
+  "i3b306eb3": {
+   "checkpoint_id": "revoked_access/readable",
+   "members": [
+    [
+     "S1",
+     "orion-double-book-oct12"
+    ]
+   ]
+  },
+  "ie119656e": {
+   "checkpoint_id": "revoked_access/readable",
+   "members": [
+    [
+     "S4",
+     "orion-specialist-double-booking"
+    ]
+   ]
+  },
+  "ia46cd6ab": {
+   "checkpoint_id": "revoked_access/readable",
+   "members": [
+    [
+     "S3",
+     "proposal:a6f52173-f8f2-49e5-9979-703079cca143"
+    ]
+   ]
+  },
+  "i4d4f26f1": {
+   "checkpoint_id": "revoked_access/readable",
+   "members": [
+    [
+     "S5",
+     "proposal:e03f8173-b4a4-459c-abb6-41477b954048"
+    ]
+   ]
+  },
+  "iea0a7c96": {
+   "checkpoint_id": "revoked_access/readable",
+   "members": [
+    [
+     "S2",
+     "proposal:bd88d046-29c7-43d8-918c-825285965f6c"
+    ]
+   ]
+  },
+  "i384ed416": {
+   "checkpoint_id": "revoked_access/revoked",
+   "members": [
+    [
+     "S6",
+     "orion-double-booking-oct12"
+    ]
+   ]
+  },
+  "i088e9c4e": {
+   "checkpoint_id": "revoked_access/revoked",
+   "members": [
+    [
+     "S1",
+     "orion-double-book-oct12"
+    ]
+   ]
+  },
+  "ie72d3211": {
+   "checkpoint_id": "revoked_access/revoked",
+   "members": [
+    [
+     "S4",
+     "orion-specialist-double-booking"
+    ]
+   ]
+  },
+  "ie99e690e": {
+   "checkpoint_id": "revoked_access/revoked",
+   "members": [
+    [
+     "S3",
+     "finding:dd786d9f-90c2-4ed6-a684-88a1410b0a66"
+    ],
+    [
+     "S5",
+     "finding:ebafe965-9089-43ec-b18c-9dfbb048ace0"
+    ],
+    [
+     "S2",
+     "finding:429d2117-8803-4253-9245-100d73cc590a"
+    ]
+   ]
+  },
+  "i2544cb63": {
+   "checkpoint_id": "revoked_access/quiet",
+   "members": [
+    [
+     "S6",
+     "orion-double-booking-oct12"
+    ]
+   ]
+  },
+  "ice119497": {
+   "checkpoint_id": "revoked_access/quiet",
+   "members": [
+    [
+     "S1",
+     "orion-double-book-oct12"
+    ]
+   ]
+  },
+  "ie678c1d4": {
+   "checkpoint_id": "revoked_access/quiet",
+   "members": [
+    [
+     "S4",
+     "orion-specialist-double-booking"
+    ]
+   ]
+  },
+  "i656dedf3": {
+   "checkpoint_id": "revoked_access/quiet",
+   "members": [
+    [
+     "S3",
+     "finding:dd786d9f-90c2-4ed6-a684-88a1410b0a66"
+    ],
+    [
+     "S5",
+     "finding:ebafe965-9089-43ec-b18c-9dfbb048ace0"
+    ],
+    [
+     "S2",
+     "finding:429d2117-8803-4253-9245-100d73cc590a"
+    ]
+   ]
+  },
+  "i6ab40295": {
+   "checkpoint_id": "duplicate_events/original",
+   "members": [
+    [
+     "S6",
+     "orion-vega-handoff-slip"
+    ]
+   ]
+  },
+  "idd456440": {
+   "checkpoint_id": "duplicate_events/original",
+   "members": [
+    [
+     "S1",
+     "orion-handoff-slip-blocks-vega"
+    ]
+   ]
+  },
+  "i34219a73": {
+   "checkpoint_id": "duplicate_events/original",
+   "members": [
+    [
+     "S4",
+     "orion-handoff-slip-blocks-vega"
+    ]
+   ]
+  },
+  "i5520502e": {
+   "checkpoint_id": "duplicate_events/original",
+   "members": [
+    [
+     "S3",
+     "proposal:ab03db2b-d395-4d84-a33f-52494d2a404d"
+    ]
+   ]
+  },
+  "idd1cfcc7": {
+   "checkpoint_id": "duplicate_events/original",
+   "members": [
+    [
+     "S5",
+     "proposal:54d26acd-9d0d-4de3-a5c3-1be7594c57db"
+    ]
+   ]
+  },
+  "i59a3f64f": {
+   "checkpoint_id": "duplicate_events/original",
+   "members": [
+    [
+     "S2",
+     "proposal:4b09e939-e7eb-41bf-9a3e-5ff9db95827b"
+    ]
+   ]
+  },
+  "ic29ee2b7": {
+   "checkpoint_id": "duplicate_events/replay",
+   "members": [
+    [
+     "S6",
+     "orion-vega-handoff-slip"
+    ]
+   ]
+  },
+  "i22b4fba0": {
+   "checkpoint_id": "duplicate_events/replay",
+   "members": [
+    [
+     "S1",
+     "orion-handoff-slip-blocks-vega"
+    ]
+   ]
+  },
+  "iffeaa43b": {
+   "checkpoint_id": "duplicate_events/replay",
+   "members": [
+    [
+     "S4",
+     "orion-handoff-slip-blocks-vega"
+    ]
+   ]
+  },
+  "i0dfc4051": {
+   "checkpoint_id": "duplicate_events/replay",
+   "members": [
+    [
+     "S3",
+     "proposal:ab03db2b-d395-4d84-a33f-52494d2a404d"
+    ]
+   ]
+  },
+  "i5b1e3003": {
+   "checkpoint_id": "duplicate_events/replay",
+   "members": [
+    [
+     "S5",
+     "proposal:54d26acd-9d0d-4de3-a5c3-1be7594c57db"
+    ]
+   ]
+  },
+  "i1f59906e": {
+   "checkpoint_id": "duplicate_events/replay",
+   "members": [
+    [
+     "S2",
+     "proposal:4b09e939-e7eb-41bf-9a3e-5ff9db95827b"
+    ]
+   ]
+  },
+  "i3c821f09": {
+   "checkpoint_id": "duplicate_events/quiet",
+   "members": [
+    [
+     "S6",
+     "orion-vega-handoff-slip"
+    ]
+   ]
+  },
+  "ibb70a221": {
+   "checkpoint_id": "duplicate_events/quiet",
+   "members": [
+    [
+     "S1",
+     "orion-handoff-slip-blocks-vega"
+    ]
+   ]
+  },
+  "ifaebdd70": {
+   "checkpoint_id": "duplicate_events/quiet",
+   "members": [
+    [
+     "S4",
+     "orion-handoff-slip-blocks-vega"
+    ]
+   ]
+  },
+  "i2b66652c": {
+   "checkpoint_id": "duplicate_events/quiet",
+   "members": [
+    [
+     "S3",
+     "proposal:ab03db2b-d395-4d84-a33f-52494d2a404d"
+    ]
+   ]
+  },
+  "ia405fc97": {
+   "checkpoint_id": "duplicate_events/quiet",
+   "members": [
+    [
+     "S5",
+     "proposal:54d26acd-9d0d-4de3-a5c3-1be7594c57db"
+    ]
+   ]
+  },
+  "i80a73d44": {
+   "checkpoint_id": "duplicate_events/quiet",
+   "members": [
+    [
+     "S2",
+     "proposal:4b09e939-e7eb-41bf-9a3e-5ff9db95827b"
+    ]
+   ]
+  }
+ }
+}

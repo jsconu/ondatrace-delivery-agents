@@ -1,0 +1,131 @@
+{
+  "run_sha256": "8fe4b5873e261b87ba3363b13375ecd8e4110a039602de87fe5c2ba0ea0fd71f",
+  "findings": [
+    {
+      "checkpoint_id": "cross_project_delay/baseline",
+      "finding_id": "proposal:53422c7e-52ad-4741-b472-b5f6f6741013",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "cross_project_delay/baseline",
+      "finding_id": "proposal:56b7d45e-98db-49de-a151-12bbf6958b14",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "cross_project_delay/baseline",
+      "finding_id": "proposal:d6bed997-c603-4ebe-b95d-5fa9e3d0c128",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "cross_project_delay/delay",
+      "finding_id": "proposal:53422c7e-52ad-4741-b472-b5f6f6741013",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "cross_project_delay/delay",
+      "finding_id": "proposal:56b7d45e-98db-49de-a151-12bbf6958b14",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "cross_project_delay/delay",
+      "finding_id": "proposal:d6bed997-c603-4ebe-b95d-5fa9e3d0c128",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "cross_project_delay/quiet",
+      "finding_id": "proposal:53422c7e-52ad-4741-b472-b5f6f6741013",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "cross_project_delay/quiet",
+      "finding_id": "proposal:56b7d45e-98db-49de-a151-12bbf6958b14",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "cross_project_delay/quiet",
+      "finding_id": "proposal:d6bed997-c603-4ebe-b95d-5fa9e3d0c128",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "conflicting_commitments/baseline",
+      "finding_id": "proposal:dfb64cd1-e743-45e3-811a-a32a13025ca4",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "conflicting_commitments/conflict",
+      "finding_id": "proposal:dfb64cd1-e743-45e3-811a-a32a13025ca4",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "conflicting_commitments/conflict",
+      "finding_id": "proposal:6e817a86-2367-4e75-982f-40de64e6495f",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "conflicting_commitments/clarified",
+      "finding_id": "proposal:dfb64cd1-e743-45e3-811a-a32a13025ca4",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "edited_evidence/risk",
+      "finding_id": "proposal:9da8d37c-ee30-404b-9369-9fefe888f953",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "edited_evidence/risk",
+      "finding_id": "proposal:b70501a6-ccd8-4bca-b570-2adfd8943536",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "edited_evidence/confirmed",
+      "finding_id": "proposal:8811b96c-2da8-4c9e-935a-0fc247aaba01",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "revoked_access/readable",
+      "finding_id": "proposal:bee37203-952a-4ff3-a863-ede048116e25",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "duplicate_events/original",
+      "finding_id": "proposal:97b82df3-2d5a-43ba-a1e0-aa5568045b49",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "duplicate_events/replay",
+      "finding_id": "proposal:97b82df3-2d5a-43ba-a1e0-aa5568045b49",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "duplicate_events/replay",
+      "finding_id": "proposal:602149c5-cfd9-4fbf-b1ff-2494cc7cb351",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "duplicate_events/quiet",
+      "finding_id": "proposal:97b82df3-2d5a-43ba-a1e0-aa5568045b49",
+      "expected_id": null,
+      "disclosure": null
+    }
+  ]
+}

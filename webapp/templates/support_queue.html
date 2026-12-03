@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Operator support queue — Ondatrace{% endblock %}
+{% block content %}
+<h1>Support queue</h1>
+{% if not contacts_configured %}<p>Configure both the primary and backup responder contacts before activating the response commitment.</p>{% endif %}
+<p>{{ pending }} alerts awaiting sending or configuration.</p>
+<table><thead><tr><th>Case</th><th>Impact</th><th>Response due</th><th>Next update</th></tr></thead>
+<tbody>{% for case in cases %}<tr><td><a href="/admin/support/{{ case.id }}">{{ case.summary }}</a></td>
+<td>{{ case.priority }}</td><td>{% if case.resolved_at %}Resolved{% elif case.needs_reply_since %}{{ case.response_due_at | when }}{% else %}Response recorded{% endif %}</td>
+<td>{{ case.next_update_at | when if case.next_update_at else 'Not set' }}</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

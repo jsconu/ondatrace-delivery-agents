@@ -1,0 +1,13 @@
+{# How tools reach Ondatrace now: through the person's own Claude. Shown wherever a "Connect" button used to be. #}
+<section class="connect-in-claude" aria-labelledby="connect-in-claude-heading">
+  <h2 id="connect-in-claude-heading">Connect your tools in Claude</h2>
+  <p>Ondatrace works through your own Claude. You connect your tools in Claude, and Claude reads them and saves what
+    matters to your project here. The reading and reviewing run on your own Claude plan, so Ondatrace works best with a paid
+    Claude plan (Pro, Max, Team or Enterprise). A free Claude plan has tighter usage limits, so it may do less.</p>
+  <ol class="welcome-steps">
+    <li>In Claude, go to Settings, then Connectors, and add Ondatrace with this address: <code>https://app.ondatrace.com/mcp</code>. Sign in with your Ondatrace account when Claude asks.</li>
+    <li>Still in Claude's Connectors, connect as many tools as you use for project work. Prioritize work email and tools that hold meeting notes or transcripts, then add team chat, project trackers and shared documents.</li>
+    <li>Ask Claude: "Check my project tools for anything new about my project, save it to Ondatrace, then review my project." Anything worth your attention shows up on <a href="{% if org_id %}/orgs/{{ org_id }}/today{% else %}/orgs{% endif %}">Today</a>.</li>
+  </ol>
+  <p class="muted small">Claude only sends Ondatrace what you ask it to. Ondatrace never gets your logins to those tools.</p>
+</section>

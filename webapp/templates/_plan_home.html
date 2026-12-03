@@ -1,0 +1,17 @@
+{# Where this project's plan lives (pmo_agents.schedule.plan_home). Shown only when there is a choice:
+   a planning tool is connected or a plan file was imported. #}
+{% if plan_home_options | length > 1 %}
+  {% if can_set_plan_home %}
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/plan-home" class="plan-home" id="plan-home">
+      <label>The plan lives in
+        <select name="plan_home">
+          {% for o in plan_home_options %}<option value="{{ o.key }}"{% if o.key == plan_home.key %} selected{% endif %}>{{ o.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <button type="submit">Save</button>
+      <span class="muted small">{% if plan_home.key == "ondatrace" %}Lines added here are the plan.{% else %}Lines added here are marked "Only in Ondatrace" unless you say otherwise.{% endif %}</span>
+    </form>
+  {% else %}
+    <p class="muted small plan-home" id="plan-home">The plan lives in {{ plan_home.name }}.{% if plan_home.key != "ondatrace" %} Lines added here are marked "Only in Ondatrace" unless you say otherwise.{% endif %}</p>
+  {% endif %}
+{% endif %}

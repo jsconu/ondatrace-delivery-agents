@@ -1,0 +1,114 @@
+{# The Enter-to-send toggle -- deliberately local to pages with an extended text dialogue
+   (Intake, Help chat), not a sitewide footer control, since it only ever affects a
+   data-send-on-enter textarea and most pages don't have one. #}
+{% macro send_mode_toggle(send_mode, next_path) %}
+  <form method="post" action="/send-mode" class="theme-toggle-form send-mode-toggle">
+    <input type="hidden" name="next" value="{{ next_path }}">
+    <input type="hidden" name="send_mode" value="{{ 'click' if send_mode == 'enter' else 'enter' }}">
+    <button type="submit">{{ 'Click Send button' if send_mode == 'enter' else 'Press Enter to send' }}</button>
+  </form>
+{% endmacro %}
+
+{# For a page with several details.collapsible sections -- two plain buttons, handled by one
+   shared, generic click listener in base.html's own script block (no per-page JS needed). Purely
+   client-side convenience, so no <noscript> fallback is needed: with JS disabled the buttons are
+   simply inert and every section stays in whatever state the page rendered it in (open, today). #}
+{% macro collapse_all_controls() %}
+  <div class="actions">
+    <button type="button" data-collapse-all>Collapse all</button>
+    <button type="button" data-expand-all>Expand all</button>
+  </div>
+{% endmacro %}
+
+{# What actually changes between the 4 Comms audiences, in plain language -- the user's own
+   "I like this feature but need to know what the differences are" feedback. Wording mirrors
+   comms_agent/agent.py::AUDIENCE_PROMPTS' real prompt guidance, just summarized. #}
+{% macro audience_descriptions() %}
+  <ul class="list muted">
+    <li><strong>internal_team</strong> — short, direct, Slack-style; names blockers plainly, no diplomatic softening.</li>
+    <li><strong>client_stakeholder</strong> — professional, full sentences; leads with progress, states any bad news plainly before adding reassurance.</li>
+    <li><strong>executive</strong> — very brief; leads with the single most important implication, portfolio-level framing.</li>
+    <li><strong>escalation</strong> — opens with the specific decision needed, then evidence and the cost of not acting.</li>
+  </ul>
+{% endmacro %}
+
+{% macro agent_checkbox_list(plans, seeded_agent_names) %}
+  {% for plan in plans %}
+    <label>
+      <input type="checkbox" name="agent_name" value="{{ plan.agent_name }}"
+             {% if plan.agent_name in seeded_agent_names %}checked{% endif %}>
+      {{ plan.display_name }} — ${{ "%.2f"|format(plan.monthly_price_cents / 100) }}/mo
+      {% if plan.description %}<br><span class="muted">{{ plan.description }}</span>{% endif %}
+    </label>
+  {% endfor %}
+{% endmacro %}
+
+{# items: list of (label, url) tuples -- the last item's url is ignored (rendered as the
+   current, unlinked page) so callers can pass None for it. Renders nothing for an empty list
+   rather than raising, since a caller building `trail` dynamically could hand this zero items. #}
+{% macro breadcrumbs(items) %}
+  {% if items %}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        {% for label, url in items[:-1] %}
+          <li><a href="{{ url }}">{{ label }}</a></li>
+        {% endfor %}
+        <li aria-current="page">{{ items[-1][0] }}</li>
+      </ol>
+    </nav>
+  {% endif %}
+{% endmacro %}
+
+{# The common case: every project-scoped sub-page starts with the same two crumbs (Projects,
+   then the project itself) -- this builds those once instead of every call site repeating the
+   same two (label, url) tuples. `trail` is the remaining (label, url) tuples after the project
+   crumb, in the same shape breadcrumbs() itself takes -- usually just [("Page name", none)],
+   but a page nested deeper than one level (e.g. a draft that lives under a project's Reports
+   page) can pass more than one. #}
+{% macro project_breadcrumbs(org_id, project, trail) %}
+  {{ breadcrumbs(
+    [("Projects", "/orgs/" ~ org_id ~ "/projects"),
+     (project.project_name, "/orgs/" ~ org_id ~ "/projects/" ~ project.id)] + trail
+  ) }}
+{% endmacro %}
+
+{# A short, in-voice line from an agent, shown as a real comic-style speech bubble next to a small
+   robot icon -- color reuses the marketing site's own per-agent palette (e.g. "#0369a1" for Task
+   Updates) so the same agent reads the same way everywhere. See webapp/mascot_quotes.py for the
+   text pools this is meant to render; a page passes whatever quote it already picked server-side. #}
+{% macro agent_quote(text, color="#0f766e") %}
+  <div class="agent-quote-panel">
+    <svg class="agent-quote-icon" viewBox="0 0 40 22" width="28" height="20" aria-hidden="true" style="color: {{ color }};">
+      <line x1="20" y1="6" x2="20" y2="2" stroke="currentColor" stroke-width="2"/>
+      <circle cx="20" cy="2" r="1.8" fill="currentColor"/>
+      <rect x="12" y="6" width="16" height="14" rx="5" fill="currentColor"/>
+      <circle cx="17" cy="12" r="1.6" fill="var(--bg)"/>
+      <circle cx="23" cy="12" r="1.6" fill="var(--bg)"/>
+    </svg>
+    <p class="agent-quote-bubble">{{ text }}</p>
+  </div>
+{% endmacro %}
+
+{# Whether a source's automatic checks are working (pmo_agents/source_freshness.py), so a quiet source
+   and a broken one never look the same. #}
+{% macro freshness_line(f) %}
+  {% if f %}
+    {% if f.state == 'ok' %}
+      <span class="muted small freshness">Checked {{ f.last_success_at | when }}{% if f.new_items is not none %} · {% if f.new_items %}{{ f.new_items }} new{% else %}nothing new{% endif %}{% endif %}</span>
+    {% elif f.state == 'failing' %}
+      <span class="small freshness freshness-bad">The last check failed{% if f.last_success_at %}; last good check {{ f.last_success_at | when }}{% else %}; it hasn't worked yet{% endif %}.</span>
+    {% elif f.state == 'reconnect' %}
+      <span class="small freshness freshness-bad">Sign-in expired or was removed. Reconnect to keep reading it.</span>
+    {% elif f.state == 'paused' %}
+      <span class="small freshness freshness-bad">Not being read: your account is in several organizations, so choose which one this is read into{% if f.last_success_at %}. Last read {{ f.last_success_at | when }}{% endif %}.</span>
+    {% elif f.state == 'elsewhere' %}
+      <span class="muted small freshness">Read into {{ f.reads_into }}, another organization you belong to.</span>
+    {% elif f.state == 'stale' %}
+      <span class="small freshness freshness-bad">Not checked since {{ f.last_success_at | when }}.</span>
+    {% elif f.state == 'off' %}
+      <span class="muted small freshness">Automatic checks are off for this organization{% if f.last_success_at %}; last checked {{ f.last_success_at | when }}{% endif %}.</span>
+    {% else %}
+      <span class="muted small freshness">Not checked yet.</span>
+    {% endif %}
+  {% endif %}
+{% endmacro %}

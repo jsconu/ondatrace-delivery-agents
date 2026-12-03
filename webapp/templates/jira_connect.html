@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_macros.html" import project_breadcrumbs %}
+{% block title %}Connect Jira: {{ project.project_name }} — Ondatrace{% endblock %}
+{% block content %}
+  {{ project_breadcrumbs(org_id, project, [("Connectors", "/orgs/" ~ org_id ~ "/projects/" ~ project.id ~ "/connectors"), ("Connect Jira", none)]) }}
+  <h1>Connect Jira</h1>
+  <p class="lede">Ondatrace reads this project's issues from Jira Cloud (title, owner, status, due date) and
+    keeps them in sync every 15 minutes. It never changes anything in Jira.</p>
+  <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/connectors/jira/connect" class="stacked-form">
+    <label>Jira address <input type="url" name="site_url" placeholder="https://your-team.atlassian.net" value="{{ values.site_url or '' }}" required></label>
+    <label>Project key <input type="text" name="project_key" placeholder="PLAT" autocapitalize="characters" value="{{ values.project_key or '' }}" required>
+      <span class="muted">The letters before the issue numbers, like PLAT in PLAT-412.</span></label>
+    <label>Your Atlassian email <input type="email" name="email" autocomplete="username" value="{{ values.email or '' }}" required></label>
+    <label>API token <input type="password" name="api_token" autocomplete="off" required>
+      <span class="muted">Make one at id.atlassian.com &rarr; Security &rarr; API tokens. Either kind works; with
+        "Create API token with scopes", pick Jira and the <code>read:jira-work</code> scope. Tokens expire after
+        at most a year; when yours does, this page will say so. Ondatrace stores it encrypted and only reads.</span></label>
+    <div class="actions"><button type="submit" class="primary" data-loading-text="Connecting">Connect and read issues</button></div>
+  </form>
+{% endblock %}

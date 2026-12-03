@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Choose a Slack channel — Ondatrace{% endblock %}
+{% block content %}
+  {% if signal_mode %}
+    <p><a href="/orgs/{{ org_id }}/sources/slack">&larr; Slack channels</a></p>
+  {% else %}
+    <p><a href="/orgs/{{ org_id }}/projects/{{ project_id }}/connectors">&larr; back to connectors</a></p>
+  {% endif %}
+  <h1>{{ 'Choose Slack channels' if signal_mode else 'Choose a Slack channel' }}</h1>
+  {% if signal_mode %}
+    <p class="muted">
+      Slack workspace connected. Choose every channel your project teams use; Ondatrace reads each
+      one and links what it finds to the right projects.
+    </p>
+  {% else %}
+    <p class="muted">
+      Slack workspace connected — pick the one channel this connector will read from and post to.
+      You can connect another channel later as a separate connector.
+    </p>
+  {% endif %}
+  {% if signal_mode %}
+    <p class="muted">Public channels, and private channels Ondatrace has been invited to (type
+      <code>/invite @Ondatrace</code> in the channel first). What comes from a private channel is only
+      visible to its own members who have Ondatrace accounts.</p>
+  {% else %}
+    <p class="muted">Public channels only. After connecting, type <code>/invite @Ondatrace</code> in the
+      channel so Ondatrace can read new messages there.</p>
+  {% endif %}
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  {% if message %}<p class="flash flash-success" role="status">{{ message }}</p>{% endif %}
+
+  {% if channels %}
+    <form method="post" action="{{ '/orgs/%s/connectors/%s/slack/choose-channel' % (org_id, org_connector_id) if signal_mode else '/orgs/%s/projects/%s/connectors/%s/slack/choose-channel' % (org_id, project_id, org_connector_id) }}">
+      <ul class="list">
+        {% for channel in channels %}
+          <li>
+            <label>
+              {% if signal_mode %}
+                {% if connected and channel.id in connected %}
+                  <input type="checkbox" checked disabled>
+                {% else %}
+                  <input type="checkbox" name="channel_id" value="{{ channel.id }}">
+                {% endif %}
+              {% else %}
+                <input type="radio" name="channel_id" value="{{ channel.id }}" required>
+              {% endif %}
+              {% if channel.is_private %}🔒 {{ channel.name }} <span class="muted small">private: members only</span>{% else %}#{{ channel.name }}{% endif %}
+              {% if signal_mode and connected and channel.id in connected %}<span class="pill pill-ok">Connected</span>{% endif %}
+            </label>
+          </li>
+        {% endfor %}
+      </ul>
+      <button type="submit" class="primary">{{ 'Connect selected channels' if signal_mode else 'Connect this channel' }}</button>
+    </form>
+  {% else %}
+    <p class="muted">No channels found. For a private channel, invite @Ondatrace to it in Slack, then reload this page.</p>
+  {% endif %}
+{% endblock %}
+

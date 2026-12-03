@@ -1,0 +1,260 @@
+{
+  "kind": "reviewed-memory-scale-matrix",
+  "model_api_calls": 0,
+  "sizes": [
+    {
+      "rows_seeded": 1000,
+      "years": 3,
+      "projects": 12,
+      "samples": [
+        {
+          "wall_ms": 334.439,
+          "sql_execute_ms": 63.539,
+          "sql_calls": 23,
+          "rows_fetched": 4001,
+          "python_peak_bytes": 1214570,
+          "returned_json_bytes": 157741,
+          "context_tokens_chars_div_4": 39435.25,
+          "approval_count": 1000,
+          "patterns": 24,
+          "connections": 3
+        },
+        {
+          "wall_ms": 336.291,
+          "sql_execute_ms": 65.943,
+          "sql_calls": 23,
+          "rows_fetched": 4001,
+          "python_peak_bytes": 1210708,
+          "returned_json_bytes": 157741,
+          "context_tokens_chars_div_4": 39435.25,
+          "approval_count": 1000,
+          "patterns": 24,
+          "connections": 3
+        },
+        {
+          "wall_ms": 342.474,
+          "sql_execute_ms": 68.688,
+          "sql_calls": 23,
+          "rows_fetched": 4001,
+          "python_peak_bytes": 1214762,
+          "returned_json_bytes": 157741,
+          "context_tokens_chars_div_4": 39435.25,
+          "approval_count": 1000,
+          "patterns": 24,
+          "connections": 3
+        }
+      ],
+      "median_wall_ms": 336.291,
+      "max_python_peak_bytes": 1214762,
+      "untraced_warm_read_ms": 115.931,
+      "plans": {
+        "approved_history_first_page": {
+          "planning_ms": 0.134,
+          "execution_ms": 0.195,
+          "top_node": "Limit",
+          "node_types": [
+            "Index Scan",
+            "Limit"
+          ],
+          "indexes": [
+            "longitudinal_approved_history_idx"
+          ],
+          "rows": 250
+        },
+        "linked_decisions": {
+          "planning_ms": 0.603,
+          "execution_ms": 4.995,
+          "top_node": "Sort",
+          "node_types": [
+            "Seq Scan",
+            "Sort"
+          ],
+          "indexes": [],
+          "rows": 250
+        }
+      }
+    },
+    {
+      "rows_seeded": 5000,
+      "years": 3,
+      "projects": 12,
+      "samples": [
+        {
+          "wall_ms": 2346.41,
+          "sql_execute_ms": 985.996,
+          "sql_calls": 87,
+          "rows_fetched": 20001,
+          "python_peak_bytes": 1302950,
+          "returned_json_bytes": 157843,
+          "context_tokens_chars_div_4": 39460.75,
+          "approval_count": 5000,
+          "patterns": 24,
+          "connections": 3
+        },
+        {
+          "wall_ms": 2361.775,
+          "sql_execute_ms": 978.666,
+          "sql_calls": 87,
+          "rows_fetched": 20001,
+          "python_peak_bytes": 1312882,
+          "returned_json_bytes": 157843,
+          "context_tokens_chars_div_4": 39460.75,
+          "approval_count": 5000,
+          "patterns": 24,
+          "connections": 3
+        },
+        {
+          "wall_ms": 2361.27,
+          "sql_execute_ms": 979.305,
+          "sql_calls": 87,
+          "rows_fetched": 20001,
+          "python_peak_bytes": 1331404,
+          "returned_json_bytes": 157843,
+          "context_tokens_chars_div_4": 39460.75,
+          "approval_count": 5000,
+          "patterns": 24,
+          "connections": 3
+        }
+      ],
+      "median_wall_ms": 2361.27,
+      "max_python_peak_bytes": 1331404,
+      "untraced_warm_read_ms": 1092.179,
+      "plans": {
+        "approved_history_first_page": {
+          "planning_ms": 0.168,
+          "execution_ms": 0.17,
+          "top_node": "Limit",
+          "node_types": [
+            "Index Scan",
+            "Limit"
+          ],
+          "indexes": [
+            "longitudinal_approved_history_idx"
+          ],
+          "rows": 250
+        },
+        "linked_decisions": {
+          "planning_ms": 0.63,
+          "execution_ms": 26.557,
+          "top_node": "Sort",
+          "node_types": [
+            "Seq Scan",
+            "Sort"
+          ],
+          "indexes": [],
+          "rows": 250
+        }
+      }
+    },
+    {
+      "rows_seeded": 20000,
+      "years": 3,
+      "projects": 12,
+      "samples": [
+        {
+          "wall_ms": 16127.266,
+          "sql_execute_ms": 10464.147,
+          "sql_calls": 327,
+          "rows_fetched": 80001,
+          "python_peak_bytes": 1396326,
+          "returned_json_bytes": 157885,
+          "context_tokens_chars_div_4": 39471.25,
+          "approval_count": 20000,
+          "patterns": 24,
+          "connections": 3
+        },
+        {
+          "wall_ms": 16167.985,
+          "sql_execute_ms": 10508.722,
+          "sql_calls": 327,
+          "rows_fetched": 80001,
+          "python_peak_bytes": 1361920,
+          "returned_json_bytes": 157885,
+          "context_tokens_chars_div_4": 39471.25,
+          "approval_count": 20000,
+          "patterns": 24,
+          "connections": 3
+        },
+        {
+          "wall_ms": 16300.715,
+          "sql_execute_ms": 10528.664,
+          "sql_calls": 327,
+          "rows_fetched": 80001,
+          "python_peak_bytes": 1396107,
+          "returned_json_bytes": 157885,
+          "context_tokens_chars_div_4": 39471.25,
+          "approval_count": 20000,
+          "patterns": 24,
+          "connections": 3
+        }
+      ],
+      "median_wall_ms": 16167.985,
+      "max_python_peak_bytes": 1396326,
+      "untraced_warm_read_ms": 11394.793,
+      "plans": {
+        "approved_history_first_page": {
+          "planning_ms": 0.134,
+          "execution_ms": 0.213,
+          "top_node": "Limit",
+          "node_types": [
+            "Index Scan",
+            "Limit"
+          ],
+          "indexes": [
+            "longitudinal_approved_history_idx"
+          ],
+          "rows": 250
+        },
+        "linked_decisions": {
+          "planning_ms": 0.634,
+          "execution_ms": 109.39,
+          "top_node": "Sort",
+          "node_types": [
+            "Seq Scan",
+            "Sort"
+          ],
+          "indexes": [],
+          "rows": 250
+        }
+      }
+    }
+  ],
+  "growth": [
+    {
+      "rows": 1000,
+      "row_multiple": 1,
+      "latency_multiple": 1,
+      "allocation_multiple": 1
+    },
+    {
+      "rows": 5000,
+      "row_multiple": 5,
+      "latency_multiple": 7.021508158113063,
+      "allocation_multiple": 1.0960204550356367
+    },
+    {
+      "rows": 20000,
+      "row_multiple": 20,
+      "latency_multiple": 48.07736454439756,
+      "allocation_multiple": 1.1494646687993204
+    }
+  ],
+  "limitations": [
+    "Local warmed synthetic histories across 12 projects; not production SLAs.",
+    "Each size seeds approved changes plus linked decisions and rolls them back.",
+    "Tracemalloc measures Python allocations during reads, not database/server memory or native client buffers.",
+    "Traced sample wall times include allocation instrumentation; the first untraced warm read is reported separately.",
+    "SQL execute time includes client and transport overhead; fetch/aggregation time remains in wall time.",
+    "Returned JSON is measured; chars/4 is a rough context estimate, not vendor tokenization.",
+    "This tests reviewed-history memory, not portfolio_facts selection or real-model reasoning."
+  ],
+  "database_version": "PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "commit": "9a9a81ec08639e4e7714e5c92c13941eb536792b",
+  "source_sha256": {
+    "src/pmo_agents/portfolio_intelligence/longitudinal_memory.py": "c5a600ebdc1b7b325ddb05b44a624ad3c059ea0b9e9e76dab4c7ef5083a909f6",
+    "src/pmo_agents/portfolio_intelligence/evidence_chain.py": "959e9aa63221baef6058500056b72ae6618cbea2cf5857d7c2254fbd1d311c9a",
+    "scripts/longitudinal_memory_scale.py": "5ee3ab3d4968c4aa05a7a50518531fb340fff10aed40b7df55ca2524c6c501bd",
+    "benchmarks/daily_value/scale.py": "b91da56628e2afe9225853cbe2c5ee0cb686974d9562f05cd5047e1dae32cf3f",
+    "scripts/native_memory_profile.py": "a9b4383c1afd8651286b0770f2cfbe6b263dee96828f275c52349a70834f6abc"
+  }
+}

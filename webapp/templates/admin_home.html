@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Owner dashboard — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Owner dashboard</h1>
+  <p class="muted">Counts only. No project content, evidence or findings from any account appear here.</p>
+
+  <section>
+    <h2>People</h2>
+    <table class="table">
+      <tbody>
+        <tr><td>People with a login</td><td>{{ totals.people.total }}</td></tr>
+        <tr><td>New in the last 7 days</td><td>{{ totals.people.new_7 }}</td></tr>
+        <tr><td>Signed in during the last 7 days</td><td>{{ totals.people.active_7 }}</td></tr>
+        <tr><td>Signed in during the last 30 days</td><td>{{ totals.people.active_30 }}</td></tr>
+        <tr><td>Email confirmed</td><td>{{ totals.people.verified }}</td></tr>
+        <tr><td>Not in any team</td><td>{{ totals.people.no_team }}</td></tr>
+        <tr><td>Invited, not yet joined</td><td>{{ totals.pending_invites }}</td></tr>
+      </tbody>
+    </table>
+    <p><a href="/admin/customers?view=people">See people</a></p>
+  </section>
+
+  <section>
+    <h2>Team accounts</h2>
+    <table class="table">
+      <tbody>
+        <tr><td>Team accounts</td><td>{{ totals.accounts.total }}</td></tr>
+        <tr><td>New in the last 7 days</td><td>{{ totals.accounts.new_7 }}</td></tr>
+        {% for s in totals.account_statuses %}<tr><td>{{ s.label }}</td><td>{{ s.count }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    <p class="muted">Each account is counted once: pilot first, then billing-exempt, running design-partner terms, Lite, Solo, then any other account with a subscription on file. An account that cancelled and went back to Lite counts as Lite. Trial and past-due states live in Stripe and are not shown. Demo accounts are included.</p>
+    <p><a href="/admin/customers?view=accounts">See accounts</a></p>
+  </section>
+
+  <section>
+    <h2>Other owner pages</h2>
+    <ul>
+      <li><a href="/admin/customers">Customers and accounts</a></li>
+      <li><a href="/admin/analytics">Pilot analytics</a></li>
+      <li><a href="/admin/jobs">Job runs</a></li>
+      <li><a href="/admin/feedback">Page feedback and reports</a></li>
+      <li><a href="/admin/support">Support cases</a></li>
+      <li><a href="/admin/mcp">Claude connector</a></li>
+      <li><a href="/admin/merch">Merch</a></li>
+    </ul>
+  </section>
+{% endblock %}

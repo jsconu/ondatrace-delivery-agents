@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import agent_checkbox_list %}
+{% block title %}Choose agents — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Choose your agents</h1>
+  {% if blocked %}
+    <div class="flash flash-error" role="alert">
+      This organization hasn't set up billing yet, so the rest of the product is unavailable until
+      it's done.
+      {% if not is_owner %} An Owner of this org needs to complete this step.{% endif %}
+    </div>
+  {% endif %}
+  <p class="muted">Pick the agents you want — each is billed individually, and you can add or remove any of them later.</p>
+  <p class="muted">On a pilot? Enter your pilot code on the payment page.</p>
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  {% if bundles %}
+    <p class="muted">Not sure where to start? Pick a quick starting point (you can still adjust anything below):</p>
+    <ul class="list">
+      {% for key, bundle in bundles.items() %}
+        <li>
+          <a href="?bundle={{ key }}">{{ bundle.label }} &rarr;</a>
+          <span class="muted">{{ bundle.blurb }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if plans %}
+    <form method="post" action="/orgs/{{ org_id }}/billing/choose-agents">
+      {{ agent_checkbox_list(plans, seeded_agent_names) }}
+      <div class="actions">
+        <button type="submit" class="primary">Continue to payment</button>
+      </div>
+    </form>
+  {% else %}
+    <p class="muted">No billing plans are configured yet — an operator needs to run <code>scripts/seed_billing_plans.py</code> first.</p>
+  {% endif %}
+{% endblock %}

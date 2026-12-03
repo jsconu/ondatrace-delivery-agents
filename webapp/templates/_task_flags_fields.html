@@ -1,0 +1,27 @@
+{# What a person says about a line (pmo_agents.schedule.plan_home): only in Ondatrace, could affect
+   the critical path, and who can't see it. Expects plan_home, org_members, current_user_id, and the
+   current values only_here, critical, hidden_users, hidden_teams. The person filling it in isn't
+   offered in "People who can't see it" (they can see it), unless someone else already listed them. #}
+<fieldset class="task-flags">
+  <legend>Who can see it</legend>
+  {% if plan_home.key != "ondatrace" %}
+    <label class="checkbox"><input type="checkbox" name="only_in_ondatrace" value="1"{% if only_here %} checked{% endif %}>
+      <span>Only in Ondatrace <span class="muted small">(not in {{ plan_home.name }}, so people working from it can't see it)</span></span></label>
+  {% elif only_here %}
+    <input type="hidden" name="only_in_ondatrace" value="1">
+  {% endif %}
+  <label class="checkbox"><input type="checkbox" name="critical_path" value="1"{% if critical %} checked{% endif %}>
+    <span>Could affect the critical path</span></label>
+  {% set people = org_members | rejectattr("user_id", "equalto", none) | list %}
+  {% set offered = [] %}
+  {% for m in people %}{% if m.user_id|string != current_user_id or m.user_id|string in hidden_users %}{% set _ = offered.append(m) %}{% endif %}{% endfor %}
+  {% if offered %}
+    <div class="task-flags-people" role="group" aria-label="People who can't see it">
+      <span class="task-flags-label">People who can't see it</span>
+      {% for m in offered %}
+        <label class="checkbox"><input type="checkbox" name="hidden_from_user_ids" value="{{ m.user_id }}"{% if m.user_id|string in hidden_users %} checked{% endif %}> <span>{{ m.email }}</span></label>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <label>Teams who can't see it <input type="text" name="hidden_from_teams" value="{{ hidden_teams | join(', ') }}" placeholder="e.g. Data team, Vendor QA"></label>
+</fieldset>

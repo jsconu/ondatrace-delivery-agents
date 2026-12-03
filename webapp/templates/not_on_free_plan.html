@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not on the free plan — Ondatrace{% endblock %}
+{% block content %}
+  <h1>This isn't part of the free plan</h1>
+  <p>The free plan is one person with one project. Your Claude reads your tools and saves what it finds here, so
+  there is no team setup, portfolio or member list to manage.</p>
+  <p><a href="/orgs/{{ org_id }}/today">Back to Today</a> · <a href="/orgs/{{ org_id }}/welcome">Set up in Claude</a> ·
+  <a href="/orgs/{{ org_id }}/welcome">Compare with Team</a></p>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ review.title }} — Coaching — Ondatrace{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="/orgs/{{ org_id }}/coaching">&larr; Back to Coaching</a></p>
+  <header class="item-head">
+    <div class="item-pills"><span class="badge badge-private">only you can see this</span><span class="item-kind">{{ review.source_type }}</span></div>
+    <h1>{{ review.title }}</h1>
+    {% if review.summary %}<p class="item-lede">{{ review.summary }}</p>{% endif %}
+  </header>
+
+  {% if review.focus %}
+    <div class="stat-card coach-focus"><span class="muted">Your focus</span><strong>{{ review.focus }}</strong></div>
+  {% endif %}
+
+  {% if review.ratings %}
+    <section class="item-section" aria-labelledby="r-heading">
+      <h2 id="r-heading">Ratings</h2>
+      <div class="coach-grid">
+        {% for key, r in review.ratings.items() %}
+          <div class="stat-card coach-tile">
+            <strong>{{ categories[key].name if key in categories else key }}</strong>
+            <span class="coach-score"><span class="coach-pips" aria-hidden="true">{% for n in range(1, 6) %}<span class="pip{% if n <= r.score %} on{% endif %}"></span>{% endfor %}</span>{{ r.score }} of 5 · {{ labels[r.score] }}</span>
+            {% if r.reason %}<span class="muted">{{ r.reason }}</span>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if review.stats %}
+    <section class="item-section" aria-labelledby="s-heading">
+      <h2 id="s-heading">How you spoke</h2>
+      <p class="section-intro">From the transcript's words only.</p>
+      <dl class="item-facts">
+        <div><dt>Your share of the talking</dt><dd>{{ review.stats.talk_share }}%{% if review.stats.people %} of {{ review.stats.people }} people{% endif %}</dd></div>
+        <div><dt>Times you spoke</dt><dd>{{ review.stats.turns }}</dd></div>
+        <div><dt>Questions you asked</dt><dd>{{ review.stats.questions }}</dd></div>
+        <div><dt>Your longest stretch</dt><dd>{{ review.stats.longest_turn_words }} words</dd></div>
+      </dl>
+    </section>
+  {% endif %}
+
+  <section class="item-section" aria-labelledby="m-heading">
+    <h2 id="m-heading">Moments</h2>
+    <div class="coach-moments">
+      {% for m in review.moments %}
+        <article class="stat-card coach-moment" id="moment-{{ loop.index0 }}">
+          <div class="item-pills">
+            <span class="badge {{ 'badge-approved' if m.kind == 'worked' else 'badge-pending' }}">{{ 'what worked' if m.kind == 'worked' else 'try next time' }}</span>
+            <span class="item-kind">{{ categories[m.category].name if m.category in categories else m.category }}</span>
+            {% if m.at %}<span class="muted">{{ m.at }}</span>{% endif %}
+          </div>
+          {% if m.context %}<p class="coach-quote coach-other">&ldquo;{{ m.context }}&rdquo;</p>{% endif %}
+          <p class="coach-quote coach-mine"><span class="muted">You:</span> &ldquo;{{ m.quote }}&rdquo;</p>
+          <p>{{ m.note }}</p>
+          <div class="coach-try"><span class="muted">{{ 'Keep doing this' if m.kind == 'worked' else 'Try this instead' }}</span>{{ m.try_instead }}</div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <form method="post" action="/orgs/{{ org_id }}/coaching/{{ review.id }}/delete" class="inline-form" style="margin-top:1.5rem">
+    <button type="submit" class="danger">Delete this review</button>
+  </form>
+{% endblock %}

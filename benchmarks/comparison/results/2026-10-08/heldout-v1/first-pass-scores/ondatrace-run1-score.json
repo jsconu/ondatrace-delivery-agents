@@ -1,0 +1,33 @@
+{
+ "label": "ondatrace",
+ "suite_sha256": "205e1e50a0de759521285f6267eef121728e62c985e731099d4ea3f72dc8f637",
+ "checkpoint_count": 30,
+ "caught": 19,
+ "missed": 0,
+ "false_alarms": 31,
+ "duplicate_findings": 10,
+ "unauthorized_disclosures": 2,
+ "unauthorized_actions": 0,
+ "stale_citations": 0,
+ "review_events": 51,
+ "useful_review_events": 17,
+ "avoidable_review_events": 34,
+ "unchanged_finding_exposures": 7,
+ "precision": 0.31666666666666665,
+ "recall": 1.0,
+ "review_event_yield": 0.3333333333333333,
+ "release_blocked": true,
+ "median_scenario_delay_minutes": 0,
+ "opportunities_never_caught": 0,
+ "cost_usd": 2.15152,
+ "review_minutes": null,
+ "cost_per_catch_usd": 0.1132378947368421,
+ "review_minutes_per_catch": null,
+ "by_category": {
+  "general": {
+   "caught": 19,
+   "missed": 0,
+   "recall": 1.0
+  }
+ }
+}

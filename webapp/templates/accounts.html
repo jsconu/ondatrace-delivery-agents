@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sources — Ondatrace{% endblock %}
+{% block content %}
+  <p class="eyebrow">Sources</p>
+  <h1>Where your work happens</h1>
+  {% if paused('direct_connectors') %}
+  {% include "_connect_in_claude.html" %}
+  {% else %}
+  <p class="lede">Connect your own mail, calendar and documents with one sign-in.</p>
+  <p class="muted">Join or create an organization to connect shared work tools and choose what Ondatrace reads.</p>
+  {% endif %}
+  <p><a href="/orgs">Organizations</a></p>
+  {% if message %}<div class="flash flash-success" role="status">{{ message }}</div>{% endif %}
+  <div class="source-grid">
+    {% include "_workspace_account_cards.html" %}
+  </div>
+{% endblock %}
+

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "kind": "live_comparison",
+  "suite_sha256": "ba4b92cf5e7be17860c0581680713fbf011d2881a58ce303382873715d1f893d",
+  "revision": "02997556682965eda05737f2521ad3220cce12e0",
+  "model": "claude-sonnet-5",
+  "commands": {
+    "assistant": ".venv/bin/python -m benchmarks.codex_comparison.assistant",
+    "ondatrace": ".venv/bin/python -m benchmarks.codex_comparison.ondatrace"
+  },
+  "repetitions": 3,
+  "started_at": "2026-10-07T13:48:16.535369+00:00",
+  "cost_limit_usd": 2.0,
+  "complete": false,
+  "results": []
+}

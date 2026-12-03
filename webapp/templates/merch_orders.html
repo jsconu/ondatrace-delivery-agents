@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Order history — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Order history</h1>
+
+  {% if orders %}
+    <table class="table">
+      <thead><tr><th>Item</th><th>Source</th><th>Price paid</th><th>Status</th><th>Ordered</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td>{{ o.product_name }}</td>
+            <td>{{ "Free (Level " ~ o.level ~ " reward)" if o.source == "level_reward" else "Purchase" }}</td>
+            <td>${{ "%.2f"|format(o.price_cents_paid / 100) }}</td>
+            <td><span class="badge badge-{{ o.fulfillment_status }}">{{ o.fulfillment_status }}</span></td>
+            <td>{{ o.created_at | when }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No orders yet.</p>
+  {% endif %}
+
+  <p><a href="/orgs/{{ org_id }}/merch">&larr; back to Merch</a></p>
+{% endblock %}

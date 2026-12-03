@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Shipping address — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Shipping address</h1>
+  <p class="muted">Used for both purchases and free level-reward claims.</p>
+
+  <form method="post" action="/orgs/{{ org_id }}/merch/address">
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <label>Full name <input type="text" name="name" value="{{ address.shipping_name or '' }}" required></label>
+    <label>Address line 1 <input type="text" name="line1" value="{{ address.shipping_address_line1 or '' }}" required></label>
+    <label>Address line 2 (optional) <input type="text" name="line2" value="{{ address.shipping_address_line2 or '' }}"></label>
+    <label>City <input type="text" name="city" value="{{ address.shipping_city or '' }}" required></label>
+    <label>State/province <input type="text" name="state" value="{{ address.shipping_state or '' }}" required></label>
+    <label>Postal code <input type="text" name="postal_code" value="{{ address.shipping_postal_code or '' }}" required></label>
+    <label>Country <input type="text" name="country" value="{{ address.shipping_country or '' }}" required></label>
+    <button type="submit" class="primary">Save address</button>
+  </form>
+
+  <p><a href="{{ next or ('/orgs/' ~ org_id ~ '/merch') }}">&larr; back to Merch</a></p>
+{% endblock %}

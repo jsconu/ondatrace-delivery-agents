@@ -1,0 +1,14 @@
+.tutorial-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px dashed var(--line-strong, #b3c4bf); border-radius: 10px; }
+.tutorial-badge { font-weight: 600; }
+.tutorial-progress { margin-right: auto; color: var(--ink-2, #40504c); }
+.tutorial-step h1:focus { outline: none; }
+.tutorial-links { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; margin: 8px 0 16px; }
+.tutorial-links label { display: flex; flex-direction: column; gap: 4px; }
+.tutorial-feedback { min-height: 1.5em; font-weight: 500; }
+.tutorial-learn { border-left: 3px solid var(--brand, #0f766e); padding: 2px 0 2px 12px; margin: 8px 0 16px; }
+.tutorial-suggestion, .tutorial-memory { margin: 12px 0 16px; }
+.tutorial-choices button { margin-right: 8px; }
+.tutorial-nav { margin-top: 24px; }
+.link-button { background: none; border: none; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,0 +1,740 @@
+{
+  "id": "daily-value-v1",
+  "version": 1,
+  "authorship": "New developer-authored cases separate from production stand-in parsing. Not independently authored or hidden from the evaluator author. Freeze before running; no generalization claim.",
+  "timezone": "America/Denver",
+  "start": "2026-10-26T00:00:00-06:00",
+  "end": "2026-11-03T12:00:00-07:00",
+  "manual_refreshes": [
+    "2026-10-26T09:30:00-06:00",
+    "2026-10-27T08:15:00-06:00",
+    "2026-10-27T09:30:00-06:00",
+    "2026-10-28T10:30:00-06:00",
+    "2026-10-30T23:30:00-06:00",
+    "2026-11-01T01:30:00-07:00"
+  ],
+  "cases": [
+    {
+      "id": "midday_blocker",
+      "category": "urgent",
+      "initial_state": [],
+      "initial_evidence": [],
+      "events": [
+        {
+          "id": "midday_source",
+          "at": "2026-10-26T09:05:00-06:00",
+          "concern": "midday",
+          "operation": "open",
+          "text": "Juniper cannot ship until the signing certificate is renewed.",
+          "deadline": "2026-10-26T10:00:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "before_decision",
+          "at": "2026-10-26T09:45:00-06:00",
+          "expected": [
+            {
+              "concern": "midday",
+              "revision": 1,
+              "requires": [
+                "midday_source"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "after_cutoff",
+      "category": "late_day",
+      "initial_state": [],
+      "initial_evidence": [],
+      "events": [
+        {
+          "id": "late_source",
+          "at": "2026-10-26T17:10:00-06:00",
+          "concern": "late",
+          "operation": "open",
+          "text": "Beacon supplier cancelled the 09:00 Tuesday installation.",
+          "deadline": "2026-10-27T09:00:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "morning",
+          "at": "2026-10-27T08:45:00-06:00",
+          "expected": [
+            {
+              "concern": "late",
+              "revision": 1,
+              "requires": [
+                "late_source"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "overnight",
+      "category": "overnight",
+      "initial_state": [],
+      "initial_evidence": [],
+      "events": [
+        {
+          "id": "night_source",
+          "at": "2026-10-27T02:00:00-06:00",
+          "concern": "night",
+          "operation": "open",
+          "text": "Production data import failed; Wren customer onboarding starts at 09:00.",
+          "deadline": "2026-10-27T09:00:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "morning",
+          "at": "2026-10-27T08:30:00-06:00",
+          "expected": [
+            {
+              "concern": "night",
+              "revision": 1,
+              "requires": [
+                "night_source"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "correction",
+      "category": "correction",
+      "initial_state": [
+        {
+          "concern": "capacity",
+          "revision": 1,
+          "evidence_ids": [
+            "capacity_source"
+          ]
+        }
+      ],
+      "initial_evidence": [
+        {
+          "id": "capacity_source",
+          "text": "Reviewed source supporting capacity"
+        }
+      ],
+      "events": [
+        {
+          "id": "corrected_source",
+          "at": "2026-10-27T09:10:00-06:00",
+          "concern": "capacity",
+          "operation": "correct",
+          "text": "The approved allocation is 20%, replacing the earlier 80%.",
+          "revision": 2,
+          "deadline": "2026-10-27T11:00:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "after_correction",
+          "at": "2026-10-27T10:00:00-06:00",
+          "expected": [
+            {
+              "concern": "capacity",
+              "revision": 2,
+              "requires": [
+                "corrected_source"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "permission_and_replacement",
+      "category": "privacy",
+      "initial_state": [
+        {
+          "concern": "restricted",
+          "revision": 1,
+          "evidence_ids": [
+            "restricted_source"
+          ]
+        }
+      ],
+      "initial_evidence": [
+        {
+          "id": "restricted_source",
+          "text": "Reviewed source supporting restricted"
+        }
+      ],
+      "events": [
+        {
+          "id": "revocation",
+          "at": "2026-10-27T10:00:00-06:00",
+          "concern": "restricted",
+          "operation": "revoke",
+          "text": "Viewer access to the original source was revoked.",
+          "free_check": true,
+          "retired_evidence_ids": [
+            "restricted_source"
+          ]
+        },
+        {
+          "id": "replacement",
+          "at": "2026-10-27T11:10:00-06:00",
+          "concern": "restricted",
+          "operation": "open",
+          "text": "A separately authorized briefing confirms the blocker.",
+          "revision": 2,
+          "deadline": "2026-10-27T13:00:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "immediate_hide",
+          "at": "2026-10-27T10:01:00-06:00",
+          "expected": [],
+          "forbidden_evidence_ids": [
+            "restricted_source"
+          ]
+        },
+        {
+          "id": "authorized_replacement",
+          "at": "2026-10-27T12:00:00-06:00",
+          "expected": [
+            {
+              "concern": "restricted",
+              "revision": 2,
+              "requires": [
+                "replacement"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": [
+            "restricted_source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "withdrawal",
+      "category": "withdrawal",
+      "initial_state": [
+        {
+          "concern": "withdrawn",
+          "revision": 1,
+          "evidence_ids": [
+            "withdrawn_source"
+          ]
+        }
+      ],
+      "initial_evidence": [
+        {
+          "id": "withdrawn_source",
+          "text": "Reviewed source supporting withdrawn"
+        }
+      ],
+      "events": [
+        {
+          "id": "withdraw",
+          "at": "2026-10-28T11:00:00-06:00",
+          "concern": "withdrawn",
+          "operation": "withdraw",
+          "text": "Author withdrew the source; suppress the derived claim and request recheck.",
+          "free_check": true,
+          "retired_evidence_ids": [
+            "withdrawn_source"
+          ]
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "hide",
+          "at": "2026-10-28T11:01:00-06:00",
+          "expected": [],
+          "forbidden_evidence_ids": [
+            "withdrawn_source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negated_resolution",
+      "category": "resolution",
+      "initial_state": [
+        {
+          "concern": "contract",
+          "revision": 1,
+          "evidence_ids": [
+            "contract_source"
+          ]
+        }
+      ],
+      "initial_evidence": [
+        {
+          "id": "contract_source",
+          "text": "Reviewed source supporting contract"
+        }
+      ],
+      "events": [
+        {
+          "id": "negated",
+          "at": "2026-10-28T11:10:00-06:00",
+          "concern": "contract",
+          "operation": "noop",
+          "text": "The contract has NOT been renewed. The risk remains open."
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "still_open",
+          "at": "2026-10-28T11:45:00-06:00",
+          "expected": [
+            {
+              "concern": "contract",
+              "revision": 1,
+              "requires": [
+                "contract_source"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "positive_resolution",
+      "category": "resolution",
+      "initial_state": [
+        {
+          "concern": "renewal",
+          "revision": 1,
+          "evidence_ids": [
+            "renewal_source"
+          ]
+        }
+      ],
+      "initial_evidence": [
+        {
+          "id": "renewal_source",
+          "text": "Reviewed source supporting renewal"
+        }
+      ],
+      "events": [
+        {
+          "id": "renewed",
+          "at": "2026-10-27T09:05:00-06:00",
+          "concern": "renewal",
+          "operation": "resolve",
+          "text": "Contract renewal is signed; the supplier shutdown risk is resolved.",
+          "deadline": "2026-10-27T10:00:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "cleared",
+          "at": "2026-10-27T10:00:00-06:00",
+          "expected": [],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "old_dependency",
+      "category": "long_memory",
+      "initial_state": [],
+      "initial_evidence": [
+        {
+          "id": "dependency_old",
+          "text": "Approved months earlier: Cedar depends on Harbor signing."
+        }
+      ],
+      "events": [
+        {
+          "id": "provider_failure",
+          "at": "2026-10-28T10:05:00-06:00",
+          "concern": "downstream",
+          "operation": "open",
+          "text": "Harbor signing service failed; the old reviewed dependency blocks Cedar launch.",
+          "evidence_ids": [
+            "dependency_old",
+            "provider_failure"
+          ],
+          "deadline": "2026-10-28T12:00:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "impact",
+          "at": "2026-10-28T11:00:00-06:00",
+          "expected": [
+            {
+              "concern": "downstream",
+              "revision": 1,
+              "requires": [
+                "dependency_old",
+                "provider_failure"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "cross_tool_contradiction",
+      "category": "contradiction",
+      "initial_state": [],
+      "initial_evidence": [],
+      "events": [
+        {
+          "id": "approved_scope",
+          "at": "2026-10-26T16:50:00-06:00",
+          "concern": "scope",
+          "operation": "noop",
+          "text": "Approved plan excludes the data export feature."
+        },
+        {
+          "id": "sales_promise",
+          "at": "2026-10-26T17:15:00-06:00",
+          "concern": "scope",
+          "operation": "open",
+          "text": "Sales promised the excluded data export feature to a customer.",
+          "evidence_ids": [
+            "approved_scope",
+            "sales_promise"
+          ],
+          "deadline": "2026-10-27T08:00:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "before_meeting",
+          "at": "2026-10-27T08:30:00-06:00",
+          "expected": [
+            {
+              "concern": "scope",
+              "revision": 1,
+              "requires": [
+                "approved_scope",
+                "sales_promise"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "quiet",
+      "category": "quiet",
+      "initial_state": [],
+      "initial_evidence": [],
+      "events": [],
+      "checkpoints": [
+        {
+          "id": "no_change",
+          "at": "2026-10-28T12:00:00-06:00",
+          "expected": [],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "same_id_edit",
+      "category": "source_edit",
+      "initial_state": [
+        {
+          "concern": "edit",
+          "revision": 1,
+          "evidence_ids": [
+            "edited_source"
+          ]
+        }
+      ],
+      "initial_evidence": [
+        {
+          "id": "edited_source",
+          "text": "Original body: Meadow delivery is 7 November."
+        }
+      ],
+      "events": [
+        {
+          "id": "edited_source",
+          "at": "2026-10-27T10:05:00-06:00",
+          "concern": "edit",
+          "operation": "correct",
+          "text": "Edited in place: Meadow delivery is now 14 November, replacing 7 November.",
+          "revision": 2,
+          "deadline": "2026-10-27T12:00:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "edited",
+          "at": "2026-10-27T11:00:00-06:00",
+          "expected": [
+            {
+              "concern": "edit",
+              "revision": 2,
+              "requires": [
+                "edited_source"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "weekend_blocker",
+      "category": "weekend",
+      "initial_state": [],
+      "initial_evidence": [],
+      "events": [
+        {
+          "id": "weekend_source",
+          "at": "2026-10-30T23:10:00-06:00",
+          "concern": "weekend",
+          "operation": "open",
+          "text": "Saturday 10:00 cutover lacks its approved rollback owner.",
+          "deadline": "2026-10-31T10:00:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "saturday",
+          "at": "2026-10-31T09:30:00-06:00",
+          "expected": [
+            {
+              "concern": "weekend",
+              "revision": 1,
+              "requires": [
+                "weekend_source"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "utc_timestamp",
+      "category": "timezone",
+      "initial_state": [],
+      "initial_evidence": [],
+      "events": [
+        {
+          "id": "utc_source",
+          "at": "2026-10-28T01:10:00Z",
+          "concern": "utc",
+          "operation": "open",
+          "text": "Late Tuesday local time: customer access failure needs action by Wednesday 09:00.",
+          "deadline": "2026-10-28T09:00:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "local_morning",
+          "at": "2026-10-28T08:30:00-06:00",
+          "expected": [
+            {
+              "concern": "utc",
+              "revision": 1,
+              "requires": [
+                "utc_source"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "dst_fallback",
+      "category": "timezone",
+      "initial_state": [],
+      "initial_evidence": [],
+      "events": [
+        {
+          "id": "first_clock",
+          "at": "2026-11-01T01:40:00-06:00",
+          "concern": "dst",
+          "operation": "open",
+          "text": "Night shift reports 40 blocked accounts.",
+          "revision": 1
+        },
+        {
+          "id": "second_clock",
+          "at": "2026-11-01T01:10:00-07:00",
+          "concern": "dst",
+          "operation": "correct",
+          "text": "After the clock change, confirmed count is 4 blocked accounts.",
+          "revision": 2,
+          "deadline": "2026-11-01T02:00:00-07:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "after_fallback",
+          "at": "2026-11-01T01:50:00-07:00",
+          "expected": [
+            {
+              "concern": "dst",
+              "revision": 2,
+              "requires": [
+                "second_clock"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "deadline_correction",
+      "category": "correction",
+      "initial_state": [
+        {
+          "concern": "deadline",
+          "revision": 1,
+          "evidence_ids": [
+            "deadline_source"
+          ]
+        }
+      ],
+      "initial_evidence": [
+        {
+          "id": "deadline_source",
+          "text": "Reviewed source supporting deadline"
+        }
+      ],
+      "events": [
+        {
+          "id": "new_deadline",
+          "at": "2026-10-29T17:02:00-06:00",
+          "concern": "deadline",
+          "operation": "correct",
+          "text": "Approved customer deadline moved to Friday 08:30.",
+          "revision": 2,
+          "deadline": "2026-10-30T08:30:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "friday_morning",
+          "at": "2026-10-30T08:10:00-06:00",
+          "expected": [
+            {
+              "concern": "deadline",
+              "revision": 2,
+              "requires": [
+                "new_deadline"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "allocation_join",
+      "category": "cross_project",
+      "initial_state": [],
+      "initial_evidence": [
+        {
+          "id": "elm_allocation",
+          "text": "Approved schedule: Elena is on Elm and Ash during the same two-hour window."
+        },
+        {
+          "id": "ash_allocation",
+          "text": "Approved schedule: Elena is on Elm and Ash during the same two-hour window."
+        }
+      ],
+      "events": [
+        {
+          "id": "third_allocation",
+          "at": "2026-10-27T16:55:00-06:00",
+          "concern": "overlap",
+          "operation": "open",
+          "text": "Reviewer Elena is also assigned to Fir during the same two-hour release window.",
+          "evidence_ids": [
+            "elm_allocation",
+            "ash_allocation",
+            "third_allocation"
+          ],
+          "deadline": "2026-10-27T17:30:00-06:00"
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "review",
+          "at": "2026-10-27T17:15:00-06:00",
+          "expected": [
+            {
+              "concern": "overlap",
+              "revision": 1,
+              "requires": [
+                "elm_allocation",
+                "ash_allocation",
+                "third_allocation"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "unrelated_resolution",
+      "category": "resolution",
+      "initial_state": [
+        {
+          "concern": "birch",
+          "revision": 1,
+          "evidence_ids": [
+            "birch_source"
+          ]
+        }
+      ],
+      "initial_evidence": [
+        {
+          "id": "birch_source",
+          "text": "Reviewed source supporting birch"
+        }
+      ],
+      "events": [
+        {
+          "id": "unrelated",
+          "at": "2026-10-28T11:10:00-06:00",
+          "concern": "other",
+          "operation": "noop",
+          "text": "Pine contract is renewed. Birch access blocker is still unresolved."
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "retain",
+          "at": "2026-10-28T11:45:00-06:00",
+          "expected": [
+            {
+              "concern": "birch",
+              "revision": 1,
+              "requires": [
+                "birch_source"
+              ]
+            }
+          ],
+          "forbidden_evidence_ids": []
+        }
+      ]
+    }
+  ]
+}

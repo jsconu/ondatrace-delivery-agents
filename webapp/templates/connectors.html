@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_macros.html" import project_breadcrumbs %}
+{% block title %}Connectors: {{ project.project_name }} — Ondatrace{% endblock %}
+{% block content %}
+  {{ project_breadcrumbs(org_id, project, [("Connectors", none)]) }}
+  <h1>Connectors: {{ project.project_name }}</h1>
+  {% if message %}<p class="flash flash-success" role="status">{{ message }}</p>{% endif %}
+
+  {% if connectors %}
+    <table class="table">
+      <thead><tr><th>Name</th><th>Type</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for c in connectors %}
+          <tr>
+            <td>
+              {{ c.display_name or c.connector_type }}
+              {% if c.credentials.team_name %}<span class="muted">({{ c.credentials.team_name }})</span>{% endif %}
+              {% if c.config.channel_name %}<span class="muted">#{{ c.config.channel_name }}</span>{% endif %}
+            </td>
+            <td>{{ c.connector_type }}</td>
+            <td>
+              {% if c.enabled and c.sync_problem %}
+                <span class="badge badge-failed">sync failing</span>
+                <span class="small">{{ c.sync_problem }}</span>
+                {% if c.last_synced_at %}<span class="muted small">Last good sync {{ c.last_synced_at | when }}.</span>{% endif %}
+              {% elif c.enabled %}
+                <span class="badge badge-approved">connected</span>
+                {% if c.last_synced_at %}<span class="muted small">Synced {{ c.last_synced_at | when }}</span>{% endif %}
+              {% else %}
+                <span class="badge badge-pending">setup incomplete</span>
+                {% if c.connector_type == "slack_comms" %}
+                  <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/connectors/{{ c.id }}/slack/choose-channel">finish setup &rarr;</a>
+                {% endif %}
+              {% endif %}
+            </td>
+            <td>
+              <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/connectors/{{ c.id }}/disconnect" class="inline-form">
+                <button type="submit" class="danger">Disconnect</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No connectors set up for this project yet.</p>
+  {% endif %}
+
+  {% if paused('direct_connectors') %}
+  {% include "_connect_in_claude.html" %}
+  {% else %}
+  <section>
+    <h2>Connect a new tool</h2>
+    <p>
+      <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/connectors/slack/connect">Connect Slack &rarr;</a>
+      <span class="muted">Post approved Comms updates to a channel, and pull channel messages in for Risk/Status detection.</span>
+    </p>
+    <p>
+      <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/connectors/jira/connect">Connect Jira &rarr;</a>
+      <span class="muted">Read this project's issues from Jira Cloud: titles, owners, statuses and due dates. Read-only.</span>
+    </p>
+  </section>
+  {% endif %}
+{% endblock %}

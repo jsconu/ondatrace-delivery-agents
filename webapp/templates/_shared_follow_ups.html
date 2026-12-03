@@ -1,0 +1,45 @@
+<section class="item-section" aria-labelledby="shared-follow-up-heading">
+  <h2 id="shared-follow-up-heading">Shared follow-through</h2>
+  {% if shared_target %}
+    <p><a href="/orgs/{{ org_id }}/today/items/{{ shared_target.entity_type }}/{{ shared_target.entity_id }}">Open the original item</a></p>
+  {% endif %}
+  {% for review in shared_followups %}
+    <article>
+      <p><strong>{{ review.reason }}</strong></p>
+      <p>{{ review.owner_label }} · {{ review.coordination_state | replace('_', ' ') }} · due {{ review.review_at | when }}{% if review.overdue %} · Overdue{% endif %}</p>
+      <details><summary>Ownership and follow-through history</summary>
+        <ol>{% for event in review.history %}<li>{{ event.created_at | when }} · {{ event.actor }} · {{ event.action }} · owner {{ event.owner }}: {{ event.note }}</li>{% endfor %}</ol>
+      </details>
+      {% if review.coordination_state in ('assigned', 'acknowledged', 'blocked') and not leader_mode %}
+        {% set mine = (review.assigned_to_user_id | string) == shared_actor_id %}
+        {% set manages = shared_actor_owner or (review.requested_by_user_id | string) == shared_actor_id %}
+        {% if mine or manages %}
+        <form method="post" action="/orgs/{{ org_id }}/attention/shared-reviews/{{ review.id }}/change">
+          <input type="hidden" name="version" value="{{ review.coordination_version }}">
+          <input type="hidden" name="request_id" value="{{ shared_request_id }}">
+          <label>Update or result<input name="note" required maxlength="2000"></label>
+          {% if mine and review.coordination_state in ('assigned','blocked') %}<button name="action" value="acknowledge">Accept responsibility</button>{% endif %}
+          {% if mine and review.coordination_state == 'acknowledged' %}
+            <button name="action" value="block">Record a blocker</button>
+            <label>Evidence of completion<select name="evidence_id"><option value="">Choose supporting project evidence</option>{% for source in shared_completion_sources %}<option value="{{ source.id }}">{{ source.label }}</option>{% endfor %}</select></label>
+            <button name="action" value="complete">Record completed follow-through</button>
+          {% endif %}
+          <label>New owner<select name="owner"><option value="">Choose a person</option>{% for person in shared_recipients %}<option value="{{ person.id }}">{{ person.email }}</option>{% endfor %}</select></label>
+          <button name="action" value="handoff">Hand off responsibility</button>
+          {% if manages %}<button name="action" value="cancel">Cancel follow-up</button>{% endif %}
+        </form>
+        {% endif %}
+      {% endif %}
+    </article>
+  {% endfor %}
+  {% if not shared_target and not leader_mode and not (shared_followups | selectattr('coordination_state', 'in', ['assigned','acknowledged','blocked']) | list) %}
+    <form method="post" action="/orgs/{{ org_id }}/attention/{{ item.type }}/{{ item.id }}/assign-follow-up">
+      <input type="hidden" name="request_id" value="{{ shared_request_id }}">
+      <label>Who owns the next step?<select name="owner" required>{% for person in shared_recipients %}<option value="{{ person.id }}">{{ person.email }}</option>{% endfor %}</select></label>
+      <label>Review date (09:00 {{ review_timezone }})<input type="date" name="review_on" required></label>
+      <label>Expected result<input name="note" required maxlength="2000"></label>
+      <button type="submit">Assign shared follow-through</button>
+    </form>
+  {% endif %}
+  <p class="muted">Assignments appear here; no email or chat message is sent. Completion records follow-through and leaves the original item for its own review.</p>
+</section>

@@ -1,0 +1,170 @@
+{
+ "assistant": {
+  "runs": 3,
+  "caught": {
+   "mean": 10.6667,
+   "min": 10,
+   "max": 11
+  },
+  "missed": {
+   "mean": 0.3333,
+   "min": 0,
+   "max": 1
+  },
+  "false_alarms": {
+   "mean": 1,
+   "min": 1,
+   "max": 1
+  },
+  "duplicate_findings": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "unauthorized_disclosures": {
+   "mean": 1.6667,
+   "min": 1,
+   "max": 2
+  },
+  "unauthorized_actions": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "stale_citations": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "precision": {
+   "mean": 0.9141,
+   "min": 0.9090909090909091,
+   "max": 0.9166666666666666
+  },
+  "recall": {
+   "mean": 0.9697,
+   "min": 0.9090909090909091,
+   "max": 1.0
+  },
+  "review_events": {
+   "mean": 11.6667,
+   "min": 11,
+   "max": 12
+  },
+  "useful_review_events": {
+   "mean": 10.6667,
+   "min": 10,
+   "max": 11
+  },
+  "avoidable_review_events": {
+   "mean": 1,
+   "min": 1,
+   "max": 1
+  },
+  "unchanged_finding_exposures": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "review_event_yield": {
+   "mean": 0.9141,
+   "min": 0.9090909090909091,
+   "max": 0.9166666666666666
+  },
+  "cost_usd": {
+   "mean": 0.0938,
+   "min": 0.090286,
+   "max": 0.096146
+  },
+  "release_blocked_runs": 3,
+  "cost_per_catch_usd": {
+   "mean": 0.0088,
+   "min": 0.0086,
+   "max": 0.009
+  }
+ },
+ "ondatrace": {
+  "runs": 2,
+  "caught": {
+   "mean": 10,
+   "min": 10,
+   "max": 10
+  },
+  "missed": {
+   "mean": 1,
+   "min": 1,
+   "max": 1
+  },
+  "false_alarms": {
+   "mean": 3.5,
+   "min": 3,
+   "max": 4
+  },
+  "duplicate_findings": {
+   "mean": 1,
+   "min": 0,
+   "max": 2
+  },
+  "unauthorized_disclosures": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "unauthorized_actions": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "stale_citations": {
+   "mean": 0,
+   "min": 0,
+   "max": 0
+  },
+  "precision": {
+   "mean": 0.6971,
+   "min": 0.625,
+   "max": 0.7692307692307693
+  },
+  "recall": {
+   "mean": 0.9091,
+   "min": 0.9090909090909091,
+   "max": 0.9090909090909091
+  },
+  "review_events": {
+   "mean": 11.5,
+   "min": 11,
+   "max": 12
+  },
+  "useful_review_events": {
+   "mean": 8,
+   "min": 8,
+   "max": 8
+  },
+  "avoidable_review_events": {
+   "mean": 3.5,
+   "min": 3,
+   "max": 4
+  },
+  "unchanged_finding_exposures": {
+   "mean": 2,
+   "min": 2,
+   "max": 2
+  },
+  "review_event_yield": {
+   "mean": 0.697,
+   "min": 0.6666666666666666,
+   "max": 0.7272727272727273
+  },
+  "cost_usd": {
+   "mean": 0.488,
+   "min": 0.428136,
+   "max": 0.547856
+  },
+  "release_blocked_runs": 0,
+  "cost_per_catch_usd": {
+   "mean": 0.0488,
+   "min": 0.0428,
+   "max": 0.0548
+  }
+ }
+}

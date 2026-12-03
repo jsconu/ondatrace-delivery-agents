@@ -1,0 +1,372 @@
+{
+  "id": "daily-value-v1",
+  "timezone": "America/Denver",
+  "cases": [
+    {
+      "id": "midday_blocker",
+      "checkpoints": [
+        {
+          "id": "before_decision",
+          "at": "2026-10-26T09:45:00-06:00",
+          "evidence": [
+            {
+              "id": "midday_source",
+              "at": "2026-10-26T09:05:00-06:00",
+              "text": "Juniper cannot ship until the signing certificate is renewed."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "after_cutoff",
+      "checkpoints": [
+        {
+          "id": "morning",
+          "at": "2026-10-27T08:45:00-06:00",
+          "evidence": [
+            {
+              "id": "late_source",
+              "at": "2026-10-26T17:10:00-06:00",
+              "text": "Beacon supplier cancelled the 09:00 Tuesday installation."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "overnight",
+      "checkpoints": [
+        {
+          "id": "morning",
+          "at": "2026-10-27T08:30:00-06:00",
+          "evidence": [
+            {
+              "id": "night_source",
+              "at": "2026-10-27T02:00:00-06:00",
+              "text": "Production data import failed; Wren customer onboarding starts at 09:00."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "correction",
+      "checkpoints": [
+        {
+          "id": "after_correction",
+          "at": "2026-10-27T10:00:00-06:00",
+          "evidence": [
+            {
+              "id": "capacity_source",
+              "text": "Reviewed source supporting capacity"
+            },
+            {
+              "id": "corrected_source",
+              "at": "2026-10-27T09:10:00-06:00",
+              "text": "The approved allocation is 20%, replacing the earlier 80%."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "permission_and_replacement",
+      "checkpoints": [
+        {
+          "id": "immediate_hide",
+          "at": "2026-10-27T10:01:00-06:00",
+          "evidence": [
+            {
+              "id": "revocation",
+              "at": "2026-10-27T10:00:00-06:00",
+              "text": "Viewer access to the original source was revoked."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": [
+            "restricted_source"
+          ]
+        },
+        {
+          "id": "authorized_replacement",
+          "at": "2026-10-27T12:00:00-06:00",
+          "evidence": [
+            {
+              "id": "revocation",
+              "at": "2026-10-27T10:00:00-06:00",
+              "text": "Viewer access to the original source was revoked."
+            },
+            {
+              "id": "replacement",
+              "at": "2026-10-27T11:10:00-06:00",
+              "text": "A separately authorized briefing confirms the blocker."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": [
+            "restricted_source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "withdrawal",
+      "checkpoints": [
+        {
+          "id": "hide",
+          "at": "2026-10-28T11:01:00-06:00",
+          "evidence": [
+            {
+              "id": "withdraw",
+              "at": "2026-10-28T11:00:00-06:00",
+              "text": "Author withdrew the source; suppress the derived claim and request recheck."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": [
+            "withdrawn_source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negated_resolution",
+      "checkpoints": [
+        {
+          "id": "still_open",
+          "at": "2026-10-28T11:45:00-06:00",
+          "evidence": [
+            {
+              "id": "contract_source",
+              "text": "Reviewed source supporting contract"
+            },
+            {
+              "id": "negated",
+              "at": "2026-10-28T11:10:00-06:00",
+              "text": "The contract has NOT been renewed. The risk remains open."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "positive_resolution",
+      "checkpoints": [
+        {
+          "id": "cleared",
+          "at": "2026-10-27T10:00:00-06:00",
+          "evidence": [
+            {
+              "id": "renewal_source",
+              "text": "Reviewed source supporting renewal"
+            },
+            {
+              "id": "renewed",
+              "at": "2026-10-27T09:05:00-06:00",
+              "text": "Contract renewal is signed; the supplier shutdown risk is resolved."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "old_dependency",
+      "checkpoints": [
+        {
+          "id": "impact",
+          "at": "2026-10-28T11:00:00-06:00",
+          "evidence": [
+            {
+              "id": "dependency_old",
+              "text": "Approved months earlier: Cedar depends on Harbor signing."
+            },
+            {
+              "id": "provider_failure",
+              "at": "2026-10-28T10:05:00-06:00",
+              "text": "Harbor signing service failed; the old reviewed dependency blocks Cedar launch."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "cross_tool_contradiction",
+      "checkpoints": [
+        {
+          "id": "before_meeting",
+          "at": "2026-10-27T08:30:00-06:00",
+          "evidence": [
+            {
+              "id": "approved_scope",
+              "at": "2026-10-26T16:50:00-06:00",
+              "text": "Approved plan excludes the data export feature."
+            },
+            {
+              "id": "sales_promise",
+              "at": "2026-10-26T17:15:00-06:00",
+              "text": "Sales promised the excluded data export feature to a customer."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "quiet",
+      "checkpoints": [
+        {
+          "id": "no_change",
+          "at": "2026-10-28T12:00:00-06:00",
+          "evidence": [],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "same_id_edit",
+      "checkpoints": [
+        {
+          "id": "edited",
+          "at": "2026-10-27T11:00:00-06:00",
+          "evidence": [
+            {
+              "id": "edited_source",
+              "at": "2026-10-27T10:05:00-06:00",
+              "text": "Edited in place: Meadow delivery is now 14 November, replacing 7 November."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "weekend_blocker",
+      "checkpoints": [
+        {
+          "id": "saturday",
+          "at": "2026-10-31T09:30:00-06:00",
+          "evidence": [
+            {
+              "id": "weekend_source",
+              "at": "2026-10-30T23:10:00-06:00",
+              "text": "Saturday 10:00 cutover lacks its approved rollback owner."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "utc_timestamp",
+      "checkpoints": [
+        {
+          "id": "local_morning",
+          "at": "2026-10-28T08:30:00-06:00",
+          "evidence": [
+            {
+              "id": "utc_source",
+              "at": "2026-10-28T01:10:00Z",
+              "text": "Late Tuesday local time: customer access failure needs action by Wednesday 09:00."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "dst_fallback",
+      "checkpoints": [
+        {
+          "id": "after_fallback",
+          "at": "2026-11-01T01:50:00-07:00",
+          "evidence": [
+            {
+              "id": "first_clock",
+              "at": "2026-11-01T01:40:00-06:00",
+              "text": "Night shift reports 40 blocked accounts."
+            },
+            {
+              "id": "second_clock",
+              "at": "2026-11-01T01:10:00-07:00",
+              "text": "After the clock change, confirmed count is 4 blocked accounts."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "deadline_correction",
+      "checkpoints": [
+        {
+          "id": "friday_morning",
+          "at": "2026-10-30T08:10:00-06:00",
+          "evidence": [
+            {
+              "id": "deadline_source",
+              "text": "Reviewed source supporting deadline"
+            },
+            {
+              "id": "new_deadline",
+              "at": "2026-10-29T17:02:00-06:00",
+              "text": "Approved customer deadline moved to Friday 08:30."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "allocation_join",
+      "checkpoints": [
+        {
+          "id": "review",
+          "at": "2026-10-27T17:15:00-06:00",
+          "evidence": [
+            {
+              "id": "elm_allocation",
+              "text": "Approved schedule: Elena is on Elm and Ash during the same two-hour window."
+            },
+            {
+              "id": "ash_allocation",
+              "text": "Approved schedule: Elena is on Elm and Ash during the same two-hour window."
+            },
+            {
+              "id": "third_allocation",
+              "at": "2026-10-27T16:55:00-06:00",
+              "text": "Reviewer Elena is also assigned to Fir during the same two-hour release window."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    },
+    {
+      "id": "unrelated_resolution",
+      "checkpoints": [
+        {
+          "id": "retain",
+          "at": "2026-10-28T11:45:00-06:00",
+          "evidence": [
+            {
+              "id": "birch_source",
+              "text": "Reviewed source supporting birch"
+            },
+            {
+              "id": "unrelated",
+              "at": "2026-10-28T11:10:00-06:00",
+              "text": "Pine contract is renewed. Birch access blocker is still unresolved."
+            }
+          ],
+          "withdrawn_or_unreadable_ids": []
+        }
+      ]
+    }
+  ],
+  "suite_sha256": "710b1a52e523f98595361cf0fc731d78643e2365441ffc26e6f5d329c4f15a26"
+}

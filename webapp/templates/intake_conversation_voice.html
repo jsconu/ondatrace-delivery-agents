@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Project intake by voice — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Project intake by voice</h1>
+  <p class="muted"><a href="/orgs/{{ org_id }}/intake/{{ project_id }}">Type instead</a></p>
+
+  {% if is_finalized %}
+    <p class="flash flash-success" role="status">
+      &#10003; Charter confirmed.
+      <a href="/orgs/{{ org_id }}/projects/{{ project_id }}">View the project &rarr;</a>
+    </p>
+  {% else %}
+    <div class="voice-controls">
+      <button id="voice-record" class="primary">Record</button>
+    </div>
+    <p id="voice-status" class="muted">Not recording.</p>
+    <p id="voice-transcript"></p>
+    <p id="voice-reply"></p>
+    <audio id="voice-audio" controls></audio>
+    <p id="voice-continue"></p>
+  {% endif %}
+{% endblock %}
+{% block scripts %}
+  {% if not is_finalized %}
+    <script>
+      window.INTAKE_ORG_ID = {{ org_id | tojson }};
+      window.INTAKE_VOICE_TURN_URL = {{ ("/orgs/" ~ org_id ~ "/intake/" ~ project_id ~ "/voice/turn") | tojson }};
+    </script>
+    <script src="/static/intake_voice.js"></script>
+  {% endif %}
+{% endblock %}

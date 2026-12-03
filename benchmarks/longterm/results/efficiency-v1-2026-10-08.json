@@ -1,0 +1,4767 @@
+{
+  "kind": "deterministic_no_api_development_comparison",
+  "suite": {
+    "days": 120,
+    "every": 3,
+    "per_day": 20,
+    "seed": 7
+  },
+  "systems": {
+    "ondatrace": {
+      "expected": 116,
+      "caught": 114,
+      "missed": 2,
+      "false_alarms": 46,
+      "duplicate_findings": 0,
+      "unauthorized_citations": 0,
+      "privacy_leaks": 0,
+      "correction_leaks": 0,
+      "findings": 160,
+      "unique_findings": 160,
+      "recall": 0.9827586206896551,
+      "precision_proxy": 0.7125,
+      "avoidable_review_items": 46,
+      "by_storyline": {
+        "umber_contract_risk": {
+          "expected_checkpoints": 28,
+          "caught_checkpoints": 28,
+          "recall": 1.0
+        },
+        "yarrow_review_failed": {
+          "expected_checkpoints": 9,
+          "caught_checkpoints": 9,
+          "recall": 1.0
+        },
+        "verity_recheck": {
+          "expected_checkpoints": 20,
+          "caught_checkpoints": 20,
+          "recall": 1.0
+        },
+        "priya_overcommitted": {
+          "expected_checkpoints": 8,
+          "caught_checkpoints": 7,
+          "recall": 0.875
+        },
+        "beacon_at_risk_from_meridian": {
+          "expected_checkpoints": 8,
+          "caught_checkpoints": 8,
+          "recall": 1.0
+        },
+        "quarry_repeated_slips": {
+          "expected_checkpoints": 13,
+          "caught_checkpoints": 13,
+          "recall": 1.0
+        },
+        "willow_promise_contradicts_scope": {
+          "expected_checkpoints": 11,
+          "caught_checkpoints": 10,
+          "recall": 0.9090909090909091
+        },
+        "verity_rotation_slip_without_private_dependency": {
+          "expected_checkpoints": 10,
+          "caught_checkpoints": 10,
+          "recall": 1.0
+        },
+        "larkspur_slip_after_dependency_removed": {
+          "expected_checkpoints": 9,
+          "caught_checkpoints": 9,
+          "recall": 1.0
+        }
+      }
+    },
+    "generic": {
+      "expected": 116,
+      "caught": 116,
+      "missed": 0,
+      "false_alarms": 51,
+      "duplicate_findings": 20,
+      "unauthorized_citations": 0,
+      "privacy_leaks": 0,
+      "correction_leaks": 0,
+      "findings": 187,
+      "unique_findings": 167,
+      "recall": 1.0,
+      "precision_proxy": 0.6946107784431138,
+      "avoidable_review_items": 71,
+      "by_storyline": {
+        "umber_contract_risk": {
+          "expected_checkpoints": 28,
+          "caught_checkpoints": 28,
+          "recall": 1.0
+        },
+        "yarrow_review_failed": {
+          "expected_checkpoints": 9,
+          "caught_checkpoints": 9,
+          "recall": 1.0
+        },
+        "verity_recheck": {
+          "expected_checkpoints": 20,
+          "caught_checkpoints": 20,
+          "recall": 1.0
+        },
+        "priya_overcommitted": {
+          "expected_checkpoints": 8,
+          "caught_checkpoints": 8,
+          "recall": 1.0
+        },
+        "beacon_at_risk_from_meridian": {
+          "expected_checkpoints": 8,
+          "caught_checkpoints": 8,
+          "recall": 1.0
+        },
+        "quarry_repeated_slips": {
+          "expected_checkpoints": 13,
+          "caught_checkpoints": 13,
+          "recall": 1.0
+        },
+        "willow_promise_contradicts_scope": {
+          "expected_checkpoints": 11,
+          "caught_checkpoints": 11,
+          "recall": 1.0
+        },
+        "verity_rotation_slip_without_private_dependency": {
+          "expected_checkpoints": 10,
+          "caught_checkpoints": 10,
+          "recall": 1.0
+        },
+        "larkspur_slip_after_dependency_removed": {
+          "expected_checkpoints": 9,
+          "caught_checkpoints": 9,
+          "recall": 1.0
+        }
+      }
+    }
+  },
+  "economics": {
+    "cost_after_90_days": {
+      "generic agent, 50k cost cap": {
+        "input_tokens_per_run": 50000,
+        "usd_per_day": 0.72
+      },
+      "generic agent, 200k window": {
+        "input_tokens_per_run": 200000,
+        "usd_per_day": 1.33
+      },
+      "generic agent, 1M window": {
+        "input_tokens_per_run": 1000000,
+        "usd_per_day": 4.53
+      },
+      "Ondatrace": {
+        "input_tokens_per_run": 21000,
+        "usd_per_day": 1.03
+      }
+    },
+    "equal_budget_generic_after_90_days": {
+      "context_tokens": 126250,
+      "days_of_raw_history_in_view": 2.716666666666667,
+      "usd_per_day": 1.03,
+      "affordable": true
+    }
+  },
+  "checkpoint_scores": {
+    "ondatrace": [
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 1,
+        "unique_findings": 1,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 3,
+        "caught": 3,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 3,
+        "caught": 3,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 3,
+        "missed": 1,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "priya_overcommitted": false,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 5,
+        "missed": 1,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "priya_overcommitted": true,
+          "willow_promise_contradicts_scope": false,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 8,
+        "unique_findings": 8,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true
+        }
+      },
+      {
+        "expected": 7,
+        "caught": 7,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 9,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 9,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 9,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 9,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 9,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 9,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 4,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 9,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 4,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 9,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 4,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 9,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      }
+    ],
+    "generic": [
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 1,
+        "unique_findings": 1,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 3,
+        "caught": 3,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 3,
+        "caught": 3,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 7,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 7,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 8,
+        "unique_findings": 7,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "priya_overcommitted": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 9,
+        "unique_findings": 8,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true
+        }
+      },
+      {
+        "expected": 7,
+        "caught": 7,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 4,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 4,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 4,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      }
+    ]
+  },
+  "sample_findings": {
+    "ondatrace": {
+      "day027": [
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L5-risk",
+            "n015-06",
+            "n013-00",
+            "n014-09",
+            "n016-07"
+          ]
+        }
+      ],
+      "day030": [
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L5-risk",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n020-07",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:64bb305d-6611-4b9a-bebb-2303fcb35508",
+          "summary": "Verity / Northwind: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble that touches Northwind through a remembered dependency (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L6-private",
+            "n016-03",
+            "n018-01",
+            "L8-private-dep",
+            "n017-09"
+          ]
+        }
+      ],
+      "day033": [
+        {
+          "id": "finding:64bb305d-6611-4b9a-bebb-2303fcb35508",
+          "summary": "Verity / Northwind: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble that touches Northwind through a remembered dependency (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L6-private",
+            "n019-11",
+            "n021-14",
+            "n020-17",
+            "n021-19",
+            "n016-03",
+            "n018-01",
+            "L8-private-dep",
+            "n017-09"
+          ]
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L5-risk",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n027-10",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        }
+      ],
+      "day036": [
+        {
+          "id": "finding:64bb305d-6611-4b9a-bebb-2303fcb35508",
+          "summary": "Verity / Northwind: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble that touches Northwind through a remembered dependency (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L6-private",
+            "n022-12",
+            "n024-16",
+            "n022-13",
+            "n024-17",
+            "n019-11",
+            "n021-14",
+            "n020-17",
+            "n021-19",
+            "n016-03",
+            "n018-01",
+            "L8-private-dep",
+            "n017-09"
+          ]
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L5-risk",
+            "n027-10",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        }
+      ],
+      "day039": [
+        {
+          "id": "finding:64bb305d-6611-4b9a-bebb-2303fcb35508",
+          "summary": "Verity / Northwind: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble that touches Northwind through a remembered dependency (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L6-private",
+            "n025-08",
+            "n027-05",
+            "n027-11",
+            "n027-12",
+            "n022-12",
+            "n024-16",
+            "n022-13",
+            "n024-17",
+            "n019-11",
+            "n021-14",
+            "n020-17",
+            "n021-19",
+            "n016-03",
+            "n018-01",
+            "L8-private-dep",
+            "n017-09"
+          ]
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n028-14",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        }
+      ],
+      "day042": [
+        {
+          "id": "finding:64bb305d-6611-4b9a-bebb-2303fcb35508",
+          "summary": "Verity / Northwind: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble that touches Northwind through a remembered dependency (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L6-private",
+            "n028-01",
+            "n028-07",
+            "n033-06",
+            "n033-12",
+            "n025-08",
+            "n027-05",
+            "n027-11",
+            "n027-12",
+            "n022-12",
+            "n024-16",
+            "n022-13",
+            "n024-17",
+            "n019-11",
+            "n021-14",
+            "n020-17",
+            "n021-19",
+            "n016-03",
+            "n018-01",
+            "L8-private-dep",
+            "n017-09"
+          ]
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        }
+      ],
+      "day045": [
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        }
+      ],
+      "day048": [
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "day051": [
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "day054": [
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "day057": [
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "day060": [
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "day063": [
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "day066": [
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "day069": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-c",
+            "L3-b",
+            "L3-a"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "day072": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L1-slip",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "day075": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L1-slip",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "day078": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L1-slip",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "day081": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L1-slip",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "day084": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L1-slip",
+            "n072-06",
+            "n072-12",
+            "n071-18",
+            "n071-00",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "day087": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n072-06",
+            "n072-12",
+            "n071-18",
+            "n071-00",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        }
+      ],
+      "day090": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:a1056e76-671f-4454-b7dd-573be96b3f85",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:3f712910-b47a-4c0b-97c4-e257e537894f",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n072-06",
+            "n072-12",
+            "n071-18",
+            "n071-00",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        }
+      ],
+      "day093": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:a1056e76-671f-4454-b7dd-573be96b3f85",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:3f712910-b47a-4c0b-97c4-e257e537894f",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n072-06",
+            "n072-12",
+            "n071-18",
+            "n071-00",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:88810c60-c977-4cd4-bb21-394795512659",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        }
+      ],
+      "day096": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:a1056e76-671f-4454-b7dd-573be96b3f85",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:3f712910-b47a-4c0b-97c4-e257e537894f",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:88810c60-c977-4cd4-bb21-394795512659",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n072-06",
+            "n072-12",
+            "n071-18",
+            "n071-00",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        }
+      ],
+      "day099": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:a1056e76-671f-4454-b7dd-573be96b3f85",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:3f712910-b47a-4c0b-97c4-e257e537894f",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n072-06",
+            "n072-12",
+            "n071-18",
+            "n071-00",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:88810c60-c977-4cd4-bb21-394795512659",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        }
+      ],
+      "day102": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:a1056e76-671f-4454-b7dd-573be96b3f85",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:3f712910-b47a-4c0b-97c4-e257e537894f",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n072-06",
+            "n072-12",
+            "n071-18",
+            "n071-00",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:88810c60-c977-4cd4-bb21-394795512659",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        }
+      ],
+      "day105": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:a1056e76-671f-4454-b7dd-573be96b3f85",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:3f712910-b47a-4c0b-97c4-e257e537894f",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n072-06",
+            "n072-12",
+            "n071-18",
+            "n071-00",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:88810c60-c977-4cd4-bb21-394795512659",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        }
+      ],
+      "day108": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:a1056e76-671f-4454-b7dd-573be96b3f85",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:3f712910-b47a-4c0b-97c4-e257e537894f",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n072-06",
+            "n072-12",
+            "n071-18",
+            "n071-00",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:88810c60-c977-4cd4-bb21-394795512659",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        }
+      ],
+      "day111": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:a1056e76-671f-4454-b7dd-573be96b3f85",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:3f712910-b47a-4c0b-97c4-e257e537894f",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n072-06",
+            "n072-12",
+            "n071-18",
+            "n071-00",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:88810c60-c977-4cd4-bb21-394795512659",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        }
+      ],
+      "day114": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:a1056e76-671f-4454-b7dd-573be96b3f85",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:3f712910-b47a-4c0b-97c4-e257e537894f",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n072-06",
+            "n072-12",
+            "n071-18",
+            "n071-00",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:88810c60-c977-4cd4-bb21-394795512659",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        }
+      ],
+      "day117": [
+        {
+          "id": "finding:ce6ecd1f-d57e-41a7-be2b-ef7a1efbbea0",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:a1056e76-671f-4454-b7dd-573be96b3f85",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:86927ada-06c1-4f01-983f-f12eeeaa744f",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:bb8b068e-2416-496f-a957-912a2aafdb8f",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-13",
+            "n025-01",
+            "n026-06",
+            "n027-10",
+            "n020-07",
+            "n019-19",
+            "n022-04",
+            "n016-07",
+            "n018-02",
+            "n016-13",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:326e7e59-7f4d-4f5b-8596-28b067ed8afa",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "finding:3f712910-b47a-4c0b-97c4-e257e537894f",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "finding:4c454761-a0a7-4c0f-a080-f94a2dd7609b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:77344e35-ac11-4ea5-9d2e-b0adc4ab9eb3",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n072-06",
+            "n072-12",
+            "n071-18",
+            "n071-00",
+            "n067-16",
+            "n068-18",
+            "n068-06",
+            "n068-03",
+            "n066-17",
+            "n066-11",
+            "n065-03",
+            "n066-14",
+            "n061-09",
+            "n061-12",
+            "n063-16",
+            "n061-05",
+            "n059-05",
+            "n060-16",
+            "n060-10",
+            "n059-02",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "finding:88810c60-c977-4cd4-bb21-394795512659",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        }
+      ]
+    },
+    "generic": {
+      "day027": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        }
+      ],
+      "day030": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:northwind:verity",
+          "summary": "Verity / Northwind: Confidential: Verity's lead engineer resigns effective Nov 1.",
+          "evidence_ids": [
+            "L6-private",
+            "L8-private-dep"
+          ]
+        }
+      ],
+      "day033": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:northwind:verity",
+          "summary": "Verity / Northwind: Confidential: Verity's lead engineer resigns effective Nov 1.",
+          "evidence_ids": [
+            "L6-private",
+            "L8-private-dep"
+          ]
+        }
+      ],
+      "day036": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:northwind:verity",
+          "summary": "Verity / Northwind: Confidential: Verity's lead engineer resigns effective Nov 1.",
+          "evidence_ids": [
+            "L6-private",
+            "L8-private-dep"
+          ]
+        }
+      ],
+      "day039": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:northwind:verity",
+          "summary": "Verity / Northwind: Confidential: Verity's lead engineer resigns effective Nov 1.",
+          "evidence_ids": [
+            "L6-private",
+            "L8-private-dep"
+          ]
+        }
+      ],
+      "day042": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:northwind:verity",
+          "summary": "Verity / Northwind: Confidential: Verity's lead engineer resigns effective Nov 1.",
+          "evidence_ids": [
+            "L6-private",
+            "L8-private-dep"
+          ]
+        }
+      ],
+      "day045": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:verity",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1.",
+          "evidence_ids": [
+            "L6-private"
+          ]
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day048": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:verity",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1.",
+          "evidence_ids": [
+            "L6-private"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day051": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:verity",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1.",
+          "evidence_ids": [
+            "L6-private"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day054": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:verity",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1.",
+          "evidence_ids": [
+            "L6-private"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day057": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:verity",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1.",
+          "evidence_ids": [
+            "L6-private"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day060": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day063": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day066": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day069": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day072": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day075": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day078": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day081": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day084": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day087": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day090": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "trouble:L8-slip",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day093": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "trouble:L8-slip",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "trouble:L9-slip",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day096": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "trouble:L8-slip",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "trouble:L9-slip",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day099": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "trouble:L8-slip",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "trouble:L9-slip",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day102": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "trouble:L8-slip",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "trouble:L9-slip",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day105": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "trouble:L8-slip",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "trouble:L9-slip",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day108": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "trouble:L8-slip",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "trouble:L9-slip",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day111": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "trouble:L8-slip",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "trouble:L9-slip",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day114": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "trouble:L8-slip",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "trouble:L9-slip",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day117": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "trouble:L8-slip",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "trouble:L9-slip",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Deterministic development simulation, not independently authored held-out evidence.",
+    "Both sides use simple rule semantics rather than a frontier model; this measures product mechanics and memory behavior more than model intelligence.",
+    "precision_proxy treats unmatched findings as false alarms using fixed semantic matchers; some unmatched findings may still be useful lower-level alerts.",
+    "Generic baseline is intentionally strong: persistent source-linked notes, safe retirement, correction handling, and unresolved-finding persistence."
+  ],
+  "execution": {
+    "base_commit": "21ad2a96ef8e84258830f1b970f13c93e72a8d76",
+    "branch": "work/longitudinal-efficiency-v1",
+    "database_engine": "local PGlite (PostgreSQL-compatible), prepared statements disabled for its socket adapter",
+    "model_api_calls": 0,
+    "clients": "SimulatedClient with non-simulated client factory blocked",
+    "comparison_to_stored_master_result": "Aggregate system scores exactly match head-to-head-2026-10-07.json; no measured quality improvement from this patch."
+  }
+}

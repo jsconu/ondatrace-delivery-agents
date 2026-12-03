@@ -1,0 +1,29 @@
+<html>
+<head>
+<style>
+  body { font-family: Helvetica, sans-serif; font-size: 11px; color: #111827; }
+  h1 { font-size: 18px; margin-bottom: 2px; }
+  h2 { font-size: 14px; margin-top: 16px; margin-bottom: 4px; border-bottom: 1px solid #d1d5db; }
+  .meta { color: #6b7280; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  th, td { border: 1px solid #d1d5db; padding: 4px 6px; text-align: left; font-size: 10px; }
+  th { background: #f3f4f6; }
+  .muted { color: #6b7280; }
+</style>
+</head>
+<body>
+  <h1>{{ title }}</h1>
+  <p class="meta">Generated {{ generated_at | when }}</p>
+  {% if themed and theme_display %}
+    <div style="background-color: {{ theme_display.color }}; color: #ffffff; padding: 8px 10px; margin-bottom: 12px;">
+      <table style="border: none; margin-bottom: 0;"><tr>
+        {% if theme_icon_data_uri %}
+          <td style="border: none; width: 32px; padding: 0 8px 0 0;"><img src="{{ theme_icon_data_uri }}" width="28" height="28"></td>
+        {% endif %}
+        <td style="border: none; padding: 0;"><strong>{{ theme_display.label }}</strong><br>{{ theme_quote }}</td>
+      </tr></table>
+    </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</body>
+</html>

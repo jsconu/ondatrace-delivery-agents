@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}{{ "Portfolio summary" if mode == "leader" else "Status draft" }} — Ondatrace{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/weekly-status.css?v=2">{% endblock %}
+{% block content %}
+{% set s = summary %}
+{% set kind_label = {"decision": "Decided", "date": "Date moved", "risk": "New risk", "issue": "New issue", "task": "New task", "change": "Changed"} %}
+<article class="ws">
+  <header class="ws-hero">
+    <div class="ws-hero-top">
+      <p class="ws-eyebrow">{{ "Portfolio summary" if mode == "leader" else "Weekly status draft" }} · {{ s.start.strftime('%b %d') }} – {{ s.end.strftime('%b %d') }}</p>
+      <div class="ws-actions">
+        {% if mode == 'leader' %}<a class="ws-btn ws-btn-ghost" href="/orgs/{{ org_id }}/portfolio/reviews">Saved reviews</a>{% endif %}
+        <button type="button" class="ws-btn" data-copy="#ws-text">Copy as text</button>
+        <button type="button" class="ws-btn ws-btn-ghost" onclick="window.print()">Print</button>
+      </div>
+    </div>
+    <p class="sr-only" role="status" id="ws-copied"></p>
+    <h1>{{ "Across the portfolio this week" if mode == "leader" else "Your projects this week" }}</h1>
+    {% if outcome and outcome.outcome %}<p class="ws-outcome">Working toward <strong>{{ outcome.outcome }}</strong></p>{% endif %}
+    <p class="ws-note">Built from what was confirmed this week. {% if mode == "leader" %}Items still waiting for their project manager are kept apart at the end.{% else %}Check it, then copy it into your update.{% endif %}</p>
+  </header>
+
+  <section class="ws-tiles" aria-label="This week in numbers">
+    <div class="ws-tile"><span class="ws-num">{{ s.counts.confirmed }}</span><span class="ws-lbl">confirmed changes</span></div>
+    <div class="ws-tile ws-t-decision"><span class="ws-num">{{ s.counts.decisions }}</span><span class="ws-lbl">decisions</span></div>
+    <div class="ws-tile ws-t-date"><span class="ws-num">{{ s.counts.dates }}</span><span class="ws-lbl">dates moved</span></div>
+    <div class="ws-tile ws-t-risk"><span class="ws-num">{{ s.counts.risks }}</span><span class="ws-lbl">new risks &amp; issues</span></div>
+    {% if mode == "leader" %}
+      <div class="ws-tile ws-t-wait"><span class="ws-num">{{ s.counts.unconfirmed }}</span><span class="ws-lbl">waiting for a PM</span></div>
+    {% else %}
+      <div class="ws-tile ws-t-open"><span class="ws-num">{{ s.counts.open_high }}</span><span class="ws-lbl">serious items open</span></div>
+    {% endif %}
+  </section>
+
+  {% if mode == "leader" and (s.cross_project or s.escalations) %}
+  <section class="ws-section" aria-labelledby="ws-cross">
+    <h2 id="ws-cross">Knock-on effects</h2>
+    <ul class="ws-cross">
+      {% for c in s.cross_project %}
+        <li class="ws-cross-item sev-{{ c.severity }}">
+          <span class="ws-route">{% for p in c.projects %}<span class="ws-proj">{{ p }}</span>{% if not loop.last %}<span class="ws-arrow" aria-hidden="true">&rarr;</span>{% endif %}{% endfor %}</span>
+          <a href="/orgs/{{ org_id }}/today/items/finding/{{ c.id }}">{{ c.title }}</a>
+        </li>
+      {% endfor %}
+      {% for a in s.escalations %}
+        <li class="ws-cross-item sev-high"><span class="ws-chip ws-chip-esc">Escalated</span>
+          <a href="/orgs/{{ org_id }}/today/items/{{ a.item_type }}/{{ a.item_id }}">by {{ a.actor }}{% if a.reason %}: {{ a.reason }}{% endif %}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="ws-section" aria-labelledby="ws-projects">
+    <h2 id="ws-projects">{{ "By project" if mode == "leader" else "Your projects" }}</h2>
+    {% if s.projects %}
+      <div class="ws-grid">
+        {% for card in s.projects %}
+          {% set worst = (card.open | map(attribute="severity") | list) %}
+          <div class="ws-card {{ 'edge-critical' if 'critical' in worst else 'edge-high' if 'high' in worst else 'edge-calm' }}">
+            <h3><a href="/orgs/{{ org_id }}/projects/{{ card.id }}">{{ card.project_name }}</a></h3>
+            {% if card.changes %}
+              <ul class="ws-changes">
+                {% for c in card.changes %}
+                  <li><span class="ws-chip ws-chip-{{ c.kind }}">{{ kind_label.get(c.kind, "Changed") }}</span><span>{{ c.text }}</span></li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p class="ws-quiet">Nothing confirmed this week.</p>
+            {% endif %}
+            {% if card.open %}
+              <div class="ws-open">
+                <p class="ws-open-h">Still open</p>
+                <ul>{% for o in card.open %}<li><span class="badge badge-{{ o.severity }}">{{ o.severity }}</span> {{ o.text }}</li>{% endfor %}</ul>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="ws-empty">
+        <p><strong>{{ "No projects to show yet." if mode == "leader" else "You're not set as running any project yet." }}</strong></p>
+        <p class="muted">{{ "Projects appear here once they're in Ondatrace." if mode == "leader" else "Your Owner adds you on each project's page, and its week shows up here." }}</p>
+      </div>
+    {% endif %}
+  </section>
+
+  {% if mode == "pm" and s.cross_project %}
+  <section class="ws-section" aria-labelledby="ws-cross-pm">
+    <h2 id="ws-cross-pm">Knock-on effects</h2>
+    <ul class="ws-cross">
+      {% for c in s.cross_project %}
+        <li class="ws-cross-item sev-{{ c.severity }}">
+          <span class="ws-route">{% for p in c.projects %}<span class="ws-proj">{{ p }}</span>{% if not loop.last %}<span class="ws-arrow" aria-hidden="true">&rarr;</span>{% endif %}{% endfor %}</span>
+          <a href="/orgs/{{ org_id }}/today/items/finding/{{ c.id }}">{{ c.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if s.upcoming %}
+  <section class="ws-section" aria-labelledby="ws-next">
+    <h2 id="ws-next">Coming up</h2>
+    <ol class="ws-timeline">
+      {% for u in s.upcoming %}
+        <li><span class="ws-date">{{ u.due_date.strftime('%b %d') }}</span><span class="ws-what">{{ u.title }}</span><span class="ws-where">{{ u.project_name }}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if mode == "leader" %}
+  <section class="ws-section ws-pending" aria-labelledby="ws-pending">
+    <h2 id="ws-pending">Not yet confirmed</h2>
+    <p class="muted">Suggestions still waiting for their project manager. They're takeaways, not facts yet, and don't count above.</p>
+    {% if s.unconfirmed %}
+      <ul class="ws-changes">
+        {% for i in s.unconfirmed %}
+          <li><span class="ws-chip ws-chip-wait">Waiting</span>
+            <a href="/orgs/{{ org_id }}/today/items/{{ i.detail_type }}/{{ i.id }}">{{ i.headline }}</a>
+            {% if i.projects %}<span class="muted"> · {{ i.projects | map(attribute="name") | join(", ") }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="ws-quiet">Nothing waiting.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <details class="ws-plain">
+    <summary>See the text version</summary>
+    <textarea id="ws-text" readonly rows="14" aria-label="Text version to copy">{{ text }}</textarea>
+  </details>
+</article>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.querySelectorAll("[data-copy]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var source = document.querySelector(button.dataset.copy);
+      var status = document.getElementById("ws-copied");
+      function showText() {
+        source.closest("details").open = true;
+        source.focus();
+        source.select();
+        status.textContent = "Copying isn't allowed here. The text is selected below; copy it with your keyboard.";
+      }
+      if (!navigator.clipboard) { showText(); return; }
+      navigator.clipboard.writeText(source.value).then(function () {
+        var label = button.textContent;
+        button.textContent = "Copied";
+        status.textContent = "Copied to your clipboard.";
+        setTimeout(function () { button.textContent = label; }, 1800);
+      }, showText);
+    });
+  });
+</script>
+{% endblock %}
+

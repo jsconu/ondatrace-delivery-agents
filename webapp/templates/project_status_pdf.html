@@ -1,0 +1,79 @@
+{% extends "_pdf_base.html" %}
+{% block content %}
+  {% if status %}
+    <p class="muted">Status: {{ status.overall_status }} · confidence: {{ status.confidence }} · generated {{ status.created_at | when }}</p>
+
+    <h2>Narrative</h2>
+    <p>{{ status.narrative_summary }}</p>
+
+    {% if status.status_citations %}
+      <h2>Citations</h2>
+      <ul>
+        {% for c in status.status_citations %}<li>{{ c }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if status.blockers %}
+      <h2>Blockers</h2>
+      <ul>
+        {% for b in status.blockers %}
+          <li>{{ b.item_type }} '{{ b.title }}' (owner: {{ b.owner or "unassigned" }}) — blocked {{ b.age_days }} day(s)</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if status.milestone_status %}
+      <h2>Milestones</h2>
+      <table>
+        <thead><tr><th>Milestone</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for m in status.milestone_status %}
+            <tr><td>{{ m.name }}</td><td>{{ m.status }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  {% else %}
+    <p class="muted">No status report has been run for this project yet.</p>
+  {% endif %}
+
+  <h2>Open risks</h2>
+  {% if open_risks %}
+    <table>
+      <thead><tr><th>Severity</th><th>Description</th><th>Category</th><th>Detected</th><th>Suggested action</th></tr></thead>
+      <tbody>
+        {% for r in open_risks %}
+          <tr>
+            <td>{{ r.severity }}</td>
+            <td>{{ r.risk_description }}</td>
+            <td>{{ r.category }}</td>
+            <td>{{ r.first_detected_date }}</td>
+            <td>{{ r.suggested_action or "—" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No open risks for this project.</p>
+  {% endif %}
+
+  <h2>Open issues</h2>
+  {% if open_issues %}
+    <table>
+      <thead><tr><th>Severity</th><th>Description</th><th>Category</th><th>Detected</th><th>Suggested action</th></tr></thead>
+      <tbody>
+        {% for i in open_issues %}
+          <tr>
+            <td>{{ i.severity }}</td>
+            <td>{{ i.issue_description }}</td>
+            <td>{{ i.category }}</td>
+            <td>{{ i.first_detected_date }}</td>
+            <td>{{ i.suggested_action or "—" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No open issues for this project.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+.env
+
+# Calibration pipeline runtime output -- regenerable, never committed. Only the sampled fixtures
+# under tests/fixtures/calibration/ are versioned (see calibration_pipeline's Phase 12 plan section).
+data/public-calibration/raw/
+data/public-calibration/processed/
+calibration_pipeline/reports/
+calibration_pipeline/discovered_candidates.json
+
+# Real Stripe Price IDs are environment-specific (test-mode vs. live-mode) -- never committed,
+# see scripts/billing_plans.json.example.
+scripts/billing_plans.json
+
+# Real Printful catalog variant ids are environment-specific (test vs. live catalogs) -- never
+# committed, see scripts/merch_pod_variants.json.example.
+scripts/merch_pod_variants.json
+
+# MCP App development output
+/webapp/mcp_app/node_modules/
+/webapp/mcp_app/test-results/
+/webapp/mcp_app/playwright-report/
+
+# Local Stripe test-mode run for Lite (scripts/lite_stripe_local_run.py): a test key and run state.
+.env.stripe-test
+.lite-run/

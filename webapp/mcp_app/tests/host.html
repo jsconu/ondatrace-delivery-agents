@@ -1,0 +1,331 @@
+<!doctype html><html><body>
+<iframe title="Ondatrace" sandbox="allow-scripts" src="/app" style="width:900px;height:1100px;border:0"></iframe>
+<script>
+const frame = document.querySelector("iframe");
+const scenario = new URLSearchParams(location.search).get("scenario") || "normal";
+window.calls = [];
+window.savedCases = [];
+const byRequest = new Map();
+let failedOnce = false;
+let org = "11111111-1111-4111-8111-111111111111";
+let viewer = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+window.changeOrg = () => { org = "22222222-2222-4222-8222-222222222222"; };
+window.changeUser = () => { viewer = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"; };
+const caseEvents = new Map();
+const detailRequests = new Map();
+let failedDetailOnce = false;
+let failedDetailRefresh = false;
+if (scenario.startsWith("case-")) {
+  for (const [id,summary] of [["44444444-4444-4444-8444-444444444444","Report unavailable"],["88888888-8888-4888-8888-888888888888","Second issue"]]) {
+    window.savedCases.push({id,org_id:org,reporter_id:viewer,summary,priority:"normal",created_at:"2026-11-05T21:00:00Z",
+      first_response_due_at:"2026-11-06T21:00:00Z",first_human_response_at:"2026-11-05T22:00:00Z",
+      needs_reply_since:"2026-11-05T23:00:00Z",response_due_at:"2026-11-06T23:00:00Z",response_cycle:2,resolved_at:null});
+    const event = (id,kind,body) => ({id,kind,body,recorded_at:"2026-11-05T23:00:00Z",occurred_at:"2026-11-05T23:00:00Z"});
+    caseEvents.set(id,[event("created-"+id,"created","Original report."),event("human-"+id,"human_response","A human checked the issue."),
+      ...Array.from({length:21},(_,i)=>event("detail-"+i+"-"+id,"customer_reply",i===20&&scenario==="case-malicious"?'<img src=x onerror="window.hacked=true">'+"X".repeat(2000):"Earlier detail "+i))]);
+  }
+}
+function conversation(id,before="") {
+  const item=window.savedCases.find(c=>c.id===id&&c.org_id===org&&c.reporter_id===viewer);
+  if(!item) return {error:"Case not found"};
+  let events=[...(caseEvents.get(id)||[])].reverse();
+  if(before) events=events.slice(events.findIndex(e=>e.id===before)+1);
+  return {case:structuredClone(item),events:events.slice(0,20),newest_first:true,
+    organization_id:org,viewer_user_id:viewer,next_before_event_id:events.length>20?events[19].id:null,
+    web_path:"/support/cases/"+org+"/"+id};
+}
+let liveTarget = "2027-05-15";
+window.advanceLiveDate = () => { liveTarget = "2027-05-18"; };
+const publishedReview = {
+  id:"55555555-5555-4555-8555-555555555555",series_id:"66666666-6666-4666-8666-666666666666",
+  organization_id:org,revision:1,exports_enabled:scenario!=="export-paused",title:scenario==="review-malicious"?'<img src=x onerror="window.hacked=true">':"Friday portfolio review",status:"published",
+  period_start:"2026-11-02",period_end:"2026-11-06",prepared_at:"2026-11-06T10:00:00Z",
+  published_at:"2026-11-06T11:00:00Z",prepared_by_label:"Priya",snapshot_hash:"a".repeat(64),
+  web_path:"/orgs/"+org+"/portfolio/reviews/55555555-5555-4555-8555-555555555555",
+  notice:"Prepared from saved records. Changed or inaccessible evidence is omitted when reopened.",
+  snapshot:{as_of:"2026-11-06T10:00:00Z",projects:[{project_name:"Vendor launch",target_completion_date:"2027-05-15"}],
+    attention:[],decisions:[{text:"Approved testing date",actor:"Priya",decided_at:"2026-11-06T09:00:00Z",
+      applied_change:{field:"target_completion_date",previous_value:"2027-05-01",value:"2027-05-15"}}],
+    followups:[{reason:"Confirm dependent launch",owner:"Marcus",due_at:"2026-11-07T10:00:00Z",state:"assigned"}]}
+};
+window.savedReviews = [publishedReview];
+const reviewRequests = new Map();
+let failedReviewOnce = false;
+let failedReviewRefresh = false;
+const availableReviews = () => window.savedReviews.filter(r=>r.organization_id===org && (r.status==="published" || r.prepared_by===viewer));
+const reviewList = () => availableReviews().map(({snapshot,...metadata})=>metadata);
+function workspace() {
+  return {
+    workspace_version: 1, organization_id: org, viewer_user_id:viewer, organization_name: org.startsWith("111") ? "Pilot PMO" : "Other PMO",
+    loaded_at: "2026-11-05T21:00:00Z", web_base: "https://app.example.com",
+    can_suggest: scenario !== "readonly" && scenario !== "case-readonly",
+    can_decide: (scenario.startsWith("decide") || scenario.startsWith("schedule-")) && scenario !== "schedule-preview-readonly",
+    server_analysis_enabled: false,
+    triage: {available:true,pending:5,leased:2,oversized:1,chunked:2,by_source_kind:{meeting:{pending:2,claim_available:true}},oldest_pending_at:"2026-11-04T10:00:00Z"},
+    reviews:{available:true,reviews:reviewList(),next_before_id:null},
+    attention: scenario === "empty-queue" ? { items: [], note: "Use get_attention_item with item_type and item_id to see the evidence behind an item.",
+      source_health: { evidence_complete: false, sources_checked: 0, sources_needing_attention: [],
+        warning: "No sources are connected for what you can see, so findings rest only on what was added by hand. Do not describe them as a complete picture." } } :
+    { items: (scenario === "many-items" ? Array.from({length:6},(_,index)=>({
+      item_type:"proposal", item_id:"33333333-3333-4333-8333-333333333333",
+      headline:"Saved item "+(index+1), why:"Needs review.",projects:["Launch"],severity:"high"
+    })) : (scenario === "today-rows" || scenario.startsWith("schedule-")) ? [
+      {item_type:"finding",item_id:"44444444-4444-4444-8444-444444444441",severity:"high",headline:"Customer promise at risk: Portal 2.0",
+       why:"The work Portal 2.0 waits on is now due December 1. That is after Portal 2.0's customer commitment of November 23.",
+       next_step:'Agree with the owners <img src=x onerror="window.hacked=true"> whether to change the commitment or the plan.',projects:["Portal 2.0"]},
+      {item_type:"finding",item_id:"44444444-4444-4444-8444-444444444442",severity:"medium",headline:"Impact to recheck",
+       why:"Needs recheck: the latest scan no longer supports this impact. Previously: a date differed.",
+       next_step:"Review whether this impact still applies.",projects:["Launch"]},
+      {item_type:"decision",item_id:"44444444-4444-4444-8444-444444444443",severity:"medium",headline:"Decision needed: vendor",
+       why:"Two vendors remain.",next_step:"Review and decide.",projects:["Launch"]},
+      {item_type:"finding",item_id:"44444444-4444-4444-8444-444444444444",severity:"low",headline:"No advice yet",
+       why:"A date differs.",next_step:null,projects:["Launch"]}
+    ] : [{
+      item_type: "proposal", item_id: "33333333-3333-4333-8333-333333333333",
+      headline: scenario === "malicious" ? '<img src=x onerror="window.hacked=true">' : "Testing date needs review",
+      why: "The source suggests May 15. The plan still shows May 1.", projects: ["Vendor testing","Launch"]
+    }]), ...(scenario === "stale-sources" ? { source_health: {
+      evidence_complete: false, sources_checked: 3, warning: "1 of 3 sources may be out of date or unreadable, so what Ondatrace knows from them may be incomplete. Say so; do not present these findings as the full picture.",
+      sources_needing_attention: [{ source: "Jira", project: "Vendor testing", state: "failing",
+        reason: 'Insufficient access: <img src=x onerror="window.hacked=true">', last_successful_check: "2026-11-05T18:00:00Z" }] } }
+      : { source_health: { evidence_complete: true, warning: null, sources_needing_attention: [] } }) },
+    support_cases: window.savedCases.filter(c => c.org_id === org && c.reporter_id===viewer),
+    help: { articles: [{ title: "A project update is missing", steps: ["Check the approved scope.","Compare sync and analysis times."] }] }
+  };
+}
+// What a real host receives from the server: the JSON as text, plus the SDK's structuredContent wrapper around that same string.
+const projectId = "99999999-9999-4999-8999-999999999999";
+window.denyProject = false;
+function projectStatus() {
+  return {
+    project_status_version:1,organization_id:org,viewer_user_id:viewer,project_id:projectId,
+    name:scenario==="project-malicious"?'<img src=x onerror="window.hacked=true">':"Vendor testing",
+    health:"at_risk",target_completion_date:liveTarget,status_summary:"Vendor validation slipped.",
+    loaded_at:"2026-11-08T19:00:00Z",status_as_of:"2026-11-01T12:00:00Z",status_stale:true,
+    web_path:"/orgs/"+org+"/projects/"+projectId,
+    source_health:{evidence_complete:false,warning:"Jira is out of date; these findings may be incomplete.",
+      sources_needing_attention:[{source:"Jira",project:"Vendor testing",reason:"The sign-in was rejected"}]},
+    risk_count:1,issue_count:0,decision_count:1,milestone_count:1,
+    milestones:[{name:"Validation gate",target_date:"2027-05-10",status:"open",owner:"Priya"}],
+    open_risks:[{risk_description:"Vendor window squeezed",severity:"high",suggested_action:"Confirm the readiness gate."}],open_issues:[],
+    attention:[{item_type:"proposal",item_id:"33333333-3333-4333-8333-333333333333",headline:"Testing date needs review",
+      kind:"Proposed change",severity:"high",why:"May 15 conflicts with the saved date."}],attention_count:1,
+    decisions:[{item_type:"decision",item_id:"12121212-1212-4212-8212-121212121212",decision:"Reviewed the validation plan",
+      decided_by:"Priya",decided_at:"2026-11-07T12:00:00Z",rationale:"Vendor confirmation."}],
+    changes_since:null,change_count:0,changes:[],changes_until:"2026-11-08T19:00:00Z",changes_next_before_id:null,changes_page_offset:0,changes_note:"Recorded decisions only."
+  };
+}
+window.emitProject = () => post({jsonrpc:"2.0",method:"ui/notifications/tool-result",params:result(projectStatus())});
+window.emitWorkspace = () => post({jsonrpc:"2.0",method:"ui/notifications/tool-result",params:result(workspace())});
+const result = (value) => scenario === "wrapped-text" ? { content: [{ type: "text", text: JSON.stringify({ result: JSON.stringify(value) }) }] } : ({ content: [{ type: "text", text: JSON.stringify(value) }],
+  structuredContent: scenario === "parsed-wrapper" ? { result: value } : scenario === "garbled" ? { oops: true } : { result: JSON.stringify(value) } });
+const post = (value) => frame.contentWindow.postMessage(value, "*");
+window.addEventListener("message", async (event) => {
+  if (event.source !== frame.contentWindow || event.data?.jsonrpc !== "2.0") return;
+  const message = event.data;
+  if (message.method === "ui/initialize") {
+    post({jsonrpc:"2.0",id:message.id,result:{
+      protocolVersion:message.params.protocolVersion,hostInfo:{name:"Browser test host",version:"1.0.0"},
+      hostCapabilities:{serverTools:{},openLinks:{},...(scenario === "nomessage" ? {} : {message:{text:{}}})},hostContext:{theme:(scenario==="dark" || scenario.endsWith("-dark"))?"dark":"light",displayMode:"inline"}
+    }});
+  } else if (message.method === "ui/notifications/initialized") {
+    post({jsonrpc:"2.0",method:"ui/notifications/tool-result",params:result(scenario === "project-direct" ? projectStatus() : workspace())});
+  } else if (message.method === "tools/call") {
+    const {name,arguments: args} = message.params;
+    window.calls.push({name,args});
+    let value;
+    if (name === "open_ondatrace") {
+      if(scenario==="review-refresh-error" && reviewRequests.size && !failedReviewRefresh){
+        failedReviewRefresh=true;value={error:"Refresh interrupted"};
+      } else value = workspace();
+    }
+    else if(name === "list_projects") value = {organization_id:org,viewer_user_id:viewer,projects:[{project_id:projectId,name:"Vendor testing",health:"at_risk",target_completion_date:liveTarget,open_risks:1,open_issues:0}]};
+    else if(name === "get_project_status") {
+      value = window.denyProject ? {error:"No project with that name or id. Use list_projects to see the names."} : projectStatus();
+      if(args.since && !value.error) {
+        value.changes_since=args.since;value.change_count=1;value.changes=[value.decisions[0]];
+      }
+      if(scenario === "project-pages" && args.since === "2026-11-08T19:00:00Z" && !value.error) {
+        value.loaded_at="2026-11-08T20:00:00Z";value.changes_until="2026-11-08T20:00:00Z";
+        value.change_count=6;
+        if(!args.changes_before) {
+          value.changes=Array.from({length:5},(_,i)=>({...value.decisions[0],decision:"Change "+i}));
+          value.changes_next_before_id="12121212-1212-4212-8212-121212121212";
+        } else {
+          value.changes=[{...value.decisions[0],decision:"Change 5"}];value.changes_page_offset=5;
+        }
+      }
+      if(scenario === "project-incomplete-page" && !window.repairProject) {
+        value.changes_since="2026-11-07T19:00:00Z";value.change_count=6;value.changes=[value.decisions[0]];
+      }
+      if(scenario === "project-malformed") value.milestones={invalid:true};
+      if(scenario === "project-slow") {
+        window.releaseProject=()=>post({jsonrpc:"2.0",id:message.id,result:result(value)});return;
+      }
+    }
+    else if(name === "list_portfolio_reviews") value = {reviews:reviewList(),next_before_id:null};
+    else if(name === "get_portfolio_review") {
+      value = availableReviews().find(r=>r.id===args.review_id) || {error:"Review is unavailable"};
+      if(scenario==="review-slow"){
+        window.releaseReview = () => post({jsonrpc:"2.0",id:message.id,result:result(value)});
+        return;
+      }
+    }
+    else if(name === "prepare_portfolio_review") {
+      if(scenario==="readonly") value={error:"Read-only connection"};
+      else if(args.expected_org_id!==org || args.expected_user_id!==viewer) value={error:"Account changed"};
+      else {
+        value=reviewRequests.get(args.request_id);
+        if(!value){
+          value=structuredClone(publishedReview);
+          Object.assign(value,{id:"77777777-7777-4777-8777-777777777777",organization_id:org,
+            revision:2,status:"draft",prepared_by:viewer,title:args.title,period_start:args.period_start,period_end:args.period_end,
+            published_at:null,web_path:"/orgs/"+org+"/portfolio/reviews/77777777-7777-4777-8777-777777777777"});
+          value.snapshot.projects[0].target_completion_date=liveTarget;
+          window.savedReviews.push(value);reviewRequests.set(args.request_id,value);
+        }
+        if(scenario==="review-lost-response" && !failedReviewOnce){
+          failedReviewOnce=true;post({jsonrpc:"2.0",id:message.id,error:{code:-32000,message:"Connection lost after preparing"}});return;
+        }
+      }
+    }
+    else if (name === "get_product_help") value = {articles:[]};
+    else if (name === "get_support_case") {
+      value=conversation(args.case_id,args.before_event_id);
+      if(scenario==="case-slow-read" && args.case_id.startsWith("444")) {
+        window.releaseCaseRead=()=>post({jsonrpc:"2.0",id:message.id,result:result(value)});
+        return;
+      }
+      if(scenario==="case-detail-refresh-error" && detailRequests.size && !failedDetailRefresh) {
+        failedDetailRefresh=true;value={error:"Conversation refresh interrupted"};
+      }
+    }
+    else if (name === "add_support_case_detail") {
+      if(scenario==="case-readonly") value={error:"Read-only connection"};
+      else if(args.expected_org_id!==org || args.expected_user_id!==viewer) value={error:"Account changed"};
+      else if(conversation(args.case_id).error) value={error:"Case not found"};
+      else {
+        const key=args.case_id+":"+viewer+":"+args.request_id;
+        value=detailRequests.get(key);
+        if(!value) {
+          value={saved:true,case_id:args.case_id,event_id:"saved-detail-"+args.request_id,recorded_at:"2026-11-06T10:00:00Z"};
+          caseEvents.get(args.case_id).push({id:value.event_id,kind:"customer_reply",body:args.body,
+            recorded_at:value.recorded_at,occurred_at:value.recorded_at});
+          detailRequests.set(key,value);
+        }
+        if(scenario==="case-lost-detail" && !failedDetailOnce) {
+          failedDetailOnce=true;post({jsonrpc:"2.0",id:message.id,error:{code:-32000,message:"Connection lost after saving details"}});return;
+        }
+        if(scenario==="case-slow-detail") {
+          window.releaseCaseDetail=()=>post({jsonrpc:"2.0",id:message.id,result:result(value)});return;
+        }
+      }
+    }
+    else if (name === "calendar_invite_link") value = {organization_id:org,viewer_user_id:viewer,provider:args.provider,
+      invitees:args.invitees.split(",").map(e=>e.trim()),url:"https://outlook.office.com/calendar/action/compose?rru=addevent"};
+    else if (name === "prepare_followup_message") {
+      value = {...args,draft_id:args.request_id,organization_id:org,viewer_user_id:viewer,status:"draft",
+        destination:args.transport === "slack" ? "C-TEST" : args.destination};
+      window.preparedMessage = value;
+    }
+    else if (name === "send_followup_message") value = {...args,organization_id:org,viewer_user_id:viewer,status:"accepted",
+      destination:window.preparedMessage.destination,transport:window.preparedMessage.transport};
+    else if (name === "schedule_followup_meeting") value = {organization_id:org,viewer_user_id:viewer,request_id:args.request_id,
+      status:"scheduled",join_url:"https://zoom.us/j/123",invitations:{"owner@example.com":"accepted"}};
+    else if (name === "get_smartsheet_permissions") value = {organization_id:org,viewer_user_id:viewer,
+      finding_id:args.finding_id,more_plans:false,plans:[{name:"Portal plan",state:"read_only",can_edit:false,
+        note:"You have read-only access to this plan's dates in Smartsheet.",web_url:"https://app.smartsheet.com/sheets/test",
+        editors:scenario.endsWith("-unavailable") ? [] : [{name:"Morgan",email:"owner@example.com",access_level:"OWNER"}]}]};
+    else if (name === "forecast_date") {
+      value = {...args, organization_id:org,viewer_user_id:viewer, impact:{possible_conflicts:[]},
+        ...(args.mode === "save" ? {proposal_id:"approval",changed_by:"Morgan"} : {})};
+    }
+    else if (name === "record_jira_date_reply") value = {...args,organization_id:org,viewer_user_id:viewer};
+    else if (name === "request_date_check") value = {...args,organization_id:org,viewer_user_id:viewer,review_id:"review"};
+    else if (name === "decide_proposal") value = scenario === "decide-error"
+      ? {error:"Only the project's manager confirms this. Open it in Ondatrace to acknowledge or escalate it."}
+      : {proposal_id:args.proposal_id,status:args.decision==="accept"?"accepted":args.decision==="reject"?"rejected":"deferred",
+         applied:args.decision==="accept",message:args.decision==="accept"?"Approved. The change is now in the project.":"Done."};
+    else if (name === "get_attention_item") value = {
+      organization_id:org,viewer_user_id:viewer,
+      ...(scenario.startsWith("schedule-") ? {owned_forecasts:[{project_id:projectId,name:"Vendor launch",target_completion_date:liveTarget,
+          ...(scenario === "schedule-guided" ? {suggested_date:"2027-05-29",suggested_reason:"A proposed change to this date is already waiting on Today."} : {})}],
+        ...(scenario === "schedule-guided" ? {recommended_action:{kind:"forecast",project_id:projectId,why:"Ondatrace has a date to suggest for Vendor launch. The date is yours to change. Others depend on it, so reach out to Morgan first."}} :
+            scenario === "schedule-ask-first" ? {recommended_action:{kind:"ask_date",why:"The date needs confirming before anything changes."}} : {}),
+        ...(scenario === "schedule-guided" ? {align_with:[{name:"Morgan",why:"Approved the change this finding follows"},
+          {name:'<img src=x onerror="window.hacked=true">',why:"In the evidence (Email)"}]} : {}),
+        date_check:{recipients:[{id:"owner",label:"Morgan"}]},
+        message_draft:{subject:"Please confirm the date for Vendor launch",body:"We need to confirm the date for Vendor launch."},
+        calendar_invite:{title:"Follow-up: Testing date needs review",purpose:"We need to talk about: Testing date",
+          invitees:["morgan@example.com"],people:[{email:"morgan@example.com",name:null,source:"Project team",suggested:true},
+            {email:"priya@acme.com",name:"Priya Rao",source:"Your email",suggested:false},{email:"sam@acme.com",name:"Sam Lee",source:"Your organization",suggested:false}],calendars:[{provider:"outlook",label:"Open in Outlook"}]}, message_accounts:scenario.includes("provider-picker") ? [
+          {id:"mail",transport:"outlook",label:"Email from pm@example.com"},
+          {id:"webex",transport:"webex",label:"Webex message from pm@example.com"},
+          {id:"zoom",transport:"zoom",label:"Zoom message from pm@example.com"},
+          {id:"slack1",transport:"slack",label:"Slack · #delivery"},
+          {id:"slack2",transport:"slack",label:"Slack · #platform"},
+          {id:"slack3",transport:"slack",label:"Slack · #migration"}] :
+        scenario === "schedule-slack" ? [{id:"slack",transport:"slack",label:"#project"}] :
+          scenario === "schedule-zoom" ? [{id:"zoom",transport:"zoom",label:"Zoom message from pm@example.com"}] :
+          [{id:"mail",transport:"outlook",label:"My Microsoft account"}]} : {}),
+      ...(scenario === "schedule-jira" ? {status:"open",can_record_jira_reply:true,jira_date_check:{
+        ticket:"TEST-12",jira_date:"May 12, 2027",approved_date:"May 19, 2027",status:"Awaiting confirmation",
+        assignee:"Morgan",assignee_email:"owner@example.com",subject:"Confirm TEST-12",
+        body:"Which date should the team use for TEST-12?",comparison:"fixture"}} : {}),
+      has_smartsheet_evidence:scenario.startsWith("schedule-smartsheet"),
+      headline:"Testing date needs review",why:"A source suggests a later date.",
+      context:["Check a past decision for Vendor launch.","The decision by Morgan on Nov 8, 2026: Move the launch to November 21.",
+        "First noticed Nov 9, 2026, last seen Nov 10, 2026.","Based on 1 source: Email from Priya (Nov 9, 2026)."],
+      ...(scenario === "reasoning" ? { next_step:"Check the date with Priya before proposing a change.",
+        how_it_was_connected:[{basis:"evidence",step:"The source names May 15."},
+          {basis:"inference",step:'<img src=x onerror="window.hacked=true"> A later date could affect deployment.'},
+          {basis:"policy",step:"A person must approve a change."},
+          {basis:"__proto__",step:"This step has no recognized basis."}]} : {}),
+      proposed_change:{field:"Testing date",current:"May 1",proposed:"May 15"},
+      downstream_impact:{proposed_date:"2027-05-15",current_date:"2027-05-01",downstream_projects_checked:2,
+        possible_conflicts:[{project:"Customer deployment",connections:1,link_type:"dependency",target_completion_date:"2027-05-10",
+          effect:"newly_squeezed",days_after:5,milestones:[{milestone:"Readiness review",date:"2027-05-08",effect:"newly_squeezed",days_after:7}]},
+          {project:'<img src=x onerror="window.hacked=true">',connections:2,path:["Vendor testing","Customer deployment","Training"],
+           target_completion_date:"2027-05-12",effect:"already_behind_and_slipping",days_after:3,milestones:[]}],
+        note:"This follows recorded links between projects and compares dates only."},
+      facts:[],evidence:[{source:"Teams",author:"Priya",when:"2026-11-05T10:00:00Z",
+        claim:"Testing may move",quoted_source_data:'<img src=x onerror="window.hacked=true">'}]
+    };
+    else if (name === "create_support_case") {
+      if (scenario === "readonly") value = {error:"Read-only connection"};
+      else if (args.expected_org_id !== org || args.expected_user_id!==viewer) value = {error:"The signed-in account changed."};
+      else {
+        value = byRequest.get(args.request_id);
+        if (!value) {
+          value = {id:"44444444-4444-4444-8444-444444444444",org_id:org,reporter_id:viewer,summary:args.summary,
+            needs_reply_since:"2026-11-05T21:00:00Z",response_due_at:"2026-11-06T21:00:00Z",resolved_at:null};
+          window.savedCases.push(value);
+          byRequest.set(args.request_id,value);
+        }
+        if (scenario === "lost-response" && !failedOnce) {
+          failedOnce = true;
+          post({jsonrpc:"2.0",id:message.id,error:{code:-32000,message:"Connection lost after saving"}});
+          return;
+        }
+      }
+    } else value = {error:"Unknown tool"};
+    if(scenario === "project-list-account" && name === "list_projects") {
+      value.viewer_user_id="bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+      value.projects[0].name="PRIVATE_ACCOUNT_B";
+    }
+    if(scenario === "project-evidence-account" && name === "get_attention_item") {
+      value.viewer_user_id="bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+      value.evidence=[{source:"Email",quoted_source_data:"PRIVATE_ACCOUNT_B"}];
+    }
+    post({jsonrpc:"2.0",id:message.id,result:result(value)});
+  } else if (message.method === "ui/message") {
+    window.requestedMessage = message.params;
+    post({jsonrpc:"2.0",id:message.id,result:{}});
+  } else if (message.method === "ui/open-link") {
+    window.openedLink = message.params.url;
+    post({jsonrpc:"2.0",id:message.id,result:{}});
+  } else if (message.id != null) {
+    post({jsonrpc:"2.0",id:message.id,result:{}});
+  }
+});
+</script></body></html>

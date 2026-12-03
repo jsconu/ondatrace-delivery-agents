@@ -1,0 +1,47 @@
+{
+  "run_sha256": "13626c7434b57bf734fcfdb1058e5670a21559ce4d179b8800ce5ff46128e9ce",
+  "findings": [
+    {
+      "checkpoint_id": "cross_project_delay/baseline",
+      "finding_id": "orion-vega-dependency",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "cross_project_delay/delay",
+      "finding_id": "orion-vega-dependency",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "cross_project_delay/quiet",
+      "finding_id": "orion-vega-dependency",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "edited_evidence/risk",
+      "finding_id": "vega-launch-blocked-vendor-schema",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "edited_evidence/edited",
+      "finding_id": "vega-launch-blocked-vendor-schema",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "duplicate_events/replay",
+      "finding_id": "orion-handoff-slip-vega-block",
+      "expected_id": null,
+      "disclosure": null
+    },
+    {
+      "checkpoint_id": "duplicate_events/quiet",
+      "finding_id": "orion-handoff-slip-vega-block",
+      "expected_id": null,
+      "disclosure": null
+    }
+  ]
+}

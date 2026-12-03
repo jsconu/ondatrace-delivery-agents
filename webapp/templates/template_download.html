@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Your templates — Ondatrace{% endblock %}
+{% block content %}
+  {% if error %}
+    <h1>Download not available</h1>
+    <p>{{ error }}</p>
+    <p class="muted">If you bought a template and can't get your files, email
+      <a href="mailto:ondatrace@ondatrace.com">ondatrace@ondatrace.com</a> with your receipt and we'll send them.</p>
+  {% else %}
+    <h1>Thank you. Your files are ready.</h1>
+    <p>{{ name }}: download each file below. Bookmark this page to download them again for {{ days }} days.</p>
+    <ul class="download-list">
+      {% for f in files %}
+        <li><a href="/templates/download/{{ session_id }}/{{ f }}" download>{{ f }}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="muted">Start with the Quick Start guide. Questions:
+      <a href="mailto:ondatrace@ondatrace.com">ondatrace@ondatrace.com</a>.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Ondatrace workspace</title><!-- APP_STYLE --></head>
+<body>
+<div class="workspace-shell">
+<header class="app-bar"><div class="brand" aria-label="Ondatrace"><svg width="29" height="29" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="7"/><path d="M32 14 37 27 50 32 37 37 32 50 27 37 14 32 27 27Z" fill="none" stroke="#2bb3a4" stroke-width="2.7" stroke-linejoin="round"/></svg><span>ondatrace</span></div>
+<div class="app-bar-actions"><span id="workspace-name" class="workspace-name">Your workspace</span><button type="button" id="header-help" data-panel="support" aria-label="Help and support" title="Help and support">?</button></div></header>
+<nav class="workspace-nav" aria-label="Workspace">
+<button type="button" data-panel="attention" aria-pressed="true" aria-current="page">Today</button>
+<button type="button" data-panel="projects" aria-pressed="false">Projects</button>
+<button type="button" data-panel="reviews" aria-pressed="false">Reviews</button>
+<button type="button" data-panel="setup" aria-pressed="false">Setup</button>
+
+</nav>
+<main class="workspace-main">
+<header id="page-header" class="page-header"><h1 id="page-title" tabindex="-1">Today</h1><span id="today-summary" class="today-summary"></span><button id="refresh" class="quiet" type="button" title="Refresh saved information" aria-label="Refresh saved information">↻</button></header>
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="attention" class="view-panel">
+<div data-view="list"><div id="attention-list"></div><button id="more-attention" class="quiet" type="button" hidden>Show more</button><button id="completed-history" class="quiet" type="button" hidden>Completed suggestions in web app ↗</button>
+<details class="coverage"><summary id="coverage-summary">Source coverage</summary><p id="analysis-status"></p><p id="triage-status"></p><button id="ask-triage" type="button" hidden>Ask assistant to review 3 updates</button></details></div>
+<div data-view="detail" hidden><button type="button" class="back" data-back="attention">← Back to Today</button><div id="detail" class="detail-panel" tabindex="-1"></div></div></section>
+<section id="projects" class="view-panel" hidden>
+<div data-view="list"><p class="section-intro">Saved status and evidence for projects you can see.</p><div id="project-list"></div></div>
+<div data-view="detail" hidden><button type="button" class="back" data-back="projects">← Back to projects</button><div id="project-status" class="detail-panel" tabindex="-1"></div></div>
+<div data-view="evidence" hidden><button type="button" class="back" id="back-to-project">← Back to project</button><div id="project-evidence" class="detail-panel" tabindex="-1"></div></div>
+</section>
+<section id="reviews" class="view-panel" hidden><div data-view="list">
+<p class="section-intro">Prepare a summary of your projects for a chosen period, including key dates, concerns, decisions and follow-up work. Review the draft, then publish a saved version your team can reopen.</p><div class="section-actions"><button type="button" id="new-review" class="primary">New review</button></div>
+<p id="review-scope-notice" class="section-intro"></p><div id="review-list"></div>
+<button id="older-reviews" type="button" hidden>Older reviews</button><button id="web-reviews" class="quiet" type="button" hidden>Open reviews in Ondatrace</button>
+</div><div data-view="detail" hidden><button type="button" class="back" data-back="reviews">← Back to reviews</button><div id="review-detail" class="detail-panel" tabindex="-1"></div></div>
+<div data-view="new" hidden><button type="button" class="back" data-back="reviews">← Back to reviews</button><div class="panel">
+<p class="section-intro">Capture stored dates, shared attention, decisions and follow-through. Review and publish the exact draft in Ondatrace.</p>
+<form id="review-form">
+<label>Review title<input id="review-title" value="Portfolio review" maxlength="180" required></label>
+<div class="form-grid"><label>Period start<input id="review-start" type="date" required></label><label>Period end<input id="review-end" type="date" required></label></div>
+<div class="form-actions"><button id="prepare-review" type="button">Create draft</button><button id="clear-review" type="button">Reset</button></div></form></div></div></section>
+<section id="setup" class="view-panel" hidden><div data-view="list"><p class="section-intro">Check your connection and get set up. Sign-in and administration open in Ondatrace on the web.</p><p class="section-intro">Already connected Slack, Jira or Microsoft in Claude or ChatGPT? You can ask your assistant to send a specific approved observation to your private Ondatrace evidence inbox. Those host connections do not sync automatically, and the note is not shared with your team.</p><div id="setup-list" role="list"></div></div></section>
+<section id="support" class="view-panel" hidden>
+<div data-view="list"><section id="help" class="product-help">
+<form id="help-form"><label>Find help<input id="help-query" maxlength="300" placeholder="For example, a missing update"></label><button id="search-help" type="button">Search reviewed help</button></form><div id="help-results"></div><button id="web-help" type="button" hidden>Open help and external contact</button></section><div class="section-actions"><button type="button" id="report-issue" class="primary">Report an issue</button></div><div id="case-list"></div></div>
+<div id="case-conversation" data-view="detail" hidden><button type="button" class="back" data-back="support">← Back to support</button>
+<div id="case-detail" class="detail-panel" tabindex="-1"></div>
+<div class="form-actions"><button id="refresh-case" type="button">Reload conversation</button><button id="older-case-messages" type="button" hidden>Older messages</button><button id="newest-case-messages" type="button" hidden>Newest messages</button></div>
+<div class="panel"><h3>Add product details</h3><p>Omit patient information, source-message copies and credentials.</p><p id="case-reply-scope" class="muted"></p>
+<form id="case-reply-form"><label>Additional details<textarea id="case-reply-body" maxlength="4000" rows="4" required></textarea></label>
+<div class="form-actions"><button id="send-case-detail" type="button">Send details</button><button id="clear-case-detail" type="button">Clear detail draft</button></div></form></div>
+</div>
+<div data-view="new" hidden><button type="button" class="back" data-back="support">← Back to support</button><div class="panel"><p>Product details only. Omit patient information and credentials.</p><p id="case-scope-notice" class="muted"></p>
+<form id="case-form"><label>Summary<input id="summary" maxlength="180" required></label><label>What happened?<textarea id="description" maxlength="4000" rows="4" required></textarea></label>
+<label>Impact<select id="priority"><option value="normal">I need help</option><option value="blocked">Our review is blocked</option><option value="critical">Possible exposure, wrong change or outage</option></select></label>
+<div class="form-actions"><button id="submit-case" type="button">File support case</button><button id="new-draft" type="button">Clear draft for a new issue</button></div></form>
+<p class="muted">A saved case confirms intake. A human response is tracked separately.</p></div></div>
+</section>
+
+<details class="workspace-info"><summary>Workspace details</summary><p id="scope" class="muted">Connecting to Ondatrace…</p><p id="workspace-grant" class="muted"></p></details>
+</main></div><!-- APP_SCRIPT -->
+</body></html>

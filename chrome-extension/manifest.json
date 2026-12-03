@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Ondatrace — Project Intelligence",
+  "version": "0.1.0",
+  "description": "Review project evidence from the page you are working in.",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_title": "Open Ondatrace"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  }
+}

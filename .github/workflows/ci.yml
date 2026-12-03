@@ -1,0 +1,62 @@
+name: CI
+
+# master is checked on every push; other branches through their pull request, so a branch with an
+# open PR isn't tested twice. Documentation-only changes skip the suite. A newer push to the same
+# branch or PR cancels the run it replaces.
+on:
+  # Text-only changes (docs, Markdown, benchmark results, artifacts) don't need the test suite.
+  push:
+    branches: [master]
+    paths-ignore: ['**.md', 'docs/**', 'artifacts/**', 'templates/**', 'benchmarks/**/results/**', '.claude/**']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'artifacts/**', 'templates/**', 'benchmarks/**/results/**', '.claude/**']
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # A normal run takes about 4 minutes; stop a hung one instead of burning the 6-hour default.
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: pmo
+          POSTGRES_PASSWORD: pmo
+          POSTGRES_DB: pmo_agents
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pmo"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://pmo:pmo@localhost:5432/pmo_agents
+      TEST_DATABASE_URL: postgresql://pmo:pmo@localhost:5432/pmo_agents_test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          # The version the production image runs (Dockerfile), so CI tests what ships.
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Apply migrations to test database
+        run: python db/apply_migrations.py --test
+
+      # `pytest`'s own addopts (-m 'not live') already excludes tests needing a real
+      # ANTHROPIC_API_KEY -- no secrets are configured or needed for this job.
+      - name: Run offline test suite
+        run: pytest -v

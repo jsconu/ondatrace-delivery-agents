@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Settings — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Settings</h1>
+  {% if request.query_params.get("saved") == "role" %}<div class="flash flash-success" role="status">Saved. Today now starts from your role.</div>{% endif %}
+  {% if leader_requested %}<div class="flash flash-info" role="status">Your Owner has been asked to confirm you as a leader. Until then, Today starts from your own projects as a project manager.</div>{% endif %}
+
+  {% if not paused("mcp") %}
+  <section>
+    <h2>Claude access</h2>
+    {% for g in claude_connections %}
+      <p><span class="pill pill-ok">Connected</span> <bdi>{{ g.client_name }}</bdi> {{ 'can read and save updates here' if 'suggest' in g.scopes else 'can only read here' }}{% if g.last_used_at %}. Last used {{ g.last_used_at | when }}{% endif %}.</p>
+    {% else %}
+      <p><span class="pill">Not connected</span> In Claude, go to Settings, then Connectors, and add Ondatrace with this address: <code>https://app.ondatrace.com/mcp</code></p>
+    {% endfor %}
+    <p><a href="/account/assistants">Manage access</a> to see what Claude can do in Ondatrace or disconnect it.</p>
+  </section>
+  {% endif %}
+
+  {% if design_partner_term and design_partner_term.active %}
+  <section>
+    <h2>Your plan</h2>
+    <p>Design partner: Team is free for this account, for up to 5 people, until {{ design_partner_term.ends_at.strftime('%B %d, %Y') }}. No card is needed.</p>
+    <p>After that date the account goes back to the free plan. Nothing is deleted, no project is closed and nobody is removed. You can <a href="/orgs/{{ org_id }}/billing/start">choose a paid plan</a> at any time to keep Team.</p>
+  </section>
+  {% endif %}
+  {% if plan.is_free %}
+  <section>
+    <h2>Your plan</h2>
+    <p>Free plan: one person, one project. Your own Claude reads your tools and saves updates here, so nothing in
+      Ondatrace connects to your tools or reads them on its own.</p>
+    <p><a href="/orgs/{{ org_id }}/welcome">See the plan and compare Team</a></p>
+  </section>
+  <section>
+    <h2>Your account</h2>
+    <ul class="list">
+      <li><a href="/orgs/{{ org_id }}/assistant-activity">What Claude did</a> <span class="muted">every update it saved and review it ran</span></li>
+      <li><a href="/account/password">Password</a> and <a href="/account/security">two-factor login</a></li>
+    </ul>
+  </section>
+  {% else %}
+  {% if outcome %}
+  <section>
+    <h2>What this pilot is for</h2>
+    <p><b>{{ outcome.outcome }}</b>{% if outcome.leader_email %} · accountable: {{ outcome.leader_email }}{% endif %}</p>
+    {% if outcome.commitments %}<ul class="list">{% for c in outcome.commitments %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+    {% if org_membership and org_membership.is_owner %}<p><a href="/orgs/{{ org_id }}/pilot-setup?change=outcome">Change it</a></p>{% endif %}
+  </section>
+  {% endif %}
+
+  <section>
+    <h2>Your role here</h2>
+    <p class="muted">This decides what Today leads with: the portfolio for a leader, your own projects for a project manager.</p>
+    <form method="post" action="/orgs/{{ org_id }}/pilot-setup/role">
+      <input type="hidden" name="next" value="/orgs/{{ org_id }}/settings?saved=role">
+      <fieldset>
+        <legend>I'm a</legend>
+        {% for value, label in roles.items() %}
+          <label class="radio-option">
+            <input type="radio" name="work_role" value="{{ value }}" required{% if role == value %} checked{% endif %}>
+            {{ label }}{% if value == "leader" and not (org_membership and org_membership.is_owner) %} <span class="muted">· your Owner confirms this</span>{% endif %}
+          </label>
+        {% endfor %}
+      </fieldset>
+      <button type="submit">Save</button>
+    </form>
+    <p class="muted">{% if org_membership and org_membership.is_owner %}Who runs each project is set on its page, under People.{% else %}Your organization's Owner sets which projects you run.{% endif %}</p>
+  </section>
+
+  <section id="sharing" aria-labelledby="sharing-heading">
+    <h2 id="sharing-heading">Sharing with your leaders</h2>
+    <p class="muted">Your organization's leaders see takeaways from your own email and meetings: what changed, which
+      project, how serious, and where it came from. They never see the quotes, the sender or the message itself.
+      This applies when the email or meeting involves people on the project and is about the project. Health, pay,
+      performance and personal matters are never shared. Anything else waits for you to share it or keep it.</p>
+    {% if saved == "sharing" %}<p class="flash flash-success" role="status">Saved.</p>{% endif %}
+    <form method="post" action="/orgs/{{ org_id }}/settings/sharing">
+      {% for kind, label in (("email", "Your email"), ("meetings", "Your meetings")) %}
+        <fieldset>
+          <legend>{{ label }}</legend>
+          <label class="radio-option"><input type="radio" name="{{ kind }}" value="auto"{% if sharing[kind] == "auto" %} checked{% endif %}> Share takeaways automatically</label>
+          <label class="radio-option"><input type="radio" name="{{ kind }}" value="ask"{% if sharing[kind] == "ask" %} checked{% endif %}> Ask me first</label>
+        </fieldset>
+      {% endfor %}
+      <button type="submit">Save</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Usage</h2>
+    <p><a href="/orgs/{{ org_id }}/usage">{{ "Pilot usage" if org_membership and org_membership.is_owner or role == "leader" else "Your usage" }}</a>
+      <span class="muted">tools connected, last active and reviews; counts only, never content</span></p>
+  </section>
+
+  {% if org_membership and (org_membership.is_owner or org_membership.is_admin) %}
+    <section>
+      <h2>Organization</h2>
+      <ul class="list">
+        <li><a href="/orgs/{{ org_id }}/members">Members</a> <span class="muted">who's here and what they can see</span></li>
+        {% if org_membership.is_owner %}
+          {% if server_ai_on() %}<li><a href="/orgs/{{ org_id }}/automation">Analysis schedule and AI usage</a> <span class="muted">when Ondatrace reads new work, and what it costs</span></li>
+          {% else %}<li><a href="/orgs/{{ org_id }}/automation">Background checks</a> <span class="muted">turn them on or off, and set your timezone</span></li>{% endif %}
+          <li><a href="/orgs/{{ org_id }}/memory">Agent memory</a> <span class="muted">lessons waiting for your approval</span></li>
+          <li><a href="/orgs/{{ org_id }}/billing/invoices">Billing</a> <span class="muted">your plan, invoices and payment details</span></li>
+          {% if pilot_sources is not none %}
+            <li><a href="/orgs/{{ org_id }}/pilot-setup?change=sources">Pilot sources</a> <span class="muted">{{ pilot_sources | join(", ") }}, plus meeting transcripts</span></li>
+          {% endif %}
+        {% endif %}
+      </ul>
+    </section>
+  {% endif %}
+  {% endif %}
+{% endblock %}

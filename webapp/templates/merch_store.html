@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Merch — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Merch</h1>
+  <p class="muted">Personal only — themed gear matching your gamification progress. Win a level's quest for a free item in that theme, or buy any item any time.</p>
+
+  <p>
+    <a href="/orgs/{{ org_id }}/merch/orders">Order history &rarr;</a>
+    &middot;
+    <a href="/orgs/{{ org_id }}/merch/address">{{ "Update" if has_address else "Add" }} shipping address &rarr;</a>
+  </p>
+
+  {% if unclaimed_rewards %}
+    <section>
+      <h2>Unclaimed rewards</h2>
+      <p class="muted">You've won these levels but haven't claimed your free item yet.</p>
+      <ul class="list">
+        {% for r in unclaimed_rewards %}
+          <li>
+            Level {{ r.level }}
+            <a href="/orgs/{{ org_id }}/merch/claim/{{ r.level }}">Claim your free item &rarr;</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <section>
+    <h2>Catalog</h2>
+    {% if products %}
+      <table class="table">
+        <thead><tr><th>Item</th><th>Theme</th><th>Price</th><th></th></tr></thead>
+        <tbody>
+          {% for p in products %}
+            <tr>
+              <td>{{ p.name }}</td>
+              <td>{{ p.theme or "—" }}</td>
+              <td>${{ "%.2f"|format(p.price_cents / 100) }}</td>
+              <td>
+                <form method="post" action="/orgs/{{ org_id }}/merch/checkout/{{ p.key }}" class="inline-form">
+                  <button type="submit" class="primary">Buy</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No merchandise is available right now.</p>
+    {% endif %}
+  </section>
+{% endblock %}

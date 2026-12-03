@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Connect Jira — Ondatrace{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="/orgs/{{ org_id }}/sources">&larr; Back to Sources</a></p>
+  <h1>Connect Jira</h1>
+  <p class="lede">Connect your Jira site once. Ondatrace lists its projects next, and you pick which to bring in.
+    It only reads; it never changes anything in Jira.</p>
+  {% if sign_in_available %}
+    <p><a class="btn-link" href="/orgs/{{ org_id }}/sources/jira/connect">Sign in with Atlassian</a>
+      <span class="muted small">Quickest: no token to make or paste.</span></p>
+    <p class="muted">Or connect with an API token instead:</p>
+  {% endif %}
+  <form method="post" action="/orgs/{{ org_id }}/sources/jira/connect" class="stacked-form">
+    <label>Jira address <input type="url" name="site_url" placeholder="https://your-team.atlassian.net" value="{{ site_url or '' }}" required></label>
+    <label>Your Atlassian email <input type="email" name="email" autocomplete="username" value="{{ email or '' }}" required></label>
+    <label>API token <input type="password" name="api_token" autocomplete="off" required {% if error %}autofocus{% endif %}>
+      <span class="muted">Make one at id.atlassian.com &rarr; Security &rarr; API tokens. Either kind works; with
+        "Create API token with scopes", choose Jira and the <code>read:jira-work</code> scope. Ondatrace sees the
+        projects your Jira account can see. Tokens expire after at most a year. It's stored encrypted.</span></label>
+    <div class="actions"><button type="submit" class="primary" data-loading-text="Connecting…">Connect and list projects</button></div>
+  </form>
+{% endblock %}

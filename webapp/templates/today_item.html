@@ -1,0 +1,427 @@
+{% extends "base.html" %}
+{% from "_attention.html" import action_forms, guidance %}
+{% from "_source_mark.html" import mark as source_mark %}
+{% block title %}{{ item.headline }} — Ondatrace{% endblock %}
+{% block styles %}
+<style>
+@view-transition { navigation: auto; }
+/* The shared animation is in style.css (Today card zoom). */
+@media (prefers-reduced-motion: no-preference) {
+  .item-head { view-transition-name: today-selected-card; }
+}
+</style>
+{% endblock %}
+{% block content %}
+  {% set actionable = (item.type == "finding" and item.status == "open")
+                      or (item.type == "proposal" and item.status == "open")
+                      or item.kind == "decision_outcome" %}
+  {% set sources = item.evidence | rejectattr("is_meeting") | list %}
+  {% set meetings = item.evidence | selectattr("is_meeting") | list %}
+
+  <p class="back-link"><a href="/orgs/{{ org_id }}/today?zoom={{ item.type }}-{{ item.id }}">&larr; Back to Today</a></p>
+  {% if pilot_measurement_enabled and item.type in ['finding','proposal','decision'] %}
+  <details id="pilot-review"{% if pilot_saved %} open{% endif %}><summary>Help improve this pilot</summary>
+    {% if pilot_saved %}<p role="status">Pilot feedback saved. Thank you.</p>{% endif %}
+    <form method="post" action="/orgs/{{ org_id }}/attention/{{ item.type }}/{{ item.id }}/pilot-review">
+      <input type="hidden" name="request_id" value="{{ pilot_measurement_request_id }}">
+      <label>Was this useful?<select name="assessment" required>
+        <option value="uncertain">Not sure yet</option><option value="useful">Useful</option><option value="not_useful">Not useful</option>
+      </select></label>
+      <label>Time spent reviewing, in seconds (optional)<input type="number" name="review_seconds" min="0" max="86400"></label>
+      <label>What happened after following up?<select name="follow_through">
+        <option value="pending">Still waiting / have not acted</option><option value="helped">It helped</option>
+        <option value="no_change">No change</option><option value="worse">Things got worse</option>
+      </select></label>
+      <p class="muted">Your feedback helps us assess the pilot. It does not resolve this item or change recorded outcomes.</p>
+      <button type="submit" class="btn">Save feedback</button>
+    </form>
+  </details>
+  {% endif %}
+
+  <header class="item-head" data-today-detail="{{ item.type }}-{{ item.id }}">
+    <div class="item-pills">
+      <span class="badge badge-{{ item.severity }}">{{ item.severity }}</span>
+      {% if item.decision_needed %}<span class="badge badge-pending">decision needed</span>{% endif %}
+      {% if item.only_you and item.shared_with_leaders %}<span class="badge badge-private">shared with your leaders as a takeaway</span>
+      {% elif item.only_you %}<span class="badge badge-private">only you can see this</span>{% endif %}
+      <span class="item-kind">{{ item.kind | replace('_', ' ') }}</span>
+    </div>
+    <h1>{{ item.headline }}</h1>
+    {% if item.why %}<p class="item-lede">{{ item.why }}</p>{% endif %}
+    {% if finding_context %}<ul class="item-context" aria-label="Context">{% for line in finding_context %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+    <dl class="item-facts">
+      {% if item.projects %}
+        <div><dt>Projects</dt><dd>{% for p in item.projects %}<a href="/orgs/{{ org_id }}/projects/{{ p.id }}">{{ p.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
+      {% endif %}
+      {% if item.first_observed_at %}<div><dt>First seen</dt><dd>{{ item.first_observed_at | when }}</dd></div>{% endif %}
+      {% if item.today_review_on %}<div><dt>Prepared for review</dt><dd>{{ item.today_review_on | day }}</dd></div>{% endif %}
+      {% if item.last_observed_at %}<div><dt>Last updated</dt><dd>{{ item.last_observed_at | when }}</dd></div>{% endif %}
+      {% if item.reviewed_at %}<div><dt>Reviewed</dt><dd>{{ item.reviewed_at | when }}{% if item.reviewed_by %} · {{ item.reviewed_by }}{% endif %}</dd></div>{% endif %}
+      {% if item.confidence is not none %}<div><dt>Confidence</dt><dd>{{ (item.confidence * 100) | round | int }}%</dd></div>{% endif %}
+      {% if item.verification_status %}<div><dt>Connection</dt><dd>{{ item.verification_status }}</dd></div>{% endif %}
+      {% if item.applied_change %}<div><dt>Approved {{ item.applied_change.field | replace('_', ' ') }}</dt>
+        <dd>{{ item.applied_change.previous_value if item.applied_change.previous_value is not none else 'not set' }}
+          → {{ item.applied_change.value if item.applied_change.value is not none else 'not set' }}</dd></div>{% endif %}
+      <div><dt>Sources</dt><dd>{{ item.evidence | length }}</dd></div>
+    </dl>
+  </header>
+
+  {% if item.kind == 'possible_connection' and item.currently_observed == false %}
+    <div class="flash flash-info">The latest scan no longer observes this evidence. This history is preserved; confirmation requires current supporting evidence.</div>
+  {% endif %}
+  {% if notice %}<div class="flash flash-success" role="status">{{ notice }}</div>{% endif %}
+  {% if item.takeaway_only %}
+    <div class="flash flash-info" role="note">Shared by the project manager as a takeaway. The email, chat or meeting it came from stays with them.</div>
+  {% elif item.only_you and item.shared_with_leaders %}
+    <div class="flash flash-info" role="note">Your leaders see this takeaway: what changed, the project and where it came from. They don't see the quotes, the sender or the message itself.
+      <form method="post" action="/orgs/{{ org_id }}/attention/{{ item.type }}/{{ item.id }}/share" class="inline-form">
+        <button type="submit" name="decision" value="keep" class="btn-link">Keep this to myself</button>
+      </form>
+    </div>
+  {% elif item.only_you %}
+    <div class="flash flash-info" role="note">Only you can see this. It comes from your own email, chat or meetings.
+      {% if item.can_share %}Share it with your leaders? They'd see what changed, not the quotes.
+        <form method="post" action="/orgs/{{ org_id }}/attention/{{ item.type }}/{{ item.id }}/share" class="inline-form">
+          <button type="submit" name="decision" value="share">Share with my leaders</button>
+          <button type="submit" name="decision" value="keep" class="btn-link">Keep to myself</button>
+        </form>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if disputed %}<div class="flash flash-error" role="status">Disputed. This doesn't count as confirmed until the dispute is resolved.</div>{% endif %}
+
+  {% if item.kind == "recorded_decision" %}
+    <div class="flash flash-info" role="note">{% if item.applied_change %}This task change was approved and applied.{% else %}This decision has been recorded.{% endif %}
+      {% if item.status != 'active' %}Its decision is {{ item.status | replace('_', ' ') }}.{% endif %}
+      {% if item.decision.outcome_status in ('achieved', 'improving') %}Recorded outcome: {{ item.decision.outcome_status }}.{% endif %}
+      Follow-through is reviewed separately.</div>
+  {% elif not actionable and item.kind != "decision_needed" %}
+    <div class="flash flash-success" role="status">This item has already been {{ item.status | replace('_', ' ') }}. It's shown here for reference.</div>
+  {% endif %}
+
+  {% if item.type == 'proposal' and item.status == 'accepted' %}
+    <div class="flash flash-info" role="note">Accepted in Ondatrace.
+      {% for update in item.external_updates %}{{ update.tool | capitalize }} update for {{ update.record_id }}: {{ update.status }}.{% else %}An external update is not recorded.{% endfor %}
+    </div>
+  {% endif %}
+
+  <section class="item-section" aria-labelledby="next-steps-heading">
+    <h2 id="next-steps-heading">Suggested next steps</h2>
+    <p class="section-intro">Drafted from the evidence below. Nothing changes until you choose an action.</p>
+    <div class="panel item-actions">
+      {% if item.action %}<p class="item-next"><strong>Next step:</strong> {{ item.action }}</p>{% endif %}
+      {% if item.kind == "cross_project_impact" %}
+        <p class="muted">The project connection was confirmed by a person. This knock-on effect is still an inference; reviewing it does not change either project's plan.</p>
+      {% endif %}
+      {% if item.diffusion %}
+        <p><strong>Latest observation:</strong> {{ item.diffusion.observation | replace('_', ' ') }}</p>
+        {% if item.diffusion.propagation_path %}
+          <p><strong>Connected projects:</strong> {{ item.diffusion.propagation_path[0].source_project_name }}{% for step in item.diffusion.propagation_path %} → {{ step.target_project_name }}{% endfor %}</p>
+          <p>This is a place to check the decision's follow-through. Confirmed connections do not establish that another team's plan changed.</p>
+        {% endif %}
+        <p>Approved value: {{ item.diffusion.expected_value if item.diffusion.expected_value is not none else 'none' }}.
+           Observed source value: {{ item.diffusion.observed_value if item.diffusion.observed_value is not none else 'not observed' }}.</p>
+        <p><a href="/orgs/{{ org_id }}/today/items/decision/{{ item.diffusion.decision_id }}">Review the originating decision</a></p>
+      {% endif %}
+      {% if item.change %}
+        <table class="table change-table">
+          <thead><tr><th scope="col">Field</th><th scope="col">Now</th><th scope="col">Proposed</th></tr></thead>
+          <tbody><tr>
+            <td>{{ item.change.field }}</td>
+            <td><del>{{ item.change.current if item.change.current is not none else 'not set' }}</del></td>
+            <td><ins>{{ item.change.proposed }}</ins></td>
+          </tr></tbody>
+        </table>
+      {% endif %}
+      {% if item.claims and item.can_choose_value and item.status == "open" and item.contradiction_status == "open" %}
+        <p class="item-next">Pick the value that's right:</p>
+        <div class="choice-grid">
+          {% for c in item.claims %}
+            <article class="choice">
+              <p class="item-kind">{{ c.sources|join(', ') or 'One source' }} says</p>
+              <p class="choice-value">{{ c.value }}</p>
+              {% if c.rationale %}<p class="muted">{{ c.rationale }}</p>{% endif %}
+              {% if c.proposal_id and c.status == "open" %}
+                <form method="post" action="/orgs/{{ org_id }}/attention/findings/{{ item.id }}/choose">
+                  <input type="hidden" name="proposal_id" value="{{ c.proposal_id }}">
+                  <button type="submit" class="primary">Use {{ c.value }}</button>
+                </form>
+              {% elif c.status %}
+                <p class="muted small">This proposal is already {{ c.status }}.</p>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+        <p class="muted small">
+          Choosing accepts that source's proposal, rejects the other conflicting proposals and closes this finding.
+          {% if item.claims[0].target_type == "project" %}It doesn't edit the project's saved date; change that on the project if it should move.{% endif %}
+          Or, without choosing:
+        </p>
+      {% endif %}
+      {% if item.claims and not item.can_choose_value %}
+        <p class="item-next">Review both statements with the owners:</p>
+        <div class="choice-grid">
+          {% for c in item.claims %}
+          <article class="choice">
+            <p class="item-kind">{{ c.sources|join(', ') or 'Source evidence' }} · {{ c.predicate }}</p>
+            <p class="choice-value">{{ c.value }}</p>
+            {% if c.scope and c.scope != 'current' %}<p>Period: {{ c.scope }}</p>{% endif %}
+            {% for authority in c.authority %}
+              {% if authority.actor_role or authority.authority_scope %}<p class="muted">Source context: {{ authority.actor_role or 'role not recorded' }} · {{ authority.authority_scope or 'authority not recorded' }}</p>{% endif %}
+            {% endfor %}
+          </article>
+          {% endfor %}
+        </div>
+        <p class="muted">These are inferred readings of evidence. No source is chosen automatically, and reviewing this finding does not change project commitments.</p>
+      {% endif %}
+      {% if actionable %}
+        {{ action_forms(item, org_id) }}
+      {% elif item.kind == "decision_needed" %}
+        <p class="muted">Decide this with the people involved, then record it on the project.</p>
+      {% endif %}
+    </div>
+    {{ guidance(item, org_id, "detail", open_people=True) }}
+  </section>
+
+  {# Review states (item_actions): leaders acknowledge or escalate; either side disputes. #}
+  <section class="item-section" aria-labelledby="review-states-heading">
+    <h2 id="review-states-heading" class="sr-only">Seen it, escalate or dispute</h2>
+    <form method="post" action="/orgs/{{ org_id }}/attention/{{ item.type }}/{{ item.id }}/act" class="inline-form">
+      {% if leader_mode %}
+        {% if item.type != "finding" %}<button type="submit" name="action" value="acknowledge">Seen it</button>{% endif %}
+        <button type="submit" name="action" value="escalate">Escalate</button>
+      {% endif %}
+      {% if disputed %}<button type="submit" name="action" value="resolve_dispute">Resolve the dispute</button>{% endif %}
+    </form>
+    {% if not disputed %}
+      <details class="manual-options">
+        <summary>Dispute this</summary>
+        <form method="post" action="/orgs/{{ org_id }}/attention/{{ item.type }}/{{ item.id }}/act">
+          <input type="hidden" name="action" value="dispute">
+          <label>What's wrong with it? <textarea name="reason" rows="2" required maxlength="500"></textarea></label>
+          <button type="submit">Dispute</button>
+        </form>
+      </details>
+    {% endif %}
+    {% if leader_mode %}<p class="muted small">The project's manager confirms changes to their project. You can mark it seen, escalate it, or dispute it.</p>{% endif %}
+    {% if item_actions %}
+      <ul class="muted small">{% for a in item_actions %}<li>{{ a.label }} · {{ a.actor }} · {{ a.created_at | when }}{% if a.reason %}: {{ a.reason }}{% endif %}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+
+  {% if item.review_history %}
+    <details><summary>Review history · latest 20 changes</summary>
+      <ul>{% for review in item.review_history %}<li>{{ {'open': 'Reopened', 'resolved': 'Completed', 'dismissed': 'Not relevant', 'acknowledged': 'Acknowledged'}.get(review.status, review.status) }} · {{ review.reviewed_at | when }} · {{ review.reviewed_by or 'reviewer not recorded' }}</li>{% endfor %}</ul>
+    </details>
+  {% endif %}
+
+  {% if item.type == 'finding' and item.status in ('acknowledged', 'resolved', 'dismissed') and not item.personal_follow_up %}
+    <form method="post" action="/orgs/{{ org_id }}/attention/findings/{{ item.id }}/reopen">
+      <button type="submit">Reopen for review</button>
+      <span class="muted small">Returns this finding to Today. External actions are not undone or repeated.</span>
+    </form>
+  {% endif %}
+
+
+  {# Ways to act on it: after the suggested next steps, so the person reads what to do before how. #}
+  {% if item.type == 'finding' %}
+    {% if has_smartsheet_evidence %}
+    <section data-smartsheet-access="/orgs/{{ org_id }}/attention/finding/{{ item.id }}/smartsheet-access">
+      <button type="button">Check Smartsheet access</button>
+      <div data-access-results role="status"></div>
+    </section>
+    <script type="module" src="/static/smartsheet-access.js"></script>
+    {% endif %}
+    {% if jira_check %}
+    <p><strong>{{ jira_check.ticket }}</strong> last showed {{ jira_check.jira_date }} in Jira.
+       The approved task date is {{ jira_check.approved_date }}. {{ jira_check.status }}.</p>
+    {% if jira_check.reply_note %}<p>{{ jira_check.reply_note }}</p>{% endif %}
+    {% if jira_check.assignee %}<p>Jira assignee: {{ jira_check.assignee }}</p>{% endif %}
+    {% if jira_check.url %}<a href="{{ jira_check.url }}">Open {{ jira_check.ticket }} in Jira</a>{% endif %}
+    {% endif %}
+    {% if not jira_check or item.status in ('open','acknowledged') %}{% include "_finding_message.html" %}{% endif %}
+    {% if jira_check and meeting_scheduling_enabled and item.status in ('open','acknowledged') %}
+    <details><summary>Record a reply</summary>
+      <form method="post" action="/orgs/{{ org_id }}/attention/finding/{{ item.id }}/jira-date-reply">
+        <input type="hidden" name="request_id" value="{{ message_request_id }}">
+        <input type="hidden" name="comparison" value="{{ jira_check.comparison }}">
+        <label>What was confirmed?<select name="outcome" required>
+          <option value="">Choose an outcome</option>
+          <option value="approved">{{ jira_check.approved_date }} · Jira needs updating</option>
+          <option value="jira">{{ jira_check.jira_date }} · review the approved plan</option>
+          <option value="explained">Both dates are intentional · close this finding</option>
+        </select></label>
+        <label>Who confirmed it, or why do the dates differ?<textarea name="reason" required maxlength="1000"></textarea></label>
+        <button type="submit">Save reply</button>
+      </form>
+    </details>
+    {% endif %}
+    {% include "_finding_meeting.html" %}
+  {% endif %}
+
+  <details class="item-section fold">
+    <summary><h2 id="evidence-heading">The evidence</h2><span class="fold-count">{{ (item.facts | length) + (sources | length) }} item{{ '' if (item.facts | length) + (sources | length) == 1 else 's' }}</span><span class="fold-act"><span class="fa-show">Show</span><span class="fa-hide">Hide</span></span></summary>
+    {% if item.facts or sources %}
+      <ol class="timeline">
+        {% for fact in item.facts %}
+          <li class="ev">
+            <span class="ev-dot" aria-hidden="true">{{ fact.label[:1] }}</span>
+            <div class="ev-body">
+              <div class="ev-meta"><strong>{{ fact.label }}</strong>{% if fact.severity %}<span class="badge badge-{{ fact.severity }}">{{ fact.severity }}</span>{% endif %}</div>
+              <p class="ev-text">{{ fact.text }}</p>
+              {% if fact.note %}<p class="ev-note">{{ fact.note }}</p>{% endif %}
+            </div>
+          </li>
+        {% endfor %}
+        {% for ev in sources %}
+          <li class="ev">
+            <span class="ev-dot{% if ev.tool %} ev-dot-tool{% endif %}" aria-hidden="true">{{ source_mark(ev.tool, ev.source_label) }}</span>
+            <div class="ev-body">
+              <div class="ev-meta">
+                <span><strong>{{ ev.source_label }}</strong>{% if ev.author %} · {{ ev.author }}{% endif %}{% if ev.actor_role %} ({{ ev.actor_role | replace('_', ' ') }}){% endif %}</span>
+                {% if ev.occurred_at %}<span class="ev-when">{{ ev.occurred_at | when }}</span>{% endif %}
+              </div>
+              {% if ev.context %}<p class="ev-context">{{ ev.context }}</p>{% endif %}
+              {% if ev.accepted_from_own_sources %}<p class="ev-note ev-locked">Accepted by {{ ev.author }} from their own email, calendar or meetings. Only they can read those.</p>
+              {% elif ev.restricted %}<p class="ev-note ev-locked">From a person's connected {{ ev.source_label | lower }}. Only they can read it.</p>
+              {% elif ev.text %}<p class="ev-text">{{ ev.text | truncate(600) }}</p>{% else %}<p class="ev-note">Recorded as the source; no message text is stored.</p>{% endif %}
+              {# References may be source labels or derived descriptions, not verbatim quotations. #}
+              {% if not ev.restricted and ev.excerpt and ev.excerpt != ev.text %}<p class="ev-note ev-reference"><strong>Source reference:</strong> {{ ev.excerpt }}</p>{% endif %}
+              {% if ev.url and not ev.restricted %}<p><a href="{{ ev.url }}" target="_blank" rel="noopener noreferrer">Open source</a></p>{% endif %}
+              {% if ev.reliability is not none %}<p class="ev-note">Source reliability: {{ (ev.reliability * 100) | round | int }}%</p>{% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    {% elif not meetings %}
+      <p class="muted">No source messages are stored for this item.</p>
+    {% endif %}
+  </details>
+
+  {% if meetings %}
+    <details class="item-section fold">
+      <summary><h2 id="meetings-heading">What people said in meetings</h2><span class="fold-count">{{ meetings | length }} moment{{ '' if meetings | length == 1 else 's' }}</span><span class="fold-act"><span class="fa-show">Show</span><span class="fa-hide">Hide</span></span></summary>
+      <p class="section-intro">From meeting transcripts. Decisions and dates said out loud often never reach the plan.</p>
+      <div class="talks">
+        {% for ev in meetings %}
+          <figure class="talk">
+            <figcaption class="talk-head">
+              <span><strong>{{ ev.meeting_title or ev.source_label }}</strong>{% if ev.author %} · {{ ev.author }}{% endif %}</span>
+              {% if ev.occurred_at %}<span class="ev-when">{{ ev.occurred_at | when }}</span>{% endif %}
+            </figcaption>
+            {% if ev.context %}<p class="ev-context">{{ ev.context }}</p>{% endif %}
+            {% if ev.restricted %}<p class="ev-note">Shared as a takeaway. What was said stays with the person who connected this meeting.</p>
+            {% else %}<blockquote>{{ ev.text | truncate(600) if ev.text else 'No transcript text is stored.' }}</blockquote>{% endif %}
+          </figure>
+        {% endfor %}
+      </div>
+    </details>
+  {% endif %}
+
+  {% if item.reasoning or item.assumptions %}
+    <details class="item-section fold">
+      <summary><h2 id="reasoning-heading">How these were connected</h2><span class="fold-count">{{ item.reasoning | length }} step{{ '' if item.reasoning | length == 1 else 's' }}</span><span class="fold-act"><span class="fa-show">Show</span><span class="fa-hide">Hide</span></span></summary>
+      <ol class="reason">
+        {% for text, kind in item.reasoning %}
+          <li><span>{{ text }} <span class="tag tag-{{ kind }}">{{ {'evidence': 'From evidence', 'inference': 'Inference', 'policy': 'Policy'}[kind] }}</span></span></li>
+        {% endfor %}
+      </ol>
+      {% if item.assumptions %}
+        <div class="assumptions">
+          <strong>Assumptions behind this</strong>
+          <ul>{% for a in item.assumptions %}<li>{{ a if a is string else (a.text or a.description or a) }}</li>{% endfor %}</ul>
+        </div>
+      {% endif %}
+    </details>
+  {% endif %}
+
+  {% if item.related_finding_id %}
+    <p class="related-link">This change conflicts with another source. <a href="/orgs/{{ org_id }}/today/items/finding/{{ item.related_finding_id }}">See the conflict &rarr;</a></p>
+  {% endif %}
+
+  {# Snooze (snoozes.py): off this person's own Today until a date; everyone else still sees it. #}
+  {% if actionable or item.type == "decision" or snoozed_until %}
+  <section class="item-section snooze" aria-labelledby="snooze-heading">
+    <h2 id="snooze-heading">Not now?</h2>
+    {% if snoozed_until %}
+      <form method="post" action="/orgs/{{ org_id }}/attention/{{ item.type }}/{{ item.id }}/unsnooze" class="inline-form">
+        <span>Snoozed until {{ snoozed_until.date() | day }}.</span>
+        <button type="submit" class="btn-link">Bring it back now</button>
+      </form>
+    {% elif item.severity == 'critical' %}
+      <p class="muted">Critical items can't be snoozed.</p>
+    {% else %}
+      <form method="post" action="/orgs/{{ org_id }}/attention/{{ item.type }}/{{ item.id }}/snooze" class="snooze-choices">
+        {% for days, label in snooze_choices.items() %}
+          <button type="submit" name="days" value="{{ days }}">{{ label }}</button>
+        {% endfor %}
+      </form>
+      <p class="muted small">Takes it off your Today until then. It stays open, and everyone else still sees it.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% include '_shared_follow_ups.html' %}
+  <section class="item-section" aria-labelledby="follow-up-heading">
+    <h2 id="follow-up-heading">Next review</h2>
+    {% if item.personal_follow_up %}
+      <p><a href="/orgs/{{ org_id }}/today/items/{{ item.personal_follow_up.entity_type }}/{{ item.personal_follow_up.entity_id }}">Open the original item</a></p>
+      <p>Completing this review records your follow-through. The original item's status stays as it was.</p>
+    {% else %}
+      {% for review in scheduled_reviews %}
+        <p>{{ review.review_at | when }} · {{ review.reason }} · {{ review.status }}</p>
+        <form method="post" action="/orgs/{{ org_id }}/attention/reviews/{{ review.id }}/finish">
+          <label>Cancellation reason<input type="text" name="note" required maxlength="2000"></label>
+          <button type="submit" name="status" value="cancelled">Cancel review</button>
+        </form>
+      {% else %}
+        <form method="post" action="/orgs/{{ org_id }}/attention/{{ item.type }}/{{ item.id }}/schedule-review">
+          <label>Review date (09:00 {{ review_timezone }})<input type="date" name="review_on" required></label>
+          <label>What should you check?<input type="text" name="reason" required maxlength="2000"></label>
+          <button type="submit">Schedule my review</button>
+        </form>
+      {% endfor %}
+      <p class="muted">Appears on your Today page when due. Scheduling does not resolve or hide this item.</p>
+    {% endif %}
+  </section>
+
+  <section class="item-section" aria-labelledby="priority-feedback-heading">
+    <h2 id="priority-feedback-heading">Was this useful to review?</h2>
+    <p class="muted">Your reviews can make small changes to your own priorities after five examples of this kind.
+      They do not confirm facts, resolve items or reduce critical priority. Source access is checked again before learning.</p>
+    {% if calibration_enabled %}
+      <form method="post" action="/orgs/{{ org_id }}/attention/{{ item.type }}/{{ item.id }}/usefulness">
+        <button type="submit" name="usefulness" value="1">Useful</button>
+        <button type="submit" name="usefulness" value="-1">Less relevant to me</button>
+      </form>
+    {% else %}<p>Personal priority learning is off. Your account analytics opt-out also disables it.</p>{% endif %}
+    <form method="post" action="/orgs/{{ org_id }}/attention/calibration">
+      <button type="submit" name="action" value="{{ 'disable' if calibration_enabled else 'enable' }}">{{ 'Turn off' if calibration_enabled else 'Turn on' }} personal priority learning</button>
+      <button type="submit" name="action" value="reset">Forget my priority reviews</button>
+    </form>
+  </section>
+
+  {# "This is wrong" reports (pmo_agents/result_feedback.py): they reach a person, not just a counter. #}
+  <section class="item-section report-problem" id="report" aria-labelledby="report-h">
+    {% if reported %}
+      <p class="flash flash-success" role="status">Thanks. Your report went to the Ondatrace team, who will look at why this came out the way it did.</p>
+    {% else %}
+      <details>
+        <summary><span id="report-h">Something wrong with this?</span></summary>
+        <form method="post" action="/orgs/{{ org_id }}/attention/{{ item.type }}/{{ item.id }}/feedback">
+          <fieldset class="report-reasons">
+            <legend>What's wrong?</legend>
+            {% for value, label in report_reasons.items() %}
+              <label class="checkbox"><input type="radio" name="reason" value="{{ value }}" {{ 'checked' if loop.first }}> {{ label }}</label>
+            {% endfor %}
+          </fieldset>
+          <label>Tell us more (optional)
+            <textarea name="note" rows="3" maxlength="2000" placeholder="What did it get wrong, or what should it have known?"></textarea>
+          </label>
+          <div class="actions"><button type="submit">Send report</button></div>
+        </form>
+      </details>
+    {% endif %}
+  </section>
+{% endblock %}

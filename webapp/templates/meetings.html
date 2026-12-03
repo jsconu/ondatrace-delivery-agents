@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}Meeting transcripts — Ondatrace{% endblock %}
+{% block content %}
+  {% if not paused("direct_connectors") %}<p><a href="/orgs/{{ org_id }}/sources">&larr; Sources</a></p>{% endif %}
+  <p class="eyebrow">Sources</p>
+  <h1>Meeting transcripts</h1>
+  {% if not server_analysis_enabled %}
+  <p class="lede">Add an approved transcript, then ask your connected assistant to review it. Reading runs
+    when you ask; waiting transcripts are not analyzed automatically. A completed review deletes the raw
+    text and saves supported suggestions for human approval. Transcripts over 120,000 characters need
+    a shorter source. You can remove a waiting transcript, or an Owner can turn off analysis and delete
+    all waiting transcripts. Personal meeting sources stay with their source owner.</p>
+  {% else %}
+  <p class="lede">Decisions and new dates are often said out loud and never written down. Connect the
+    tool you meet in once, and Ondatrace reads each finished meeting's transcript on its own for risks,
+    task changes and action items, each quoting what was said. The transcript and its quotes stay yours, and the
+    text is deleted once it's been read. Your organization's leaders see takeaways from it when it involves people on a project: what changed and where it came from, never the quotes or the message itself. You can switch to "ask me first" <a href="/orgs/{{ org_id }}/settings#sharing">in Settings</a>.</p>
+  {% endif %}
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  {% if notice %}<p class="flash flash-success" role="status">{{ notice }}</p>{% endif %}
+
+  {% set is_owner = org_membership and org_membership.is_owner %}
+  {% if enabled %}
+    <p>Meeting analysis is <span class="pill pill-ok">on</span> for your organization.</p>
+    {% if is_owner %}
+      <details class="manual-options">
+        <summary>Turn off meeting analysis</summary>
+        <p class="muted">Stops reading meetings for everyone and deletes transcripts that are waiting to be read.</p>
+        <form method="post" action="/orgs/{{ org_id }}/meetings/settings" class="inline-form">
+          <input type="hidden" name="enabled" value="false">
+          <button type="submit" class="danger">Turn off and delete waiting transcripts</button>
+        </form>
+      </details>
+    {% endif %}
+  {% else %}
+  <section class="stat-card" aria-labelledby="switch-h">
+    <h2 id="switch-h">Meeting analysis is <span class="pill pill-watch">off</span></h2>
+    <p>A transcript holds the words of everyone in the meeting, not only yours. Before turning this on,
+      make sure the people in your meetings know their meetings may be analyzed, in line with your
+      company's policy.</p>
+    {% if is_owner %}
+      <form method="post" action="/orgs/{{ org_id }}/meetings/settings" class="inline-form">
+        <input type="hidden" name="enabled" value="true">
+        <button type="submit" class="primary">Turn on meeting analysis</button>
+      </form>
+    {% else %}
+      <p class="muted">An Owner of this organization can turn it on.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if enabled %}
+    <section aria-labelledby="platforms-h">
+      <h2 id="platforms-h">Connect where you meet</h2>
+      {% if not server_analysis_enabled %}
+      <p class="muted">Connected transcript retrieval follows your organization's consent and automation
+        settings. Check the last sync time; it is separate from assistant review. You can also add an approved transcript by hand below.</p>
+      {% else %}
+      <p class="muted">Connect each tool you hold meetings in. Ondatrace checks for finished meetings every
+        15 minutes and reads the ones that have a transcript. Turn transcripts on in the tool itself
+        (Zoom: cloud recording with audio transcript; Webex: AI Assistant; Google Meet: transcripts).</p>
+      {% endif %}
+      <ul class="list">
+        {% for p in platforms %}
+          <li>
+            <b>{{ p.name }}</b>
+            {% if p.connection and p.connection.sync_enabled %}
+              <span class="pill pill-ok">connected</span>
+              <span class="muted">{{ p.connection.provider_account_email or "" }}{% if p.connection.last_synced_at %} · last checked {{ p.connection.last_synced_at | when }}{% endif %}</span>
+              <form method="post" action="/orgs/{{ org_id }}/meetings/platforms/{{ p.connection.id }}/disconnect" class="inline-form">
+                <button type="submit">Disconnect</button>
+              </form>
+            {% else %}
+              {% if p.key in ('zoom', 'google_meet') and paused('google_zoom') %}
+              <span class="muted">Coming soon: waiting for {{ 'Zoom' if p.key == 'zoom' else 'Google' }}'s approval</span>
+              {% else %}
+              {% if not paused('direct_connectors') %}<a class="btn-link" href="/orgs/{{ org_id }}/meetings/connect/{{ p.key }}">Connect {{ p.name }} &rarr;</a>{% else %}<span class="muted small">Connect {{ p.name }} in Claude</span>{% endif %}
+              {% endif %}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section aria-labelledby="teams-sync-h">
+      <h2 id="teams-sync-h">Microsoft Teams</h2>
+      <p class="muted">
+        This is separate from your normal calendar connection. Microsoft asks you to consent to
+        online-meeting and transcript read access, and Ondatrace uses it only for this organization.
+        Raw transcript text is deleted after analysis; suggestions still require review.
+      </p>
+      {% if teams_connections %}
+        {% for c in teams_connections %}
+          <article class="stat-card">
+            <p><strong>{{ c.provider_account_email or "Microsoft account" }}</strong></p>
+            {% if c.transcript_sync_enabled %}
+              <p><span class="pill pill-ok">Teams transcript sync on</span>
+                {% if c.last_synced_at %}<span class="muted"> · last checked {{ c.last_synced_at | when }}</span>{% endif %}
+              </p>
+              <form method="post" action="/orgs/{{ org_id }}/meetings/transcript-sync/{{ c.id }}/disable" class="inline-form">
+                <button type="submit">Turn off for this organization</button>
+              </form>
+            {% elif c.transcripts_enabled %}
+              <p class="muted">This Microsoft connection already has transcript permission, but it is off for this organization.</p>
+              <form method="post" action="/orgs/{{ org_id }}/meetings/transcript-sync/{{ c.id }}/enable" class="inline-form">
+                <button type="submit" class="primary">Turn on for this organization</button>
+              </form>
+            {% else %}
+              <p class="muted">Your existing calendar consent does not include Teams transcripts.</p>
+              <p>{% if not paused('direct_connectors') %}<a class="btn-link" href="/orgs/{{ org_id }}/meetings/connect-microsoft">Re-consent Microsoft for Teams transcripts &rarr;</a>{% else %}<span class="muted small">Connect Teams in Claude.</span>{% endif %}</p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      {% else %}
+        <p class="muted">No Microsoft calendar connection is linked to your account yet.</p>
+        {% if not paused('direct_connectors') %}<p><a class="btn-link" href="/orgs/{{ org_id }}/meetings/connect-microsoft">Connect Microsoft for Teams transcripts &rarr;</a></p>{% else %}<p class="muted small">Connect Teams in Claude.</p>{% endif %}
+      {% endif %}
+    </section>
+
+    <details class="manual-options">
+      <summary>Add a meeting by hand</summary>
+    <section aria-labelledby="add-h">
+      <h2 id="add-h">Add a meeting</h2>
+      <p class="muted">Uploaded and pasted transcripts are shared organization evidence. Add only
+        content approved for that sharing. Transcripts from a personal connection stay with its source owner.</p>
+      <p class="muted">Download the transcript from Teams (Recap &rarr; Transcript &rarr; Download, .vtt or
+        .docx), Zoom (Recordings &rarr; Audio transcript, .vtt) or Google Meet (the transcript Doc,
+        downloaded as .docx), or paste it.</p>
+      <form method="post" action="/orgs/{{ org_id }}/meetings" enctype="multipart/form-data" class="stacked-form">
+        <label>Meeting name <input type="text" name="title" maxlength="300" placeholder="Portal 2.0 steering" required></label>
+        <label>Date <input type="date" name="occurred_on"></label>
+        <label>Project
+          <select name="project_id">
+            <option value="">Let Ondatrace work it out</option>
+            {% for p in projects %}<option value="{{ p.id }}">{{ p.project_name }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Transcript file <input type="file" name="file" accept=".vtt,.docx,.txt"></label>
+        <label>Or paste it <textarea name="pasted" rows="6" placeholder="Morgan: Let's start with the go-live date..."></textarea></label>
+        <div class="actions"><button type="submit" class="primary" data-loading-text="Adding">Add meeting</button></div>
+      </form>
+    </section>
+    </details>
+  {% endif %}
+
+  {% if meetings %}
+    <section aria-labelledby="recent-h">
+      <h2 id="recent-h">Recent meetings</h2>
+      <ul class="list meeting-list">
+        {% for m in meetings %}
+          <li>
+            <b>{{ m.title }}</b>
+            <span class="muted">· {{ (m.occurred_at or m.created_at) | when }}{% if m.project_name %} · {{ m.project_name }}{% endif %}</span>
+            {% if m.status == "queued" %}
+              <span class="pill pill-watch">Waiting to be read</span>
+            {% elif m.status == "processed" %}
+              <span class="pill pill-ok">Read · {{ m.proposals_created or 0 }} suggestion{{ '' if m.proposals_created == 1 else 's' }}</span>
+              {% if m.proposals_created %}<a href="/orgs/{{ org_id }}/today">Review on Today &rarr;</a>{% endif %}
+            {% elif m.status == "needs_attribution" %}
+              <span class="pill pill-warn">Which project?</span>
+              <form method="post" action="/orgs/{{ org_id }}/meetings/{{ m.id }}/project" class="inline-form">
+                <select name="project_id" aria-label="Project for {{ m.title }}" required>
+                  <option value="">Choose a project</option>
+                  {% for p in projects %}<option value="{{ p.id }}">{{ p.project_name }}</option>{% endfor %}
+                </select>
+                <button type="submit">Use this project</button>
+              </form>
+            {% else %}
+              <span class="pill">Removed</span>
+            {% endif %}
+            {% if m.status in ("queued", "needs_attribution") %}
+              <form method="post" action="/orgs/{{ org_id }}/meetings/{{ m.id }}/dismiss" class="inline-form">
+                <button type="submit">Remove</button>
+              </form>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endblock %}

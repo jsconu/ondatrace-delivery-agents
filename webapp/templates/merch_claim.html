@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Claim your reward — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Congratulations!</h1>
+  <p>You unlocked Level {{ level }}{{ (" — " ~ theme_display.label) if theme_display else "" }}. Claim your free item:</p>
+
+  <section>
+    <h2>{{ product.name }}</h2>
+    <p class="muted">Free — a reward for winning Level {{ level }}'s quest.</p>
+  </section>
+
+  {% if address %}
+    <form method="post" action="/orgs/{{ org_id }}/merch/claim/{{ level }}">
+      <button type="submit" class="primary">Claim this item</button>
+    </form>
+  {% else %}
+    <p class="muted">Add a shipping address first to claim your item.</p>
+    <p><a href="/orgs/{{ org_id }}/merch/address?next={{ ('/orgs/' ~ org_id ~ '/merch/claim/' ~ level) | urlencode }}">Add shipping address &rarr;</a></p>
+  {% endif %}
+
+  <p><a href="/orgs/{{ org_id }}/merch">&larr; back to Merch</a></p>
+{% endblock %}

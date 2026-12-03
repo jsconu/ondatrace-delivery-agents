@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Usage — Ondatrace{% endblock %}
+{% block content %}
+  <h1>{{ "Pilot usage" if everyone else "Your usage" }}</h1>
+  <p class="muted">{% if everyone %}Counts and dates for each person, in alphabetical order. No content from anyone's
+    email, meetings or reviews is shown, and nobody is ranked. Each project manager sees only their own row.
+    {% else %}Counts and dates only. Your leader and Owner see the same row for you, and never the content.{% endif %}</p>
+
+  <p>Organization tools connected: <b>{{ org_tools }}</b> <span class="muted">· shared by everyone, set up by the Owner</span></p>
+
+  {% if people %}
+  <div class="table-scroll">
+    <table class="table">
+      <thead><tr>
+        <th scope="col">Person</th><th scope="col">Own tools connected</th><th scope="col">Last active</th>
+        <th scope="col">Reviews this week</th><th scope="col">Reviews in total</th><th scope="col">Time checks</th>
+      </tr></thead>
+      <tbody>
+        {% for p in people %}
+          <tr>
+            <th scope="row">{{ p.email }}<br><span class="muted">{{ role_names.get(p.work_role, "Role not set") }}</span></th>
+            <td>{% if p.tools %}{{ p.tools | join(", ") }}{% else %}<span class="muted">None yet</span>{% endif %}</td>
+            <td>{% if p.last_active %}{{ p.last_active | when }}{% else %}<span class="muted">Not yet</span>{% endif %}</td>
+            <td>{{ p.reviews_week }}</td>
+            <td>{{ p.reviews_total }}</td>
+            <td>{% if p.time_checks %}{{ p.time_checks | map("replace", "week", "week ") | join(", ") }}{% else %}<span class="muted">None yet</span>{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+  <p class="muted">Reviews count changes you accepted, rejected or put off, items you acknowledged, escalated or disputed, and
+    your choices to share or keep a takeaway.</p>
+{% endblock %}

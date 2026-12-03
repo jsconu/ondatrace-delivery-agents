@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import freshness_line %}
+{% block title %}Slack channels — Ondatrace{% endblock %}
+{% block content %}
+<p><a href="/orgs/{{ org_id }}/sources">&larr; Sources</a></p>
+<h1>Slack channels</h1>
+<p class="lede">Choose the channels you want Ondatrace to read. Channels you leave out stay out.</p>
+{% if error %}<p class="flash flash-error" role="alert">{{ error }}</p>{% endif %}
+{% if message %}<p class="flash flash-success" role="status">{{ message }}</p>{% endif %}
+{% set slack_notice_back = "slack" %}{% include "_slack_channel_notice.html" %}
+<h2>Workspaces</h2>
+{% for workspace in workspaces %}
+<p>{{ workspace.name }} <a class="btn-link" href="/orgs/{{ org_id }}/connectors/{{ workspace.id }}/slack/choose-channel">Choose channels</a></p>
+{% endfor %}
+<p><a class="btn-link" href="/orgs/{{ org_id }}/connectors/slack/connect-signal">{{ 'Connect another workspace' if workspaces else 'Connect Slack' }}</a></p>
+<h2>Selected channels</h2>
+<p class="muted">If a channel needs access, open it in Slack and add Ondatrace from the channel's Apps menu. Selecting a channel here does not add the app in Slack.</p>
+<ul class="list">
+{% for channel in slack.channels if channel.enabled %}
+<li>
+  <b>{% if channel.is_private %}🔒 {{ channel.channel_name }}{% else %}#{{ channel.channel_name }}{% endif %}</b>
+  {{ freshness_line(freshness.get(channel.id)) }}
+  <form method="post" action="/orgs/{{ org_id }}/connectors/{{ channel.id }}/disconnect">
+    <input type="hidden" name="back" value="slack">
+    <button type="submit" class="btn-link"{% if channel.is_private %} title="Removing a private channel hides what it already sent from everyone."{% endif %}>Remove #{{ channel.channel_name }}</button>
+  </form>
+</li>
+{% else %}<li>No channels selected yet.</li>{% endfor %}
+</ul>
+<p class="muted small">New channels are checked every 15 minutes while automatic checks are on. Private channels can only be discovered after Ondatrace is invited to them.</p>
+{% endblock %}

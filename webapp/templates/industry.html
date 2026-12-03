@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Industry watch — Ondatrace{% endblock %}
+{% block content %}
+  <div class="paper">
+    <p class="muted paper-eyebrow">Industry watch</p>
+    <h1 class="masthead"><span class="paper-title">The Brief</span>
+      <span class="paper-issue">{% if profile.last_run_at %}Checked {{ profile.last_run_at | when }} · {% endif %}{{ count }} change{{ '' if count == 1 else 's' }} affecting your projects</span></h1>
+
+    {% if notice %}<p class="flash flash-success" role="status">{{ notice }}</p>{% endif %}
+    {% if error %}<p class="alert alert-error" role="alert">{{ error }}</p>{% endif %}
+    {% if check_requested_at %}
+      <p class="flash" role="status" id="industry-checking">
+        {% if check_is_slow %}
+          This check is taking longer than usual. It will run as soon as the background worker gets to it; you don't need to ask again.
+        {% else %}
+          Checking now. Ondatrace is searching and reading sources, which takes a minute or two. This page updates when it's done.
+        {% endif %}
+      </p>
+      <script>
+        // Refresh until the check is done, but never while someone is changing the brief's settings.
+        (function wait() {
+          setTimeout(function () {
+            var busy = document.querySelector('#tune[open]') || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '');
+            if (busy) { wait(); } else { window.location.reload(); }
+          }, 15000);
+        })();
+      </script>
+    {% elif last_check_message and last_check_is_fresh %}
+      <p class="{{ 'alert alert-error' if last_check_message[1] else 'flash flash-success' }}" role="status">{{ last_check_message[0] }}</p>
+    {% endif %}
+
+
+    {% if kinds %}
+      <nav class="paper-sections" aria-label="Sections">
+        <a href="/orgs/{{ org_id }}/industry" {% if not section %}aria-current="page"{% endif %}>All</a>
+        {% for k in kinds %}<a href="/orgs/{{ org_id }}/industry?section={{ k }}" {% if section == k %}aria-current="page"{% endif %}>{{ kind_labels[k] }}</a>{% endfor %}
+      </nav>
+    {% endif %}
+
+    {% macro story(i, lead=False) %}
+      <article class="story{% if lead %} lead{% endif %}" id="item-{{ i.id }}">
+        <span class="kicker{% if i.urgency == 'act' %} act{% endif %}">{{ i.kind_label }}{% if i.urgency == 'act' %} · Shapes work on Today{% endif %}</span>
+        <h2 class="story-h"><a href="{{ i.url }}" target="_blank" rel="noopener noreferrer nofollow">{{ i.title }}</a></h2>
+        <span class="byline">{{ i.source_name or 'Source' }}{% if i.published %} · {{ i.published }}{% endif %} · found {{ i.found_at | when }}</span>
+        <p class="dek">{{ i.summary }}</p>
+        <p class="for-us"><strong>What it means for you.</strong> {{ i.why_it_matters }}</p>
+        <p class="story-next">
+          {% if i.projects %}Affects {% for p in i.projects %}<a href="/orgs/{{ org_id }}/projects/{{ p.id }}">{{ p.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
+          {% if i.urgency == 'act' %} · <a href="/orgs/{{ org_id }}/today">See it on Today</a>{% endif %}
+        </p>
+        <form method="post" action="/orgs/{{ org_id }}/industry/items/{{ i.id }}/status" class="story-actions">
+          <button type="submit" name="status" value="done">Done</button>
+          <button type="submit" name="status" value="dismissed">Not relevant</button>
+        </form>
+      </article>
+    {% endmacro %}
+
+    {% if lead %}
+      {{ story(lead, True) }}
+      {% if rest %}<div class="paper-columns">{% for i in rest %}{{ story(i) }}{% endfor %}</div>{% endif %}
+      <p class="muted industry-note">Summaries are written by Ondatrace from the linked sources. Check the source before acting.</p>
+    {% elif profile.enabled %}
+      <p class="muted paper-empty">Nothing outside your organization affects your projects right now.</p>
+    {% else %}
+      <p class="muted paper-empty">Industry watch is off.{% if org_membership and org_membership.is_owner %} Tell Ondatrace what to watch below, then turn it on.{% else %} An owner of this organization can turn it on.{% endif %}</p>
+    {% endif %}
+
+    <details class="tune stat-card" id="tune" {% if notice or not profile.enabled %}open{% endif %}>
+      <summary><strong>Tune your brief</strong> <span class="muted">Ondatrace builds it from your projects and tools. {% if org_membership and org_membership.is_owner %}Change anything.{% else %}An owner can change it.{% endif %}</span></summary>
+      <div class="tune-body">
+        <div>
+          <h3 class="tune-h">What Ondatrace watches</h3>
+          <div class="tchips">
+            {% for p in projects %}<span class="tchip">{{ p.name }} <small>active project</small></span>{% endfor %}
+            {% for field, label in [('industry','industry'),('customers','customers'),('vendors','vendors'),('competitors','competitors'),('topics','topics'),('regions','regions')] %}
+              {% if profile[field] %}<span class="tchip">{{ profile[field] }} <small>{{ label }}</small></span>{% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        {% if org_membership and org_membership.is_owner %}
+          {% if suggestions %}
+            <div>
+              <h3 class="tune-h">Suggested additions</h3>
+              <div class="tsugg">
+                {% for s in suggestions %}
+                  {% if s.field %}
+                    <form method="post" action="/orgs/{{ org_id }}/industry/suggestions">
+                      <input type="hidden" name="field" value="{{ s.field }}"><input type="hidden" name="value" value="{{ s.value }}">
+                      <button type="submit"><strong>+ Add</strong> {{ s.value }} <small>· {{ s.why }}</small></button>
+                    </form>
+                  {% else %}
+                    <a class="tsugg-link" href="#w-competitors"><strong>+</strong> {{ s.value }} <small>· {{ s.why }}</small></a>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          <form method="post" action="/orgs/{{ org_id }}/industry/weights" class="tune-form">
+            <h3 class="tune-h">How much of each section</h3>
+            {% for k in ['regulation','vendor','security','market','competitor','customer'] %}
+              <fieldset class="weight-row"><legend>{{ kind_labels[k] }}</legend>
+                {% for w in ['less','normal','more'] %}
+                  <label><input type="radio" name="w_{{ k }}" value="{{ w }}" {% if weights.get(k, 'normal') == w %}checked{% endif %}> {{ w | capitalize }}</label>
+                {% endfor %}
+              </fieldset>
+            {% endfor %}
+            <p class="muted tune-hint">Less shows only items that need a decision. More puts that section first.</p>
+            <div><button type="submit">Save</button></div>
+          </form>
+
+          <form method="post" action="/orgs/{{ org_id }}/industry/profile" class="tune-form">
+            <h3 class="tune-h">Your details</h3>
+            {% for field, label, hint in [
+              ('industry', 'Your industry', 'Healthcare software'),
+              ('customers', 'Who your customers are', 'Health systems and clinics in the US'),
+              ('vendors', 'Key vendors and partners', 'Stratus, Okta'),
+              ('competitors', 'Competitors', 'Company names'),
+              ('topics', 'Topics and technologies', 'SSO, patient data access, data migration'),
+              ('regions', 'Regions and regulators', 'United States; HHS, state privacy laws'),
+            ] %}
+              <label for="w-{{ field }}">{{ label }}</label>
+              <input id="w-{{ field }}" type="text" name="{{ field }}" maxlength="1000" value="{{ profile[field] or '' }}" placeholder="{{ hint }}">
+            {% endfor %}
+            <label class="coach-consent"><input type="checkbox" name="enabled" value="yes" {% if profile.enabled %}checked{% endif %}> Turn industry watch on (checks every Monday; each check is billed as usage)</label>
+            <div><button type="submit" class="primary">Save</button></div>
+          </form>
+
+          {% if profile.enabled %}
+            <form method="post" action="/orgs/{{ org_id }}/industry/run" class="inline-form" id="industry-run">
+              {% if check_requested_at %}
+                <button type="submit" disabled>Checking…</button>
+              {% else %}
+                <button type="submit">Check now</button>
+                {% if last_check_message %}<span class="muted small">Last check {{ last_check.finished_at | when }}: {{ last_check_message[0] }}</span>{% endif %}
+              {% endif %}
+            </form>
+            {% if check_cost.runs %}
+              <p class="muted small">Last 30 days: {{ check_cost.runs }} check{{ '' if check_cost.runs == 1 else 's' }}, {{ check_cost.web_searches }} web search{{ '' if check_cost.web_searches == 1 else 'es' }}, about ${{ "%.2f"|format(check_cost.cost_usd) }} in AI usage.</p>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      </div>
+    </details>
+  </div>
+{% endblock %}

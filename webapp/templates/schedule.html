@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% from "_macros.html" import project_breadcrumbs %}
+{% block title %}Schedule: {{ project.project_name }} — Ondatrace{% endblock %}
+{% block content %}
+  {{ project_breadcrumbs(org_id, project, [("Schedule", none)]) }}
+  <h1>Schedule: {{ project.project_name }}</h1>
+
+  <nav class="filter-bar">
+    <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/schedule" class="active">Waterfall</a>
+    {% if not paused("backlog") %}<a href="/orgs/{{ org_id }}/projects/{{ project.id }}/backlog">Agile</a>{% endif %}
+  </nav>
+
+  <section>
+    <h2>Schedule</h2>
+    <p class="muted">One plan from every tool the team uses. Each line says where it came from. Phases and deliverables roll up the dates and status of the work below them.</p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    {% include "_layered_schedule.html" %}
+  </section>
+
+  <section>
+    <h2>Unscheduled</h2>
+    {% if unscheduled %}
+      <ul class="list">
+        {% for title in unscheduled %}
+          <li>{{ title }} <span class="muted">(no dates set)</span></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">Every task and milestone has a date.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Milestones</h2>
+    {% if milestones %}
+      <table class="table">
+        <thead><tr><th>Name</th><th>Target date</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          {% for m in milestones %}
+            <tr>
+              <td>{{ m.name }}</td>
+              <td>{{ m.target_date or "—" }}</td>
+              <td><span class="badge badge-{{ m.status }}">{{ m.status }}</span></td>
+              <td>
+                {% if not paused("schedule_editing") %}
+                <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/schedule/milestones/{{ m.id }}/status" class="inline-form">
+                  <select name="status" aria-label="Status for milestone {{ m.name }}">
+                    <option value="planned" {% if m.status == "planned" %}selected{% endif %}>planned</option>
+                    <option value="at_risk" {% if m.status == "at_risk" %}selected{% endif %}>at_risk</option>
+                    <option value="completed" {% if m.status == "completed" %}selected{% endif %}>completed</option>
+                  </select>
+                  <button type="submit">Update</button>
+                </form>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No milestones yet.</p>
+    {% endif %}
+    {% if request.query_params.get("calendar_synced") %}
+      <p class="muted" role="status">Synced {{ request.query_params.get("calendar_synced") }} milestone(s) to your calendar.</p>
+    {% endif %}
+    {% if paused("schedule_editing") %}
+      <p class="muted">The schedule is read-only here. Change dates in the tool your team plans in.</p>
+    {% elif calendar_connections %}
+      <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/schedule/sync-calendar">
+        <button type="submit" class="primary">Sync milestones to my calendar</button>
+      </form>
+    {% else %}
+      <p class="muted"><a href="/calendar">Connect a calendar</a> to sync milestones to it.</p>
+    {% endif %}
+  </section>
+
+  {% if not paused("schedule_editing") %}
+  <details class="manual-options">
+    <summary>Add a task by hand</summary>
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/schedule/tasks">
+      <label>Title <input type="text" name="title" required></label>
+      {% if parent_options %}
+        <label>Put it under (optional)
+          <select name="parent_id">
+            <option value="">— top level (a phase) —</option>
+            {% for p in parent_options %}<option value="{{ p.id }}">{{ p.title }}</option>{% endfor %}
+          </select>
+        </label>
+      {% endif %}
+      <label>Owner <input type="text" name="owner"></label>
+      <label>Status
+        <select name="status">
+          <option value="not_started">not_started</option>
+          <option value="in_progress">in_progress</option>
+          <option value="blocked">blocked</option>
+          <option value="done">done</option>
+          <option value="cancelled">cancelled</option>
+        </select>
+      </label>
+      <label>Planned start <input type="date" name="planned_start_date"></label>
+      <label>Due date <input type="date" name="due_date"></label>
+      <label>Link to a planned item from your team's backlog (optional)
+        <select name="backlog_item_id">
+          <option value="">— not linked to anything —</option>
+          {% for item in backlog_item_options %}
+            <option value="{{ item.id }}">{{ item.label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <p class="muted field-hint">
+        If this task is part of something already planned, link it here — that keeps its priority
+        and progress tracked together with the rest of the plan. Leave it unlinked if this is
+        standalone or unplanned work.
+      </p>
+      {% set only_here = plan_home.key != "ondatrace" %}{% set critical = false %}{% set hidden_users = [] %}{% set hidden_teams = [] %}
+      {% include "_task_flags_fields.html" %}
+      <button type="submit">Add task</button>
+    </form>
+  </details>
+
+  <details class="manual-options">
+    <summary>Add several tasks by hand</summary>
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/schedule/tasks/bulk">
+      <table class="table" id="bulk-task-table">
+        <thead><tr><th>Title</th><th>Owner</th><th>Status</th><th>Planned start</th><th>Due date</th></tr></thead>
+        <tbody id="bulk-task-rows">
+          {% for _ in range(3) %}
+          <tr>
+            <td><input type="text" name="title[]" aria-label="Title"></td>
+            <td><input type="text" name="owner[]" aria-label="Owner"></td>
+            <td>
+              <select name="status[]" aria-label="Status">
+                <option value="not_started">not_started</option>
+                <option value="in_progress">in_progress</option>
+                <option value="blocked">blocked</option>
+                <option value="done">done</option>
+                <option value="cancelled">cancelled</option>
+              </select>
+            </td>
+            <td><input type="date" name="planned_start_date[]" aria-label="Planned start"></td>
+            <td><input type="date" name="due_date[]" aria-label="Due date"></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="actions">
+        <button type="button" id="bulk-task-add-row">+ Add row</button>
+        <button type="submit">Add tasks</button>
+      </div>
+    </form>
+  </details>
+
+  <details class="manual-options">
+    <summary>Add a milestone by hand</summary>
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/schedule/milestones">
+      <label>Name <input type="text" name="name" required></label>
+      <label>Owner <input type="text" name="owner"></label>
+      <label>Target date <input type="date" name="target_date"></label>
+      <button type="submit">Add milestone</button>
+    </form>
+  </details>
+
+  <details class="manual-options">
+    <summary>Add a dependency by hand</summary>
+    {% if tasks %}
+      <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/schedule/dependencies">
+        <label>This project's task
+          <select name="task_id" required>
+            {% for t in tasks %}<option value="{{ t.id }}">{{ t.title }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>depends on (any project in your org)
+          <select name="depends_on_task_id" required>
+            {% for t in org_tasks %}<option value="{{ t.id }}">{{ t.project_name }} — {{ t.title }}</option>{% endfor %}
+          </select>
+        </label>
+        <button type="submit">Add dependency</button>
+      </form>
+    {% else %}
+      <p class="muted">Add at least two tasks before you can link a dependency.</p>
+    {% endif %}
+  </details>
+
+  {% if parent_options | length > 1 %}
+  <details class="manual-options">
+    <summary>Move a line by hand</summary>
+    <p class="muted">Group work into phases and deliverables: put a line under another one. The schedule goes three levels deep: phase, deliverable, task.</p>
+    <form method="post" id="move-line-form" action="/orgs/{{ org_id }}/projects/{{ project.id }}/schedule/tasks/{{ parent_options[0].id }}/parent">
+      <label>Line
+        <select id="move-line-task" required>
+          {% for p in parent_options %}<option value="{{ p.id }}">{{ p.title }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Put it under
+        <select name="parent_id">
+          <option value="">— top level (a phase) —</option>
+          {% for p in parent_options %}<option value="{{ p.id }}">{{ p.title }}</option>{% endfor %}
+        </select>
+      </label>
+      <button type="submit" class="primary">Move</button>
+    </form>
+  </details>
+  {% endif %}
+  {% endif %}
+{% endblock %}
+{% block scripts %}
+  <script src="/static/schedule_bulk_tasks.js"></script>
+  <script src="/static/schedule_move_line.js"></script>
+{% endblock %}

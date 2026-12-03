@@ -1,0 +1,12 @@
+# Frozen evaluation inputs are hashed byte-for-byte; never convert their line endings.
+benchmarks/daily_value/suite-v1.json -text
+benchmarks/daily_value/suite-v1.sha256 -text
+benchmarks/comparison/*.json -text
+benchmarks/comparison/*.sha256 -text
+*.pdf binary
+
+# The backup image runs these in Linux; keep LF even in Windows checkouts.
+backup/** text eol=lf
+
+# Generated from webapp/mcp_app; review source changes and reproducible build checks.
+src/pmo_agents/mcp_app.html linguist-generated=true

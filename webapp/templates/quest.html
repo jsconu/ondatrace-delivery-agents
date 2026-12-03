@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Quest: Level {{ pending_level }} — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Quest: unlock Level {{ pending_level }} ({{ theme_display.label }})</h1>
+  <p class="muted">
+    Find the hidden key, then reach the goal -- it won't open without it. Walking off the edge of
+    a room leads to the next one. Arrow keys or WASD move you one step at a time; getting caught by
+    a roaming obstacle sends you back to that room's own entrance, with no limit on retries.
+  </p>
+
+  <canvas id="quest-canvas" data-player-color="{{ theme_display.color }}" data-level="{{ pending_level }}"
+          role="img" aria-label="Quest game board"></canvas>
+  <p id="quest-message" class="muted" role="status"></p>
+  <p id="quest-progress" class="muted" role="status"></p>
+
+  <div class="quest-dpad">
+    <button type="button" data-quest-move="up" aria-label="Move up">&uarr;</button>
+    <div>
+      <button type="button" data-quest-move="left" aria-label="Move left">&larr;</button>
+      <button type="button" data-quest-move="down" aria-label="Move down">&darr;</button>
+      <button type="button" data-quest-move="right" aria-label="Move right">&rarr;</button>
+    </div>
+  </div>
+
+  <form id="quest-win-form" method="post" action="/orgs/{{ org_id }}/quest/win" hidden>
+    <input type="hidden" name="level" value="{{ pending_level }}">
+  </form>
+
+  <p><a href="/orgs/{{ org_id }}/ranking">&larr; back to my ranking</a></p>
+{% endblock %}
+{% block scripts %}
+  {# ?v= is a plain cache-busting version bump, not a build hash -- this file has no bundler.
+     Bump it whenever quest.js changes; otherwise a returning player's browser can keep serving an
+     old cached copy indefinitely after an update (confirmed directly while iterating on this same
+     file: a fresh server restart alone did NOT invalidate an already-open tab's cached script). #}
+  <script src="/static/quest.js?v=2"></script>
+{% endblock %}

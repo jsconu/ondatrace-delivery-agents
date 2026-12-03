@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_macros.html" import send_mode_toggle %}
+{% block title %}Start a new project — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Start a new project</h1>
+  <p class="muted">
+    Describe what you'd like to start, and the Intake Agent will ask follow-up questions to build
+    out a full project charter with you.
+  </p>
+  <p><a href="/orgs/{{ org_id }}/intake/new/voice">🎙️ Talk instead</a></p>
+  <form method="post" action="/orgs/{{ org_id }}/intake/new">
+    <label>What would you like to start?
+      <textarea name="message" rows="4" required autofocus data-send-on-enter>{{ prefill or '' }}</textarea>
+    </label>
+    <div class="actions">
+      <button type="submit" class="primary" data-loading-text="Thinking…">Start</button>
+    </div>
+  </form>
+  {{ send_mode_toggle(send_mode, "/orgs/" ~ org_id ~ "/intake/new") }}
+{% endblock %}

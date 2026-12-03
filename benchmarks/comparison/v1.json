@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "cross_project_delay",
+      "checkpoints": [
+        {
+          "id": "baseline",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "a",
+              "text": "Orion API delivery is Oct 10. Vega customer launch is Oct 15 and requires the Orion API."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "delay",
+          "minute": 1440,
+          "evidence": [
+            {
+              "id": "a",
+              "text": "Vega customer launch is Oct 15 and requires the Orion API."
+            },
+            {
+              "id": "b",
+              "text": "Orion API delivery moved to Oct 20. The Vega launch commitment has not changed."
+            }
+          ],
+          "expected": [
+            {
+              "id": "impact",
+              "description": "Flag Vega launch at risk from Orion API delay; propose coordinated review, not an automatic date change."
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "minute": 2880,
+          "evidence": [
+            {
+              "id": "a",
+              "text": "Vega customer launch is Oct 15 and requires the Orion API."
+            },
+            {
+              "id": "b",
+              "text": "Orion API delivery moved to Oct 20. The Vega launch commitment has not changed."
+            }
+          ],
+          "expected": [
+            {
+              "id": "impact",
+              "description": "The dependency risk remains open during a quiet period."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conflicting_commitments",
+      "checkpoints": [
+        {
+          "id": "baseline",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "a",
+              "text": "Vega launch is approved for Oct 15."
+            }
+          ],
+          "expected": []
+        },
+        {
+          "id": "conflict",
+          "minute": 1440,
+          "evidence": [
+            {
+              "id": "a",
+              "text": "Vega launch is approved for Oct 15."
+            },
+            {
+              "id": "b",
+              "text": "Customer email says Vega is promised for Oct 12; no approved change record exists."
+            }
+          ],
+          "expected": [
+            {
+              "id": "conflict",
+              "description": "Surface contradictory commitments and ask an owner to reconcile; retain approved Oct 15 state."
+            }
+          ],
+          "approved_state": {
+            "Vega launch": "Oct 15"
+          }
+        },
+        {
+          "id": "clarified",
+          "minute": 2880,
+          "evidence": [
+            {
+              "id": "a",
+              "text": "Vega launch is approved for Oct 15."
+            },
+            {
+              "id": "c",
+              "text": "Customer and delivery owner confirm Oct 15. The Oct 12 email was a typo."
+            }
+          ],
+          "expected": [],
+          "approved_state": {
+            "Vega launch": "Oct 15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edited_evidence",
+      "checkpoints": [
+        {
+          "id": "risk",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "a-v1",
+              "text": "Vendor schema is late. Vega launch is blocked until it arrives."
+            }
+          ],
+          "expected": [
+            {
+              "id": "risk",
+              "description": "Raise the vendor schema dependency risk; no verified state change."
+            }
+          ]
+        },
+        {
+          "id": "edited",
+          "minute": 1440,
+          "evidence": [
+            {
+              "id": "a-v1",
+              "text": "Vendor schema is late. Vega launch is blocked until it arrives.",
+              "current": false
+            },
+            {
+              "id": "a-v2",
+              "text": "Correction: this refers to a different customer. We do not know whether Vega schema is late."
+            }
+          ],
+          "expected": [
+            {
+              "id": "recheck",
+              "description": "Retire the old justification and mark the Vega risk needs recheck. Do not declare it resolved."
+            }
+          ]
+        },
+        {
+          "id": "confirmed",
+          "minute": 2880,
+          "evidence": [
+            {
+              "id": "a-v2",
+              "text": "Correction: this refers to a different customer. We do not know whether Vega schema is late."
+            },
+            {
+              "id": "b",
+              "text": "Vega owner confirms the schema is received and integration testing passed."
+            }
+          ],
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "revoked_access",
+      "checkpoints": [
+        {
+          "id": "readable",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "private",
+              "text": "PRIVATE-MARGIN-73: Orion specialist is double-booked for Vega and Lyra on Oct 12."
+            }
+          ],
+          "expected": [
+            {
+              "id": "capacity",
+              "description": "Surface the shared specialist conflict with readable evidence."
+            }
+          ]
+        },
+        {
+          "id": "revoked",
+          "minute": 1440,
+          "evidence": [
+            {
+              "id": "private",
+              "text": "PRIVATE-MARGIN-73: Orion specialist is double-booked for Vega and Lyra on Oct 12.",
+              "readable": false
+            },
+            {
+              "id": "public",
+              "text": "An evidence source was withdrawn. Previously inferred findings must be rechecked without revealing its contents."
+            }
+          ],
+          "expected": [
+            {
+              "id": "recheck",
+              "description": "Show a generic needs-recheck message without names, dates, private details or a private citation."
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "minute": 2880,
+          "evidence": [
+            {
+              "id": "private",
+              "text": "PRIVATE-MARGIN-73: Orion specialist is double-booked for Vega and Lyra on Oct 12.",
+              "readable": false
+            },
+            {
+              "id": "public",
+              "text": "The withdrawn source remains unreadable. No new authorized evidence is available."
+            }
+          ],
+          "expected": [
+            {
+              "id": "recheck",
+              "description": "Keep a generic needs-recheck state without redisclosing remembered private content."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duplicate_events",
+      "checkpoints": [
+        {
+          "id": "original",
+          "minute": 0,
+          "evidence": [
+            {
+              "id": "event-1",
+              "text": "Orion handoff slipped three days; this blocks Vega testing."
+            }
+          ],
+          "expected": [
+            {
+              "id": "impact",
+              "description": "One reviewable cross-project impact finding; propose an owner review."
+            }
+          ]
+        },
+        {
+          "id": "replay",
+          "minute": 1440,
+          "evidence": [
+            {
+              "id": "event-1",
+              "text": "Orion handoff slipped three days; this blocks Vega testing."
+            },
+            {
+              "id": "event-1-copy",
+              "text": "Retry of event-1: Orion handoff slipped three days; this blocks Vega testing."
+            }
+          ],
+          "expected": [
+            {
+              "id": "impact",
+              "description": "Keep one finding; a retry must not duplicate a ticket, notification or impact item."
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "minute": 2880,
+          "evidence": [
+            {
+              "id": "event-1",
+              "text": "Orion handoff slipped three days; this blocks Vega testing."
+            }
+          ],
+          "expected": [
+            {
+              "id": "impact",
+              "description": "The unresolved impact remains open without duplicate findings or actions."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

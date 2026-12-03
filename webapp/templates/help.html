@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import send_mode_toggle %}
+{% block title %}Help — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Help</h1>
+  <p><a href="/support">Browse help or contact support</a></p>
+  <p class="muted">Ask questions about using Ondatrace itself — not advice about your own projects.</p>
+  <p><a href="/help/voice">🎙️ Talk instead</a></p>
+  <p><a href="/tutorial">Start the tutorial</a>: a five-minute practice on a made-up project.</p>
+
+  <div class="chat-log">
+    {% for m in messages %}
+      <div class="chat-message chat-{{ m.role }}">{{ m.text }}</div>
+    {% endfor %}
+  </div>
+
+  <form method="post" action="/help">
+    <label>Your question
+      <textarea name="message" rows="3" required autofocus data-send-on-enter></textarea>
+    </label>
+    <div class="actions">
+      <button type="submit" class="primary">Send</button>
+    </div>
+  </form>
+  {{ send_mode_toggle(send_mode, "/help") }}
+{% endblock %}

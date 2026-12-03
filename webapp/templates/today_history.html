@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% set history_title = 'Dismissed suggestions' if filters.status == 'not_relevant' else ('Completed suggestions' if filters.status == 'completed' else 'Suggestion history') %}
+{% block title %}{{ history_title }} — Ondatrace{% endblock %}
+{% block content %}
+<p class="back-link"><a href="/orgs/{{ org_id }}/today">&larr; Back to Today</a></p>
+<p class="eyebrow">Your work, kept for reference</p>
+<h1>{{ history_title }}</h1>
+<p class="lede">{% if filters.status == 'not_relevant' %}Search suggestions marked not relevant or rejected, and revisit their original evidence.{% else %}Find suggestions you completed, dismissed, or reviewed, and revisit the original evidence.{% endif %}</p>
+<form method="get" class="history-filters" aria-label="Search suggestion history">
+  <label class="history-search">Search<input type="search" name="q" value="{{ filters.q }}" maxlength="200" placeholder="Suggestion, project, or proposed value"></label>
+  <label>Status<select name="status">{% for key, label in statuses.items() %}<option value="{{ key }}"{% if filters.status == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <label>Project<select name="project"><option value="">All available projects</option>{% for project in history.projects %}<option value="{{ project.id }}"{% if filters.project == project.id %} selected{% endif %}>{{ project.name }}</option>{% endfor %}</select></label>
+  <label>Reviewed from<input type="date" name="start" value="{{ filters.start }}"></label>
+  <label>Through<input type="date" name="end" value="{{ filters.end }}"></label>
+  <div class="history-filter-actions"><button type="submit">Search history</button><a href="/orgs/{{ org_id }}/today/history?status={{ filters.status }}">Clear search filters</a>{% if filters.status != 'all' %}<a href="/orgs/{{ org_id }}/today/history">View all reviewed suggestions</a>{% endif %}</div>
+</form>
+<p class="muted small">Dates are in {{ review_timezone }}.</p>
+<p role="status">{{ history.count }} {{ 'suggestion' if history.count == 1 else 'suggestions' }} found{% if history.count %} · page {{ page }}{% endif %}.</p>
+{% for item in history['items'] %}
+  <article class="stat-card history-entry">
+    <div class="finding-top"><span class="badge">{{ item.label }}</span>{% if item.only_you %}<span class="badge badge-private">only you can see this</span>{% endif %}</div>
+    <h2><a href="/orgs/{{ org_id }}/today/items/{{ item.type }}/{{ item.id }}">{{ item.headline }}</a></h2>
+    <p class="history-meta">{% if item.reviewed_at %}Reviewed {{ item.reviewed_at | when }}{% else %}Review date not recorded{% endif %}{% if item.reviewed_by %} · {{ item.reviewed_by }}{% else %} · reviewer not recorded{% endif %}</p>
+    <div class="finding-projects">{% for project in item.projects %}<a class="project-chip" href="/orgs/{{ org_id }}/projects/{{ project.id }}">{{ project.name }}</a>{% endfor %}</div>
+    <a class="btn-link" href="/orgs/{{ org_id }}/today/items/{{ item.type }}/{{ item.id }}">View original suggestion &rarr;</a>
+  </article>
+{% else %}
+  <section class="stat-card"><h2>No suggestions found</h2><p class="muted">Try another search or clear the filters. {% if filters.status == 'not_relevant' %}Suggestions you dismiss or reject will appear here.{% elif filters.status == 'completed' %}Suggestions you complete will appear here.{% else %}Completed, dismissed, and reviewed suggestions will appear here as you handle them.{% endif %}</p></section>
+{% endfor %}
+<nav class="history-nav" aria-label="History pages">{% if previous_url %}<a href="{{ previous_url }}">&larr; Previous</a>{% endif %}{% if next_url %}<a href="{{ next_url }}">Next &rarr;</a>{% endif %}</nav>
+{% endblock %}

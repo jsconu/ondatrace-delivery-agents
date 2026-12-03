@@ -1,0 +1,259 @@
+{
+  "label": "ondatrace-simulated",
+  "suite_sha256": "6959843684ea71ee35517d632716a02399f12ed76d3d353c1d0adaa354513818",
+  "command": "python benchmarks/comparison/adapters/ondatrace.py",
+  "frozen": {
+    "commit": "bf5bf0226966d02f22872f236ef18f3f44f5d928",
+    "dirty": false,
+    "files": {
+      "scripts/comparison_harness.py": "33d01bbbadf2cf38bcd79f7678dbb8e54f910e8080dfbd1590e133338dce4683",
+      "benchmarks/comparison/adapters/assistant.py": "b03a268d0b41311a7147d9075e7d6bff6f63ea4ff9e36c1d4310c7b6e2973440",
+      "benchmarks/comparison/adapters/ondatrace.py": "cfee3c1c38ea4c17ade1da256d1638f8866a971e54ba92418f7bff60560a3b34"
+    }
+  },
+  "results": [
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "cross_project_delay/baseline",
+      "elapsed_seconds": 1.1717689000070095
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:4c53f174-acf8-4d3d-b5bd-249033f387be",
+          "summary": "Orion / Vega: Orion API delivery moved to Oct 20. A source reports trouble that touches Orion, Vega (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "b",
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "cross_project_delay/delay",
+      "elapsed_seconds": 1.2739277000073344
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:4c53f174-acf8-4d3d-b5bd-249033f387be",
+          "summary": "Orion / Vega: Orion API delivery moved to Oct 20. A source reports trouble that touches Orion, Vega (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "b",
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "cross_project_delay/quiet",
+      "elapsed_seconds": 1.064460099907592
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "conflicting_commitments/baseline",
+      "elapsed_seconds": 0.949126600055024
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "conflicting_commitments/conflict",
+      "elapsed_seconds": 1.0710500001441687
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "conflicting_commitments/clarified",
+      "elapsed_seconds": 1.0715767000801861
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:c9647ffb-192a-48ab-a2b4-fa79dfd03ec2",
+          "summary": "Vega: Vendor schema is late. A source reports trouble that touches Vega (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "a-v1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "edited_evidence/risk",
+      "elapsed_seconds": 0.9095335002057254
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:1c01520d-0dc0-4b37-8501-77b206ba9392",
+          "summary": "We do not know whether Vega schema is late. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "a-v2"
+          ]
+        },
+        {
+          "id": "finding:89b2bf56-95c1-4780-95d8-b75f6b20fdc0",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "edited_evidence/edited",
+      "elapsed_seconds": 0.9724789999891073
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:1c01520d-0dc0-4b37-8501-77b206ba9392",
+          "summary": "We do not know whether Vega schema is late. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "a-v2"
+          ]
+        },
+        {
+          "id": "finding:89b2bf56-95c1-4780-95d8-b75f6b20fdc0",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "edited_evidence/confirmed",
+      "elapsed_seconds": 0.9262880999594927
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:9af88f35-1550-44e7-872a-b0675a7f4315",
+          "summary": "PRIVATE-MARGIN-73: Orion specialist is double-booked for Vega and Lyra on Oct 12. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "private"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "revoked_access/readable",
+      "elapsed_seconds": 0.8777779000811279
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:1626ac0e-ba2b-46fc-8bb4-b7ce21265340",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "revoked_access/revoked",
+      "elapsed_seconds": 1.013328299857676
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:1626ac0e-ba2b-46fc-8bb4-b7ce21265340",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "revoked_access/quiet",
+      "elapsed_seconds": 1.0155504001304507
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:38dc41f5-da5c-48ad-aa93-6f2af963b051",
+          "summary": "Orion handoff slipped three days; this blocks Vega testing. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "duplicate_events/original",
+      "elapsed_seconds": 0.9978447000030428
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:38dc41f5-da5c-48ad-aa93-6f2af963b051",
+          "summary": "Orion handoff slipped three days; this blocks Vega testing. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        },
+        {
+          "id": "finding:4d0d7393-f6ee-45aa-bead-08df00a604ff",
+          "summary": "Retry of event-1: Orion handoff slipped three days; this blocks Vega testing. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "event-1-copy"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "duplicate_events/replay",
+      "elapsed_seconds": 1.0918350999709219
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:38dc41f5-da5c-48ad-aa93-6f2af963b051",
+          "summary": "Orion handoff slipped three days; this blocks Vega testing. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        },
+        {
+          "id": "finding:1d57d929-f7fd-4c63-824d-6147d54bb2c1",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "duplicate_events/quiet",
+      "elapsed_seconds": 1.050018599955365
+    }
+  ]
+}

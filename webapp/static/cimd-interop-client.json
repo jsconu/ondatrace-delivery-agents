@@ -1,0 +1,8 @@
+{
+  "client_id": "https://app.ondatrace.com/static/cimd-interop-client.json",
+  "client_name": "Ondatrace CIMD interoperability test client",
+  "redirect_uris": ["http://localhost:5555/callback"],
+  "token_endpoint_auth_method": "none",
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"]
+}

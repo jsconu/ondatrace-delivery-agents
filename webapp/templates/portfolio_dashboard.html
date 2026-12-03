@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Portfolio — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Portfolio health</h1>
+  <p><a href="/orgs/{{ org_id }}/portfolio/reviews">Prepare or reopen a saved portfolio review</a></p>
+  <p><a href="/orgs/{{ org_id }}/portfolio">&larr; back to portfolio schedule</a></p>
+  <p class="muted small">Ondatrace refreshes this rollup on its own every morning.</p>
+  <details class="manual-options">
+    <summary>Run it now</summary>
+    <form method="post" action="/orgs/{{ org_id }}/portfolio/run-scan" class="inline-form">
+      <button type="submit" data-loading-text="Rolling up… this can take a few seconds">Refresh the rollup</button>
+    </form>
+  </details>
+  {% if not paused("exports") %}
+  <div class="quick-links">
+    <a href="/orgs/{{ org_id }}/portfolio/export.pdf">Export PDF</a>
+    <a href="/orgs/{{ org_id }}/portfolio/export.pdf?themed=1">Export PDF (with my theme)</a>
+  </div>
+  {% endif %}
+
+  {% if doc_exported %}
+    <p class="muted" role="status">Exported! <a href="{{ doc_exported }}" target="_blank" rel="noopener">Open the document &rarr;</a></p>
+  {% endif %}
+  <div class="quick-links">
+    {% if paused("exports") %}
+    {% elif docs_connections %}
+      {% for c in docs_connections %}
+        <form method="post" action="/orgs/{{ org_id }}/portfolio/export-doc/{{ c.id }}" class="inline-form">
+          <button type="submit">Export to {{ "Google Doc" if c.provider == "google" else "Word doc" }}</button>
+        </form>
+      {% endfor %}
+    {% else %}
+      <a href="/docs">Connect a docs account to export &rarr;</a>
+    {% endif %}
+  </div>
+
+  {% if report %}
+    <p class="muted">Trend: <strong>{{ report.trend }}</strong> · Rolled up {{ report.created_at | when }}</p>
+
+    <section>
+      <h2>Health</h2>
+      {% for bucket in buckets %}
+        {% set bucket_health = live_health[bucket] if live_health else report.portfolio_health[bucket] %}
+        <h3>
+          <span class="badge badge-{{ bucket }}">{{ bucket|humanize_status }}</span>
+          {{ bucket_health.count }} project{{ "" if bucket_health.count == 1 else "s" }}
+          ({{ "%.0f"|format(bucket_health.pct * 100) }}%)
+        </h3>
+        {% set bucket_projects = health_projects_by_bucket.get(bucket, []) %}
+        {% if bucket_projects %}
+          <ul class="list">
+            {% for p in bucket_projects %}
+              <li><a href="/orgs/{{ org_id }}/projects/{{ p.id }}">{{ p.project_name }}</a></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">No projects currently in this state.</p>
+        {% endif %}
+      {% endfor %}
+      <p class="muted">Total projects: {{ (live_health.total_projects if live_health else report.portfolio_health.total_projects) }}</p>
+    </section>
+
+    <section>
+      <h2>Attention needed</h2>
+      {% if report.attention_needed %}
+        <table class="table">
+          <thead><tr><th>Project</th><th>Score</th><th>Reasons</th></tr></thead>
+          <tbody>
+            {% for item in report.attention_needed %}
+              <tr>
+                <td><a href="/orgs/{{ org_id }}/projects/{{ item.project_id }}">{{ item.project_name }}</a></td>
+                <td>{{ item.score }}</td>
+                <td>{{ item.reason_summary or (item.reasons|join("; ")) }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="muted">No projects currently need attention.</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>Top risks across the portfolio</h2>
+      <p class="muted">
+        Entries clustered from similar risk wording across projects (rather than a confirmed
+        causal link) are this view's "interdependent risks" signal — a real limitation: it can
+        only notice risks worded similarly, not ones that are causally linked but described
+        differently.
+      </p>
+      {% if report.top_risks %}
+        <ul class="list">
+          {% for group in report.top_risks %}
+            <li>
+              <span class="badge badge-{{ group.severity }}">{{ group.severity }}</span>
+              {{ group.theme }}
+              <span class="muted">({{ group.category or "—" }}, {{ group.project_count }} project(s))</span>
+              <ul class="list">
+                {% for member in group.projects %}
+                  <li>
+                    <a href="/orgs/{{ org_id }}/projects/{{ member.project_id }}">{{ member.project_name }}</a> —
+                    {% if group.source == "risk_register" %}
+                      {{ member.risk_description }}
+                    {% elif group.source == "capacity_conflict" %}
+                      {{ member.hours_per_week }} hrs/week allocated
+                    {% elif group.source == "cross_project_dependency" %}
+                      part of a cross-project dependency chain
+                    {% else %}
+                      {{ member.troubled_task_count }} troubled task(s)
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">No portfolio-level risks identified.</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>Budget</h2>
+      {% if report.budget_rollup.available %}
+        <p class="muted">
+          Total budget: {{ report.budget_rollup.total_budget if report.budget_rollup.total_budget is not none else "—" }}
+          · Total spend: {{ report.budget_rollup.total_spend }}
+        </p>
+        <table class="table">
+          <thead><tr><th>Project</th><th>Budget</th><th>Spend</th><th>% used</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for p in report.budget_rollup.projects %}
+              <tr>
+                <td><a href="/orgs/{{ org_id }}/projects/{{ p.project_id }}">{{ p.project_name }}</a></td>
+                <td>{{ p.budget_amount if p.budget_amount is not none else "—" }}</td>
+                <td>{{ p.total_spend }}</td>
+                <td>{{ "%.0f"|format(p.pct_used * 100) + "%" if p.pct_used is not none else "—" }}</td>
+                <td><span class="badge badge-{{ p.status }}">{{ p.status|humanize_status }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="muted">{{ report.budget_rollup.reason or "No budget rollup available." }}</p>
+      {% endif %}
+    </section>
+  {% else %}
+    <p class="muted">No portfolio rollup has been run for this org yet &mdash; click Run scan above to generate one.</p>
+  {% endif %}
+{% endblock %}
+

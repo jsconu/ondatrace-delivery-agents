@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Start a new project by voice — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Start a new project by voice</h1>
+  <p class="muted">
+    Record what you'd like to start, and the Intake Agent will ask follow-up questions out loud.
+    <a href="/orgs/{{ org_id }}/intake/new">Type instead</a>.
+  </p>
+
+  <div class="voice-controls">
+    <button id="voice-record" class="primary">Record</button>
+  </div>
+  <p id="voice-status" class="muted">Not recording.</p>
+  <p id="voice-transcript"></p>
+  <p id="voice-reply"></p>
+  <audio id="voice-audio" controls></audio>
+  <p id="voice-continue"></p>
+{% endblock %}
+{% block scripts %}
+  <script>
+    window.INTAKE_ORG_ID = {{ org_id | tojson }};
+    window.INTAKE_VOICE_TURN_URL = {{ ("/orgs/" ~ org_id ~ "/intake/new/voice/turn") | tojson }};
+  </script>
+  <script src="/static/intake_voice.js"></script>
+{% endblock %}

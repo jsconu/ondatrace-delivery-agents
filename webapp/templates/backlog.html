@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% from "_macros.html" import project_breadcrumbs %}
+{% block title %}Backlog: {{ project.project_name }} — Ondatrace{% endblock %}
+{% block content %}
+  {{ project_breadcrumbs(org_id, project, [("Backlog", none)]) }}
+  <h1>Backlog: {{ project.project_name }}</h1>
+
+  <nav class="filter-bar">
+    <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/schedule">Waterfall</a>
+    <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/backlog" class="active">Agile</a>
+  </nav>
+
+  <section>
+    <h2>Backlog items</h2>
+    {% if items %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Type</th><th>Title</th><th>Scope fit</th><th>Effort</th>
+            <th>Rank</th><th>Score</th><th></th><th>Deliverable acceptance</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td><span class="badge badge-{{ item.type }}">{{ item.type }}</span></td>
+              <td>{{ item.title }}</td>
+              <td><span class="badge badge-{{ item.scope_fit }}">{{ item.scope_fit }}</span></td>
+              <td>{{ item.effort_estimate or "—" }}</td>
+              <td>{{ item.priority_rank if item.priority_rank is not none else "—" }}</td>
+              <td>{{ "%.2f"|format(item.priority_score) if item.priority_score is not none else "—" }}</td>
+              <td>{% if item.customer_facing %}<span class="customer-facing-tag">customer-facing</span>{% endif %}</td>
+              <td>
+                {% if item.type == "epic" %}
+                  {% if item.accepted_at %}
+                    <span class="muted">Accepted by {{ item.accepted_by }} on {{ item.accepted_at | when }}</span>
+                  {% else %}
+                    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/backlog/{{ item.id }}/accept" class="inline-form">
+                      <input type="text" name="accepted_by" placeholder="Accepted by" aria-label="Accepted by" required>
+                      <button type="submit" class="primary">Accept</button>
+                    </form>
+                  {% endif %}
+                {% else %}
+                  <span class="muted">—</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No backlog items for this project yet.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Add backlog item</h2>
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/backlog/items">
+      <label>Title <input type="text" name="title" required></label>
+      <label>Description <textarea name="description" rows="2"></textarea></label>
+      <label>Type
+        <select name="item_type">
+          <option value="task">Small task</option>
+          <option value="story">Feature</option>
+          <option value="epic">Large initiative</option>
+        </select>
+      </label>
+      <label>Scope
+        <select name="scope_fit">
+          <option value="confirmed_in_scope">Confirmed part of this project</option>
+          <option value="needs_stakeholder_decision">Still needs a decision</option>
+          <option value="out_of_scope">Not part of this project</option>
+        </select>
+      </label>
+      <label>Effort estimate
+        <select name="effort_estimate">
+          <option value="unestimated">Not estimated yet</option>
+          <option value="XS">Extra small</option>
+          <option value="S">Small</option>
+          <option value="M">Medium</option>
+          <option value="L">Large</option>
+          <option value="XL">Extra large</option>
+        </select>
+      </label>
+      {% if milestones %}
+        <label>Linked milestone (optional)
+          <select name="linked_milestone_id">
+            <option value="">— none —</option>
+            {% for m in milestones %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}
+          </select>
+        </label>
+      {% endif %}
+      <label class="checkbox-field">
+        <input type="checkbox" name="customer_facing" value="true">
+        A customer would notice or be affected by this
+      </label>
+      <button type="submit" class="primary">Add item</button>
+    </form>
+    <p class="muted field-hint">
+      This won't have a priority score or rank until Backlog/BA's own grooming pass reviews it —
+      that's expected, not a bug.
+    </p>
+  </section>
+
+  <section>
+    <h2>Health</h2>
+    <p class="muted">{{ health.unestimated_count }} unestimated item(s).</p>
+    {% if health.stale_items %}
+      <h3>Stale items</h3>
+      <ul class="list">
+        {% for s in health.stale_items %}
+          <li>{{ s.title }} — stale for {{ s.stale_cycle_count }} grooming cycle(s)</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if health.orphaned_items %}
+      <h3>Orphaned items (no linked milestone)</h3>
+      <ul class="list">
+        {% for o in health.orphaned_items %}
+          <li>{{ o.title }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if not health.stale_items and not health.orphaned_items %}
+      <p class="muted">No stale or orphaned items.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Open scope decisions</h2>
+    {% if open_decisions %}
+      <ul class="list">
+        {% for d in open_decisions %}
+          <li>
+            {% if d.backlog_item_title %}
+              <strong>{{ d.backlog_item_title }}</strong> —
+            {% else %}
+              <strong>New request</strong> —
+            {% endif %}
+            {{ d.reasoning }}
+            <span class="muted">(opened {{ d.created_at | when }})</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No open scope decisions for this project.</p>
+    {% endif %}
+  </section>
+{% endblock %}

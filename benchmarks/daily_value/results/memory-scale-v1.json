@@ -1,0 +1,251 @@
+{
+  "kind": "reviewed-memory-scale-matrix",
+  "model_api_calls": 0,
+  "sizes": [
+    {
+      "rows_seeded": 1000,
+      "years": 3,
+      "projects": 12,
+      "samples": [
+        {
+          "wall_ms": 400.052,
+          "sql_execute_ms": 87.397,
+          "sql_calls": 31,
+          "rows_fetched": 6001,
+          "python_peak_bytes": 1344501,
+          "returned_json_bytes": 157741,
+          "context_tokens_chars_div_4": 39435.25,
+          "approval_count": 1000,
+          "patterns": 24,
+          "connections": 3
+        },
+        {
+          "wall_ms": 346.487,
+          "sql_execute_ms": 87.231,
+          "sql_calls": 31,
+          "rows_fetched": 6001,
+          "python_peak_bytes": 1215121,
+          "returned_json_bytes": 157741,
+          "context_tokens_chars_div_4": 39435.25,
+          "approval_count": 1000,
+          "patterns": 24,
+          "connections": 3
+        },
+        {
+          "wall_ms": 377.147,
+          "sql_execute_ms": 96.061,
+          "sql_calls": 31,
+          "rows_fetched": 6001,
+          "python_peak_bytes": 1207197,
+          "returned_json_bytes": 157741,
+          "context_tokens_chars_div_4": 39435.25,
+          "approval_count": 1000,
+          "patterns": 24,
+          "connections": 3
+        }
+      ],
+      "median_wall_ms": 377.147,
+      "max_python_peak_bytes": 1344501,
+      "untraced_warm_read_ms": 126.275,
+      "plans": {
+        "approved_history_first_page": {
+          "planning_ms": 0.273,
+          "execution_ms": 1.173,
+          "top_node": "Limit",
+          "node_types": [
+            "Index Scan",
+            "Limit"
+          ],
+          "indexes": [
+            "longitudinal_approved_history_idx"
+          ],
+          "rows": 250.0
+        },
+        "linked_decisions": {
+          "planning_ms": 0.668,
+          "execution_ms": 5.954,
+          "top_node": "Sort",
+          "node_types": [
+            "Seq Scan",
+            "Sort"
+          ],
+          "indexes": [],
+          "rows": 250.0
+        }
+      }
+    },
+    {
+      "rows_seeded": 5000,
+      "years": 3,
+      "projects": 12,
+      "samples": [
+        {
+          "wall_ms": 2954.356,
+          "sql_execute_ms": 1297.874,
+          "sql_calls": 127,
+          "rows_fetched": 30001,
+          "python_peak_bytes": 1364669,
+          "returned_json_bytes": 157843,
+          "context_tokens_chars_div_4": 39460.75,
+          "approval_count": 5000,
+          "patterns": 24,
+          "connections": 3
+        },
+        {
+          "wall_ms": 2505.547,
+          "sql_execute_ms": 1009.992,
+          "sql_calls": 127,
+          "rows_fetched": 30001,
+          "python_peak_bytes": 1333008,
+          "returned_json_bytes": 157843,
+          "context_tokens_chars_div_4": 39460.75,
+          "approval_count": 5000,
+          "patterns": 24,
+          "connections": 3
+        },
+        {
+          "wall_ms": 2373.528,
+          "sql_execute_ms": 995.917,
+          "sql_calls": 127,
+          "rows_fetched": 30001,
+          "python_peak_bytes": 1323935,
+          "returned_json_bytes": 157843,
+          "context_tokens_chars_div_4": 39460.75,
+          "approval_count": 5000,
+          "patterns": 24,
+          "connections": 3
+        }
+      ],
+      "median_wall_ms": 2505.547,
+      "max_python_peak_bytes": 1364669,
+      "untraced_warm_read_ms": 1264.427,
+      "plans": {
+        "approved_history_first_page": {
+          "planning_ms": 0.199,
+          "execution_ms": 0.431,
+          "top_node": "Limit",
+          "node_types": [
+            "Index Scan",
+            "Limit"
+          ],
+          "indexes": [
+            "longitudinal_approved_history_idx"
+          ],
+          "rows": 250.0
+        },
+        "linked_decisions": {
+          "planning_ms": 0.753,
+          "execution_ms": 30.156,
+          "top_node": "Sort",
+          "node_types": [
+            "Seq Scan",
+            "Sort"
+          ],
+          "indexes": [],
+          "rows": 250.0
+        }
+      }
+    },
+    {
+      "rows_seeded": 20000,
+      "years": 3,
+      "projects": 12,
+      "samples": [
+        {
+          "wall_ms": 18736.907,
+          "sql_execute_ms": 12849.402,
+          "sql_calls": 487,
+          "rows_fetched": 120001,
+          "python_peak_bytes": 1365093,
+          "returned_json_bytes": 157885,
+          "context_tokens_chars_div_4": 39471.25,
+          "approval_count": 20000,
+          "patterns": 24,
+          "connections": 3
+        },
+        {
+          "wall_ms": 20542.509,
+          "sql_execute_ms": 14325.282,
+          "sql_calls": 487,
+          "rows_fetched": 120001,
+          "python_peak_bytes": 1362157,
+          "returned_json_bytes": 157885,
+          "context_tokens_chars_div_4": 39471.25,
+          "approval_count": 20000,
+          "patterns": 24,
+          "connections": 3
+        },
+        {
+          "wall_ms": 19260.096,
+          "sql_execute_ms": 13277.322,
+          "sql_calls": 487,
+          "rows_fetched": 120001,
+          "python_peak_bytes": 1366699,
+          "returned_json_bytes": 157885,
+          "context_tokens_chars_div_4": 39471.25,
+          "approval_count": 20000,
+          "patterns": 24,
+          "connections": 3
+        }
+      ],
+      "median_wall_ms": 19260.096,
+      "max_python_peak_bytes": 1366699,
+      "untraced_warm_read_ms": 13459.065,
+      "plans": {
+        "approved_history_first_page": {
+          "planning_ms": 0.405,
+          "execution_ms": 0.439,
+          "top_node": "Limit",
+          "node_types": [
+            "Index Scan",
+            "Limit"
+          ],
+          "indexes": [
+            "longitudinal_approved_history_idx"
+          ],
+          "rows": 250.0
+        },
+        "linked_decisions": {
+          "planning_ms": 0.796,
+          "execution_ms": 128.659,
+          "top_node": "Sort",
+          "node_types": [
+            "Seq Scan",
+            "Sort"
+          ],
+          "indexes": [],
+          "rows": 250.0
+        }
+      }
+    }
+  ],
+  "growth": [
+    {
+      "rows": 1000,
+      "row_multiple": 1.0,
+      "latency_multiple": 1.0,
+      "allocation_multiple": 1.0
+    },
+    {
+      "rows": 5000,
+      "row_multiple": 5.0,
+      "latency_multiple": 6.643422856339836,
+      "allocation_multiple": 1.015000360728627
+    },
+    {
+      "rows": 20000,
+      "row_multiple": 20.0,
+      "latency_multiple": 51.06787539076276,
+      "allocation_multiple": 1.0165102145703127
+    }
+  ],
+  "limitations": [
+    "Local warmed synthetic histories across 12 projects; not production SLAs.",
+    "Each size seeds approved changes plus linked decisions and rolls them back.",
+    "Tracemalloc measures Python allocations during reads, not database/server memory or native client buffers.",
+    "Traced sample wall times include allocation instrumentation; the first untraced warm read is reported separately.",
+    "SQL execute time includes client and transport overhead; fetch/aggregation time remains in wall time.",
+    "Returned JSON is measured; chars/4 is a rough context estimate, not vendor tokenization.",
+    "This tests reviewed-history memory, not portfolio_facts selection or real-model reasoning."
+  ]
+}

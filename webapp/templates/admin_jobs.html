@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Job runs — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Job runs</h1>
+  <p><a href="/admin/analytics">View analytics &rarr;</a> &middot; <a href="/admin/feedback">View page feedback &rarr;</a> &middot; <a href="/admin/merch">View merch fulfillment &rarr;</a></p>
+
+  <section>
+    <h2>Automation by org</h2>
+    {% if orgs %}
+      <table class="table">
+        <thead><tr><th>Org</th><th>Automation</th><th>Timezone</th><th>Pilot</th></tr></thead>
+        <tbody>
+          {% for o in orgs %}
+            <tr>
+              <td>{{ o.name }}</td>
+              <td><span class="badge badge-{{ 'succeeded' if o.automation_enabled else 'failed' }}">{{ 'on' if o.automation_enabled else 'off' }}</span></td>
+              <td>{{ o.timezone }}</td>
+              <td>{{ 'Yes' if o.is_pilot else '—' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No orgs exist yet.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>AI use by org (last 30 days)</h2>
+    <p class="muted">Background is the worker's scheduled jobs; on demand is people using the website. Cost is an
+      estimate from token counts and web searches at the prices in settings. "A month at this rate" is the last
+      30 days' average per day times 30: the number to price a pilot against. Set a budget or cap with
+      <code>python -m webapp.cli set-ai-limits</code>. Reaching the monthly budget pauses new website
+      and background AI calls and alerts operators. Already-running calls can finish above it;
+      the daily call cap applies to background work.</p>
+    {% if ai_usage %}
+      <table class="table">
+        <thead><tr><th>Org</th><th>Background calls</th><th>On-demand calls</th><th>Tokens in / out</th><th>Web searches</th><th>Est. cost</th><th>Per day</th><th>A month at this rate</th><th>Monthly budget</th><th>Daily call cap</th></tr></thead>
+        <tbody>
+          {% for u in ai_usage %}
+            <tr>
+              <td>{{ u.name }}{% if u.is_pilot %} <span class="muted">(pilot)</span>{% endif %}</td>
+              <td>{{ "{:,}".format(u.background_calls) }}</td>
+              <td>{{ "{:,}".format(u.on_demand_calls) }}</td>
+              <td>{{ "{:,}".format(u.input_tokens) }} / {{ "{:,}".format(u.output_tokens) }}</td>
+              <td>{{ "{:,}".format(u.web_searches) }}</td>
+              <td>${{ "%.2f"|format(u.cost_usd) }}</td>
+              <td>${{ "%.2f"|format(u.cost_per_day_usd) }}</td>
+              <td>${{ "%.2f"|format(u.cost_per_month_usd) }}</td>
+              <td>{% if u.budget is not none %}${{ "{:,.0f}".format(u.budget) }}{% if u.cost_usd > u.budget %} <span class="badge badge-failed">over</span>{% endif %}{% else %}<span class="muted">none</span>{% endif %}</td>
+              <td>{{ u.daily_cap }} calls</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No orgs exist yet.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Failures (last 24h)</h2>
+    {% if failures %}
+      <table class="table">
+        <thead><tr><th>Job</th><th>Failures</th></tr></thead>
+        <tbody>
+          {% for f in failures %}
+            <tr><td>{{ f.job_name }}</td><td>{{ f.failures }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No failures in the last 24 hours.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Recent runs</h2>
+    <nav class="filter-bar">
+      <a href="/admin/jobs" class="{{ 'active' if not status_filter else '' }}">All</a>
+      <a href="/admin/jobs?status=succeeded" class="{{ 'active' if status_filter == 'succeeded' else '' }}">Succeeded</a>
+      <a href="/admin/jobs?status=failed" class="{{ 'active' if status_filter == 'failed' else '' }}">Failed</a>
+    </nav>
+    {% if runs %}
+      <table class="table">
+        <thead><tr><th>Org</th><th>Job</th><th>Scope</th><th>Status</th><th>Started</th><th>Error</th></tr></thead>
+        <tbody>
+          {% for r in runs %}
+            <tr>
+              <td>{{ r.org_name or '—' }}</td>
+              <td>{{ r.job_name }}</td>
+              <td>{{ r.scope_key }}</td>
+              <td><span class="badge badge-{{ r.status }}">{{ r.status }}</span></td>
+              <td>{{ r.started_at | when }}</td>
+              <td>{{ r.error or '—' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No job runs recorded yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline — Ondatrace</title>
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f7f7f5; color: #1f2933; }
+    main { max-width: 32rem; margin: 20vh auto 0; padding: 0 16px; }
+    h1 { font-size: 1.4rem; margin: 0 0 .5rem; }
+    button { font: inherit; padding: .5rem 1rem; border-radius: 6px; border: 1px solid #0f766e;
+             background: #0f766e; color: #fff; cursor: pointer; }
+    @media (prefers-color-scheme: dark) { body { background: #111816; color: #e6ece9; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>You're offline</h1>
+    <p>Ondatrace needs a connection to show your projects. Nothing you've accepted is lost.</p>
+    <button type="button" onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>

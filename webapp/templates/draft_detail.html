@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% from "_macros.html" import breadcrumbs, project_breadcrumbs %}
+{% block title %}Draft — Ondatrace{% endblock %}
+{% block content %}
+  {% if project %}
+    {{ project_breadcrumbs(org_id, project, [
+      ("Reports & Comms", "/orgs/" ~ org_id ~ "/projects/" ~ project.id ~ "/reports"),
+      ("Draft", none),
+    ]) }}
+  {% else %}
+    {{ breadcrumbs([
+      ("Portfolio Reports", "/orgs/" ~ org_id ~ "/portfolio/reports"),
+      ("Draft", none),
+    ]) }}
+  {% endif %}
+  <h1>Draft <span class="badge badge-{{ draft.approval_status }}">{{ draft.approval_status }}</span></h1>
+  <p class="muted">
+    Comms Type: {{ draft.comms_type }} · Audience: {{ draft.audience }} ·
+    Urgency: <span class="badge badge-{{ draft.urgency|lower }}">{{ draft.urgency }}</span> ·
+    Created: {{ draft.created_at | when }}
+    {% if draft.approval_status == 'approved' %} · Approved by: {{ draft.approved_by or "unattributed" }}{% endif %}
+    {% if draft.approval_status == 'rejected' and draft.rejected_reason %} · Reason: {{ draft.rejected_reason }}{% endif %}
+  </p>
+
+  <section>
+    <h2>Draft text</h2>
+    <form method="post" action="/orgs/{{ org_id }}/drafts/{{ draft.id }}/edit">
+      <textarea id="draft-text-area" name="draft_text" rows="8" cols="80" {{ "disabled" if draft.approval_status != "draft" else "" }}>{{ draft.draft_text }}</textarea>
+      <div class="actions">
+        <button type="submit" {{ "disabled" if draft.approval_status != "draft" else "" }}>Save edits</button>
+        <button type="button" data-copy-target="draft-text-area" data-copied-label="Copied!">Copy to clipboard</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Send via my email</h2>
+    {% if not email_connections %}
+      <p class="muted">No personal email account connected. <a href="/email">Connect one &rarr;</a></p>
+    {% else %}
+      <form method="post" action="/orgs/{{ org_id }}/drafts/{{ draft.id }}/send-email">
+        <label>
+          From account
+          <select name="connection_id" {{ "disabled" if draft.approval_status != "approved" else "" }}>
+            {% for c in email_connections %}
+              <option value="{{ c.id }}">{{ c.provider_account_email or c.provider }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          To
+          <input type="email" name="to_address" placeholder="recipient@example.com" required {{ "disabled" if draft.approval_status != "approved" else "" }}>
+        </label>
+        <div class="actions">
+          <button type="submit" class="primary" {{ "disabled" if draft.approval_status != "approved" else "" }}>Send email</button>
+        </div>
+      </form>
+    {% endif %}
+    {% if draft.approval_status != "approved" %}
+      <p class="muted">Sending requires the draft to be approved first — see "Approve or reject" below. Meanwhile, use "Copy to clipboard" above to paste this draft into an email yourself.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Send</h2>
+    {% if not connectors %}
+      <p class="muted">No comms connectors configured for this org yet.</p>
+    {% else %}
+      <form method="post" action="/orgs/{{ org_id }}/drafts/{{ draft.id }}/send">
+        <label>
+          Connector
+          <select name="org_connector_id" {{ "disabled" if draft.approval_status != "approved" else "" }}>
+            {% for connector in connectors %}
+              <option value="{{ connector.id }}">{{ connector.display_name or connector.connector_type }} ({{ connector.connector_type }})</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Channel override (optional)
+          <input type="text" name="channel" placeholder="#channel" {{ "disabled" if draft.approval_status != "approved" else "" }}>
+        </label>
+        <div class="actions">
+          <button type="submit" class="primary" {{ "disabled" if draft.approval_status != "approved" else "" }}>Send</button>
+        </div>
+      </form>
+    {% endif %}
+    {% if draft.approval_status != "approved" %}
+      <p class="muted">Sending requires the draft to be approved first.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Approve or reject</h2>
+    <div class="actions">
+      <form method="post" action="/orgs/{{ org_id }}/drafts/{{ draft.id }}/approve" class="inline-form">
+        <button type="submit" class="primary" {{ "disabled" if draft.approval_status != "draft" else "" }}>Approve</button>
+      </form>
+      <form method="post" action="/orgs/{{ org_id }}/drafts/{{ draft.id }}/reject" class="inline-form">
+        <input type="text" name="reason" placeholder="Reason (optional)" aria-label="Rejection reason (optional)" {{ "disabled" if draft.approval_status != "draft" else "" }}>
+        <button type="submit" class="danger" {{ "disabled" if draft.approval_status != "draft" else "" }}>Reject</button>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <h2>Source data (read-only)</h2>
+    {% if source_records %}
+      <ul class="list">
+        {% for record in source_records %}
+          <li>
+            {% if record.source_type == 'status' %}
+              Status update — currently <strong>{{ record.overall_status|humanize_status }}</strong>: {{ record.narrative_summary }}
+            {% elif record.source_type == 'risk' %}
+              Risk ({{ record.severity }} severity, {{ "still open" if record.still_open else "resolved" }}): {{ record.risk_description }}
+            {% elif record.source_type == 'issue' %}
+              Issue ({{ record.severity }} severity, {{ record.status }}): {{ record.issue_description }}
+            {% elif record.source_type == 'portfolio' %}
+              Portfolio rollup — {{ record.attention_needed|length }} project(s) currently need attention
+            {% else %}
+              {{ record.source_type }}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No source records resolved for this draft.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Delivery history</h2>
+    {% if deliveries %}
+      <table class="table">
+        <thead><tr><th>Connector</th><th>Channel</th><th>Status</th><th>Sent</th><th>Detail</th></tr></thead>
+        <tbody>
+          {% for delivery in deliveries %}
+            <tr>
+              <td>{{ delivery.connector_type }}</td>
+              <td>{{ delivery.channel or "—" }}</td>
+              <td><span class="badge badge-{{ delivery.delivery_status }}">{{ delivery.delivery_status }}</span></td>
+              <td>{{ delivery.sent_at | when }}</td>
+              <td>{{ delivery.external_message_id or delivery.error_detail or "—" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No delivery attempts yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}

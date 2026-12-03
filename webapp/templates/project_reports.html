@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "_macros.html" import audience_descriptions, project_breadcrumbs %}
+{% block title %}Reports &amp; Comms: {{ project.project_name }} — Ondatrace{% endblock %}
+{% block content %}
+  {{ project_breadcrumbs(org_id, project, [("Reports & Comms", none)]) }}
+  <h1>Reports &amp; Comms: {{ project.project_name }}</h1>
+
+  <p class="muted small">Ondatrace drafts reports on its own on your reporting schedule.</p>
+  <details class="manual-options">
+    <summary>Write a report now</summary>
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/reports/generate" class="inline-form">
+      <select name="audience" aria-label="Audience">
+        {% for a in audiences %}
+          <option value="{{ a }}" {% if a == (project.comms_default_audience or "internal_team") %}selected{% endif %}>{{ a }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" data-loading-text="Generating…">Draft report</button>
+      <span class="muted">Drafts an update from this project's latest status report.</span>
+    </form>
+    <details>
+      <summary class="muted">What's different between these audiences?</summary>
+      {{ audience_descriptions() }}
+    </details>
+  </details>
+
+  <section>
+    <h2>Automatic cadence</h2>
+    <p class="muted">
+      When set, an internal update auto-drafts on this schedule (checked by the Orchestrator's
+      <code>scheduled-cycle</code> job) even when nothing has changed enough to trigger one on its
+      own. Leave blank to use the org's own default, based on how influential this project's most
+      senior stakeholder is.
+    </p>
+    <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/reports/settings" class="inline-form">
+      <label>Every
+        <input type="number" name="comms_cadence_days" min="1" placeholder="org default"
+               value="{{ project.comms_cadence_days if project.comms_cadence_days is not none else '' }}">
+        day(s)
+      </label>
+      <select name="comms_default_audience" aria-label="Default audience for automatic cadence reports">
+        <option value="">org default (internal_team)</option>
+        {% for a in audiences %}
+          <option value="{{ a }}" {% if a == project.comms_default_audience %}selected{% endif %}>{{ a }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Save</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Comms Drafts</h2>
+    <nav class="filter-bar">
+      <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/reports" class="{{ 'active' if not current_filter else '' }}">All</a>
+      <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/reports?approval_status=draft" class="{{ 'active' if current_filter == 'draft' else '' }}">Draft</a>
+      <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/reports?approval_status=approved" class="{{ 'active' if current_filter == 'approved' else '' }}">Approved</a>
+      <a href="/orgs/{{ org_id }}/projects/{{ project.id }}/reports?approval_status=rejected" class="{{ 'active' if current_filter == 'rejected' else '' }}">Rejected</a>
+    </nav>
+
+    {% if drafts %}
+      <table class="table">
+        <thead><tr><th>Comms Type</th><th>Audience</th><th>Urgency</th><th>Preview</th><th>Status</th><th>Created</th></tr></thead>
+        <tbody>
+          {% for draft in drafts %}
+            <tr>
+              <td>{{ draft.comms_type }}</td>
+              <td>{{ draft.audience }}</td>
+              <td><span class="badge badge-{{ draft.urgency|lower }}">{{ draft.urgency }}</span></td>
+              <td><a href="/orgs/{{ org_id }}/drafts/{{ draft.id }}">{{ draft.draft_text[:80] }}{% if draft.draft_text|length > 80 %}…{% endif %}</a></td>
+              <td><span class="badge badge-{{ draft.approval_status }}">{{ draft.approval_status }}</span></td>
+              <td>{{ draft.created_at | when }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No drafts match this filter. Generate one above, or wait for the automatic cadence.</p>
+    {% endif %}
+  </section>
+{% endblock %}

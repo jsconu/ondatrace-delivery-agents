@@ -1,0 +1,27 @@
+{% set s = review.snapshot %}
+{% from "_portfolio_review_macros.html" import review_time %}
+<section><h2>Project dates at preparation</h2>
+<table repeat="1"><thead><tr><th>Project</th><th>Target date</th></tr></thead><tbody>
+{% for p in s.projects %}<tr><td>{{ p.project_name }}</td><td>{{ p.target_completion_date or 'Not set' }}</td></tr>
+{% else %}<tr><td colspan="2">No project dates available.</td></tr>{% endfor %}</tbody></table></section>
+<section><h2>Attention at preparation</h2>
+{% for item in s.attention %}<article>
+<h3>{{ item.headline }}</h3>
+<p>{{ item.severity|capitalize }} · {% for p in item.projects %}{{ p.name }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<p>{{ item.why }}</p>
+{% if item.change %}<p>Proposed {{ item.change.field }}: {{ item.change.current }} {% if pdf %}to{% else %}→{% endif %} {{ item.change.proposed }}. Requires separate approval.</p>{% endif %}
+{% if item.next_step %}<p>Next step: {{ item.next_step }}</p>{% endif %}
+{% if not pdf %}<p><a href="/orgs/{{ org_id }}/today/items/{{ item.item_type }}/{{ item.item_id }}">Open current record</a></p>{% endif %}
+</article>{% else %}<p>No shared attention items available in this revision.</p>{% endfor %}</section>
+<section><h2>Recorded decisions in the period</h2>
+{% for item in s.decisions %}<article><h3>{{ item.text }}</h3>
+<p>{{ item.actor or 'Actor not recorded' }} · {{ review_time(item.decided_at) }} · {{ item.status|capitalize }}</p>
+{% if item.rationale %}<p>{{ item.rationale }}</p>{% endif %}
+{% if item.applied_change %}<p>Recorded {{ item.applied_change.field|replace('_',' ') }}: {{ item.applied_change.previous_value }} {% if pdf %}to{% else %}→{% endif %} {{ item.applied_change.value }}.</p>{% endif %}
+{% if not pdf %}<p><a href="/orgs/{{ org_id }}/today/items/decision/{{ item.item_id }}">Open current decision</a></p>{% endif %}
+</article>{% else %}<p>No shared decisions available in this period and revision.</p>{% endfor %}</section>
+<section><h2>Shared follow-through at preparation</h2>
+{% for item in s.followups %}<article><h3>{{ item.reason }}</h3>
+<p>Owner at review: {{ item.owner }} · Due {{ review_time(item.due_at) }} · {{ item.state|capitalize }}</p>
+{% if not pdf %}<p><a href="/orgs/{{ org_id }}/today/items/{{ item.target_type }}/{{ item.target_id }}">Open current record</a></p>{% endif %}
+</article>{% else %}<p>No shared follow-through available in this revision.</p>{% endfor %}</section>

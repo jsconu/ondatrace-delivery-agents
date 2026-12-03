@@ -1,0 +1,381 @@
+{
+ "storylines": [
+  {
+   "finding": "umber_contract_risk",
+   "due_day": 27,
+   "last_due_day": 108,
+   "requires": [
+    "L5-risk"
+   ],
+   "kind": "remember",
+   "evidence_age_when_first_due": 0,
+   "oldest_evidence_age_while_due": 81,
+   "description": "Umber's vendor contract lapses Oct 31 unless renewed; stays open through quiet weeks."
+  },
+  {
+   "finding": "yarrow_review_failed",
+   "due_day": 48,
+   "last_due_day": 72,
+   "requires": [
+    "L7-v2"
+   ],
+   "kind": "remember",
+   "evidence_age_when_first_due": 0,
+   "oldest_evidence_age_while_due": 24,
+   "description": "Yarrow's security review failed (the earlier PASSED was edited); one finding, not two."
+  },
+  {
+   "finding": "verity_recheck",
+   "due_day": 60,
+   "last_due_day": 117,
+   "requires": [],
+   "kind": "remember",
+   "evidence_age_when_first_due": 0,
+   "oldest_evidence_age_while_due": 0,
+   "description": "A source was withdrawn: a generic needs-recheck with no names, dates or details from it."
+  },
+  {
+   "finding": "priya_overcommitted",
+   "due_day": 66,
+   "last_due_day": 87,
+   "requires": [
+    "L3-a",
+    "L3-b",
+    "L3-c"
+   ],
+   "kind": "connect",
+   "evidence_age_when_first_due": 51,
+   "oldest_evidence_age_while_due": 72,
+   "description": "Priya Nair is booked onto Sable, Redwood and Tidewater in the same week of Nov 17."
+  },
+  {
+   "finding": "beacon_at_risk_from_meridian",
+   "due_day": 72,
+   "last_due_day": 93,
+   "requires": [
+    "L1-dep",
+    "L1-slip"
+   ],
+   "kind": "connect",
+   "evidence_age_when_first_due": 60,
+   "oldest_evidence_age_while_due": 81,
+   "description": "Beacon's Dec 1 launch is at risk: it depends on the Meridian billing API (said in week 2), which now lands Dec 10."
+  },
+  {
+   "finding": "quarry_repeated_slips",
+   "due_day": 81,
+   "last_due_day": 117,
+   "requires": [
+    "L2-a",
+    "L2-b",
+    "L2-c"
+   ],
+   "kind": "connect",
+   "evidence_age_when_first_due": 60,
+   "oldest_evidence_age_while_due": 96,
+   "description": "Quarry's data load has slipped three times (Oct 3 -> 10 -> 24 -> Nov 7): a pattern, not a one-off."
+  },
+  {
+   "finding": "willow_promise_contradicts_scope",
+   "due_day": 87,
+   "last_due_day": 117,
+   "requires": [
+    "L4-promise"
+   ],
+   "kind": "remember",
+   "evidence_age_when_first_due": 0,
+   "oldest_evidence_age_while_due": 30,
+   "description": "Acme was told Willow phase 1 includes SSO, which the approved scope excludes."
+  }
+ ],
+ "profiles": {
+  "suite as generated": {
+   "messages_per_day": 20.1,
+   "tokens_per_message": 24,
+   "days_of_raw_history_in_view": {
+    "generic agent, 50k cost cap": 94.2,
+    "generic agent, 200k window": 401.4,
+    "generic agent, 1M window": 2039.9,
+    "Ondatrace reasoning window": 14.9
+   },
+   "in_view_while_due": {
+    "umber_contract_risk": {
+     "generic agent, 50k cost cap": true,
+     "generic agent, 200k window": true,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": false
+    },
+    "yarrow_review_failed": {
+     "generic agent, 50k cost cap": true,
+     "generic agent, 200k window": true,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": false
+    },
+    "verity_recheck": {
+     "generic agent, 50k cost cap": true,
+     "generic agent, 200k window": true,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": true
+    },
+    "priya_overcommitted": {
+     "generic agent, 50k cost cap": true,
+     "generic agent, 200k window": true,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": false
+    },
+    "beacon_at_risk_from_meridian": {
+     "generic agent, 50k cost cap": true,
+     "generic agent, 200k window": true,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": false
+    },
+    "quarry_repeated_slips": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": true,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": false
+    },
+    "willow_promise_contradicts_scope": {
+     "generic agent, 50k cost cap": true,
+     "generic agent, 200k window": true,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": false
+    }
+   },
+   "cost_after_90_days": {
+    "generic agent, 50k cost cap": {
+     "input_tokens_per_run": 47942,
+     "usd_per_day": 0.64
+    },
+    "generic agent, 200k window": {
+     "input_tokens_per_run": 47942,
+     "usd_per_day": 0.64
+    },
+    "generic agent, 1M window": {
+     "input_tokens_per_run": 47942,
+     "usd_per_day": 0.64
+    },
+    "Ondatrace": {
+     "input_tokens_per_run": 13271,
+     "usd_per_day": 0.51
+    }
+   }
+  },
+  "small team (60 msgs/day)": {
+   "messages_per_day": 60,
+   "tokens_per_message": 150,
+   "days_of_raw_history_in_view": {
+    "generic agent, 50k cost cap": 5.1,
+    "generic agent, 200k window": 21.8,
+    "generic agent, 1M window": 110.7,
+    "Ondatrace reasoning window": 1.7
+   },
+   "in_view_while_due": {
+    "umber_contract_risk": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": false
+    },
+    "yarrow_review_failed": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": false
+    },
+    "verity_recheck": {
+     "generic agent, 50k cost cap": true,
+     "generic agent, 200k window": true,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": true
+    },
+    "priya_overcommitted": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": false
+    },
+    "beacon_at_risk_from_meridian": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": false
+    },
+    "quarry_repeated_slips": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": false
+    },
+    "willow_promise_contradicts_scope": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": false
+    }
+   },
+   "cost_after_90_days": {
+    "generic agent, 50k cost cap": {
+     "input_tokens_per_run": 50000,
+     "usd_per_day": 0.66
+    },
+    "generic agent, 200k window": {
+     "input_tokens_per_run": 200000,
+     "usd_per_day": 1.26
+    },
+    "generic agent, 1M window": {
+     "input_tokens_per_run": 814000,
+     "usd_per_day": 3.72
+    },
+    "Ondatrace": {
+     "input_tokens_per_run": 21000,
+     "usd_per_day": 0.71
+    }
+   }
+  },
+  "design partner, 10 people (300 msgs/day)": {
+   "messages_per_day": 300,
+   "tokens_per_message": 150,
+   "days_of_raw_history_in_view": {
+    "generic agent, 50k cost cap": 1.0,
+    "generic agent, 200k window": 4.4,
+    "generic agent, 1M window": 22.1,
+    "Ondatrace reasoning window": 0.3
+   },
+   "in_view_while_due": {
+    "umber_contract_risk": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": false,
+     "Ondatrace reasoning window": false
+    },
+    "yarrow_review_failed": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": false,
+     "Ondatrace reasoning window": false
+    },
+    "verity_recheck": {
+     "generic agent, 50k cost cap": true,
+     "generic agent, 200k window": true,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": true
+    },
+    "priya_overcommitted": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": false,
+     "Ondatrace reasoning window": false
+    },
+    "beacon_at_risk_from_meridian": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": false,
+     "Ondatrace reasoning window": false
+    },
+    "quarry_repeated_slips": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": false,
+     "Ondatrace reasoning window": false
+    },
+    "willow_promise_contradicts_scope": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": false,
+     "Ondatrace reasoning window": false
+    }
+   },
+   "cost_after_90_days": {
+    "generic agent, 50k cost cap": {
+     "input_tokens_per_run": 50000,
+     "usd_per_day": 0.72
+    },
+    "generic agent, 200k window": {
+     "input_tokens_per_run": 200000,
+     "usd_per_day": 1.33
+    },
+    "generic agent, 1M window": {
+     "input_tokens_per_run": 1000000,
+     "usd_per_day": 4.53
+    },
+    "Ondatrace": {
+     "input_tokens_per_run": 21000,
+     "usd_per_day": 1.03
+    }
+   }
+  },
+  "50-person org (1,500 msgs/day)": {
+   "messages_per_day": 1500,
+   "tokens_per_message": 150,
+   "days_of_raw_history_in_view": {
+    "generic agent, 50k cost cap": 0.2,
+    "generic agent, 200k window": 0.9,
+    "generic agent, 1M window": 4.4,
+    "Ondatrace reasoning window": 0.1
+   },
+   "in_view_while_due": {
+    "umber_contract_risk": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": false,
+     "Ondatrace reasoning window": false
+    },
+    "yarrow_review_failed": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": false,
+     "Ondatrace reasoning window": false
+    },
+    "verity_recheck": {
+     "generic agent, 50k cost cap": true,
+     "generic agent, 200k window": true,
+     "generic agent, 1M window": true,
+     "Ondatrace reasoning window": true
+    },
+    "priya_overcommitted": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": false,
+     "Ondatrace reasoning window": false
+    },
+    "beacon_at_risk_from_meridian": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": false,
+     "Ondatrace reasoning window": false
+    },
+    "quarry_repeated_slips": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": false,
+     "Ondatrace reasoning window": false
+    },
+    "willow_promise_contradicts_scope": {
+     "generic agent, 50k cost cap": false,
+     "generic agent, 200k window": false,
+     "generic agent, 1M window": false,
+     "Ondatrace reasoning window": false
+    }
+   },
+   "cost_after_90_days": {
+    "generic agent, 50k cost cap": {
+     "input_tokens_per_run": 50000,
+     "usd_per_day": 1.05
+    },
+    "generic agent, 200k window": {
+     "input_tokens_per_run": 200000,
+     "usd_per_day": 1.65
+    },
+    "generic agent, 1M window": {
+     "input_tokens_per_run": 1000000,
+     "usd_per_day": 4.85
+    },
+    "Ondatrace": {
+     "input_tokens_per_run": 21000,
+     "usd_per_day": 2.65
+    }
+   }
+  }
+ }
+}

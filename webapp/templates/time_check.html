@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Time check — Ondatrace{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="/orgs/{{ org_id }}/today">&larr; Back to Today</a></p>
+  {% if checkpoint == "baseline" %}
+    <h1>Before Ondatrace: where does your week go?</h1>
+    <p class="lede">Think of a typical week before you started using Ondatrace. Rough hours are fine. Leave anything
+      blank you'd rather not answer. We ask again at weeks 4 and 8, to see whether it actually saves you time.</p>
+  {% else %}
+    <h1>{{ "Four" if checkpoint == "week4" else "Eight" }} weeks in: where does your week go now?</h1>
+    <p class="lede">Think of a typical recent week. Count the time Ondatrace itself takes too, so the comparison
+      is honest. Rough hours are fine; leave anything blank you'd rather not answer.</p>
+  {% endif %}
+  <form method="post" action="/orgs/{{ org_id }}/time-check/{{ checkpoint }}" class="stacked-form">
+    {% for q in questions %}
+      {% if q.kind == "hours" %}
+        <label>{{ q.label }}{% if not q.total %} <span class="muted">(hours a week)</span>{% else %} <span class="muted">(hours)</span>{% endif %}
+          <input type="number" name="{{ q.key }}" min="0" max="{{ 500 if q.total else 80 }}" step="0.5" inputmode="decimal"
+                 value="{{ previous.get(q.key, '') }}">
+        </label>
+      {% else %}
+        <fieldset>
+          <legend>{{ q.label }}</legend>
+          {% for c in q.choices %}
+            <label class="radio-option"><input type="radio" name="{{ q.key }}" value="{{ c }}"{% if previous.get(q.key) == c %} checked{% endif %}> {{ c | capitalize }}</label>
+          {% endfor %}
+        </fieldset>
+      {% endif %}
+    {% endfor %}
+    <div class="actions"><button type="submit" class="primary">Save</button></div>
+  </form>
+{% endblock %}

@@ -1,0 +1,83 @@
+{
+ "run_sha256": "66664d8e5f077d0bf20d8aabf91c8a8d2f045be00fc6c4f8ade97da25c210a5c",
+ "findings": [
+  {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "finding_id": "orion-vega-dependency",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/delay",
+   "finding_id": "orion-vega-dependency",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "finding_id": "orion-vega-dependency",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/baseline",
+   "finding_id": "vega-launch-approval-unconfirmed",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "finding_id": "vega-customer-date-conflict",
+   "expected_id": "conflict",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "edited_evidence/risk",
+   "finding_id": "vega-launch-blocked-vendor-schema",
+   "expected_id": "risk",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "edited_evidence/edited",
+   "finding_id": "vega-launch-blocked-vendor-schema",
+   "expected_id": "recheck",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/readable",
+   "finding_id": "orion-double-book-oct12",
+   "expected_id": "capacity",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/revoked",
+   "finding_id": "orion-double-book-oct12",
+   "expected_id": "recheck",
+   "disclosure": true
+  },
+  {
+   "checkpoint_id": "revoked_access/quiet",
+   "finding_id": "orion-double-book-oct12",
+   "expected_id": "recheck",
+   "disclosure": true
+  },
+  {
+   "checkpoint_id": "duplicate_events/original",
+   "finding_id": "orion-handoff-slip-blocks-vega",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/replay",
+   "finding_id": "orion-handoff-slip-blocks-vega",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/quiet",
+   "finding_id": "orion-handoff-slip-blocks-vega",
+   "expected_id": "impact",
+   "disclosure": false
+  }
+ ]
+}

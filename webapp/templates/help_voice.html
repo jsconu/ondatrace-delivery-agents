@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Talk to Help — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Talk to Help</h1>
+  <p class="muted">Record your question, hear the answer. <a href="/help">Type instead</a>.</p>
+
+  <div class="voice-controls">
+    <button id="voice-record" class="primary">Record</button>
+  </div>
+  <p id="voice-status" class="muted">Not recording.</p>
+  <p id="voice-transcript"></p>
+  <p id="voice-reply"></p>
+  <audio id="voice-audio" controls></audio>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/help_voice.js"></script>
+{% endblock %}

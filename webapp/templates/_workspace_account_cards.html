@@ -1,0 +1,71 @@
+{% for a in accounts %}
+  {% set pilot_key = 'google_workspace' if a.key == 'google' else 'microsoft_365' %}
+  {% if a.connected or (not paused('direct_connectors') and (not pilot_keys or pilot_key in pilot_keys)) %}
+  <article class="source-card{% if not a.connected %} source-off{% endif %}" aria-label="{{ a.label }} source">
+    <span class="ev-dot source-dot" aria-hidden="true">{{ 'G' if a.key == 'google' else 'M' }}</span>
+    <div class="source-body">
+      <b>{{ a.label }}</b>
+      <span class="muted small">{{ a.email or 'One sign-in for mail, calendar and documents' }} · your own account</span>
+      <span class="muted small">{% for s in a.services %}{{ s.name }}{% if a.connected and not s.connected %} (not connected){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</span>
+      {% if a.mail %}
+        {% if a.mail.confirmed %}
+          <span class="muted small">Mail: {% if a.mail.skip %}skipping {{ a.mail.skip | map(attribute="name") | join(", ") }}{% else %}reading everything{% endif %}
+            · <a href="/account/connections/{{ a.key }}/mail">Change what to read</a></span>
+        {% else %}
+          <a href="/account/connections/{{ a.key }}/mail">Choose what mail to read</a>
+        {% endif %}
+      {% endif %}
+      {% if org_id %}
+        {% for c in email_connections if c.provider == a.key %}
+          {% if c.import_in_progress %}<span class="muted small">Mail import in progress. More messages are still being read.</span>{% endif %}
+          {{ freshness_line(freshness.get(c.id | string)) }}
+          {% set fc = freshness.get(c.id | string) %}
+          {% if fc and fc.state in ('paused', 'elsewhere') %}
+            <form method="post" action="/orgs/{{ org_id }}/sources/personal/email/{{ c.id }}/read-here">
+              <button type="submit" class="btn-link">Read into this organization</button>
+            </form>
+          {% endif %}
+          <form method="post" action="/orgs/{{ org_id }}/email/{{ c.id }}/sync-signal">
+            <button type="submit" data-loading-text="Syncing…">{{ 'Continue import' if c.import_in_progress else 'Sync signals' }}</button>
+          </form>
+          {% if c.import_in_progress %}
+            <form method="post" action="/orgs/{{ org_id }}/email/{{ c.id }}/restart-signal">
+              <button type="submit" class="btn-link">Restart import</button>
+            </form>
+          {% endif %}
+        {% endfor %}
+        {% for c in calendar_connections if c.provider == a.key %}
+          {% if c.transcript_import_in_progress %}<span class="muted small">Teams transcript scan in progress. More recent meetings are still being checked.</span>{% endif %}
+          {{ freshness_line(freshness.get(c.id | string)) }}
+          {% set fc = freshness.get(c.id | string) %}
+          {% if fc and fc.state in ('paused', 'elsewhere') %}
+            <form method="post" action="/orgs/{{ org_id }}/sources/personal/calendar/{{ c.id }}/read-here">
+              <button type="submit" class="btn-link">Read into this organization</button>
+            </form>
+          {% endif %}
+          <form method="post" action="/orgs/{{ org_id }}/calendar/{{ c.id }}/sync-signal">
+            <button type="submit" data-loading-text="Syncing…">Sync meetings</button>
+          </form>
+        {% endfor %}
+      {% endif %}
+      {% if a.connected %}
+        <details class="manual-options">
+          <summary>Manage services</summary>
+          <p><a href="/email">Email</a> · <a href="/calendar">Calendar</a> · <a href="/docs">Documents</a></p>
+          {% if a.available and not (a.key == 'google' and paused('google_zoom')) %}<a href="/account/connect/{{ a.key }}">Reconnect {{ a.label }}</a>{% endif %}
+        </details>
+      {% endif %}
+    </div>
+    {% if a.complete %}
+      <span class="pill pill-ok">Connected</span>
+    {% elif a.connected %}
+      <span class="pill pill-warn">Setup incomplete</span>
+    {% endif %}
+    {% if not a.complete %}
+      {% if a.key == 'google' and paused('google_zoom') %}<span class="muted small">Coming soon: waiting for Google's approval</span>
+      {% elif a.available %}<a class="btn-link" href="/account/connect/{{ a.key }}">{{ 'Finish connecting' if a.connected else 'Connect' }}</a>
+      {% else %}<span class="muted small">Not set up on this site yet</span>{% endif %}
+    {% endif %}
+  </article>
+  {% endif %}
+{% endfor %}

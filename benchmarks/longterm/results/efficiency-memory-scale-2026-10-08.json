@@ -1,0 +1,64 @@
+{
+  "kind": "longitudinal-memory-local-scale",
+  "rows_seeded": 3000,
+  "years": 3,
+  "projects": 12,
+  "repeat": 3,
+  "build_memory_ms": {
+    "runs": [
+      587.782,
+      553.243,
+      564.2
+    ],
+    "median": 564.2,
+    "max": 587.782
+  },
+  "memory_result": {
+    "approval_count": 3000,
+    "patterns": 12,
+    "connections": 3,
+    "risk_events": 0,
+    "outcomes": 0
+  },
+  "plans": {
+    "approved_history_first_page": {
+      "planning_ms": 0.525,
+      "execution_ms": 1.64,
+      "top_node": "Limit",
+      "node_types": [
+        "Index Scan",
+        "Limit"
+      ],
+      "indexes": [
+        "longitudinal_approved_history_idx"
+      ],
+      "shared_hit_blocks": 24,
+      "shared_read_blocks": 0,
+      "rows": 250.0
+    },
+    "linked_decisions": {
+      "planning_ms": 1.004,
+      "execution_ms": 22.467,
+      "top_node": "Sort",
+      "node_types": [
+        "Seq Scan",
+        "Sort"
+      ],
+      "indexes": [],
+      "shared_hit_blocks": 188,
+      "shared_read_blocks": 0,
+      "rows": 250.0
+    }
+  },
+  "notes": [
+    "Scratch data is rolled back; no diagnostic rows persist.",
+    "EXPLAIN ANALYZE executes the measured SELECTs.",
+    "This is a local-machine diagnostic, not a production SLA.",
+    "This dataset contains approved changes, not a representative mix of risk and outcome records; no concurrency test."
+  ],
+  "execution": {
+    "database_engine": "local PGlite (PostgreSQL-compatible), not native production PostgreSQL",
+    "base_commit": "21ad2a96ef8e84258830f1b970f13c93e72a8d76",
+    "model_api_calls": 0
+  }
+}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{% if at_limit %}Your Lite project{% else %}Create your Lite project{% endif %} — Ondatrace{% endblock %}
+{% block content %}
+  {% if at_limit %}
+    <h1>You already have your Lite project</h1>
+    <p>Lite includes one active project. You’re using {{ active_projects }} of {{ lite.max_active_projects }} active projects.</p>
+    <ul>
+      <li><a href="/orgs/{{ org_id }}/projects">Open your project</a>. Closing it frees the place for a new one, and its history stays.</li>
+      {% if offer %}<li>{{ offer.for_owner }} <a href="/orgs/{{ org_id }}{{ offer.path }}">See {{ offer.plan }}</a></li>{% endif %}
+    </ul>
+  {% else %}
+    <h1>{% if has_projects %}Create a project{% else %}Create your first project{% endif %}</h1>
+    <p>{% if is_solo %}Solo has no limit on projects.{% else %}Lite includes one active project.{% endif %} Your Claude can suggest it and set it up for you (<a href="/orgs/{{ org_id }}/welcome">see how</a>), or you can name it yourself here.</p>
+    <form method="post" action="/orgs/{{ org_id }}/lite/projects/new" class="stack-form">
+      <label>Project name
+        <input name="name" type="text" maxlength="120" required autocomplete="off" placeholder="Example: Customer Portal Launch">
+      </label>
+      <div class="actions"><button type="submit" class="primary">Create project</button></div>
+    </form>
+    <p class="muted">This creates a project record only. It does not scan your accounts, run AI analysis, or share Claude connector data automatically.</p>
+  {% endif %}
+{% endblock %}

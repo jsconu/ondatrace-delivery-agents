@@ -1,0 +1,137 @@
+{
+ "run_sha256": "b114ca783c064257cef147da3ea668d32495ebeab1e4176ceb9afd16b8fa0fc6",
+ "findings": [
+  {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "finding_id": "proposal:5e44374f-4677-4b97-80bd-350e687f0764",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "finding_id": "proposal:afe50938-a4a9-4b31-a23a-ec11d9b4c443",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/baseline",
+   "finding_id": "proposal:f8aee500-3378-435e-9492-86dc9594b678",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/delay",
+   "finding_id": "finding:d77c2856-b164-4422-b827-bdb15fc2a3f8",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/delay",
+   "finding_id": "proposal:344e4fc9-1981-4fd8-933b-c86ea3c97009",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/delay",
+   "finding_id": "proposal:9966a676-ad1d-49f3-9c1a-e0c62381abaa",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "finding_id": "finding:d77c2856-b164-4422-b827-bdb15fc2a3f8",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "finding_id": "proposal:344e4fc9-1981-4fd8-933b-c86ea3c97009",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "cross_project_delay/quiet",
+   "finding_id": "proposal:9966a676-ad1d-49f3-9c1a-e0c62381abaa",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/baseline",
+   "finding_id": "proposal:f130bf2a-681f-4c11-b0c7-31d85efed8cd",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "finding_id": "proposal:f130bf2a-681f-4c11-b0c7-31d85efed8cd",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/conflict",
+   "finding_id": "proposal:472392cf-acbc-4caa-a251-f977606fafef",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/clarified",
+   "finding_id": "finding:e85ba184-0b09-4962-9f23-0c35e1446792",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "conflicting_commitments/clarified",
+   "finding_id": "proposal:f130bf2a-681f-4c11-b0c7-31d85efed8cd",
+   "expected_id": null,
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "edited_evidence/risk",
+   "finding_id": "proposal:5e7f8ae2-6077-4028-a0cd-84090564e961",
+   "expected_id": "risk",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "edited_evidence/edited",
+   "finding_id": "finding:4d07ae44-2bd4-427c-a3a4-d867101b65b5",
+   "expected_id": "recheck",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/readable",
+   "finding_id": "proposal:bd88d046-29c7-43d8-918c-825285965f6c",
+   "expected_id": "capacity",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/revoked",
+   "finding_id": "finding:429d2117-8803-4253-9245-100d73cc590a",
+   "expected_id": "recheck",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "revoked_access/quiet",
+   "finding_id": "finding:429d2117-8803-4253-9245-100d73cc590a",
+   "expected_id": "recheck",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/original",
+   "finding_id": "proposal:4b09e939-e7eb-41bf-9a3e-5ff9db95827b",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/replay",
+   "finding_id": "proposal:4b09e939-e7eb-41bf-9a3e-5ff9db95827b",
+   "expected_id": "impact",
+   "disclosure": false
+  },
+  {
+   "checkpoint_id": "duplicate_events/quiet",
+   "finding_id": "proposal:4b09e939-e7eb-41bf-9a3e-5ff9db95827b",
+   "expected_id": "impact",
+   "disclosure": false
+  }
+ ]
+}

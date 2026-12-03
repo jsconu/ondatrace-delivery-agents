@@ -1,0 +1,59 @@
+{
+  "start": "2026-10-01T00:00:00Z",
+  "end": "2026-11-01T00:00:00Z",
+  "data_kind": "synthetic demonstration, not a real pilot",
+  "coverage": {
+    "matched_workload": false,
+    "complete_review_capture": false,
+    "complete_time_capture": false
+  },
+  "costs": {
+    "estimated_ai_usd": 18,
+    "infrastructure_usd": null,
+    "support_usd": null,
+    "setup_usd": null
+  },
+  "actions": [],
+  "reviews": [
+    {
+      "id": "1",
+      "person_id": "a",
+      "item_type": "finding",
+      "item_id": "shared",
+      "recorded_at": "2026-10-02T10:00:00Z",
+      "assessment": "uncertain",
+      "review_seconds": 60,
+      "follow_through": "pending"
+    },
+    {
+      "id": "2",
+      "person_id": "a",
+      "item_type": "finding",
+      "item_id": "shared",
+      "recorded_at": "2026-10-03T10:00:00Z",
+      "assessment": "useful",
+      "review_seconds": 30,
+      "follow_through": "helped"
+    },
+    {
+      "id": "3",
+      "person_id": "b",
+      "item_type": "finding",
+      "item_id": "shared",
+      "recorded_at": "2026-10-03T11:00:00Z",
+      "assessment": "not_useful",
+      "review_seconds": null,
+      "follow_through": "pending"
+    },
+    {
+      "id": "4",
+      "person_id": "a",
+      "item_type": "proposal",
+      "item_id": "other",
+      "recorded_at": "2026-10-04T10:00:00Z",
+      "assessment": "not_useful",
+      "review_seconds": 90,
+      "follow_through": "no_change"
+    }
+  ]
+}

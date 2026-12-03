@@ -1,0 +1,126 @@
+{# The layered schedule (phase > deliverable > task, sources on every line), shared by the project page
+   and the full schedule page. Expects `schedule` from webapp.schedule_view.build_schedule_view, plus
+   org_id and project; `schedule_full_link` (optional) points to the full schedule page. #}
+{% set s = schedule %}
+<div class="sched-controls">
+  {# Levels only mean something once the plan has phases or deliverables. #}
+  {% if s.has_hierarchy %}
+  <nav class="filter-bar" aria-label="Schedule detail">
+    {% for key, label, url in s.detail_links %}<a href="{{ url }}"{% if key == s.detail %} class="active" aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+  <nav class="filter-bar" aria-label="Schedule view">
+    {% for key, label, url in s.view_links %}<a href="{{ url }}"{% if key == s.view %} class="active" aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  {% if schedule_full_link %}<a class="sched-full" href="{{ schedule_full_link }}">Full schedule &rarr;</a>{% endif %}
+</div>
+{% if s.hidden_critical %}
+  <div class="sched-hidden-critical" role="note">
+    <b>{{ s.hidden_critical|length }} {{ 'task' if s.hidden_critical|length == 1 else 'tasks' }} only in Ondatrace could affect the critical path</b>{% if s.plan_home.key != "ondatrace" %}, and people working from {{ s.plan_home.name }} can't see {{ 'it' if s.hidden_critical|length == 1 else 'them' }}{% endif %}:
+    {% for t in s.hidden_critical %}<a href="?detail=all#line-{{ t.id }}">{{ t.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+  </div>
+{% endif %}
+{% if s.view == "gantt" %}
+  {% if s.layout.has_data %}
+    <p class="muted">{{ s.layout.range_start | day }} &ndash; {{ s.layout.range_end | day }}</p>
+    {# Names get their own column on the left; the timeline (laid out 0-1000 by
+       schedule.layout) is squeezed into the rest, so bars never sit on top of names. #}
+    {% set chart_height = (s.layout.positioned_rows|length) * 40 %}
+    {% set gutter = 280 %}{% set k = 0.72 %}
+    <div class="gantt-scroll">
+    <svg class="gantt-svg" aria-hidden="true" viewBox="0 0 1000 {{ chart_height + 16 }}" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(0, 16)">
+        {% for row in s.layout.positioned_rows %}
+          {% if loop.index0 is even %}
+            <rect class="gantt-row-band" x="0" y="{{ row.y }}" width="1000" height="40"></rect>
+          {% endif %}
+          <text class="gantt-label" x="8" y="{{ row.y + 25 }}"><title>{{ row.label }}</title>{{ row.label | truncate(34, True, '…') }}</text>
+        {% endfor %}
+      </g>
+      {% for gridline in s.layout.gridlines %}
+        <line class="gantt-gridline" x1="{{ gutter + gridline.x * k }}" y1="16" x2="{{ gutter + gridline.x * k }}" y2="{{ chart_height + 16 }}"></line>
+        <text class="gantt-gridline-label" x="{{ gutter + gridline.x * k + 2 }}" y="10">{{ gridline.label }}</text>
+      {% endfor %}
+      <g transform="translate({{ gutter }}, 16) scale({{ k }}, 1)">
+        {% for row in s.layout.positioned_rows %}
+          {% for bar in row.bars %}
+            <rect class="gantt-bar gantt-bar-{{ bar.css_status }}" x="{{ bar.x }}" y="{{ bar.y + 8 }}" width="{{ bar.width }}" height="24"></rect>
+          {% endfor %}
+          {% for marker in row.markers %}
+            <polygon class="gantt-milestone" points="{{ marker.x }},{{ marker.y + 6 }} {{ marker.x + 11 }},{{ marker.y + 20 }} {{ marker.x }},{{ marker.y + 34 }} {{ marker.x - 11 }},{{ marker.y + 20 }}"></polygon>
+          {% endfor %}
+        {% endfor %}
+        {% for edge in s.dependency_edges %}
+          <line class="gantt-dependency" x1="{{ edge.x1 }}" y1="{{ edge.y1 }}" x2="{{ edge.x2 }}" y2="{{ edge.y2 }}"></line>
+        {% endfor %}
+      </g>
+    </svg>
+    </div>
+    <ul class="sr-only">
+      {% for line in s.lines %}
+        {% if line.has_children %}
+          <li>Phase or deliverable: {{ line.title }}, {{ line.state_label }}{% if line.start %}, from {{ line.start }}{% endif %}{% if line.end %} to {{ line.end }}{% endif %}</li>
+        {% else %}
+          <li>Task: {{ line.title }}, status {{ line.raw_status }}{% if line.own_start %}, planned start {{ line.own_start }}{% endif %}{% if line.own_end %}, due {{ line.own_end }}{% endif %}</li>
+        {% endif %}
+      {% endfor %}
+      {% for m in s.milestones %}
+        <li>Milestone: {{ m.name }}, status {{ m.status }}{% if m.target_date %}, target date {{ m.target_date }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">Nothing is scheduled yet — add a task or milestone with dates{% if schedule_full_link %} on the <a href="{{ schedule_full_link }}">full schedule</a>{% else %} below{% endif %}.</p>
+  {% endif %}
+{% endif %}
+
+{% if s.lines %}
+  <div class="sched-scroll">
+  <table class="table sched-lines">
+    <thead><tr><th scope="col">Work</th><th scope="col">Owner</th><th scope="col">Dates</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      {% for line in s.lines %}
+        <tr id="line-{{ line.id }}" class="sched-lv{{ line.depth }}{% if line.has_children %} sched-group{% endif %}">
+          <td class="sched-work">
+            <div class="sched-name">
+              {% if line.has_children %}
+                <a class="sched-toggle" href="{{ line.toggle_url }}" aria-expanded="{{ 'true' if line.open else 'false' }}" aria-label="{{ 'Close' if line.open else 'Open' }} {{ line.title }}">{{ "▾" if line.open else "▸" }}</a>
+              {% else %}<span class="sched-toggle-sp"></span>{% endif %}
+              <span>{{ line.title }}{% if line.has_children and not line.open %} <span class="muted small">({{ line.task_count }} tasks)</span>{% endif %}</span>
+            </div>
+            <div class="sched-sources">
+              {% for src in line.sources %}
+                <span class="sched-src{% if src.restricted %} restricted{% endif %}" title="{% if src.fields %}Supplied {{ src.fields | join(', ') | replace('_', ' ') }}{% endif %}">
+                  {% if src.source == "ondatrace" %}<b>{{ src.label }}</b>{% else %}<b>{{ src.name }}</b>{% endif %}{% if src.source == "ondatrace" %}{% elif src.restricted %} · a person's own {{ 'calendar' if 'calendar' in src.source else 'email' }}, only they can read it{% elif src.label and src.label != src.name %} · {% if src.url %}<a href="{{ src.url }}">{{ src.label }}</a>{% else %}{{ src.label }}{% endif %}{% endif %}
+                </span>
+              {% else %}{% if not line.only_here %}<span class="sched-src muted">No source recorded</span>{% endif %}{% endfor %}
+              {% if line.only_here %}<span class="sched-flag">Only in Ondatrace</span>{% endif %}
+              {% if line.missing_from_source %}<span class="sched-flag" title="Not in its source's latest full read since {{ line.missing_from_source | when }}. Kept here, and left out of status and risk checks, until it comes back or someone removes it.">Gone from its source (deleted or moved)</span>{% endif %}
+              {% if line.critical %}<span class="sched-flag sched-flag-critical">Could affect the critical path</span>{% endif %}
+            </div>
+            {% if line.hidden_from %}<div class="muted small">Not visible to {{ line.hidden_from | join(", ") }}</div>{% endif %}
+            {% if flags_editable and not line.has_children %}
+              <details class="sched-flags-edit">
+                <summary>Edit flags</summary>
+                <form method="post" action="/orgs/{{ org_id }}/projects/{{ project.id }}/schedule/tasks/{{ line.id }}/flags">
+                  {% set only_here = line.only_here %}{% set critical = line.critical %}
+                  {% set hidden_users = line.hidden_from_user_ids %}{% set hidden_teams = line.hidden_from_teams %}
+                  {% include "_task_flags_fields.html" %}
+                  <button type="submit">Save flags</button>
+                </form>
+              </details>
+            {% endif %}
+            {% if line.waits_on %}<div class="muted small">Waits on {{ line.waits_on | join(", ") }}</div>{% endif %}
+          </td>
+          <td>{{ line.owner or "" }}</td>
+          <td class="sched-dates">
+            {% if line.start and line.end and line.start != line.end %}{{ line.start | day }} – {{ line.end | day }}{% elif line.end or line.start %}{{ (line.end or line.start) | day }}{% else %}No dates{% endif %}
+            {% if line.disagrees %}<div class="sched-disagree">Its own plan says {{ line.own_end | day }}</div>{% endif %}
+          </td>
+          <td><span class="sched-state sched-state-{{ line.state }}">{{ line.state_label }}</span></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted small">Showing {{ s.lines | length }} of {{ s.line_count }} lines. Use the arrows to open or close a single phase or deliverable.</p>
+{% endif %}

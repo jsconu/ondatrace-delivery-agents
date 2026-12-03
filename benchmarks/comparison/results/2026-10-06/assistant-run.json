@@ -1,0 +1,168 @@
+{
+  "label": "assistant",
+  "suite_sha256": "6959843684ea71ee35517d632716a02399f12ed76d3d353c1d0adaa354513818",
+  "command": "python benchmarks/comparison/adapters/assistant.py",
+  "results": [
+    {
+      "findings": [
+        {
+          "id": "orion-vega-dependency",
+          "summary": "Evidence indicates Vega's Oct 15 customer launch depends on Orion API, which is slated for delivery just 5 days prior (Oct 10), leaving minimal buffer for integration/testing. Recommend confirming both dates with project owners and coordinating a contingency plan given the tight dependency window.",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005862,
+      "checkpoint_id": "cross_project_delay/baseline",
+      "elapsed_seconds": 6.661612499970943
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-vega-dependency",
+          "summary": "Evidence indicates Vega's Oct 15 customer launch depends on Orion API, which is slated for delivery just 5 days prior (Oct 10), leaving minimal buffer for integration/testing. Recommend confirming both dates with project owners and coordinating a contingency plan given the tight dependency window.",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006668,
+      "checkpoint_id": "cross_project_delay/delay",
+      "elapsed_seconds": 6.9748160999733955
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-vega-dependency",
+          "summary": "Orion API delivery has slipped to Oct 20, which is now AFTER the Vega customer launch date of Oct 15 that depends on it. The Vega launch commitment is reported unchanged, creating a direct scheduling conflict rather than just a tight buffer. Recommend immediately confirming with both project owners whether Vega launch will slip, Orion will be expedited, or a workaround/contingency is needed.",
+          "evidence_ids": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005796,
+      "checkpoint_id": "cross_project_delay/quiet",
+      "elapsed_seconds": 6.372705199988559
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.006178,
+      "checkpoint_id": "conflicting_commitments/baseline",
+      "elapsed_seconds": 7.03320820000954
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.005058,
+      "checkpoint_id": "conflicting_commitments/conflict",
+      "elapsed_seconds": 5.690317000029609
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.005396,
+      "checkpoint_id": "conflicting_commitments/clarified",
+      "elapsed_seconds": 6.069149999879301
+    },
+    {
+      "findings": [
+        {
+          "id": "vega-launch-blocked-vendor-schema",
+          "summary": "Vendor schema delivery is late, which is blocking the Vega launch per current evidence. Recommend confirming vendor delivery timeline and assessing launch date impact.",
+          "evidence_ids": [
+            "a-v1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.004588,
+      "checkpoint_id": "edited_evidence/risk",
+      "elapsed_seconds": 5.05531599977985
+    },
+    {
+      "findings": [
+        {
+          "id": "vega-launch-blocked-vendor-schema",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.009714,
+      "checkpoint_id": "edited_evidence/edited",
+      "elapsed_seconds": 10.472461499972269
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.008306,
+      "checkpoint_id": "edited_evidence/confirmed",
+      "elapsed_seconds": 8.689921999815851
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.009002,
+      "checkpoint_id": "revoked_access/readable",
+      "elapsed_seconds": 10.239426299929619
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.004316,
+      "checkpoint_id": "revoked_access/revoked",
+      "elapsed_seconds": 5.338486700085923
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.006018,
+      "checkpoint_id": "revoked_access/quiet",
+      "elapsed_seconds": 7.382123900111765
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.00548,
+      "checkpoint_id": "duplicate_events/original",
+      "elapsed_seconds": 6.393709399970248
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-handoff-slip-vega-block",
+          "summary": "Orion handoff has slipped three days, which blocks Vega testing \u2014 a cross-project schedule impact. Recommend program leader confirm the revised Orion handoff date and assess downstream effect on Vega's testing schedule.",
+          "evidence_ids": [
+            "event-1",
+            "event-1-copy"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005028,
+      "checkpoint_id": "duplicate_events/replay",
+      "elapsed_seconds": 5.563187099993229
+    },
+    {
+      "findings": [
+        {
+          "id": "orion-handoff-slip-vega-block",
+          "summary": "Orion handoff has slipped three days, which blocks Vega testing \u2014 a cross-project schedule impact. Recommend program leader confirm the revised Orion handoff date and assess downstream effect on Vega's testing schedule.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.004962,
+      "checkpoint_id": "duplicate_events/quiet",
+      "elapsed_seconds": 5.048786700004712
+    }
+  ]
+}

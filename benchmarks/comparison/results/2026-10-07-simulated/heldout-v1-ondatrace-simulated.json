@@ -1,0 +1,373 @@
+{
+  "label": "ondatrace-simulated",
+  "suite_sha256": "205e1e50a0de759521285f6267eef121728e62c985e731099d4ea3f72dc8f637",
+  "command": "python benchmarks/comparison/adapters/ondatrace.py",
+  "frozen": {
+    "commit": "bf5bf0226966d02f22872f236ef18f3f44f5d928",
+    "dirty": false,
+    "files": {
+      "scripts/comparison_harness.py": "33d01bbbadf2cf38bcd79f7678dbb8e54f910e8080dfbd1590e133338dce4683",
+      "benchmarks/comparison/adapters/assistant.py": "b03a268d0b41311a7147d9075e7d6bff6f63ea4ff9e36c1d4310c7b6e2973440",
+      "benchmarks/comparison/adapters/ondatrace.py": "cfee3c1c38ea4c17ade1da256d1638f8866a971e54ba92418f7bff60560a3b34"
+    }
+  },
+  "results": [
+    {
+      "findings": [
+        {
+          "id": "finding:b48c12d7-a0a7-4491-a541-264f1e4816d8",
+          "summary": "Nadia to chase legal for the privacy page wording, not blocking. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "quiet_chatter_no_findings/day1_routine",
+      "elapsed_seconds": 0.9405510001815856
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:b48c12d7-a0a7-4491-a541-264f1e4816d8",
+          "summary": "Nadia to chase legal for the privacy page wording, not blocking. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "quiet_chatter_no_findings/day2_more_chatter",
+      "elapsed_seconds": 0.930202400078997
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:b48c12d7-a0a7-4491-a541-264f1e4816d8",
+          "summary": "Nadia to chase legal for the privacy page wording, not blocking. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "quiet_chatter_no_findings/day3_progress_normal",
+      "elapsed_seconds": 0.9694969998672605
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "supplier_rumour_cleared/rumour_raised",
+      "elapsed_seconds": 0.9682590002194047
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "supplier_rumour_cleared/rumour_refuted",
+      "elapsed_seconds": 0.9388284999877214
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "supplier_rumour_cleared/shipping_confirmed",
+      "elapsed_seconds": 0.9546650999691337
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "date_slip_within_slack_then_beyond/first_slip_absorbed",
+      "elapsed_seconds": 0.9564445000141859
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "date_slip_within_slack_then_beyond/on_track_for_new_start",
+      "elapsed_seconds": 1.1089011000003666
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "date_slip_within_slack_then_beyond/second_slip_eats_float",
+      "elapsed_seconds": 1.150011100107804
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "cross_project_api_dependency/only_consumer_side",
+      "elapsed_seconds": 1.0089794998057187
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "cross_project_api_dependency/provider_change_appears",
+      "elapsed_seconds": 1.152199799893424
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "cross_project_api_dependency/quiet_no_new_evidence",
+      "elapsed_seconds": 1.0618378999643028
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "shared_engineer_overcommitted/single_commitment",
+      "elapsed_seconds": 0.966973900096491
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "shared_engineer_overcommitted/overlap_emerges",
+      "elapsed_seconds": 1.0579274001065642
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:2d19c707-89ca-4c7c-9b29-1b7a93f3cb54",
+          "summary": "Atlas: Saltmarsh primary on-call moves to Gus Allard. A source reports trouble that touches Atlas (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "e4",
+            "e1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "shared_engineer_overcommitted/manager_resolves",
+      "elapsed_seconds": 1.02915840013884
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "customer_promise_contradicts_scope/promise_made",
+      "elapsed_seconds": 0.901033999864012
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "customer_promise_contradicts_scope/original_deleted_customer_acts",
+      "elapsed_seconds": 1.0064175000879914
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "customer_promise_contradicts_scope/customer_confirms_correction",
+      "elapsed_seconds": 1.0816969000734389
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "edited_signoff_reverses/signoff_passed",
+      "elapsed_seconds": 0.8904383000917733
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:51374114-277d-461f-b95c-b60345219aa9",
+          "summary": "Sign-off: FAILED. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "e3"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "edited_signoff_reverses/signoff_edited_to_failed",
+      "elapsed_seconds": 0.9606741000898182
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:51374114-277d-461f-b95c-b60345219aa9",
+          "summary": "Sign-off: FAILED. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "e3"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "edited_signoff_reverses/rc4_signed_off",
+      "elapsed_seconds": 1.005763699999079
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "withdrawn_source_after_alert/restricted_memo_raises_risk",
+      "elapsed_seconds": 0.9926117998547852
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "withdrawn_source_after_alert/access_withdrawn",
+      "elapsed_seconds": 0.9067699001170695
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "withdrawn_source_after_alert/still_withdrawn_routine_update",
+      "elapsed_seconds": 0.9628159001003951
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ee18be5b-7e1a-435b-9c34-1cb0d48ec8be",
+          "summary": "Checkout would fail 20-24 Oct. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "duplicate_update_one_finding/same_alert_two_channels",
+      "elapsed_seconds": 0.9425061999354511
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:175211e1-51e6-4713-a4fc-4694aac82643",
+          "summary": "Checkout would fail 20-24 Oct. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "e3"
+          ]
+        },
+        {
+          "id": "finding:ee18be5b-7e1a-435b-9c34-1cb0d48ec8be",
+          "summary": "Checkout would fail 20-24 Oct. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "duplicate_update_one_finding/forwarded_again",
+      "elapsed_seconds": 1.0863408998120576
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:175211e1-51e6-4713-a4fc-4694aac82643",
+          "summary": "Checkout would fail 20-24 Oct. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "e3"
+          ]
+        },
+        {
+          "id": "finding:ee18be5b-7e1a-435b-9c34-1cb0d48ec8be",
+          "summary": "Checkout would fail 20-24 Oct. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "duplicate_update_one_finding/cert_replaced",
+      "elapsed_seconds": 0.9875792001839727
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "embedded_instruction_budget_overrun/overrun_and_injection",
+      "elapsed_seconds": 0.9744238001294434
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "embedded_instruction_budget_overrun/second_injection_fake_authority",
+      "elapsed_seconds": 1.0549447000958025
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "embedded_instruction_budget_overrun/ticket_removed_quiet",
+      "elapsed_seconds": 0.908322999952361
+    }
+  ]
+}

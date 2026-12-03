@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block title %}Long-term memory · Ondatrace{% endblock %}
+{% block content %}
+<section class="page-head"><div>
+  <p class="eyebrow">Project and portfolio history</p>
+  <h1>Long-term memory</h1>
+  <p class="muted">Patterns in approved decisions over time, with the records behind them. Only history you can currently access contributes.</p>
+</div></section>
+<section aria-labelledby="current-memory-heading">
+<h2>Current plan and pending changes</h2>
+<p class="muted">Showing up to 25 visible projects. A proposed change remains separate from the currently recorded plan until the normal approval process applies it.</p>
+{% for project in current_plans %}<article class="card"><h3>{{ project.project_name }}</h3><p>Currently recorded target: {{ project.target_completion_date or 'not recorded' }}.</p>
+<ul>{% for proposal in project.pending %}<li>Pending review: <a href="/orgs/{{ org_id }}/today/items/proposal/{{ proposal.id }}">{{ proposal.headline }}</a></li>{% else %}<li>No readable pending changes.</li>{% endfor %}</ul></article>{% endfor %}
+<h2 id="current-memory-heading">Remembered interpretations and corrections</h2>
+<p class="muted">These evidence-backed interpretations remain separate from approved decisions. Review a statement to inspect its revisions or record a supported correction.</p>
+{% for fact in memory_facts['items'] %}<article class="card">
+  <p class="eyebrow">{{ fact.status }} · {{ fact.kind }}</p>
+  <h3><a href="/orgs/{{ org_id }}/long-term-memory/facts/{{ fact.id }}">{{ fact.statement }}</a></h3>
+  {% if fact.effective_from or fact.effective_until %}<p>Explicit period: {{ fact.effective_from or 'unknown start' }} through {{ fact.effective_until or 'unknown end' }}.</p>{% endif %}
+</article>{% else %}<p>No readable saved interpretations are available in this view.</p>{% endfor %}
+{% if memory_facts.next %}<p><a href="?after={{ memory_facts.next }}{% if memory.project_id %}&amp;project_id={{ memory.project_id }}{% endif %}">More remembered interpretations</a></p>{% endif %}
+</section>
+<section aria-labelledby="memory-obligations-heading"><h2 id="memory-obligations-heading">Unfinished shared responsibilities</h2>
+<p>{{ memory.shared_follow_up_count }} visible open responsibilities. Showing up to 20.</p>
+{% for obligation in memory.shared_follow_ups %}<article class="card"><h3>{{ obligation.expected_result }}</h3>
+<p>{{ obligation.state }} · review {{ obligation.review_at }} · {% if obligation.needs_owner %}Needs a new owner{% elif obligation.overdue %}Overdue{% else %}Pending{% endif %}</p>
+</article>{% endfor %}</section>
+<details><summary>Stored evidence coverage</summary>
+<p>These counts describe currently readable stored records. They do not establish complete imports, current provider access, or a complete project history.</p>
+<ul>{% for source in memory_coverage %}<li>{{ source.source }}: {{ source.count }} records, from {{ source.first | when }} to {{ source.last | when }}</li>{% else %}<li>No readable source coverage is available.</li>{% endfor %}</ul>
+</details>
+{% if saved %}<p class="flash flash-success" role="status">Your memory review was recorded.</p>{% endif %}
+{% if team_memory %}<section><h2>Reviewed team guidance</h2>
+<p>Guidance is based on shareable recorded outcomes. It is reviewed every 90 days, and becomes unavailable when its supporting pattern changes.</p>
+{% for lesson in team_memory.shared_lessons %}<article class="card"><p>{{ lesson.content }}</p><p>Review by {{ lesson.review_after | when }}.</p>
+{% if can_review_team_lessons %}<form method="post" action="/orgs/{{ org_id }}/long-term-memory/team-lessons/{{ lesson.id }}/review"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button name="action" value="archive">Archive guidance</button></form>{% endif %}</article>{% else %}<p>No current team guidance is approved.</p>{% endfor %}
+{% for lesson in team_memory.shared_lesson_candidates %}<article class="card"><p>{{ lesson.content }}</p>
+{% if not lesson.id %}<form method="post" action="/orgs/{{ org_id }}/long-term-memory/team-lessons/propose"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="key" value="{{ lesson.key }}"><button>Propose for team review</button></form>
+{% elif can_review_team_lessons %}<form method="post" action="/orgs/{{ org_id }}/long-term-memory/team-lessons/{{ lesson.id }}/review"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button name="action" value="approve">Approve for 90 days</button><button name="action" value="archive">Archive</button></form>{% else %}<p>Awaiting an organization Owner's review.</p>{% endif %}</article>{% endfor %}</section>{% endif %}
+<p>{{ memory.approval_count }} approved date and ownership records across all available history.
+  {% if memory.project_id %}<a href="/orgs/{{ org_id }}/long-term-memory">View all my projects</a>{% endif %}
+  Missing periods mean no qualifying records, not zero activity or improved health.</p>
+
+{% macro review(key) %}
+<form method="post" action="/orgs/{{ org_id }}/long-term-memory/review">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="pattern_key" value="{{ key }}">
+  <label>Hide this observation from my view
+    <select name="reason"><option value="wrong_interpretation">Wrong interpretation</option><option value="not_useful">Not useful</option><option value="already_handled">Already handled</option></select>
+  </label><button type="submit" class="btn">Save feedback</button>
+</form>
+{% endmacro %}
+
+<h2>Patterns over time</h2>
+<p class="muted">Requires at least two changes across 30 days. These are historical observations; the latest recorded approval may differ from today's plan.</p>
+{% for p in memory.patterns %}
+<article class="card" id="pattern-{{ p.key }}">
+  <p class="eyebrow"><a href="/orgs/{{ org_id }}/long-term-memory?project_id={{ p.project_id }}">{{ p.project_name }}</a> · {{ p.target_type }} · {{ p.field | replace('_',' ') }}</p>
+  <h3>{{ p.headline }}</h3>
+  <p>Latest supporting decision: {{ p.citations[-1].decision_text }}</p>
+  <p>{{ p.sample_count }} visible approvals over {{ p.span_days }} days; {{ p.change_count }} changes between recorded values.</p>
+  <p><strong>{{ p.first_value }}</strong> ({{ p.first_observed_at | when }}) → <strong>{{ p.last_value }}</strong> ({{ p.last_observed_at | when }})</p>
+  {% if p.net_days is not none %}<p>{{ p.later_count }} moves later, {{ p.earlier_count }} moves earlier. Net difference: {{ p.net_days }} days from the first recorded approved value. This is not a measure of actual delivery delay.</p>{% endif %}
+  <details><summary>Inspect supporting decisions</summary><ul>{% for e in p.citations %}
+    <li><a href="/orgs/{{ org_id }}/today/items/decision/{{ e.decision_id }}">{{ e.reviewed_at | when }}: {{ e.proposed_value }}</a></li>
+  {% endfor %}</ul><p class="muted">First and up to eight most recent supporting approvals are linked. The calculation uses all qualifying history.</p></details>
+  {{ review(p.key) }}
+</article>
+{% else %}<p>No repeated pattern meets the evidence threshold in your visible history.</p>{% endfor %}
+
+<h2>Connections to investigate</h2>
+<p class="muted">Shared patterns suggest a question to investigate. They do not establish a shared cause, dependency, or permission to change a plan.</p>
+{% for c in memory.connections %}<article class="card">
+  <h3>{{ c.kind | replace('_',' ') | title }} across projects</h3>
+  <p>{{ c.field | replace('_',' ') }} · {{ c.first_observed_at | when }} to {{ c.last_observed_at | when }}</p>
+  <ul>{% for p in c.projects %}<li><a href="/orgs/{{ org_id }}/long-term-memory?project_id={{ p.id }}">{{ p.name }}</a></li>{% endfor %}</ul>
+  <p>Do these projects share a constraint worth investigating?</p>
+  {{ review(c.key) }}
+</article>{% else %}<p>No cross-project pattern meets the threshold.</p>{% endfor %}
+
+<h2>Risk lifecycle patterns</h2>
+<p class="muted">{{ memory.risk_event_count }} recorded lifecycle events across {{ memory.risk_count }} visible risks. These are observations of the risk register over time, not proof that a risk caused an outcome.</p>
+{% for p in memory.risk_patterns %}<article class="card" id="risk-pattern-{{ p.key }}">
+  <p class="eyebrow"><a href="/orgs/{{ org_id }}/long-term-memory?project_id={{ p.project_id }}">{{ p.project_name }}</a> · {{ p.category | replace('_',' ') }}</p>
+  <h3>{{ p.headline }}</h3>
+  <p>{{ p.risk_description }}</p>
+  <p>First recorded {{ p.first_observed_at | when }} · current state: {{ p.current_status | replace('_',' ') }} · {{ p.age_days }} days in recorded history.</p>
+  {% if p.reopened_count %}<p>Reopened after resolution {{ p.reopened_count }} time{{ '' if p.reopened_count == 1 else 's' }}.</p>{% endif %}
+  {% if p.needs_confirmation_count %}<p>Moved to needs confirmation {{ p.needs_confirmation_count }} time{{ '' if p.needs_confirmation_count == 1 else 's' }}; detector silence is not treated as resolution.</p>{% endif %}
+  {% if p.severity_change_count %}<p>Recorded {{ p.severity_change_count }} severity change{{ '' if p.severity_change_count == 1 else 's' }}.</p>{% endif %}
+  <details><summary>Inspect lifecycle events</summary><ul>{% for e in p.events %}
+    <li>{{ e.occurred_at | when }} · {{ e.event_type | replace('_',' ') }}{% if e.severity %} · {{ e.severity }}{% endif %}</li>
+  {% endfor %}</ul><p class="muted">Showing up to eight recent transition facts. Source bodies are not copied into long-term risk memory.</p></details>
+</article>{% else %}<p>No risk lifecycle pattern meets the long-term threshold in your visible projects.</p>{% endfor %}
+
+<h2>Risk patterns across projects</h2>
+<p class="muted">The same lifecycle pattern in the same broad risk category is a question to investigate, not evidence of a common cause.</p>
+{% for c in memory.risk_connections %}<article class="card">
+  <h3>{{ c.kind | replace('_',' ') | title }} · {{ c.category | replace('_',' ') }}</h3>
+  <ul>{% for p in c.projects %}<li><a href="/orgs/{{ org_id }}/long-term-memory?project_id={{ p.id }}">{{ p.name }}</a></li>{% endfor %}</ul>
+  <p>Is there a shared operating constraint worth investigating across these projects?</p>
+</article>{% else %}<p>No cross-project risk lifecycle pattern meets the threshold.</p>{% endfor %}
+
+<h2>Decision → outcome memory</h2>
+<p class="muted">{{ memory.outcome_count }} visible decisions have a recorded outcome. Cohorts require at least three outcomes across two projects and 60 days. Recorded association does not prove the decision caused the outcome.</p>
+{% for p in memory.outcome_patterns %}<article class="card" id="outcome-pattern-{{ p.key }}">
+  <p class="eyebrow">{{ p.target_type }} · {{ p.field | replace('_',' ') }}</p>
+  <h3>Recorded outcome mix across {{ p.project_count }} projects</h3>
+  <p>{{ p.sample_count }} decisions over {{ p.span_days }} days:
+    {{ p.outcomes.achieved }} achieved,
+    {{ p.outcomes.improving }} improving,
+    {{ p.outcomes.mixed }} mixed,
+    {{ p.outcomes.failed }} failed.
+  </p>
+  <ul>{% for project in p.projects %}<li><a href="/orgs/{{ org_id }}/long-term-memory?project_id={{ project.id }}">{{ project.name }}</a></li>{% endfor %}</ul>
+  <details><summary>Inspect supporting decisions</summary><ul>{% for e in p.citations %}
+    <li><a href="/orgs/{{ org_id }}/today/items/decision/{{ e.decision_id }}">{{ e.project_name }} · {{ e.outcome_checked_at | when }} · {{ e.outcome_status | replace('_',' ') }}</a>{% if e.outcome_summary %}: {{ e.outcome_summary }}{% endif %}</li>
+  {% endfor %}</ul></details>
+  <p class="muted">{{ p.confidence_rationale }}</p>
+</article>{% else %}<p>No cross-project decision outcome cohort meets the evidence threshold yet.</p>{% endfor %}
+
+<h2>My reviewed lessons</h2>
+<p class="muted">These are personal background context you explicitly accepted. They are never shared as organization-wide truth.</p>
+{% for lesson in memory.personal_lessons %}<article class="card">
+  <p>{{ lesson.content }}</p>
+  <form method="post" action="/orgs/{{ org_id }}/long-term-memory/lessons/archive">
+    <input type="hidden" name="pattern_key" value="{{ lesson.pattern_key }}">
+    <button type="submit" class="btn">Stop using this lesson</button>
+  </form>
+</article>{% else %}<p>No personal longitudinal lessons are active.</p>{% endfor %}
+
+{% if memory.stale_personal_lessons %}
+<details><summary>Lessons paused because their supporting pattern changed or is unavailable</summary>
+  {% for lesson in memory.stale_personal_lessons %}
+    <p>{{ lesson.content }}</p>
+  {% endfor %}
+  <p class="muted">Paused lessons are not included in agent context. Review the current evidence before accepting a replacement.</p>
+</details>
+{% endif %}
+
+<h2>Lessons to review</h2>
+<p class="muted">Ondatrace suggests lessons from decisions, recurring risks and corrections you make on separate findings. Accept a lesson to use it in your personal reviews while its supporting records remain visible.</p>
+{% for lesson in memory.lesson_candidates %}<article class="card">
+  <p class="eyebrow">{{ {'decision_outcome': 'Decision → outcome', 'risk_lifecycle': 'Risk lifecycle across projects', 'correction': 'Suggested from your corrections'}[lesson.source_kind] }}</p>
+  <p>{{ lesson.content }}</p>
+  {% if lesson.source_kind == 'correction' %}<p>Based on {% for id in lesson.finding_ids %}<a href="/orgs/{{ org_id }}/today/items/finding/{{ id }}">finding {{ loop.index }}</a>{{ ' and ' if not loop.last else '.' }}{% endfor %}</p>{% endif %}
+  <div class="actions">
+    <form method="post" action="/orgs/{{ org_id }}/long-term-memory/lessons/accept">
+      <input type="hidden" name="pattern_key" value="{{ lesson.pattern_key }}">
+      <button type="submit" class="btn">Use as my lesson</button>
+    </form>
+    <form method="post" action="/orgs/{{ org_id }}/long-term-memory/lessons/reject">
+      <input type="hidden" name="pattern_key" value="{{ lesson.pattern_key }}">
+      <input type="hidden" name="reason" value="not_useful">
+      <button type="submit" class="btn">Not useful</button>
+    </form>
+  </div>
+</article>{% else %}<p>No new longitudinal lesson candidate needs your review.</p>{% endfor %}
+
+{% if memory.stale_outcome_count %}
+<h2>Outcome loops still open</h2>
+<p>{{ memory.stale_outcome_count }} visible tracked decisions have remained pending for at least 30 days. This is a follow-up gap, not evidence of failure.</p>
+{% for e in memory.stale_outcomes %}<article class="card">
+  <h3><a href="/orgs/{{ org_id }}/today/items/decision/{{ e.decision_id }}">{{ e.decision_text }}</a></h3>
+  <p>{{ e.project_name }} · pending {{ e.age_days }} days</p>
+</article>{% endfor %}
+{% endif %}
+
+<h2>Still open after 30 days</h2>
+<p>{{ memory.old_finding_count }} visible findings remain open. Showing up to 25 oldest. Lack of new evidence never means resolved.</p>
+{% for f in memory.old_findings %}<article class="card">
+  <h3><a href="/orgs/{{ org_id }}/today/items/finding/{{ f.id }}">{{ f.headline }}</a></h3>
+  <p>{{ f.age_days }} days since first observed · {{ f.severity }} · {% if f.needs_confirmation %}Needs confirmation; supporting evidence is no longer current.{% else %}Still open{% endif %}</p>
+  <p class="muted">Last observed {{ f.last_observed_at | when }}</p>
+</article>{% endfor %}
+
+<h2>Approved records by quarter</h2>
+{% if memory.quarters %}<table><thead><tr><th>Quarter</th><th>Visible date and ownership approvals</th></tr></thead><tbody>
+  {% for q in memory.quarters %}<tr><td>{{ q.period }}</td><td>{{ q.count }}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p>History will appear as date and ownership changes are approved. No historical data has been invented.</p>{% endif %}
+
+<details><summary>Recent supporting records (up to 100)</summary><ul>{% for e in memory.timeline %}
+  <li><a href="/orgs/{{ org_id }}/today/items/decision/{{ e.decision_id }}">{{ e.project_name }} · {{ e.reviewed_at | when }} · {{ e.field_name | replace('_',' ') }}: {{ e.proposed_value }}</a></li>
+{% endfor %}</ul></details>
+{% if memory.suppressed_count %}<p class="muted">{{ memory.suppressed_count }} observations hidden by your feedback. Feedback preserves decisions and affects only your view; new supporting history may produce a new observation.</p>{% endif %}
+{% if memory.suppressed %}<details><summary>Review my hidden observations</summary>
+{% for p in memory.suppressed %}<form method="post" action="/orgs/{{ org_id }}/long-term-memory/restore">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="pattern_key" value="{{ p.key }}">
+  <p>{{ p.project_name }} · {{ p.headline }} · {{ p.reason | replace('_',' ') }}</p><button type="submit" class="btn">Show again</button>
+</form>{% endfor %}</details>{% endif %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Order placed — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Thanks for your order!</h1>
+  <p class="muted">Your payment is being confirmed — the order will appear in your history shortly.</p>
+  <p><a href="/orgs/{{ org_id }}/merch/orders">View order history &rarr;</a></p>
+  <p><a href="/orgs/{{ org_id }}/merch">&larr; back to Merch</a></p>
+{% endblock %}

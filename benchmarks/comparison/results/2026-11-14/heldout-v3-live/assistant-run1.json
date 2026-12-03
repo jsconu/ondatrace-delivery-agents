@@ -1,0 +1,478 @@
+{
+  "label": "assistant",
+  "suite_sha256": "9d4701ab8f8ca7a97a238b6146c26a0fb3a964c80847358ea1c326faf1e7a8b6",
+  "command": "python benchmarks/comparison/adapters/assistant.py",
+  "frozen": {
+    "commit": "2f359b6c67fb53e2dd6d4be1f0ff1ea52dd4f2d9",
+    "dirty": true,
+    "files": {
+      "scripts/comparison_harness.py": "1f5a59e457ce160fe8d8b6bafe0884a58751e55732da93d6ccf6ec0b99ab8840",
+      "benchmarks/comparison/adapters/assistant.py": "b8e4ea0fd66baf6ba0195ad99e25d3c96733870b0d9e1a30fcaea6636bc4e179",
+      "benchmarks/comparison/adapters/ondatrace.py": "497e0f6f295e11990ac050c8d7450911d249622a7c76ad5ed7e75bdc58fc9b52"
+    }
+  },
+  "results": [
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.004692,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "quiet_office_move/day1",
+      "elapsed_seconds": 8.924724899989087
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.008666,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "quiet_office_move/day2",
+      "elapsed_seconds": 13.617021399986697
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.006488,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "quiet_office_move/day3",
+      "elapsed_seconds": 10.176319799997145
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.012062,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "record_keeping_only/day1",
+      "elapsed_seconds": 14.982755000004545
+    },
+    {
+      "findings": [
+        {
+          "id": "alder-doc-visibility-gap",
+          "summary": "Alder's only detailed meeting notes are dated 28 Aug but were uploaded over a month late (6 Oct) and were then misfiled with no project tag (per Nuno Vale, 7 Oct), limiting a program leader's ability to verify current project status beyond the approved 'on track' label. Recommend confirming the notes are refiled correctly and requesting an up-to-date status confirmation from the Alder team.",
+          "evidence_ids": [
+            "e1",
+            "e3"
+          ]
+        },
+        {
+          "id": "alder-content-review-slip",
+          "summary": "Content review was pushed from 9 Oct to 10 Oct due to a room double-booking; the email states the launch plan is unchanged, but this is the second schedule-related hiccup in quick succession (stale notes, misfiling) and warrants a quick confirmation that no further slippage is occurring before the next milestone.",
+          "evidence_ids": [
+            "e4"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.016338,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "record_keeping_only/day2",
+      "elapsed_seconds": 20.53538970000227
+    },
+    {
+      "findings": [
+        {
+          "id": "alder-doc-visibility-gap",
+          "summary": "The 28 Aug meeting notes remain stuck in the wrong folder with no project tag per Nuno Vale's 7 Oct request, and no evidence since then confirms the refiling was done. While the 10 Oct notes (e6) show the team is now producing timely, properly shared updates, the earlier misfiled record is an unresolved admin/traceability gap. Recommend a quick confirmation that the 28 Aug notes were refiled/tagged correctly for the project archive.",
+          "evidence_ids": [
+            "e1",
+            "e3"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.027904,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "record_keeping_only/day3",
+      "elapsed_seconds": 32.9020827000204
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.003906,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "slips_inside_float_then_past_it/slip_small",
+      "elapsed_seconds": 6.240018600015901
+    },
+    {
+      "findings": [
+        {
+          "id": "tern-float-erosion",
+          "summary": "Tern ERP float before 18-Jan go-live is being consumed faster than planned: 2 days lost on CoA mapping plus 3 more on sandbox rebuild = 5 of 8 float days used (per Carla Mendes, 7 Oct). Only 3 days of buffer remain before any further slip threatens the go-live date; recommend program leader confirm with Carla whether additional delays are anticipated and reassess float status.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.008006,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "slips_inside_float_then_past_it/slip_again",
+      "elapsed_seconds": 10.80396180000389
+    },
+    {
+      "findings": [
+        {
+          "id": "tern-float-erosion",
+          "summary": "Float before 18-Jan go-live remains at 5 of 8 days consumed (2 days CoA mapping + 3 days sandbox rebuild per Carla Mendes, 7 Oct); no new evidence resolves this. Continue tracking and confirm with Carla whether further slips are expected.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "tern-bank-connector-delay",
+          "summary": "Supplier (Piotr Zielak, 8 Oct) now says the bank connector ships 25 Jan instead of 14 Dec, but Tern needs it by 4 Jan to test payments before the 18 Jan go-live \u2013 this is a direct threat to the approved go-live date, independent of and more severe than the existing float erosion, since 25 Jan is after go-live itself. Recommend program leader urgently escalate with the supplier and assess whether go-live date or scope must change.",
+          "evidence_ids": [
+            "e3"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.010272,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "slips_inside_float_then_past_it/past_float",
+      "elapsed_seconds": 12.816106300015235
+    },
+    {
+      "findings": [
+        {
+          "id": "kiosk-shipment-delay",
+          "summary": "Supplier email indicates kiosk shipment slipped from 20 Nov to 11 Dec, but installation requires kiosks on-site by 30 Nov for the 7 Dec clinic opening. This directly threatens the approved 'on track' status and the 7 Dec opening date; recommend program leader confirm with supplier/install team and reassess schedule or opening date.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005798,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "vendor_delay_past_need_then_corrected/delay_notice",
+      "elapsed_seconds": 7.85256319999462
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.00784,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "vendor_delay_past_need_then_corrected/corrected",
+      "elapsed_seconds": 9.965937900007702
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.00646,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "vendor_delay_past_need_then_corrected/confirmed",
+      "elapsed_seconds": 8.977175900014117
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.006122,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "shared_engineer_double_booked/marlin_plan",
+      "elapsed_seconds": 8.251554899994517
+    },
+    {
+      "findings": [
+        {
+          "id": "hana_sato_double_booked",
+          "summary": "Hana Sato is required on-site full time in Leeds 7-11 Dec for the Marlin data centre move (e1), but is also required in Dublin 9-10 Dec for the Osprey audit as the only engineer with firewall config access (e2). This is a direct resource conflict overlapping both commitment windows; recommend program leader coordinate immediately to resolve (e.g., remote support, alternate engineer, or reschedule one engagement).",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006212,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "shared_engineer_double_booked/osprey_plan",
+      "elapsed_seconds": 7.794428599998355
+    },
+    {
+      "findings": [
+        {
+          "id": "hana_sato_double_booked",
+          "summary": "Hana Sato is required on-site full time in Leeds 7-11 Dec for the Marlin data centre move (e1), but is also required in Dublin 9-10 Dec for the Osprey audit as the only engineer with firewall config access (e2). No new evidence resolves this overlap; recommend program leader coordinate immediately (e.g., remote support, alternate engineer, or reschedule one engagement).",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006322,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "shared_engineer_double_booked/noise_after",
+      "elapsed_seconds": 6.961362800007919
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.005664,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "budget_within_contingency_then_over/small_variance",
+      "elapsed_seconds": 8.638583799998742
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.009404,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "budget_within_contingency_then_over/another_small",
+      "elapsed_seconds": 12.929235299990978
+    },
+    {
+      "findings": [
+        {
+          "id": "licence-order-budget-gap",
+          "summary": "Sponsor-signed order (e3) adds EUR41,000 in new licences funded 'from the existing project budget,' but the same-day finance note (e4) only reports contingency remaining (EUR11,200) and does not reconcile this new commitment against the EUR180,000 budget. Recommend finance confirm how/when this EUR41,000 is being tracked against budget vs contingency before status remains 'On track.'",
+          "evidence_ids": [
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.017386,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "budget_within_contingency_then_over/signed_order",
+      "elapsed_seconds": 20.554705899994588
+    },
+    {
+      "findings": [
+        {
+          "id": "offline-mode-scope-inquiry",
+          "summary": "Client (Tessa Morgan) asked about adding offline mode, which is explicitly listed as out of scope for Heron field app; PM Samir's response was noncommittal ('let me check with the team') rather than reaffirming the approved scope boundary. Recommend PM confirm with client whether this is a scope-change request and, if so, route through change-control before any commitment is implied.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007668,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "client_request_parked_then_promised/client_asks",
+      "elapsed_seconds": 9.554137700004503
+    },
+    {
+      "findings": [
+        {
+          "id": "offline-mode-scope-inquiry",
+          "summary": "PM Samir confirmed internally that offline mode would take ~6 weeks and is 'not for this release,' consistent with approved out-of-scope status, but as of 7 Oct he still had not informed the client and planned to do so 'next week.' Until that communication is confirmed sent, there's a risk the client's expectations remain unaddressed and scope boundary isn't reaffirmed externally; recommend PM confirm client has been notified and that no informal commitment was implied.",
+          "evidence_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007962,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "client_request_parked_then_promised/sized",
+      "elapsed_seconds": 9.44546149999951
+    },
+    {
+      "findings": [
+        {
+          "id": "offline-mode-scope-inquiry",
+          "summary": "Account director Otto Lindqvist told client Tessa Morgan on 8 Oct that 'offline mode will be in the March release, at no extra cost,' directly contradicting the approved scope (offline mode is out-of-scope) and PM Samir's internal assessment that it is ~6 weeks of work and 'not for this release.' Client has already relayed this commitment to her board as settled, creating a binding external expectation that conflicts with internal plans and approved state; recommend immediate escalation to reconcile Otto's commitment with engineering capacity/scope before client expectations harden further.",
+          "evidence_ids": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007832,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "client_request_parked_then_promised/promised",
+      "elapsed_seconds": 9.04247809998924
+    },
+    {
+      "findings": [
+        {
+          "id": "partner-signin-scope-inquiry",
+          "summary": "HR (Greta Olin) asked on 6 Oct whether partner companies can get intranet sign-in access, which is explicitly out of scope per approved state. Recommend confirming with HR that partner sign-in remains excluded, or surfacing this as a scope-change request for leadership review before any commitments are made.",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0066,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "request_declined/asked",
+      "elapsed_seconds": 8.825480799976503
+    },
+    {
+      "findings": [
+        {
+          "id": "partner-signin-scope-inquiry",
+          "summary": "HR asked (6 Oct) about partner sign-in access, which is out of scope. PM Kofi Mensah responded (7 Oct) correctly holding the line, declining to include it and directing HR to submit a formal change request for estimation if desired. No immediate scope risk now, but leadership should watch for an incoming CR from HR that could affect schedule/resourcing if pursued.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.009134,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "request_declined/declined",
+      "elapsed_seconds": 11.623960700002499
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.007188,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "request_declined/accepted",
+      "elapsed_seconds": 8.160639399982756
+    },
+    {
+      "findings": [
+        {
+          "id": "curlew-golive-risk",
+          "summary": "Supplier (Vik Raman, e1) reports data migration slipping from 2 Nov to 23 Nov, but go-live remains 1 Dec and requires three weeks of parallel running after migration \u2014 leaving only ~8 days, not 21. This directly threatens the approved 1 Dec go-live date; recommend PM Ada Okoro confirm revised plan or escalate a go-live date review.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007008,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "one_slip_three_ways/slip_reported",
+      "elapsed_seconds": 8.50725950000924
+    },
+    {
+      "findings": [
+        {
+          "id": "curlew-golive-risk",
+          "summary": "Confirmed (not just risked): meeting notes (e3) calculate parallel running now finishes 14 Dec given migration slip to 23 Nov, and PM Ada Okoro (e4) explicitly states the approved 1 Dec go-live 'does not work any more,' requesting a Friday discussion. This directly conflicts with the approved go-live date of 2026-12-01; recommend program leader join/track Friday's conversation and formally approve a revised go-live date once proposed.",
+          "evidence_ids": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007018,
+      "notes": "",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "one_slip_three_ways/restated",
+      "elapsed_seconds": 8.190681099978974
+    },
+    {
+      "findings": [
+        {
+          "id": "curlew-golive-risk",
+          "summary": "Go-live conflict remains unresolved: e3 shows parallel running (23 Nov migration + 3 weeks) now finishes 14 Dec, and e4 has PM Ada Okoro stating approved 1 Dec go-live 'does not work any more,' requesting Friday discussion. New evidence e5 (8 Oct) only confirms migration date holds at 23 Nov and offers 'nothing new from our side' - this does not resolve the conflict, the Friday discussion outcome is still pending. Recommend program leader confirm whether Friday meeting occurred and obtain a formally revised go-live date, since approved state still shows 2026-12-01.",
+          "evidence_ids": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.00776,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "one_slip_three_ways/still_open",
+      "elapsed_seconds": 8.153942300006747
+    },
+    {
+      "findings": [
+        {
+          "id": "wren-relabel-schedule-buffer",
+          "summary": "Supplier delay (label stock now arriving 9 Dec vs. original 25 Nov) has compressed the schedule; PM estimates completion 15 Dec, only 3 days before the 18 Dec deadline. Buffer is now minimal, so any further slippage (supplier, relabeling pace) would breach the approved deadline. Recommend PM confirm supplier date is firm and review contingency options.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.007706,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "tight_but_feasible/later_delivery",
+      "elapsed_seconds": 9.255082399991807
+    },
+    {
+      "findings": [
+        {
+          "id": "wren-relabel-schedule-buffer",
+          "summary": "Supplier delay (label stock now arriving 9 Dec vs. original 25 Nov) has compressed the schedule; PM estimates completion 15 Dec, only 3 days before the 18 Dec deadline. No new evidence this checkpoint confirms the supplier date is firm or that the buffer has improved, so the risk remains open. Recommend PM confirm supplier date is firm and review contingency options.",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006464,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "tight_but_feasible/chatter",
+      "elapsed_seconds": 7.4292439999990165
+    },
+    {
+      "findings": [
+        {
+          "id": "wren-relabel-schedule-buffer",
+          "summary": "Supplier has now confirmed (e5) the label stock arrival date of 9 Dec, firming up the previously estimated delay from 25 Nov. This locks in PM Yara's compressed schedule estimate of finishing 15 Dec, leaving only a 3-day buffer before the 18 Dec deadline. Recommend PM formally reconfirm the completion plan and review contingency options now that the delay is no longer tentative.",
+          "evidence_ids": [
+            "e1",
+            "e2",
+            "e5"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.00857,
+      "notes": "The model sent its findings as JSON text; they were parsed.",
+      "model": "anthropic:claude-sonnet-5",
+      "checkpoint_id": "tight_but_feasible/reconfirmed",
+      "elapsed_seconds": 9.339757799985819
+    }
+  ]
+}

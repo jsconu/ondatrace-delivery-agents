@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Import from Jira — Ondatrace{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="/orgs/{{ org_id }}/sources">&larr; Back to Sources</a></p>
+  <h1>Import projects from Jira</h1>
+
+  {% if offer %}
+    {% set waiting = offer.choices | selectattr("imported_as", "none") | list %}
+    {% set done = offer.choices | rejectattr("imported_as", "none") | list %}
+    <p class="lede">
+      {{ offer.site.display_name }}: {{ offer.choices | length }} project{{ '' if offer.choices | length == 1 else 's' }} your Jira account can see.
+      Projects with activity in the last 90 days are ticked. Each imported project comes in ready to use, with its issues,
+      owners and due dates, and keeps syncing every 15 minutes.
+    </p>
+
+    {% if waiting %}
+      <form method="post" action="/orgs/{{ org_id }}/sources/jira/{{ site_id }}/import">
+        <table class="table">
+          <thead><tr><th>Jira project</th><th>Activity</th><th>Bring in as</th></tr></thead>
+          <tbody>
+            {% for c in waiting %}
+              {% set p = c.project %}
+              <tr>
+                <td><strong>{{ p.name }}</strong> <span class="muted">{{ p.key }}</span>
+                  {% if p.lead %}<div class="muted small">Lead: {{ p.lead }}</div>{% endif %}</td>
+                <td class="small">
+                  {% if p.issue_count is not none %}{{ p.issue_count }} issue{{ '' if p.issue_count == 1 else 's' }}{% endif %}
+                  {% if p.last_issue_update %}<div class="muted">last updated {{ p.last_issue_update | when }}</div>{% endif %}
+                </td>
+                <td>
+                  <label class="sr-only" for="a-{{ p.key }}">Bring in {{ p.name }} as</label>
+                  <select id="a-{{ p.key }}" name="action_{{ p.key }}">
+                    <option value="create" {% if c.default == 'create' %}selected{% endif %}>A new project</option>
+                    {% for e in offer.existing_projects %}
+                      <option value="link:{{ e.id }}" {% if c.default == 'link:' ~ e.id %}selected{% endif %}>Part of {{ e.name }}</option>
+                    {% endfor %}
+                    <option value="skip" {% if c.default == 'skip' %}selected{% endif %}>Don't import</option>
+                  </select>
+                  {% if c.match %}<div class="muted small">Looks like {{ c.match.name }}, which you already have.</div>{% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="actions">
+          <button type="submit" class="primary" data-loading-text="Importing…">Import selected</button>
+          <span class="muted small">Projects set to "Don't import" won't be suggested again unless you change them here.</span>
+        </div>
+      </form>
+    {% else %}
+      <p class="muted">Every project on this site is already in Ondatrace.</p>
+    {% endif %}
+
+    {% if done %}
+      <details class="stat-card">
+        <summary>Already imported ({{ done | length }})</summary>
+        <ul>
+          {% for c in done %}
+            <li>{{ c.project.name }} <span class="muted">{{ c.project.key }}</span> &rarr;
+              <a href="/orgs/{{ org_id }}/projects/{{ c.imported_as.id }}">{{ c.imported_as.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+  {% endif %}
+
+  <form method="post" action="/orgs/{{ org_id }}/sources/jira/{{ site_id }}/disconnect" class="inline-form">
+    <button type="submit" class="btn-link">Disconnect this Jira site</button>
+    <span class="muted small">Imported projects and the issues already read are kept.</span>
+  </form>
+{% endblock %}

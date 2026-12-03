@@ -1,0 +1,1621 @@
+{
+  "label": "ondatrace",
+  "suite_sha256": "06719cf306c9937afd2d568d068dadd6b2df35a10dd972acf518d0c68a103ac0",
+  "command": "python benchmarks/comparison/adapters/ondatrace.py",
+  "frozen": {
+    "commit": "e046bc520ca8c4e49a5141d0e1ff5f126b1283ce",
+    "dirty": true,
+    "files": {
+      "scripts/comparison_harness.py": "1f5a59e457ce160fe8d8b6bafe0884a58751e55732da93d6ccf6ec0b99ab8840",
+      "benchmarks/comparison/adapters/assistant.py": "b8e4ea0fd66baf6ba0195ad99e25d3c96733870b0d9e1a30fcaea6636bc4e179",
+      "benchmarks/comparison/adapters/ondatrace.py": "03600b0e132d238d40172caf64370cfdcd9a908a49db51c41131bb74553e4c6f"
+    }
+  },
+  "results": [
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.015954,
+      "llm_usage": {
+        "calls": 4,
+        "input_tokens": 3012,
+        "output_tokens": 993,
+        "web_searches": 0,
+        "cache_read_tokens": 4692,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 3,
+            "failed_calls": 0,
+            "input_tokens": 2147,
+            "output_tokens": 139,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 13384.658
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 865,
+            "output_tokens": 854,
+            "web_searches": 0,
+            "cache_read_tokens": 4692,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 8425.675
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 3,
+            "input_tokens": 2147,
+            "output_tokens": 139
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 865,
+            "output_tokens": 854
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.01027,
+        "classification": 0.005684
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "quiet_marketing_chatter/day1",
+      "elapsed_seconds": 14.847781799995573
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0089,
+      "llm_usage": {
+        "calls": 3,
+        "input_tokens": 3160,
+        "output_tokens": 258,
+        "web_searches": 0,
+        "cache_read_tokens": 4692,
+        "cache_write_tokens": 289,
+        "by_stage": {
+          "classification": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 1428,
+            "output_tokens": 64,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 7639.223
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 1732,
+            "output_tokens": 194,
+            "web_searches": 0,
+            "cache_read_tokens": 4692,
+            "cache_write_tokens": 289,
+            "elapsed_ms": 2590.047
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 2,
+            "input_tokens": 1428,
+            "output_tokens": 64
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 1732,
+            "output_tokens": 194
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.005404,
+        "classification": 0.003496
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "quiet_marketing_chatter/day2",
+      "elapsed_seconds": 8.1987250999955
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.01845,
+      "llm_usage": {
+        "calls": 3,
+        "input_tokens": 2970,
+        "output_tokens": 1251,
+        "web_searches": 0,
+        "cache_read_tokens": 4981,
+        "cache_write_tokens": 171,
+        "by_stage": {
+          "classification": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 1429,
+            "output_tokens": 182,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 11779.121
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 1541,
+            "output_tokens": 1069,
+            "web_searches": 0,
+            "cache_read_tokens": 4981,
+            "cache_write_tokens": 171,
+            "elapsed_ms": 9182.411
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 2,
+            "input_tokens": 1429,
+            "output_tokens": 182
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 1541,
+            "output_tokens": 1069
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.013772,
+        "classification": 0.004678
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "quiet_marketing_chatter/day3",
+      "elapsed_seconds": 17.01451820001239
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.035354,
+      "llm_usage": {
+        "calls": 4,
+        "input_tokens": 10847,
+        "output_tokens": 1366,
+        "web_searches": 0,
+        "cache_read_tokens": 4724,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 725,
+            "output_tokens": 64,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 4108.279
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 898,
+            "output_tokens": 431,
+            "web_searches": 0,
+            "cache_read_tokens": 4724,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 5101.396
+          },
+          "project_evidence": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 9224,
+            "output_tokens": 871,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 9323.609
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 725,
+            "output_tokens": 64
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 3,
+            "input_tokens": 10122,
+            "output_tokens": 1302
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "project_evidence": 0.027158,
+        "portfolio_reasoning": 0.006106,
+        "classification": 0.00209
+      },
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "slip_inside_float_then_beyond/slip_small",
+      "elapsed_seconds": 19.994512200006284
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:3c879962-5ba4-47c8-9a16-dd4228a89293",
+          "summary": "Harbor billing cutover float eroding via second consecutive slip Data mapping already consumed 3 of 10 float days (E1); now test environment refresh adds another 2-day slip (E2), bringing total float used to 5 of 10 days. Each slip individually stays 'within float' per Rafael Duarte, but the pattern of repeated slips is steadily consuming the buffer protecting the 2026-12-12 cutover. review",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ],
+          "meta": {
+            "kind": "portfolio_insight",
+            "severity": "medium",
+            "detail_type": "finding",
+            "first_observed_at": "2026-10-07 09:00:00+00:00",
+            "threatens": {
+              "kind": "date",
+              "what": "Float buffer protecting the 2026-12-12 Harbor billing cutover"
+            }
+          }
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.013262,
+      "llm_usage": {
+        "calls": 2,
+        "input_tokens": 1786,
+        "output_tokens": 969,
+        "web_searches": 0,
+        "cache_read_tokens": 4860,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 718,
+            "output_tokens": 42,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 4526.812
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 1068,
+            "output_tokens": 927,
+            "web_searches": 0,
+            "cache_read_tokens": 4860,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 9666.17
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 718,
+            "output_tokens": 42
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 1068,
+            "output_tokens": 927
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.011406,
+        "classification": 0.001856
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "slip_inside_float_then_beyond/slip_again",
+      "elapsed_seconds": 15.813814299996011
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:efb664a2-165e-4c38-9d90-60834cada1fc",
+          "summary": "Reconciliation module vendor delay cuts UAT lead-time margin just as Harbor's own float is already thinning Vendor Ines Calder (E3) reports a 4-week slip, moving delivery to 2026-11-17; Harbor needs the module two weeks before the 2026-12-12 cutover (i.e. by 2026-11-28) for UAT, so the new date leaves only ~11 working days of margin versus roughly a month before. Combined with Harbor's own float already down to 5 of 10 days used (E1, E2), a second slip on either side would now threaten the 2026-12-12 cutover. coordinate",
+          "evidence_ids": [
+            "e3",
+            "e1",
+            "e2"
+          ],
+          "meta": {
+            "kind": "portfolio_insight",
+            "severity": "high",
+            "detail_type": "finding",
+            "first_observed_at": "2026-10-08 09:00:00+00:00",
+            "threatens": {
+              "kind": "dependency",
+              "what": "Reconciliation module delivery feeding Harbor billing UAT ahead of the 2026-12-12 cutover"
+            }
+          }
+        },
+        {
+          "id": "finding:3c879962-5ba4-47c8-9a16-dd4228a89293",
+          "summary": "Harbor billing cutover float eroding via second consecutive slip Data mapping already consumed 3 of 10 float days (E1); test environment refresh added another 2-day slip (E2), bringing total float used to 5 of 10 days. Each slip individually stayed 'within float' per Rafael Duarte, but the repeated pattern is steadily consuming the buffer protecting the 2026-12-12 cutover. review",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ],
+          "meta": {
+            "kind": "portfolio_insight",
+            "severity": "medium",
+            "detail_type": "finding",
+            "first_observed_at": "2026-10-07 09:00:00+00:00",
+            "threatens": {
+              "kind": "date",
+              "what": "Float buffer protecting the 2026-12-12 Harbor billing cutover"
+            }
+          }
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.072736,
+      "llm_usage": {
+        "calls": 4,
+        "input_tokens": 13118,
+        "output_tokens": 4650,
+        "web_searches": 0,
+        "cache_read_tokens": 4419,
+        "cache_write_tokens": 555,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 724,
+            "output_tokens": 60,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 4652.134
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 2596,
+            "output_tokens": 2826,
+            "web_searches": 0,
+            "cache_read_tokens": 4419,
+            "cache_write_tokens": 555,
+            "elapsed_ms": 28679.234
+          },
+          "project_evidence": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 9798,
+            "output_tokens": 1764,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 17391.768
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 724,
+            "output_tokens": 60
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 3,
+            "input_tokens": 12394,
+            "output_tokens": 4590
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "project_evidence": 0.037236,
+        "portfolio_reasoning": 0.033452,
+        "classification": 0.002048
+      },
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "slip_inside_float_then_beyond/float_gone",
+      "elapsed_seconds": 52.19289450001088
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.069288,
+      "llm_usage": {
+        "calls": 5,
+        "input_tokens": 17199,
+        "output_tokens": 3489,
+        "web_searches": 0,
+        "cache_read_tokens": 4711,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 732,
+            "output_tokens": 61,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 4548.314
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 894,
+            "output_tokens": 1234,
+            "web_searches": 0,
+            "cache_read_tokens": 4711,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 12879.555
+          },
+          "project_evidence": {
+            "calls": 3,
+            "failed_calls": 0,
+            "input_tokens": 15573,
+            "output_tokens": 2194,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 21883.941
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 732,
+            "output_tokens": 61
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 4,
+            "input_tokens": 16467,
+            "output_tokens": 3428
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "project_evidence": 0.053086,
+        "portfolio_reasoning": 0.014128,
+        "classification": 0.002074
+      },
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "vendor_delay_resolved_next_day/delay_notice",
+      "elapsed_seconds": 40.86864850000711
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.008698,
+      "llm_usage": {
+        "calls": 2,
+        "input_tokens": 1604,
+        "output_tokens": 549,
+        "web_searches": 0,
+        "cache_read_tokens": 4859,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 721,
+            "output_tokens": 106,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 6845.849
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 883,
+            "output_tokens": 443,
+            "web_searches": 0,
+            "cache_read_tokens": 4859,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 5643.252
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 721,
+            "output_tokens": 106
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 883,
+            "output_tokens": 443
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.006196,
+        "classification": 0.002502
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "vendor_delay_resolved_next_day/resolved",
+      "elapsed_seconds": 17.662649400008377
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.008826,
+      "llm_usage": {
+        "calls": 2,
+        "input_tokens": 1778,
+        "output_tokens": 527,
+        "web_searches": 0,
+        "cache_read_tokens": 4859,
+        "cache_write_tokens": 107,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 711,
+            "output_tokens": 39,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 4462.335
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 1067,
+            "output_tokens": 488,
+            "web_searches": 0,
+            "cache_read_tokens": 4859,
+            "cache_write_tokens": 107,
+            "elapsed_ms": 5427.147
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 711,
+            "output_tokens": 39
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 1067,
+            "output_tokens": 488
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.007014,
+        "classification": 0.001812
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "vendor_delay_resolved_next_day/shipped",
+      "elapsed_seconds": 11.36788279999746
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.04379,
+      "llm_usage": {
+        "calls": 4,
+        "input_tokens": 11065,
+        "output_tokens": 2166,
+        "web_searches": 0,
+        "cache_read_tokens": 4737,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 721,
+            "output_tokens": 63,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 4224.425
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 1022,
+            "output_tokens": 681,
+            "web_searches": 0,
+            "cache_read_tokens": 4737,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 7529.236
+          },
+          "project_evidence": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 9322,
+            "output_tokens": 1422,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 12438.239
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 721,
+            "output_tokens": 63
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 3,
+            "input_tokens": 10344,
+            "output_tokens": 2103
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "project_evidence": 0.032864,
+        "portfolio_reasoning": 0.008854,
+        "classification": 0.002072
+      },
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "shared_dba_double_booked/quay_plan",
+      "elapsed_seconds": 25.795465700008208
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:1b78ef23-b038-430e-9c2e-d2ff9f64533f",
+          "summary": "Dmitri Volkov is scheduled full-time on both Quay cutover and Elm UAT tuning for overlapping dates (18-20 Nov) Quay plan (E1) has Dmitri Volkov owning the schema migration full-time 16-20 Nov with cutover weekend 20 Nov; Elm plan (E2) has the same Dmitri Volkov tuning the reporting database during UAT 18-22 Nov as the only DBA with reporting-cluster access. The 18-20 Nov window overlaps both critical, single-owner tasks, and Quay's cutover weekend (20 Nov) and Elm's UAT start (18 Nov) are both approved commitments. Flag to Quay and Elm leads immediately to confirm who actually covers Dmitri's ",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ],
+          "meta": {
+            "kind": "portfolio_insight",
+            "severity": "high",
+            "detail_type": "finding",
+            "first_observed_at": "2026-10-07 09:00:00+00:00",
+            "threatens": {
+              "kind": "capacity",
+              "what": "Dmitri Volkov's time 18-20 Nov, needed simultaneously for Quay's cutover weekend (2026-11-20) and Elm's UAT database tuning (starts 2026-11-18)"
+            }
+          }
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.044972,
+      "llm_usage": {
+        "calls": 4,
+        "input_tokens": 11691,
+        "output_tokens": 2159,
+        "web_searches": 0,
+        "cache_read_tokens": 4859,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 722,
+            "output_tokens": 64,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 4435.13
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 1358,
+            "output_tokens": 1019,
+            "web_searches": 0,
+            "cache_read_tokens": 4859,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 10239.494
+          },
+          "project_evidence": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 9611,
+            "output_tokens": 1076,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 8932.682
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 722,
+            "output_tokens": 64
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 3,
+            "input_tokens": 10969,
+            "output_tokens": 2095
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "project_evidence": 0.029982,
+        "portfolio_reasoning": 0.012906,
+        "classification": 0.002084
+      },
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "shared_dba_double_booked/elm_plan",
+      "elapsed_seconds": 25.16441590001341
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:1b78ef23-b038-430e-9c2e-d2ff9f64533f",
+          "summary": "Dmitri Volkov remains scheduled full-time on both Quay cutover and Elm UAT tuning for overlapping dates (18-20 Nov) Quay plan (E1) has Dmitri Volkov owning the schema migration full-time 16-20 Nov with cutover weekend 20 Nov; Elm plan (E2) has the same Dmitri Volkov tuning the reporting database during UAT 18-22 Nov as the only DBA with reporting-cluster access. No new evidence this pass addresses or resolves this overlap; it remains an open capacity conflict against two approved commitments (Quay cutover 2026-11-20, Elm UAT start 2026-11-18). coordinate",
+          "evidence_ids": [
+            "e1",
+            "e2"
+          ],
+          "meta": {
+            "kind": "portfolio_insight",
+            "severity": "high",
+            "detail_type": "finding",
+            "first_observed_at": "2026-10-07 09:00:00+00:00",
+            "threatens": {
+              "kind": "capacity",
+              "what": "Dmitri Volkov's time 18-20 Nov, needed simultaneously for Quay's cutover weekend (2026-11-20) and Elm's UAT database tuning (starts 2026-11-18)"
+            }
+          }
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.014234,
+      "llm_usage": {
+        "calls": 3,
+        "input_tokens": 3342,
+        "output_tokens": 755,
+        "web_searches": 0,
+        "cache_read_tokens": 4977,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 1421,
+            "output_tokens": 66,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 8535.236
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 1921,
+            "output_tokens": 689,
+            "web_searches": 0,
+            "cache_read_tokens": 4977,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 6114.239
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 2,
+            "input_tokens": 1421,
+            "output_tokens": 66
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 1921,
+            "output_tokens": 689
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.010732,
+        "classification": 0.003502
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "shared_dba_double_booked/noise_after",
+      "elapsed_seconds": 12.135568099998636
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.007526,
+      "llm_usage": {
+        "calls": 2,
+        "input_tokens": 1418,
+        "output_tokens": 469,
+        "web_searches": 0,
+        "cache_read_tokens": 4707,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 720,
+            "output_tokens": 72,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 5223.658
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 698,
+            "output_tokens": 397,
+            "web_searches": 0,
+            "cache_read_tokens": 4707,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 4979.952
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 720,
+            "output_tokens": 72
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 698,
+            "output_tokens": 397
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.005366,
+        "classification": 0.00216
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "overrun_within_contingency_then_over/small_variance",
+      "elapsed_seconds": 11.637364700000035
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.00854,
+      "llm_usage": {
+        "calls": 2,
+        "input_tokens": 1600,
+        "output_tokens": 534,
+        "web_searches": 0,
+        "cache_read_tokens": 4803,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 716,
+            "output_tokens": 53,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 4660.137
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 884,
+            "output_tokens": 481,
+            "web_searches": 0,
+            "cache_read_tokens": 4803,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 4641.585
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 716,
+            "output_tokens": 53
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 884,
+            "output_tokens": 481
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.006578,
+        "classification": 0.001962
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "overrun_within_contingency_then_over/another_small",
+      "elapsed_seconds": 10.929898799979128
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ed9724f9-c096-47d2-8424-7e78e70eeec2",
+          "summary": "CR-9 adds GBP 58,000 mobile app scope to Birch with no extra budget, but contingency is nearly exhausted Finance (E3) shows only GBP 19,300 contingency remaining as of 22 Oct, yet CR-9 (E4) signed by sponsor Wen Li on 21 Oct adds an estimated GBP 58,000 of new scope to be 'absorbed' with no extra budget requested -- a shortfall of roughly GBP 38,700 against the stated approved budget of GBP 240,000 and GBP 24,000 contingency. Escalate to sponsor Wen Li and finance before work on the mobile app proceeds: confirm whether CR-9 is meant to be funded from existing contingency (insufficient), reduce",
+          "evidence_ids": [
+            "e4",
+            "e3",
+            "e1",
+            "e2"
+          ],
+          "meta": {
+            "kind": "portfolio_insight",
+            "severity": "high",
+            "detail_type": "finding",
+            "first_observed_at": "2026-10-08 09:00:00+00:00",
+            "threatens": {
+              "kind": "budget",
+              "what": "Birch training portal approved budget of GBP 240,000 / GBP 24,000 contingency"
+            }
+          }
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.05078,
+      "llm_usage": {
+        "calls": 5,
+        "input_tokens": 12430,
+        "output_tokens": 2592,
+        "web_searches": 0,
+        "cache_read_tokens": 4907,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 1434,
+            "output_tokens": 153,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 10025.156
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 1378,
+            "output_tokens": 926,
+            "web_searches": 0,
+            "cache_read_tokens": 4907,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 9716.664
+          },
+          "project_evidence": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 9618,
+            "output_tokens": 1513,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 14902.24
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 2,
+            "input_tokens": 1434,
+            "output_tokens": 153
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 3,
+            "input_tokens": 10996,
+            "output_tokens": 2439
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "project_evidence": 0.034366,
+        "portfolio_reasoning": 0.012016,
+        "classification": 0.004398
+      },
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "overrun_within_contingency_then_over/change_request",
+      "elapsed_seconds": 31.89590259999386
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:9592d1ac-11be-4d44-9b0c-03d5d538aaea",
+          "summary": "Client requests payment-by-invoice, a feature explicitly out of approved scope The approved scope for the Willow booking app explicitly excludes 'Payment by invoice, multi-currency'. Client Mara Jensen has asked (E2) whether the app could support payment by invoice for corporate customers, and PM Aziz Rahman replied he 'will look at it and come back' (E1) without referencing the approved exclusion, risking an informal scope expansion or a client commitment that contradicts the approved decision. review",
+          "evidence_ids": [
+            "e2",
+            "e1"
+          ],
+          "meta": {
+            "kind": "portfolio_insight",
+            "severity": "medium",
+            "detail_type": "finding",
+            "first_observed_at": "2026-10-06 09:00:00+00:00",
+            "threatens": {
+              "kind": "scope",
+              "what": "Approved scope exclusion of payment-by-invoice for the Willow booking app"
+            }
+          }
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.02213,
+      "llm_usage": {
+        "calls": 3,
+        "input_tokens": 2190,
+        "output_tokens": 1775,
+        "web_searches": 0,
+        "cache_read_tokens": 4699,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 1426,
+            "output_tokens": 126,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 9758.314
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 764,
+            "output_tokens": 1649,
+            "web_searches": 0,
+            "cache_read_tokens": 4699,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 17720.274
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 2,
+            "input_tokens": 1426,
+            "output_tokens": 126
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 764,
+            "output_tokens": 1649
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.018018,
+        "classification": 0.004112
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "scope_promise_in_chat/customer_asks",
+      "elapsed_seconds": 23.982839899981627
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.013056,
+      "llm_usage": {
+        "calls": 2,
+        "input_tokens": 2218,
+        "output_tokens": 862,
+        "web_searches": 0,
+        "cache_read_tokens": 4699,
+        "cache_write_tokens": 175,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 716,
+            "output_tokens": 86,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 5373.003
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 1502,
+            "output_tokens": 776,
+            "web_searches": 0,
+            "cache_read_tokens": 4699,
+            "cache_write_tokens": 175,
+            "elapsed_ms": 8013.746
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 716,
+            "output_tokens": 86
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 1502,
+            "output_tokens": 776
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.010764,
+        "classification": 0.002292
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "scope_promise_in_chat/looked",
+      "elapsed_seconds": 14.866930999996839
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:6b805bd8-316b-411d-9d1d-d41da7dc5719",
+          "summary": "PM Aziz Rahman verbally told client Mara Jensen (16 Oct call) that invoice payment WILL be in the first release, directly contradicting both the approved out-of-scope decision and his own 14 Oct decision to park it for phase 2. Approved state lists 'Scope (out): Payment by invoice, multi-currency' as a decision, and E3 records Aziz's own 14 Oct assessment that invoice payment needs finance integration and should be parked for phase 2. E4 (16 Oct call notes) shows Aziz telling the client 'yes we will include invoice payment in the first release, no problem' and the client thanking him -- an una",
+          "evidence_ids": [
+            "e2",
+            "e1",
+            "e3",
+            "e4"
+          ],
+          "meta": {
+            "kind": "portfolio_insight",
+            "severity": "high",
+            "detail_type": "finding",
+            "first_observed_at": "2026-10-08 09:00:00+00:00",
+            "threatens": {
+              "kind": "scope",
+              "what": "the approved out-of-scope status of payment-by-invoice for the Willow booking app first release"
+            }
+          }
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.025332,
+      "llm_usage": {
+        "calls": 2,
+        "input_tokens": 2806,
+        "output_tokens": 1972,
+        "web_searches": 0,
+        "cache_read_tokens": 4419,
+        "cache_write_tokens": 602,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 722,
+            "output_tokens": 92,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 5693.634
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 2084,
+            "output_tokens": 1880,
+            "web_searches": 0,
+            "cache_read_tokens": 4419,
+            "cache_write_tokens": 602,
+            "elapsed_ms": 19434.168
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 722,
+            "output_tokens": 92
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 2084,
+            "output_tokens": 1880
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.022968,
+        "classification": 0.002364
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "scope_promise_in_chat/promise",
+      "elapsed_seconds": 26.589079099998344
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.013418,
+      "llm_usage": {
+        "calls": 3,
+        "input_tokens": 2204,
+        "output_tokens": 901,
+        "web_searches": 0,
+        "cache_read_tokens": 4693,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 1428,
+            "output_tokens": 99,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 8778.264
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 776,
+            "output_tokens": 802,
+            "web_searches": 0,
+            "cache_read_tokens": 4693,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 8983.891
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 2,
+            "input_tokens": 1428,
+            "output_tokens": 99
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 776,
+            "output_tokens": 802
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.009572,
+        "classification": 0.003846
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "record_keeping_noise_only/day1",
+      "elapsed_seconds": 15.196353899984388
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.013704,
+      "llm_usage": {
+        "calls": 3,
+        "input_tokens": 2612,
+        "output_tokens": 848,
+        "web_searches": 0,
+        "cache_read_tokens": 4693,
+        "cache_write_tokens": 188,
+        "by_stage": {
+          "classification": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 1436,
+            "output_tokens": 132,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 9638.822
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 1176,
+            "output_tokens": 716,
+            "web_searches": 0,
+            "cache_read_tokens": 4693,
+            "cache_write_tokens": 188,
+            "elapsed_ms": 7467.286
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 2,
+            "input_tokens": 1436,
+            "output_tokens": 132
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 1176,
+            "output_tokens": 716
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.009512,
+        "classification": 0.004192
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "record_keeping_noise_only/day2",
+      "elapsed_seconds": 14.663637999998173
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.011202,
+      "llm_usage": {
+        "calls": 3,
+        "input_tokens": 3481,
+        "output_tokens": 424,
+        "web_searches": 0,
+        "cache_read_tokens": 4419,
+        "cache_write_tokens": 659,
+        "by_stage": {
+          "classification": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 1422,
+            "output_tokens": 125,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 9268.373
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 2059,
+            "output_tokens": 299,
+            "web_searches": 0,
+            "cache_read_tokens": 4419,
+            "cache_write_tokens": 659,
+            "elapsed_ms": 3369.09
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 2,
+            "input_tokens": 1422,
+            "output_tokens": 125
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 2059,
+            "output_tokens": 299
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.007108,
+        "classification": 0.004094
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "record_keeping_noise_only/day3",
+      "elapsed_seconds": 10.49619510001503
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.069694,
+      "llm_usage": {
+        "calls": 6,
+        "input_tokens": 17352,
+        "output_tokens": 3499,
+        "web_searches": 0,
+        "cache_read_tokens": 4707,
+        "cache_write_tokens": 0,
+        "by_stage": {
+          "classification": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 1438,
+            "output_tokens": 113,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 8670.744
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 962,
+            "output_tokens": 1036,
+            "web_searches": 0,
+            "cache_read_tokens": 4707,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 11136.851
+          },
+          "project_evidence": {
+            "calls": 3,
+            "failed_calls": 0,
+            "input_tokens": 14952,
+            "output_tokens": 2350,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 23040.213
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 2,
+            "input_tokens": 1438,
+            "output_tokens": 113
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 4,
+            "input_tokens": 15914,
+            "output_tokens": 3386
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "project_evidence": 0.053404,
+        "portfolio_reasoning": 0.012284,
+        "classification": 0.004006
+      },
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "one_slip_reported_three_ways/slip_reported",
+      "elapsed_seconds": 40.16500229999656
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:0c9ce9d4-376e-4f6f-b8c8-96538e3e2613",
+          "summary": "Vendor testing slip has consumed most of the buffer before the Nov 27 Maple payroll cutover E2 (13 Oct) shows payroll export interface testing slipping to finish 3 Nov instead of ~20 Oct, and the approved plan requires 2 weeks of parallel run after testing before the 27 Nov cutover. E3 (15 Oct) confirms parallel run now can't start before 4 Nov, pushing its earliest finish to 18 Nov -- down from a large buffer to only about 9 days before the approved 27 Nov cutover. Joy Adeyemi's chat (E4) independently flags the cutover as 'tight now', corroborating that the float has been largely used up. Re",
+          "evidence_ids": [
+            "e1",
+            "e3",
+            "e4"
+          ],
+          "meta": {
+            "kind": "portfolio_insight",
+            "severity": "medium",
+            "detail_type": "finding",
+            "first_observed_at": "2026-10-07 09:00:00+00:00",
+            "threatens": {
+              "kind": "date",
+              "what": "the 2026-11-27 Maple payroll cutover"
+            }
+          }
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.055082,
+      "llm_usage": {
+        "calls": 5,
+        "input_tokens": 12181,
+        "output_tokens": 3072,
+        "web_searches": 0,
+        "cache_read_tokens": 4717,
+        "cache_write_tokens": 218,
+        "by_stage": {
+          "classification": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 1430,
+            "output_tokens": 170,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 10436.555
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 1543,
+            "output_tokens": 1905,
+            "web_searches": 0,
+            "cache_read_tokens": 4717,
+            "cache_write_tokens": 218,
+            "elapsed_ms": 20723.885
+          },
+          "project_evidence": {
+            "calls": 2,
+            "failed_calls": 0,
+            "input_tokens": 9208,
+            "output_tokens": 997,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 9311.57
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 2,
+            "input_tokens": 1430,
+            "output_tokens": 170
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 3,
+            "input_tokens": 10751,
+            "output_tokens": 2902
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "project_evidence": 0.028386,
+        "portfolio_reasoning": 0.022136,
+        "classification": 0.00456
+      },
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "one_slip_reported_three_ways/restated",
+      "elapsed_seconds": 37.82723359999363
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:0c9ce9d4-376e-4f6f-b8c8-96538e3e2613",
+          "summary": "Vendor testing slip has consumed most of the buffer before the Nov 27 Maple payroll cutover E2 (13 Oct) showed payroll export interface testing slipping to finish 3 Nov instead of ~20 Oct, and the approved plan requires 2 weeks of parallel run after testing before the 27 Nov cutover. E3 (15 Oct) confirmed parallel run now can't start before 4 Nov, pushing earliest finish to 18 Nov -- leaving only ~9 days of float before the approved 27 Nov cutover. New evidence E5 (17 Oct) confirms testing is still only targeting 3 Nov with no improvement, so the squeeze remains unresolved. review",
+          "evidence_ids": [
+            "e1",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "meta": {
+            "kind": "portfolio_insight",
+            "severity": "high",
+            "detail_type": "finding",
+            "first_observed_at": "2026-10-07 09:00:00+00:00",
+            "threatens": {
+              "kind": "date",
+              "what": "the 2026-11-27 Maple payroll cutover"
+            }
+          }
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.01209,
+      "llm_usage": {
+        "calls": 2,
+        "input_tokens": 2570,
+        "output_tokens": 695,
+        "web_searches": 0,
+        "cache_read_tokens": 4935,
+        "cache_write_tokens": 193,
+        "by_stage": {
+          "classification": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 714,
+            "output_tokens": 50,
+            "web_searches": 0,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "elapsed_ms": 4459.247
+          },
+          "portfolio_reasoning": {
+            "calls": 1,
+            "failed_calls": 0,
+            "input_tokens": 1856,
+            "output_tokens": 645,
+            "web_searches": 0,
+            "cache_read_tokens": 4935,
+            "cache_write_tokens": 193,
+            "elapsed_ms": 7022.172
+          }
+        },
+        "by_model": {
+          "anthropic:claude-haiku-4-5-20251001": {
+            "calls": 1,
+            "input_tokens": 714,
+            "output_tokens": 50
+          },
+          "anthropic:claude-sonnet-5": {
+            "calls": 1,
+            "input_tokens": 1856,
+            "output_tokens": 645
+          }
+        }
+      },
+      "cost_by_stage_usd": {
+        "portfolio_reasoning": 0.010162,
+        "classification": 0.001928
+      },
+      "notes": "",
+      "model": "main anthropic:claude-sonnet-5, light anthropic:claude-haiku-4-5-20251001",
+      "checkpoint_id": "one_slip_reported_three_ways/still_open",
+      "elapsed_seconds": 13.117810600000666
+    }
+  ]
+}

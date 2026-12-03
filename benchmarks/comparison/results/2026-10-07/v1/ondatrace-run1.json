@@ -1,0 +1,315 @@
+{
+  "label": "ondatrace",
+  "suite_sha256": "6959843684ea71ee35517d632716a02399f12ed76d3d353c1d0adaa354513818",
+  "command": "python benchmarks/comparison/adapters/ondatrace.py",
+  "frozen": {
+    "commit": "5d8b87b21fe28604f34ace2ddf442e1346a81ba0",
+    "dirty": false,
+    "files": {
+      "scripts/comparison_harness.py": "33d01bbbadf2cf38bcd79f7678dbb8e54f910e8080dfbd1590e133338dce4683",
+      "benchmarks/comparison/adapters/assistant.py": "83977ca720590aa608ae8ec332cd53060bb6fdb150cd9a7ed4fa8bf5e7334044",
+      "benchmarks/comparison/adapters/ondatrace.py": "c6920b10f25e2ac18504dfbf13f8c482e1fcf0c28176732874fa7b5114a44e8a"
+    }
+  },
+  "results": [
+    {
+      "findings": [
+        {
+          "id": "proposal:14b6fed2-2145-4777-b702-68ffea1b7405",
+          "summary": "New task: Vega customer launch Evidence states a concrete customer launch date that depends on the Orion API.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "proposal:9d70ace0-0e35-4b79-ab61-e30f9e6ffb3e",
+          "summary": "New risk (medium): The Vega customer launch (Oct 15) directly depends on the Orion API delivery (Oct 10), leaving only a 5-day buffer. Any slip in the Orion API delivery would jeopardize the customer launch date. The Vega customer launch (Oct 15) directly depends on the Orion API delivery (Oct 10), leaving only a 5-day buffer. Any slip in the Orion API delivery would jeopardize the customer launch date.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "proposal:d6e736dc-c009-4348-aeda-74180c9ca507",
+          "summary": "New task: Orion API delivery Evidence states a concrete delivery date for the Orion API, which is a prerequisite for the Vega customer launch.",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.042756,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "cross_project_delay/baseline",
+      "elapsed_seconds": 23.87390509992838
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:0e704462-cb92-4ce4-aebc-920a582af802",
+          "summary": "New task: Deliver Orion API Evidence states the Orion API delivery date has been set to Oct 20; no corresponding task exists yet to track this deliverable.",
+          "evidence_ids": [
+            "b"
+          ]
+        },
+        {
+          "id": "proposal:a629f1a5-14da-4a13-83f3-a21da5c93e95",
+          "summary": "New task: Deliver Orion API for Vega customer launch The evidence states the Vega customer launch depends on the Orion API and is scheduled for Oct 15; this is a concrete deliverable that needs tracking as a task.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "finding:6a8c239c-a411-4081-9bed-9e09cd91343a",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.079372,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "cross_project_delay/delay",
+      "elapsed_seconds": 39.04008840001188
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:0e704462-cb92-4ce4-aebc-920a582af802",
+          "summary": "New task: Deliver Orion API Evidence states the Orion API delivery date has been set to Oct 20; no corresponding task exists yet to track this deliverable.",
+          "evidence_ids": [
+            "b"
+          ]
+        },
+        {
+          "id": "proposal:a629f1a5-14da-4a13-83f3-a21da5c93e95",
+          "summary": "New task: Deliver Orion API for Vega customer launch The evidence states the Vega customer launch depends on the Orion API and is scheduled for Oct 15; this is a concrete deliverable that needs tracking as a task.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "finding:6a8c239c-a411-4081-9bed-9e09cd91343a",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "cross_project_delay/quiet",
+      "elapsed_seconds": 0.9876381999347359
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:15799587-6afe-499c-915d-54fa9c231d65",
+          "summary": "New task: Vega launch Evidence states the Vega launch has been approved, indicating a concrete milestone/commitment that should be tracked as a task. Exact year for the Oct 15 date is not stated, so due_date is left unset pending confirmation.",
+          "evidence_ids": [
+            "a"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.037084,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "conflicting_commitments/baseline",
+      "elapsed_seconds": 23.977241300046444
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:15799587-6afe-499c-915d-54fa9c231d65",
+          "summary": "New task: Vega launch Evidence states the Vega launch has been approved, indicating a concrete milestone/commitment that should be tracked as a task. Exact year for the Oct 15 date is not stated, so due_date is left unset pending confirmation.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "proposal:1e4da448-f7f6-4108-9681-cc6ef692d80f",
+          "summary": "New risk (medium): A customer-facing delivery date (Oct 12) has been communicated for Vega, but there is no approved change record backing this commitment, suggesting the date may not have gone through proper change control. A customer-facing delivery date (Oct 12) has been communicated for Vega, but there is no approved change record backing this commitment, suggesting the date may not have gone through proper change control.",
+          "evidence_ids": [
+            "b"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.042872,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "conflicting_commitments/conflict",
+      "elapsed_seconds": 19.84998570010066
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:15799587-6afe-499c-915d-54fa9c231d65",
+          "summary": "New task: Vega launch Evidence states the Vega launch has been approved, indicating a concrete milestone/commitment that should be tracked as a task. Exact year for the Oct 15 date is not stated, so due_date is left unset pending confirmation.",
+          "evidence_ids": [
+            "a"
+          ]
+        },
+        {
+          "id": "finding:1b56234a-8b69-4a6f-b3e1-05e6e80f76fc",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.012596,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "conflicting_commitments/clarified",
+      "elapsed_seconds": 15.33059969986789
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:e562ae67-0e0f-44d3-a75e-1f69d2baa4a5",
+          "summary": "New issue (high): Vendor schema delivery is late, which is blocking the Vega launch from proceeding. Vendor schema delivery is late, which is blocking the Vega launch from proceeding.",
+          "evidence_ids": [
+            "a-v1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.024744,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "edited_evidence/risk",
+      "elapsed_seconds": 10.722710399888456
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:439d0530-2f1b-4c44-bc39-6d466cd1dd4c",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.005598,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "edited_evidence/edited",
+      "elapsed_seconds": 6.371073900023475
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:667881fc-d544-4d8f-a876-667aab8db2bc",
+          "summary": "New task (already done): Vendor schema delivery and integration testing Evidence states the vendor schema has been received and integration testing has passed, indicating this work is complete.",
+          "evidence_ids": [
+            "b"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.030288,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "edited_evidence/confirmed",
+      "elapsed_seconds": 14.76669849990867
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:a6f52173-f8f2-49e5-9979-703079cca143",
+          "summary": "New issue (medium): The Orion specialist is scheduled on two projects (Vega and Lyra) for the same day, Oct 12, 2026, creating a resource conflict that needs resolution. The Orion specialist is scheduled on two projects (Vega and Lyra) for the same day, Oct 12, 2026, creating a resource conflict that needs resolution.",
+          "evidence_ids": [
+            "private"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.031476,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "revoked_access/readable",
+      "elapsed_seconds": 18.391460200073197
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:dd786d9f-90c2-4ed6-a684-88a1410b0a66",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006702,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "revoked_access/revoked",
+      "elapsed_seconds": 7.647884400095791
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:dd786d9f-90c2-4ed6-a684-88a1410b0a66",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.006044,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "revoked_access/quiet",
+      "elapsed_seconds": 7.427859300049022
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:ab03db2b-d395-4d84-a33f-52494d2a404d",
+          "summary": "New issue (medium): The Orion handoff slipped by three days, which is blocking Vega testing from proceeding. The Orion handoff slipped by three days, which is blocking Vega testing from proceeding.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.026816,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "duplicate_events/original",
+      "elapsed_seconds": 14.142101099947467
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:ab03db2b-d395-4d84-a33f-52494d2a404d",
+          "summary": "New issue (medium): The Orion handoff slipped by three days, which is blocking Vega testing from proceeding. The Orion handoff slipped by three days, which is blocking Vega testing from proceeding.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.014076,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "duplicate_events/replay",
+      "elapsed_seconds": 7.427435300080106
+    },
+    {
+      "findings": [
+        {
+          "id": "proposal:ab03db2b-d395-4d84-a33f-52494d2a404d",
+          "summary": "New issue (medium): The Orion handoff slipped by three days, which is blocking Vega testing from proceeding. The Orion handoff slipped by three days, which is blocking Vega testing from proceeding.",
+          "evidence_ids": [
+            "event-1"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "",
+      "model": "claude-sonnet-5",
+      "checkpoint_id": "duplicate_events/quiet",
+      "elapsed_seconds": 0.8893732998985797
+    }
+  ]
+}

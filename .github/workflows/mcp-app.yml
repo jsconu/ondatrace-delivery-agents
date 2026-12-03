@@ -1,0 +1,58 @@
+name: MCP App
+on:
+  push:
+    branches: [master]
+    paths:
+      - "webapp/mcp_app/**"
+      - "src/pmo_agents/mcp_app.html"
+      - "src/pmo_agents/mcp_server.py"
+      - ".github/workflows/mcp-app.yml"
+  pull_request:
+    paths:
+      - "webapp/mcp_app/**"
+      - "src/pmo_agents/mcp_app.html"
+      - "src/pmo_agents/mcp_server.py"
+      - ".github/workflows/mcp-app.yml"
+permissions:
+  contents: read
+concurrency:
+  group: mcp-app-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    # Playwright 1.56 supports this LTS; ubuntu-latest may advance before its browsers do.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: webapp/mcp_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: webapp/mcp_app/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: npm ci
+      - run: npm run build
+      - name: Verify committed asset matches the source
+        run: git diff --exit-code -- ../../src/pmo_agents/mcp_app.html
+      - name: Verify the Python wheel ships the card
+        run: |
+          python -m pip wheel --no-deps ../.. --wheel-dir /tmp/ondatrace-wheel
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          wheel = next(Path("/tmp/ondatrace-wheel").glob("*.whl"))
+          with ZipFile(wheel) as archive:
+              assert archive.read("pmo_agents/mcp_app.html") == Path("../../src/pmo_agents/mcp_app.html").read_bytes()
+          PY
+      - run: npx playwright install chromium
+      # The runner image already has the libraries Chromium needs. Topping them up goes through apt, whose mirror
+      # has hung for the whole job before, so it gets four minutes and a warning rather than the job's time limit.
+      - name: Install any missing system libraries (best effort)
+        run: timeout 240 npx playwright install-deps chromium || echo "::warning::Skipped system library install (apt unavailable); using the runner's own libraries."
+      - run: npm test

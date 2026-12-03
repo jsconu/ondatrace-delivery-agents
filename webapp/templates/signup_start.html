@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{% if trial_days %}Start your free trial{% else %}Choose your plan{% endif %} — Ondatrace{% endblock %}
+{% block content %}
+  {% if trial_days %}
+  <h1>Start your free trial</h1>
+  <p class="muted">{{ trial_days }} days free, then billed monthly. Cancel any time before the trial ends and you won't be charged.</p>
+  {% else %}
+  <h1>Choose your plan</h1>
+  <p class="muted">Billed monthly, starting today. This account has already had its free trial. Cancel any time.</p>
+  {% endif %}
+  {% if not solo and not tiers %}
+  <p>Paid plans are not open for sign-up yet. Nothing has been charged, and your free account is unchanged. <a href="/orgs/{{ org_id }}/welcome">Back to your account</a></p>
+  {% else %}
+  <p class="muted">Sales tax may be added at checkout, depending on where you are.</p>
+  <form method="post" action="/orgs/{{ org_id }}/billing/start" class="stack-form">
+    {% if solo %}
+    <fieldset class="choice-list">
+      <legend><strong>Just me</strong></legend>
+      <label class="checkbox-row">
+        <input type="radio" name="tier" value="solo" required checked>
+        <span><strong>Solo</strong> <span>${{ solo_price }} a month</span>
+          <span class="muted">One person, as many projects as you need. Your own Claude does the reading and reviewing.</span></span>
+      </label>
+    </fieldset>
+    {% endif %}
+    {% if tiers %}
+    <fieldset class="choice-list">
+      <legend><strong>My team</strong> <span class="muted">Flat price for the whole team. Everyone with a sign-in counts, project managers and leaders alike.</span></legend>
+      {% for tier in tiers %}
+      <label class="checkbox-row">
+        <input type="radio" name="tier" value="{{ tier.key }}" required{% if not solo and loop.first %} checked{% endif %}>
+        <span><strong>{{ tier.name }}</strong> <span>${{ "{:,}".format(tier.monthly_usd) }} a month</span> <span class="muted">{{ tier.team_size }}</span></span>
+      </label>
+      {% endfor %}
+    </fieldset>
+    {% endif %}
+    {% if tiers %}<p class="muted">More than 15 people? <a href="https://ondatrace.com/contact/">Talk to us</a> about an enterprise plan.</p>{% endif %}
+    <div class="actions">
+      <button type="submit" class="primary">Continue to checkout</button>
+    </div>
+  </form>
+  {% endif %}
+{% endblock %}

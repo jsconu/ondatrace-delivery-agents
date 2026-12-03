@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Support cases — Ondatrace{% endblock %}
+{% block content %}
+<h1>Your support cases</h1>
+<p><a href="/support">Product help and external contact</a></p>
+{% for case in cases %}<p><a href="/support/cases/{{ case.org_id }}/{{ case.id }}">{{ case.summary }}</a>
+ — {% if case.resolved_at %}Resolved{% elif case.needs_reply_since %}Awaiting human response, due {{ case.response_due_at | when }}{% else %}Human response recorded{% endif %}</p>
+{% else %}<p>No support cases yet.</p>{% endfor %}
+<h2>Report an issue</h2>
+<p>Use a short product description. Omit patient information, credentials and source-message copies.</p>
+{% if orgs %}<form method="post" action="/support/cases">
+<input type="hidden" name="request_id" value="{{ request_id }}">
+<label>Organization<select name="org_id">{% for org in orgs %}<option value="{{ org.id }}">{{ org.name }}</option>{% endfor %}</select></label>
+<label>Summary<input name="summary" maxlength="180" required></label>
+<label>What happened?<textarea name="description" maxlength="4000" required></textarea></label>
+<label>Impact<select name="priority"><option value="normal">I need help</option><option value="blocked">Our review is blocked</option><option value="critical">Possible exposure, wrong change or outage</option></select></label>
+<button type="submit">Submit issue</button>
+</form>{% else %}<p>Use the external contact to report an account or organization-access issue.</p>{% endif %}
+{% endblock %}

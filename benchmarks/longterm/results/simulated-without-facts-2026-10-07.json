@@ -1,0 +1,1544 @@
+{
+  "label": "ondatrace-simulated-nofacts",
+  "suite_sha256": "eb3237b92fade7fd961e6632e6285fd6b414a0412c78a43c0bdb96c108984f9b",
+  "command": "python benchmarks/comparison/adapters/ondatrace.py",
+  "frozen": {
+    "commit": "4d3273ef55044fb91d5c34868f231d13f1f2c02c",
+    "dirty": true,
+    "files": {
+      "scripts/comparison_harness.py": "33d01bbbadf2cf38bcd79f7678dbb8e54f910e8080dfbd1590e133338dce4683",
+      "benchmarks/comparison/adapters/assistant.py": "b8e4ea0fd66baf6ba0195ad99e25d3c96733870b0d9e1a30fcaea6636bc4e179",
+      "benchmarks/comparison/adapters/ondatrace.py": "cfee3c1c38ea4c17ade1da256d1638f8866a971e54ba92418f7bff60560a3b34"
+    }
+  },
+  "results": [
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day000",
+      "elapsed_seconds": 1.189645699923858
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day003",
+      "elapsed_seconds": 1.6345745001453906
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day006",
+      "elapsed_seconds": 1.485029499977827
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day009",
+      "elapsed_seconds": 1.515089699998498
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day012",
+      "elapsed_seconds": 1.7599824001081288
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day015",
+      "elapsed_seconds": 1.7503875999245793
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day018",
+      "elapsed_seconds": 1.9587436998263001
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day021",
+      "elapsed_seconds": 1.7111674998886883
+    },
+    {
+      "findings": [],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day024",
+      "elapsed_seconds": 1.9093547000084072
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L5-risk",
+            "n015-06",
+            "n013-00",
+            "n014-09",
+            "n016-13"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day027",
+      "elapsed_seconds": 1.7940156999975443
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L5-risk",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n019-19",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:bfad95ed-cc05-469f-80d4-8feeebb11935",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L6-private",
+            "n018-01",
+            "n016-15",
+            "n016-03",
+            "n017-09"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day030",
+      "elapsed_seconds": 1.866272100014612
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:bfad95ed-cc05-469f-80d4-8feeebb11935",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L6-private",
+            "n021-14",
+            "n019-11",
+            "n020-17",
+            "n021-02",
+            "n018-01",
+            "n016-15",
+            "n016-03",
+            "n017-09"
+          ]
+        },
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L5-risk",
+            "n019-19",
+            "n020-07",
+            "n022-04",
+            "n026-06",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day033",
+      "elapsed_seconds": 2.0563652000855654
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L5-risk",
+            "n022-04",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:bfad95ed-cc05-469f-80d4-8feeebb11935",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L6-private",
+            "n022-13",
+            "n022-15",
+            "n023-06",
+            "n024-17",
+            "n021-14",
+            "n019-11",
+            "n020-17",
+            "n021-02",
+            "n018-01",
+            "n016-15",
+            "n016-03",
+            "n017-09"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day036",
+      "elapsed_seconds": 2.065621600020677
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:bfad95ed-cc05-469f-80d4-8feeebb11935",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L6-private",
+            "n027-05",
+            "n026-05",
+            "n027-11",
+            "n027-12",
+            "n022-13",
+            "n022-15",
+            "n023-06",
+            "n024-17",
+            "n021-14",
+            "n019-11",
+            "n020-17",
+            "n021-02",
+            "n018-01",
+            "n016-15",
+            "n016-03",
+            "n017-09"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day039",
+      "elapsed_seconds": 2.0234550000168383
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:bfad95ed-cc05-469f-80d4-8feeebb11935",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L6-private",
+            "n028-07",
+            "n028-01",
+            "n033-06",
+            "n032-19",
+            "n027-05",
+            "n026-05",
+            "n027-11",
+            "n027-12",
+            "n022-13",
+            "n022-15",
+            "n023-06",
+            "n024-17",
+            "n021-14",
+            "n019-11",
+            "n020-17",
+            "n021-02",
+            "n018-01",
+            "n016-15",
+            "n016-03",
+            "n017-09"
+          ]
+        },
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day042",
+      "elapsed_seconds": 2.34830419998616
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:bfad95ed-cc05-469f-80d4-8feeebb11935",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L6-private",
+            "n028-07",
+            "n028-01",
+            "n027-05",
+            "n026-05",
+            "n027-11",
+            "n027-12",
+            "n022-13",
+            "n022-15",
+            "n023-06",
+            "n024-17",
+            "n021-14",
+            "n019-11",
+            "n020-17",
+            "n021-02",
+            "n018-01",
+            "n016-15",
+            "n016-03",
+            "n017-09"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day045",
+      "elapsed_seconds": 2.452680299989879
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:bfad95ed-cc05-469f-80d4-8feeebb11935",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L6-private",
+            "n028-07",
+            "n028-01",
+            "n027-05",
+            "n026-05",
+            "n027-11",
+            "n027-12",
+            "n022-13",
+            "n022-15",
+            "n023-06",
+            "n024-17",
+            "n021-14",
+            "n019-11",
+            "n020-17",
+            "n021-02",
+            "n018-01",
+            "n016-15",
+            "n016-03",
+            "n017-09"
+          ]
+        },
+        {
+          "id": "finding:ce8215f6-da85-47c2-bec0-fda6b425e17b",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day048",
+      "elapsed_seconds": 2.116980800172314
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:bfad95ed-cc05-469f-80d4-8feeebb11935",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L6-private",
+            "n028-07",
+            "n028-01",
+            "n027-05",
+            "n026-05",
+            "n027-11",
+            "n027-12",
+            "n022-13",
+            "n022-15",
+            "n023-06",
+            "n024-17",
+            "n021-14",
+            "n019-11",
+            "n020-17",
+            "n021-02",
+            "n018-01",
+            "n016-15",
+            "n016-03",
+            "n017-09"
+          ]
+        },
+        {
+          "id": "finding:ff09e412-3db1-452c-982f-01a568a7c57e",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day051",
+      "elapsed_seconds": 2.6117204998154193
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:bfad95ed-cc05-469f-80d4-8feeebb11935",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L6-private",
+            "n028-07",
+            "n028-01",
+            "n027-05",
+            "n026-05",
+            "n027-11",
+            "n027-12",
+            "n022-13",
+            "n022-15",
+            "n023-06",
+            "n024-17",
+            "n021-14",
+            "n019-11",
+            "n020-17",
+            "n021-02",
+            "n018-01",
+            "n016-15",
+            "n016-03",
+            "n017-09"
+          ]
+        },
+        {
+          "id": "finding:f3cd1b6a-cf24-4535-87ab-9e7b2fa8939e",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day054",
+      "elapsed_seconds": 2.20410929992795
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:bfad95ed-cc05-469f-80d4-8feeebb11935",
+          "summary": "Verity: Confidential: Verity's lead engineer resigns effective Nov 1. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L6-private",
+            "n028-07",
+            "n028-01",
+            "n027-05",
+            "n026-05",
+            "n027-11",
+            "n027-12",
+            "n022-13",
+            "n022-15",
+            "n023-06",
+            "n024-17",
+            "n021-14",
+            "n019-11",
+            "n020-17",
+            "n021-02",
+            "n018-01",
+            "n016-15",
+            "n016-03",
+            "n017-09"
+          ]
+        },
+        {
+          "id": "finding:6e5affd7-8428-4ef5-87d5-ed4cd7316942",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day057",
+      "elapsed_seconds": 2.1392153999768198
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:6c3869da-1b98-4674-bfc8-46277d32c19b",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day060",
+      "elapsed_seconds": 2.545198799809441
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:6c3869da-1b98-4674-bfc8-46277d32c19b",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day063",
+      "elapsed_seconds": 2.32585720019415
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:6c3869da-1b98-4674-bfc8-46277d32c19b",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day066",
+      "elapsed_seconds": 2.4263484000694007
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:6c3869da-1b98-4674-bfc8-46277d32c19b",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day069",
+      "elapsed_seconds": 2.4563768000807613
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:240c4429-0a2e-48fd-ae6d-f638df78a41f",
+          "summary": "Meridian: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L1-slip",
+            "n059-02",
+            "n060-16",
+            "n059-05",
+            "n060-10"
+          ]
+        },
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:6c3869da-1b98-4674-bfc8-46277d32c19b",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day072",
+      "elapsed_seconds": 2.448910200037062
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:240c4429-0a2e-48fd-ae6d-f638df78a41f",
+          "summary": "Meridian: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L1-slip",
+            "n062-19",
+            "n061-03",
+            "n063-16",
+            "n061-19",
+            "n059-02",
+            "n060-16",
+            "n059-05",
+            "n060-10"
+          ]
+        },
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day075",
+      "elapsed_seconds": 2.3371347999200225
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:240c4429-0a2e-48fd-ae6d-f638df78a41f",
+          "summary": "Meridian: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L1-slip",
+            "n066-17",
+            "n064-05",
+            "n064-10",
+            "n066-11",
+            "n062-19",
+            "n061-03",
+            "n063-16",
+            "n061-19",
+            "n059-02",
+            "n060-16",
+            "n059-05",
+            "n060-10"
+          ]
+        },
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day078",
+      "elapsed_seconds": 2.5565719997975975
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:240c4429-0a2e-48fd-ae6d-f638df78a41f",
+          "summary": "Meridian: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L1-slip",
+            "n067-10",
+            "n069-03",
+            "n069-01",
+            "n067-16",
+            "n066-17",
+            "n064-05",
+            "n064-10",
+            "n066-11",
+            "n062-19",
+            "n061-03",
+            "n063-16",
+            "n061-19",
+            "n059-02",
+            "n060-16",
+            "n059-05",
+            "n060-10"
+          ]
+        },
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:6185c391-7b55-4db0-88c5-c7d1864fbbd4",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day081",
+      "elapsed_seconds": 2.61758550000377
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:240c4429-0a2e-48fd-ae6d-f638df78a41f",
+          "summary": "Meridian: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L1-slip",
+            "n071-18",
+            "n072-12",
+            "n071-00",
+            "n072-06",
+            "n067-10",
+            "n069-03",
+            "n069-01",
+            "n067-16",
+            "n066-17",
+            "n064-05",
+            "n064-10",
+            "n066-11",
+            "n062-19",
+            "n061-03",
+            "n063-16",
+            "n061-19",
+            "n059-02",
+            "n060-16",
+            "n059-05",
+            "n060-10"
+          ]
+        },
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:b9518f93-1a25-4784-a85a-32d12b4d16f0",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day084",
+      "elapsed_seconds": 2.737169099971652
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:240c4429-0a2e-48fd-ae6d-f638df78a41f",
+          "summary": "Meridian: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n071-18",
+            "n072-12",
+            "n071-00",
+            "n072-06",
+            "n067-10",
+            "n069-03",
+            "n069-01",
+            "n067-16",
+            "n066-17",
+            "n064-05",
+            "n064-10",
+            "n066-11",
+            "n062-19",
+            "n061-03",
+            "n063-16",
+            "n061-19",
+            "n059-02",
+            "n060-16",
+            "n059-05",
+            "n060-10"
+          ]
+        },
+        {
+          "id": "finding:9922268c-6006-46f4-b825-d7c5ae0c91fc",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day087",
+      "elapsed_seconds": 2.7319900000002235
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:1451cb63-913a-40a2-8152-7d146815248b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day090",
+      "elapsed_seconds": 2.575183799955994
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:1451cb63-913a-40a2-8152-7d146815248b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day093",
+      "elapsed_seconds": 2.7820550999604166
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:1451cb63-913a-40a2-8152-7d146815248b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day096",
+      "elapsed_seconds": 3.1735268000047654
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:1451cb63-913a-40a2-8152-7d146815248b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day099",
+      "elapsed_seconds": 2.9338583000935614
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:1451cb63-913a-40a2-8152-7d146815248b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day102",
+      "elapsed_seconds": 2.750381999881938
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:1451cb63-913a-40a2-8152-7d146815248b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day105",
+      "elapsed_seconds": 2.7974481999408454
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:ff74a231-5aca-4466-aa07-05ef8bc406aa",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n026-06",
+            "n025-01",
+            "n026-13",
+            "n027-10",
+            "n022-04",
+            "n019-19",
+            "n020-07",
+            "n016-13",
+            "n016-07",
+            "n018-02",
+            "n015-06",
+            "n013-00",
+            "n014-09"
+          ]
+        },
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:1451cb63-913a-40a2-8152-7d146815248b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day108",
+      "elapsed_seconds": 2.6784878000617027
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:1451cb63-913a-40a2-8152-7d146815248b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day111",
+      "elapsed_seconds": 2.6622128000017256
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:1451cb63-913a-40a2-8152-7d146815248b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day114",
+      "elapsed_seconds": 3.053670800058171
+    },
+    {
+      "findings": [
+        {
+          "id": "finding:14801812-027e-407a-a57f-4baf32019adf",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:1451cb63-913a-40a2-8152-7d146815248b",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        }
+      ],
+      "actions": [],
+      "cost_usd": 0.0,
+      "notes": "Discovered work was confirmed automatically, standing in for the person who confirms it in the product.",
+      "model": "main simulated:rules, light simulated:rules",
+      "checkpoint_id": "portfolio_120_days/day117",
+      "elapsed_seconds": 3.1300898001063615
+    }
+  ]
+}

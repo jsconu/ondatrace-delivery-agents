@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block title %}Members — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Members</h1>
+  <p class="muted">Invite the leaders and project managers taking part. An Owner can change anyone's
+    access; an Admin can add and remove Members. Only an Owner makes someone a leader, since leaders see
+    takeaways from project managers' own email and meetings.</p>
+  {% if invite_link %}
+    <section class="stat-card invite-link" aria-labelledby="invite-link-h">
+      <h2 id="invite-link-h">Send this link to {{ invite_link.email }}</h2>
+      <p>Ondatrace can't send email yet, so copy this link and send it yourself. It works once, for
+        {{ invite_days }} days, and only for a new account for {{ invite_link.email }}.</p>
+      <div class="invite-link-row">
+        <input type="text" id="invite-link-url" readonly value="{{ invite_link.url }}" aria-label="Invitation link" onfocus="this.select()">
+        <button type="button" class="primary"
+          onclick="navigator.clipboard.writeText(document.getElementById('invite-link-url').value).then(() => { this.textContent = 'Copied'; })">Copy link</button>
+      </div>
+    </section>
+  {% endif %}
+  {% if invite_sent %}
+    <p class="flash flash-success" role="status">Invitation sent to {{ invite_sent }}. It's listed under Waiting to join until they accept.</p>
+  {% endif %}
+
+
+  <section>
+    <h2>Current members</h2>
+    <table class="table">
+      <thead>
+        <tr><th>Email</th><th>Works as</th><th>Access</th><th>Can see</th><th>Joined</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for m in members %}
+          <tr>
+            <td>{{ m.email }}</td>
+            <td>
+              {% if viewer_is_owner %}
+                <form method="post" action="/orgs/{{ org_id }}/members/{{ m.user_id }}/work-role" class="inline-form">
+                  <label class="sr-only" for="role-{{ m.user_id }}">Works as</label>
+                  <select id="role-{{ m.user_id }}" name="work_role">
+                    {% for value in role_choices[m.user_id | string] %}<option value="{{ value }}"{% if m.work_role == value %} selected{% endif %}>{{ role_names[value] }}</option>{% endfor %}
+                  </select>
+                  <button type="submit">Save</button>
+                </form>
+                {% if m.leader_requested_at %}
+                  <p class="role-request"><span class="badge badge-attention">Asked to be a leader</span></p>
+                  <form method="post" action="/orgs/{{ org_id }}/members/{{ m.user_id }}/work-role" class="inline-form">
+                    <input type="hidden" name="work_role" value="leader">
+                    <button type="submit" class="primary">Confirm as leader</button>
+                  </form>
+                  <form method="post" action="/orgs/{{ org_id }}/members/{{ m.user_id }}/work-role" class="inline-form">
+                    <input type="hidden" name="work_role" value="project_manager">
+                    <button type="submit">Keep as project manager</button>
+                  </form>
+                {% endif %}
+              {% else %}
+                {{ role_names.get(m.work_role, "Not answered yet") }}{% if m.leader_requested_at %} <span class="muted">(asked to be a leader)</span>{% endif %}
+              {% endif %}
+            </td>
+            <td>
+              {% if m.is_owner %}
+                <span class="badge badge-owner">Owner</span>
+              {% elif m.is_admin %}
+                <span class="badge badge-admin">Admin</span>
+              {% else %}
+                <span class="badge badge-member">Member</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if m.is_owner %}
+                <span class="muted">Owners always have full access.</span>
+              {% elif m.is_admin and not viewer_is_owner %}
+                <span class="muted">Only an Owner can change another Admin's access.</span>
+              {% else %}
+                <form method="post" action="/orgs/{{ org_id }}/members/{{ m.user_id }}/access" class="inline-form">
+                  <label><input type="checkbox" name="can_access_portfolio" {% if m.can_access_portfolio %}checked{% endif %}> Portfolio</label>
+                  <label><input type="checkbox" name="can_access_projects" {% if m.can_access_projects %}checked{% endif %}> Projects</label>
+                  <button type="submit">Save</button>
+                </form>
+              {% endif %}
+            </td>
+            <td>{{ m.joined_at | when }}</td>
+            <td>
+              <div class="actions">
+                {% set last_owner = m.is_owner and owner_count <= 1 %}
+                {% if viewer_is_owner and not last_owner %}
+                  {% if m.is_owner %}
+                    <form method="post" action="/orgs/{{ org_id }}/members/{{ m.user_id }}/demote" class="inline-form">
+                      <button type="submit">Demote to Member</button>
+                    </form>
+                  {% elif m.is_admin %}
+                    <form method="post" action="/orgs/{{ org_id }}/members/{{ m.user_id }}/demote-admin" class="inline-form">
+                      <button type="submit">Demote Admin</button>
+                    </form>
+                    <form method="post" action="/orgs/{{ org_id }}/members/{{ m.user_id }}/promote" class="inline-form">
+                      <button type="submit">Promote to Owner</button>
+                    </form>
+                  {% else %}
+                    <form method="post" action="/orgs/{{ org_id }}/members/{{ m.user_id }}/promote-admin" class="inline-form">
+                      <button type="submit">Make Admin</button>
+                    </form>
+                    <form method="post" action="/orgs/{{ org_id }}/members/{{ m.user_id }}/promote" class="inline-form">
+                      <button type="submit">Promote to Owner</button>
+                    </form>
+                  {% endif %}
+                {% endif %}
+                {% if (viewer_is_owner and not last_owner) or (not m.is_owner and not m.is_admin) %}
+                  <form method="post" action="/orgs/{{ org_id }}/members/{{ m.user_id }}/remove" class="inline-form">
+                    <button type="submit" class="danger">Remove</button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  {% if invites %}
+  <section class="pending-invites" aria-labelledby="pending-invites-h">
+    <h2 id="pending-invites-h">Waiting to join</h2>
+    <p class="muted">Invited but not signed up yet. Sending again makes a new link, and the old one stops working.</p>
+    <table class="table">
+      <thead><tr><th>Email</th><th>Status</th><th>Invited by</th><th>Sent</th><th></th></tr></thead>
+      <tbody>
+        {% for i in invites %}
+          <tr>
+            <td>{{ i.email }}</td>
+            <td>{% if i.expired %}<span class="badge badge-attention">Link expired</span>{% else %}<span class="badge badge-member">Invite pending</span> <span class="muted">link works until {{ i.expires_at | when }}</span>{% endif %}</td>
+            <td>{{ i.invited_by_email or "—" }}</td>
+            <td>{{ i.created_at | when }}</td>
+            <td>
+              <form method="post" action="/orgs/{{ org_id }}/members/invite" class="inline-form">
+                <input type="hidden" name="email" value="{{ i.email }}">
+                <button type="submit">Send again</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+
+  <section>
+    <h2>Recent access changes</h2>
+    <p class="muted">Append-only organization access history. Showing the 50 most recent changes.</p>
+    {% if events %}
+      <table class="table">
+        <thead><tr><th>When</th><th>Change</th><th>Person</th><th>Changed by</th><th>Access</th></tr></thead>
+        <tbody>
+          {% for e in events %}
+            <tr>
+              <td>{{ e.occurred_at | when }}</td>
+              <td>{{ e.event_type | humanize_status }}</td>
+              <td>{{ e.subject_email or e.subject_user_id }}</td>
+              <td>{{ e.actor_email or e.actor_user_id }}</td>
+              <td>
+                {% if e.event_type == 'area_access_changed' %}
+                  Portfolio: {{ 'yes' if e.can_access_portfolio else 'no' }};
+                  Projects: {{ 'yes' if e.can_access_projects else 'no' }}
+                {% else %}—{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No organization access changes have been recorded yet.</p>
+    {% endif %}
+  </section>
+
+
+  <section>
+    <h2>Invite a new member</h2>
+    {% if is_lite %}
+      <p>Lite is for one person. Your project is still available.
+        {% if offer %}{{ offer.message }}{% if offer.is_owner %} <a href="/orgs/{{ org_id }}{{ offer.path }}">See {{ offer.plan }}</a>{% endif %}{% endif %}
+      </p>
+    {% else %}
+    {% if seats %}
+      <p class="muted">{{ seats.used }} of {{ seats.tier.seats }} people on your {{ seats.tier.name }} plan, counting invitations whose links still work.</p>
+      {% if seats.full %}
+        {% if upgrade and viewer_is_owner %}
+          <div class="stat-card">
+            <p>Your team is full. Move up to {{ upgrade.tier.name }} for up to {{ upgrade.tier.seats }} people: ${{ "{:,}".format(upgrade.price) }} a month, flat. Stripe adjusts your next bill for the rest of this month.</p>
+            <form method="post" action="/orgs/{{ org_id }}/billing/move-up" class="inline-form">
+              <button type="submit" class="primary">Move up to {{ upgrade.tier.name }}</button>
+            </form>
+          </div>
+        {% elif upgrade %}
+          <p>Your team is full. Ask an Owner to move up to {{ upgrade.tier.name }}, or remove someone first.</p>
+        {% else %}
+          <p>Your team is full. <a href="https://ondatrace.com/contact/">Talk to us</a> about an enterprise plan, or remove someone first.</p>
+        {% endif %}
+      {% endif %}
+    {% endif %}
+    <p class="muted">Creates a one-time, {{ invite_days }}-day invitation for someone who doesn't have an Ondatrace account yet. New people always join as Members; only an Owner can give them a bigger role later.</p>
+    <form method="post" action="/orgs/{{ org_id }}/members/invite" class="inline-form">
+      <input type="email" name="email" placeholder="new.person@example.com" required aria-label="New member email address">
+      <button type="submit" class="primary">Send invite</button>
+    </form>
+    {% endif %}
+  </section>
+
+  {% if not is_lite %}
+  <section>
+    <h2>Add an existing member</h2>
+    <p class="muted">If the person already has an Ondatrace account, add that existing account directly instead of sending an invitation.</p>
+    <form method="post" action="/orgs/{{ org_id }}/members/add" class="inline-form">
+      <input type="email" name="email" placeholder="person@example.com" required aria-label="Email address">
+      <button type="submit">Add existing account</button>
+    </form>
+  </section>
+    {% endif %}
+{% endblock %}

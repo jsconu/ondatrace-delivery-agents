@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Connect Teams — Ondatrace{% endblock %}
+{% block content %}
+  <p class="back-link"><a href="/orgs/{{ org_id }}/sources">&larr; Back to Sources</a></p>
+  <h1>Connect a Teams channel</h1>
+  <p class="lede">Sign in with your work Microsoft account and choose a channel. Ondatrace reads its messages and replies
+    as evidence. It never posts to Teams, and this source stays yours: other members don't see it.</p>
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  {% if configured %}
+    <p><a class="button-link" href="/orgs/{{ org_id }}/sources/teams/oauth">Sign in with Microsoft</a></p>
+    <p class="muted small">Ondatrace sees only the teams and channels you can open yourself. Reading channel messages needs
+      a one-time approval from your Microsoft 365 administrator; if Microsoft asks for it, your administrator can
+      approve Ondatrace for your whole organization.</p>
+  {% else %}
+    <p class="muted">Teams sign-in isn't set up on this Ondatrace site yet.</p>
+  {% endif %}
+{% endblock %}

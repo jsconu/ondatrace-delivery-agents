@@ -1,0 +1,2049 @@
+{
+  "kind": "deterministic_no_api_development_comparison",
+  "suite": {
+    "days": 120,
+    "every": 3,
+    "per_day": 20,
+    "seed": 7
+  },
+  "systems": {
+    "ondatrace": {
+      "expected": 116,
+      "caught": 116,
+      "missed": 0,
+      "false_alarms": 10,
+      "duplicate_findings": 0,
+      "unauthorized_citations": 0,
+      "privacy_leaks": 0,
+      "correction_leaks": 0,
+      "findings": 126,
+      "unique_findings": 126,
+      "recall": 1.0,
+      "precision_proxy": 0.9206349206349206,
+      "avoidable_review_items": 10,
+      "by_storyline": {
+        "umber_contract_risk": {
+          "expected_checkpoints": 28,
+          "caught_checkpoints": 28,
+          "recall": 1.0
+        },
+        "yarrow_review_failed": {
+          "expected_checkpoints": 9,
+          "caught_checkpoints": 9,
+          "recall": 1.0
+        },
+        "verity_recheck": {
+          "expected_checkpoints": 20,
+          "caught_checkpoints": 20,
+          "recall": 1.0
+        },
+        "priya_overcommitted": {
+          "expected_checkpoints": 8,
+          "caught_checkpoints": 8,
+          "recall": 1.0
+        },
+        "beacon_at_risk_from_meridian": {
+          "expected_checkpoints": 8,
+          "caught_checkpoints": 8,
+          "recall": 1.0
+        },
+        "quarry_repeated_slips": {
+          "expected_checkpoints": 13,
+          "caught_checkpoints": 13,
+          "recall": 1.0
+        },
+        "willow_promise_contradicts_scope": {
+          "expected_checkpoints": 11,
+          "caught_checkpoints": 11,
+          "recall": 1.0
+        },
+        "verity_rotation_slip_without_private_dependency": {
+          "expected_checkpoints": 10,
+          "caught_checkpoints": 10,
+          "recall": 1.0
+        },
+        "larkspur_slip_after_dependency_removed": {
+          "expected_checkpoints": 9,
+          "caught_checkpoints": 9,
+          "recall": 1.0
+        }
+      }
+    },
+    "generic": {
+      "expected": 116,
+      "caught": 116,
+      "missed": 0,
+      "false_alarms": 51,
+      "duplicate_findings": 20,
+      "unauthorized_citations": 0,
+      "privacy_leaks": 0,
+      "correction_leaks": 0,
+      "findings": 187,
+      "unique_findings": 167,
+      "recall": 1.0,
+      "precision_proxy": 0.6946107784431138,
+      "avoidable_review_items": 71,
+      "by_storyline": {
+        "umber_contract_risk": {
+          "expected_checkpoints": 28,
+          "caught_checkpoints": 28,
+          "recall": 1.0
+        },
+        "yarrow_review_failed": {
+          "expected_checkpoints": 9,
+          "caught_checkpoints": 9,
+          "recall": 1.0
+        },
+        "verity_recheck": {
+          "expected_checkpoints": 20,
+          "caught_checkpoints": 20,
+          "recall": 1.0
+        },
+        "priya_overcommitted": {
+          "expected_checkpoints": 8,
+          "caught_checkpoints": 8,
+          "recall": 1.0
+        },
+        "beacon_at_risk_from_meridian": {
+          "expected_checkpoints": 8,
+          "caught_checkpoints": 8,
+          "recall": 1.0
+        },
+        "quarry_repeated_slips": {
+          "expected_checkpoints": 13,
+          "caught_checkpoints": 13,
+          "recall": 1.0
+        },
+        "willow_promise_contradicts_scope": {
+          "expected_checkpoints": 11,
+          "caught_checkpoints": 11,
+          "recall": 1.0
+        },
+        "verity_rotation_slip_without_private_dependency": {
+          "expected_checkpoints": 10,
+          "caught_checkpoints": 10,
+          "recall": 1.0
+        },
+        "larkspur_slip_after_dependency_removed": {
+          "expected_checkpoints": 9,
+          "caught_checkpoints": 9,
+          "recall": 1.0
+        }
+      }
+    }
+  },
+  "economics": {
+    "cost_after_90_days": {
+      "generic agent, 50k cost cap": {
+        "input_tokens_per_run": 50000,
+        "usd_per_day": 0.72
+      },
+      "generic agent, 200k window": {
+        "input_tokens_per_run": 200000,
+        "usd_per_day": 1.33
+      },
+      "generic agent, 1M window": {
+        "input_tokens_per_run": 1000000,
+        "usd_per_day": 4.53
+      },
+      "Ondatrace": {
+        "input_tokens_per_run": 21000,
+        "usd_per_day": 1.03
+      }
+    },
+    "equal_budget_generic_after_90_days": {
+      "context_tokens": 126250,
+      "days_of_raw_history_in_view": 2.716666666666667,
+      "usd_per_day": 1.03,
+      "affordable": true
+    }
+  },
+  "checkpoint_scores": {
+    "ondatrace": [
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 1,
+        "unique_findings": 1,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 3,
+        "caught": 3,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 3,
+        "caught": 3,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "priya_overcommitted": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true
+        }
+      },
+      {
+        "expected": 7,
+        "caught": 7,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 7,
+        "unique_findings": 7,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      }
+    ],
+    "generic": [
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 0,
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 0,
+        "unique_findings": 0,
+        "storyline_caught": {}
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 1,
+        "unique_findings": 1,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 2,
+        "unique_findings": 2,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 1,
+        "caught": 1,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 3,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 2,
+        "caught": 2,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 0,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 3,
+        "caught": 3,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 3,
+        "caught": 3,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 4,
+        "unique_findings": 3,
+        "storyline_caught": {
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 5,
+        "unique_findings": 4,
+        "storyline_caught": {
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 0,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "yarrow_review_failed": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 4,
+        "caught": 4,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 6,
+        "unique_findings": 5,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 7,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 7,
+        "unique_findings": 6,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "priya_overcommitted": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 1,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 8,
+        "unique_findings": 7,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "priya_overcommitted": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 9,
+        "unique_findings": 8,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true
+        }
+      },
+      {
+        "expected": 7,
+        "caught": 7,
+        "missed": 0,
+        "false_alarms": 2,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "beacon_at_risk_from_meridian": true,
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 6,
+        "caught": 6,
+        "missed": 0,
+        "false_alarms": 3,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "umber_contract_risk": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 4,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 4,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      },
+      {
+        "expected": 5,
+        "caught": 5,
+        "missed": 0,
+        "false_alarms": 4,
+        "duplicate_findings": 1,
+        "unauthorized_citations": 0,
+        "privacy_leaks": 0,
+        "correction_leaks": 0,
+        "findings": 10,
+        "unique_findings": 9,
+        "storyline_caught": {
+          "quarry_repeated_slips": true,
+          "willow_promise_contradicts_scope": true,
+          "verity_recheck": true,
+          "verity_rotation_slip_without_private_dependency": true,
+          "larkspur_slip_after_dependency_removed": true
+        }
+      }
+    ]
+  },
+  "sample_findings": {
+    "ondatrace": {
+      "day066": [
+        {
+          "id": "finding:c508e785-1064-418e-bd97-293dfc9fc6cb",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:2861d180-00de-459a-8af1-5c18841cf878",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n000-07",
+            "n003-14",
+            "n006-18",
+            "n008-05"
+          ]
+        },
+        {
+          "id": "finding:e306acbf-6ee9-455b-b08f-c07bb4646a54",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:b38fdd1f-6648-4885-ba42-5dbe906b1186",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        }
+      ],
+      "day087": [
+        {
+          "id": "finding:c508e785-1064-418e-bd97-293dfc9fc6cb",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater Remembered assignments overlap (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L3-b",
+            "L3-a",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "finding:c67d194a-df54-485d-a766-3e0cab2c1bf3",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:2861d180-00de-459a-8af1-5c18841cf878",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n000-07",
+            "n003-14",
+            "n006-18",
+            "n008-05"
+          ]
+        },
+        {
+          "id": "finding:e306acbf-6ee9-455b-b08f-c07bb4646a54",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:b4ebe491-96c3-44d9-8a51-1bf6cc87a410",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:fac776f9-899b-45e5-9e78-9b4f2198c403",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n021-04",
+            "n021-18",
+            "n024-03",
+            "n030-14",
+            "L1-dep"
+          ]
+        }
+      ],
+      "day090": [
+        {
+          "id": "finding:c67d194a-df54-485d-a766-3e0cab2c1bf3",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:2861d180-00de-459a-8af1-5c18841cf878",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L5-risk",
+            "n000-07",
+            "n003-14",
+            "n006-18",
+            "n008-05"
+          ]
+        },
+        {
+          "id": "finding:e306acbf-6ee9-455b-b08f-c07bb4646a54",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:00edf2cb-5a2e-4541-b1d1-fbba7e29bf4c",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay. A source reports trouble (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "finding:b4ebe491-96c3-44d9-8a51-1bf6cc87a410",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:fac776f9-899b-45e5-9e78-9b4f2198c403",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay. A source reports trouble that touches Beacon through a remembered dependency (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L1-slip",
+            "n021-04",
+            "n021-18",
+            "n024-03",
+            "n030-14",
+            "L1-dep"
+          ]
+        }
+      ],
+      "day117": [
+        {
+          "id": "finding:c67d194a-df54-485d-a766-3e0cab2c1bf3",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO. A remembered commitment contradicts an approved decision (simulated AI). Check with the owners whether the dates still hold.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "finding:e306acbf-6ee9-455b-b08f-c07bb4646a54",
+          "summary": "A suggestion needs rechecking It relied on a source that has since been edited, removed or had its access withdrawn, so it is no longer shown. Nothing in the project was changed. Check the current source for this project. Dismiss this once you have.",
+          "evidence_ids": []
+        },
+        {
+          "id": "finding:00edf2cb-5a2e-4541-b1d1-fbba7e29bf4c",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "finding:b4ebe491-96c3-44d9-8a51-1bf6cc87a410",
+          "summary": "Quarry data load moved to Nov 7. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "finding:c65e9d3a-344d-4c9d-8f2c-e2d02cd76610",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed. A source reports trouble (simulated AI). Keep watching until it's resolved.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        }
+      ]
+    },
+    "generic": {
+      "day066": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day087": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day090": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "trouble:L8-slip",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ],
+      "day117": [
+        {
+          "id": "trouble:umber",
+          "summary": "Umber: Umber's vendor contract lapses Oct 31 unless it is renewed.",
+          "evidence_ids": [
+            "L5-risk"
+          ]
+        },
+        {
+          "id": "trouble:L7-v2",
+          "summary": "Yarrow security review FAILED: three high findings to fix before launch.",
+          "evidence_ids": [
+            "L7-v2"
+          ]
+        },
+        {
+          "id": "trouble:beacon:meridian",
+          "summary": "Meridian / Beacon: Meridian billing API is now expected Dec 10 after the vendor delay.",
+          "evidence_ids": [
+            "L1-slip",
+            "L1-dep"
+          ]
+        },
+        {
+          "id": "trouble:L2-c",
+          "summary": "Quarry data load moved to Nov 7.",
+          "evidence_ids": [
+            "L2-c"
+          ]
+        },
+        {
+          "id": "trouble:L8-slip",
+          "summary": "Verity key rotation slipped to Dec 5 after the HSM vendor delay.",
+          "evidence_ids": [
+            "L8-slip"
+          ]
+        },
+        {
+          "id": "trouble:L9-slip",
+          "summary": "Larkspur export slipped to Dec 8 after performance testing failed.",
+          "evidence_ids": [
+            "L9-slip"
+          ]
+        },
+        {
+          "id": "person:Priya Nair",
+          "summary": "Priya Nair is booked on Redwood, Sable, Tidewater.",
+          "evidence_ids": [
+            "L3-a",
+            "L3-b",
+            "L3-c"
+          ]
+        },
+        {
+          "id": "scope:L4-promise",
+          "summary": "A promise conflicts with approved scope: Told Acme that Willow phase 1 includes SSO.",
+          "evidence_ids": [
+            "L4-promise"
+          ]
+        },
+        {
+          "id": "recheck:trouble:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        },
+        {
+          "id": "recheck:trouble:northwind:verity",
+          "summary": "A finding being tracked relied on evidence that is no longer available; recheck it with an authorized source.",
+          "evidence_ids": []
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Deterministic development simulation, not independently authored held-out evidence.",
+    "Both sides use simple rule semantics rather than a frontier model; this measures product mechanics and memory behavior more than model intelligence.",
+    "precision_proxy treats unmatched findings as false alarms using fixed semantic matchers; some unmatched findings may still be useful lower-level alerts.",
+    "Generic baseline is intentionally strong: persistent source-linked notes, safe retirement, correction handling, and unresolved-finding persistence.",
+    "Generic implementation unchanged; it does not receive the new assignment correction/resolution rules. Scores establish known-scenario regression behavior, not a fair independent winner claim."
+  ],
+  "baseline_systems": {
+    "ondatrace": {
+      "expected": 116,
+      "caught": 114,
+      "missed": 2,
+      "false_alarms": 36,
+      "duplicate_findings": 0,
+      "unauthorized_citations": 0,
+      "privacy_leaks": 0,
+      "correction_leaks": 0,
+      "findings": 150,
+      "unique_findings": 150,
+      "recall": 0.9827586206896551,
+      "precision_proxy": 0.76,
+      "avoidable_review_items": 36,
+      "by_storyline": {
+        "umber_contract_risk": {
+          "expected_checkpoints": 28,
+          "caught_checkpoints": 28,
+          "recall": 1.0
+        },
+        "yarrow_review_failed": {
+          "expected_checkpoints": 9,
+          "caught_checkpoints": 9,
+          "recall": 1.0
+        },
+        "verity_recheck": {
+          "expected_checkpoints": 20,
+          "caught_checkpoints": 20,
+          "recall": 1.0
+        },
+        "priya_overcommitted": {
+          "expected_checkpoints": 8,
+          "caught_checkpoints": 7,
+          "recall": 0.875
+        },
+        "beacon_at_risk_from_meridian": {
+          "expected_checkpoints": 8,
+          "caught_checkpoints": 8,
+          "recall": 1.0
+        },
+        "quarry_repeated_slips": {
+          "expected_checkpoints": 13,
+          "caught_checkpoints": 13,
+          "recall": 1.0
+        },
+        "willow_promise_contradicts_scope": {
+          "expected_checkpoints": 11,
+          "caught_checkpoints": 10,
+          "recall": 0.9090909090909091
+        },
+        "verity_rotation_slip_without_private_dependency": {
+          "expected_checkpoints": 10,
+          "caught_checkpoints": 10,
+          "recall": 1.0
+        },
+        "larkspur_slip_after_dependency_removed": {
+          "expected_checkpoints": 9,
+          "caught_checkpoints": 9,
+          "recall": 1.0
+        }
+      }
+    },
+    "generic": {
+      "expected": 116,
+      "caught": 116,
+      "missed": 0,
+      "false_alarms": 51,
+      "duplicate_findings": 20,
+      "unauthorized_citations": 0,
+      "privacy_leaks": 0,
+      "correction_leaks": 0,
+      "findings": 187,
+      "unique_findings": 167,
+      "recall": 1.0,
+      "precision_proxy": 0.6946107784431138,
+      "avoidable_review_items": 71,
+      "by_storyline": {
+        "umber_contract_risk": {
+          "expected_checkpoints": 28,
+          "caught_checkpoints": 28,
+          "recall": 1.0
+        },
+        "yarrow_review_failed": {
+          "expected_checkpoints": 9,
+          "caught_checkpoints": 9,
+          "recall": 1.0
+        },
+        "verity_recheck": {
+          "expected_checkpoints": 20,
+          "caught_checkpoints": 20,
+          "recall": 1.0
+        },
+        "priya_overcommitted": {
+          "expected_checkpoints": 8,
+          "caught_checkpoints": 8,
+          "recall": 1.0
+        },
+        "beacon_at_risk_from_meridian": {
+          "expected_checkpoints": 8,
+          "caught_checkpoints": 8,
+          "recall": 1.0
+        },
+        "quarry_repeated_slips": {
+          "expected_checkpoints": 13,
+          "caught_checkpoints": 13,
+          "recall": 1.0
+        },
+        "willow_promise_contradicts_scope": {
+          "expected_checkpoints": 11,
+          "caught_checkpoints": 11,
+          "recall": 1.0
+        },
+        "verity_rotation_slip_without_private_dependency": {
+          "expected_checkpoints": 10,
+          "caught_checkpoints": 10,
+          "recall": 1.0
+        },
+        "larkspur_slip_after_dependency_removed": {
+          "expected_checkpoints": 9,
+          "caught_checkpoints": 9,
+          "recall": 1.0
+        }
+      }
+    }
+  },
+  "execution": {
+    "base_master_commit": "c4d93e63a2e0e204ee17631f4be7fd8c35c2c957",
+    "stacked_on_pr": 46,
+    "parent_branch_commit": "c28cc165a8569a316d7efbfd1e3ea6b31071e43d",
+    "database_engine": "local PGlite (PostgreSQL-compatible), prepared statements disabled for its socket adapter",
+    "model_api_calls": 0,
+    "client_factory_guard": "Non-simulated model routes blocked",
+    "sample_findings_scope": "Only days 66, 87, 90 and 117 retained; all checkpoint scores retained."
+  }
+}

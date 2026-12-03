@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Coaching — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Coaching</h1>
+  <p class="muted">Paste a meeting transcript, an email or a chat message you took part in. Ondatrace coaches you on it, quoting your own words, and rates you against what's expected of a senior project, program or delivery leader.</p>
+  <div class="flash flash-info coach-private" role="note"><strong>Only you see this.</strong> Your coaching isn't shared with your manager, your team or the org's owners, and it's never used to rate you. What you paste isn't stored, only the short quotes in your coaching.</div>
+
+  {% if error %}<p class="alert alert-error" role="alert">{{ error }}</p>{% endif %}
+  {% if notice %}<p class="flash flash-success" role="status">{{ notice }}</p>{% endif %}
+
+  <details class="tune stat-card" id="make-it-yours" {% if notice %}open{% endif %}>
+    <summary><strong>Make coaching yours</strong> <span class="muted">Ondatrace set this up for you. Change anything.</span></summary>
+    <div class="tune-body">
+      <div>
+        <h3 class="tune-h">How Ondatrace builds your coaching</h3>
+        <ul class="tune-built">
+          <li>Reads what you paste, and quotes only your own words.</li>
+          <li>Rates you against what's expected of a <strong>{{ settings.level }}</strong>{% if settings.level_source == 'your sign-up answer' %} (from your sign-up answer){% endif %}{% if settings.guidelines_name %}, using <strong>{{ settings.guidelines_name }}</strong>{% endif %}.</li>
+          <li>Only you see it. It isn't used to rate you.</li>
+        </ul>
+      </div>
+      <form method="post" action="/orgs/{{ org_id }}/coaching/settings" class="tune-form">
+        <label for="role-level" class="tune-h">Your role</label>
+        <select id="role-level" name="role_level">
+          {% for level in levels %}<option{% if level == settings.level %} selected{% endif %}>{{ level }}</option>{% endfor %}
+        </select>
+        <fieldset class="tune-focus">
+          <legend class="tune-h">What you want to work on (pick up to 2)</legend>
+          {% for key, cat in categories.items() %}
+            <label class="tgl-label"><input type="checkbox" name="focus" value="{{ key }}" {% if key in settings.focus %}checked{% endif %}> {{ cat.name }}</label>
+          {% endfor %}
+        </fieldset>
+        <div><button type="submit">Save</button></div>
+      </form>
+      <div>
+        <h3 class="tune-h">Your company's expectations</h3>
+        {% if settings.guidelines_name %}
+          <form method="post" action="/orgs/{{ org_id }}/coaching/guidelines/delete" class="inline-form">
+            <span class="badge badge-private">{{ settings.guidelines_name }}</span>
+            <span class="muted">Your ratings and notes use your company's wording.</span>
+            <button type="submit">Remove</button>
+          </form>
+        {% else %}
+          <p class="muted">Upload your performance review guidelines or competency framework, and coaching will use your company's wording.</p>
+          <form method="post" action="/orgs/{{ org_id }}/coaching/guidelines" enctype="multipart/form-data" class="tune-form">
+            <label for="guide-file">Upload a PDF, Word (.docx) or text file</label>
+            <input id="guide-file" type="file" name="file" accept=".pdf,.docx,.txt,.md">
+            <label for="guide-text">Or paste the text</label>
+            <textarea id="guide-text" name="pasted" rows="4" maxlength="20000"></textarea>
+            <div><button type="submit">Use these expectations</button></div>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </details>
+
+  <section class="item-section" aria-labelledby="new-heading">
+    <h2 id="new-heading">Get coaching</h2>
+    <form method="post" action="/orgs/{{ org_id }}/coaching" class="stat-card coach-form" id="coach-form">
+      <fieldset class="coach-type">
+        <legend>What are you pasting?</legend>
+        <label><input type="radio" name="source_type" value="meeting" {% if form.source_type == 'meeting' %}checked{% endif %}> A meeting transcript</label>
+        <label><input type="radio" name="source_type" value="email" {% if form.source_type == 'email' %}checked{% endif %}> An email I wrote</label>
+        <label><input type="radio" name="source_type" value="chat" {% if form.source_type == 'chat' %}checked{% endif %}> A chat message I wrote</label>
+      </fieldset>
+      <label for="coach-title">Title <span class="muted">(optional)</span></label>
+      <input id="coach-title" type="text" name="title" maxlength="200" placeholder="Portal 2.0 steering committee" value="{{ form.title or '' }}">
+      <div class="coach-meeting-only">
+        <label for="coach-speaker">Your name as it appears in the transcript</label>
+        <input id="coach-speaker" type="text" name="speaker_name" maxlength="80" placeholder="Morgan Reyes" value="{{ form.speaker_name or '' }}">
+      </div>
+      <label for="coach-text">Transcript or message</label>
+      <textarea id="coach-text" name="text" rows="12" required maxlength="60000" placeholder="Morgan: Let's start with the go-live date.&#10;Leo: I don't want to launch on the 21st.">{{ form.text or '' }}</textarea>
+      <p class="muted coach-hint">Transcripts from Teams, Zoom or Google Meet work, including .vtt text. Coaching is on your words only. It doesn't see video, so it never comments on body language.</p>
+      <label class="coach-meeting-only coach-consent"><input type="checkbox" name="recorded_with_consent" value="yes" {% if form.recorded_with_consent %}checked{% endif %}> Everyone in this meeting knew it was being recorded or transcribed.</label>
+      <div><button type="submit" class="primary" id="coach-submit">Get coaching</button> <span class="muted" id="coach-wait" role="status"></span></div>
+    </form>
+  </section>
+
+  <section class="item-section" aria-labelledby="ratings-heading">
+    <h2 id="ratings-heading">Your ratings, last 30 days</h2>
+    <p class="section-intro">Averaged across your reviews. Each score points back to quotes in the reviews below.</p>
+    <div class="coach-grid">
+      {% for c in overview %}
+        <div class="stat-card coach-tile">
+          {% if c.category in settings.focus %}<span class="focus-badge">Your focus</span>{% endif %}
+          <strong>{{ c.name }}</strong>
+          {% if c.score %}
+            <span class="coach-score"><span class="coach-pips" aria-hidden="true">{% for n in range(1, 6) %}<span class="pip{% if n <= c.score|round|int %} on{% endif %}"></span>{% endfor %}</span>
+              {{ c.score }} of 5 · {{ c.label }}</span>
+            <span class="muted">{{ c.reviews }} review{{ '' if c.reviews == 1 else 's' }}{% if c.previous %} · {{ 'up from' if c.score > c.previous else ('down from' if c.score < c.previous else 'same as') }} {{ c.previous }}{% endif %}</span>
+          {% else %}
+            <span class="muted">Not rated yet</span>
+          {% endif %}
+          <span class="muted coach-looks">{{ c.looks_like }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="item-section" aria-labelledby="history-heading">
+    <h2 id="history-heading">Your reviews</h2>
+    {% if reviews %}
+      <ul class="coach-list">
+        {% for r in reviews %}
+          <li class="stat-card">
+            <a class="card-title-link" href="/orgs/{{ org_id }}/coaching/{{ r.id }}">{{ r.title }}</a>
+            <span class="muted">{{ r.source_type | capitalize }} · {{ r.created_at | when }} · {{ r.moment_count }} moment{{ '' if r.moment_count == 1 else 's' }}</span>
+            {% if r.summary %}<p>{{ r.summary }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No reviews yet. Paste your next meeting transcript to get started.</p>
+    {% endif %}
+  </section>
+
+  <script>
+    (function () {
+      var form = document.getElementById('coach-form');
+      function sync() {
+        var meeting = form.querySelector('[name=source_type]:checked').value === 'meeting';
+        form.querySelectorAll('.coach-meeting-only').forEach(function (el) { el.hidden = !meeting; });
+        form.querySelector('[name=recorded_with_consent]').required = meeting;
+        form.querySelector('[name=speaker_name]').required = meeting;
+      }
+      form.addEventListener('change', sync); sync();
+      form.addEventListener('submit', function () {
+        var b = document.getElementById('coach-submit'); b.disabled = true; b.textContent = 'Reviewing…';
+        document.getElementById('coach-wait').textContent = 'This usually takes under a minute.';
+      });
+    })();
+  </script>
+{% endblock %}

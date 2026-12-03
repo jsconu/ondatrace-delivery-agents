@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Assistant activity — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Assistant activity</h1>
+  <p class="muted">Every call an AI assistant made{% if scope == "org" %} in your organization{% endif %}: who, which assistant,
+    which tool, how it ended. The words of a request or its answer are never kept here, only a short fingerprint that shows when
+    two calls were identical.{% if retention_days %} Events are kept for {{ retention_days }} days.{% endif %}</p>
+  {% if message %}<p role="status"><b>{{ message }}</b></p>{% endif %}
+
+  {% if scope == "operator" %}
+    <section>
+      <h2>Customers enabled for assistants</h2>
+      <p class="muted">Assistants are paused for everyone during the pilot. Only the customers listed here can connect one.
+        Reading comes first; adding suggestions is a separate choice.</p>
+      {% if rollout %}
+        <table class="table">
+          <caption class="sr-only">Customers enabled for assistants</caption>
+          <thead><tr><th scope="col">Customer</th><th>Status</th><th>Suggestions</th><th>People</th><th>Connected</th><th>Enabled by</th><th></th></tr></thead>
+          <tbody>
+            {% for r in rollout %}
+              <tr>
+                <td>{{ r.org_name }}</td>
+                <td>{{ "Active" if r.active else "Off" }}{% if r.expires_at %} (until {{ r.expires_at.strftime("%Y-%m-%d") }}){% endif %}</td>
+                <td>{{ "Allowed" if r.allow_suggest else "Read only" }}</td>
+                <td>{% if r.allowed_user_ids %}{{ r.allowed_user_ids|length }} named{% else %}All members{% endif %}</td>
+                <td>{{ r.live_grants }}</td>
+                <td>{{ r.enabled_by }}</td>
+                <td>
+                  {% if r.active %}
+                    <form method="post" action="/admin/mcp/disable" class="inline-form">
+                      <input type="hidden" name="org_id" value="{{ r.org_id }}">
+                      <label><input type="checkbox" name="revoke_grants" value="yes"> End their connections</label>
+                      <button type="submit">Turn off</button>
+                    </form>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="muted">No customer is enabled.</p>
+      {% endif %}
+      <details>
+      <summary>Enable a customer</summary>
+      <form method="post" action="/admin/mcp/enable" class="stacked-form">
+        <label>Organization
+          <select name="org_id" required>{% for o in orgs %}<option value="{{ o.id }}">{{ o.name }}</option>{% endfor %}</select>
+        </label>
+        <label>Only these people (emails, comma separated; leave empty for all members)
+          <input name="designated_emails" autocomplete="off">
+        </label>
+        <label><input type="checkbox" name="allow_suggest" value="yes"> Also allow suggestions (read only otherwise)</label>
+        <label>Switch off automatically after (days, 0 for never) <input type="number" name="days" value="0" min="0" max="365"></label>
+        <label>Note <input name="note" maxlength="500"></label>
+        <button type="submit" class="primary">Enable</button>
+      </form>
+      </details>
+    </section>
+  {% endif %}
+
+  <section>
+    <h2>Recent calls</h2>
+    <form method="get" class="inline-form">
+      {% if scope == "operator" %}
+        <label>Organization
+          <select name="org_id"><option value="">All</option>{% for o in orgs %}<option value="{{ o.id }}" {{ "selected" if o.id|string == org_id }}>{{ o.name }}</option>{% endfor %}</select>
+        </label>
+      {% endif %}
+      <label>Outcome
+        <select name="outcome"><option value="">Any</option>{% for o in outcomes %}<option {{ "selected" if o == outcome }}>{{ o }}</option>{% endfor %}</select>
+      </label>
+      <label>Tool <input name="tool" value="{{ tool }}"></label>
+      <button type="submit">Filter</button>
+    </form>
+    {% if events %}
+      <table class="table">
+        <caption class="sr-only">Recent assistant calls, newest first</caption>
+        <thead><tr><th scope="col">When (UTC)</th><th>Person</th><th>Assistant</th><th>Tool</th><th>Outcome</th><th>Detail</th><th>ms</th><th>Request</th></tr></thead>
+        <tbody>
+          {% for e in events %}
+            <tr>
+              <td>{{ e.occurred_at.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+              <td>{{ e.user_email or "—" }}</td>
+              <td><bdi>{{ e.assistant or (e.transport == "stdio" and "operator (local)") or "—" }}</bdi></td>
+              <td>{{ e.tool }}</td>
+              <td>{{ e.outcome }}{% if e.is_retry %} (repeat){% endif %}</td>
+              <td>{{ e.error_category or e.quota_rule or "" }}</td>
+              <td>{{ e.latency_ms }}</td>
+              <td class="muted"><code>{{ e.request_id|string|truncate(8, True, "") }}</code></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if next_before %}<p><a href="?before={{ next_before }}&outcome={{ outcome }}&tool={{ tool }}">Older</a></p>{% endif %}
+    {% else %}
+      <p class="muted">Nothing matches.</p>
+    {% endif %}
+  </section>
+{% endblock %}

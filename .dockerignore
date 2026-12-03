@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+.env
+.git/
+tests/
+.claude/
+data/public-calibration/raw/
+data/public-calibration/processed/
+calibration_pipeline/reports/
+templates/*
+!templates/dist

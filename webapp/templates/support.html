@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Product help and support — Ondatrace</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body><main class="container">
+<h1>Product help and support</h1>
+<p><a href="/orgs">Back to Ondatrace</a></p>
+<form method="get" action="/support">
+<label>Find help <input name="q" value="{{ query }}" maxlength="300" placeholder="For example, a missing update"></label>
+<button type="submit">Search</button>
+</form>
+<p>Use general product terms. Keep project details, patient information and credentials out of your search.</p>
+{% if not matched %}<p>No reviewed article matches that question. Contact a person below.</p>{% endif %}
+{% for article in articles %}
+<section id="{{ article.id }}"><h2>{{ article.title }}</h2>
+<ol>{% for step in article.steps %}<li>{{ step }}</li>{% endfor %}</ol></section>
+{% endfor %}
+<section><h2>Contact a person</h2>
+<p><a href="/support/cases">Report or track an issue in your account</a></p>
+{% if portal_url %}<p><a href="{{ portal_url }}" rel="noreferrer">Open the support portal</a></p>{% endif %}
+{% if email_url %}<p><a href="{{ email_url }}">Email {{ support_email }}</a></p>{% endif %}
+{% if not portal_url and not email_url %}
+<p>Can't access your account or don't have a welcome message? You can email
+<a href="mailto:ondatrace@ondatrace.com?subject=Ondatrace%20access%20question">ondatrace@ondatrace.com</a>
+for help. This public address has not been verified as a staffed support queue;
+sending an email does not create a tracked case or guarantee a response time.</p>
+{% endif %}
+<p>For sign-in problems, this page works without an account. Please describe the issue using
+non-sensitive details only; do not send passwords, MFA codes, API keys, patient information or copied project messages.</p>
+<p>{{ notice }}</p></section>
+</main></body></html>

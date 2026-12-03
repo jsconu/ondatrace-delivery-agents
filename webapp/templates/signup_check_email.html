@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Confirm your email — Ondatrace{% endblock %}
+{% block content %}
+  <h1>Confirm your email</h1>
+  {% if sent == "no" %}
+    <div class="flash flash-error" role="alert">We couldn't send the email just now. Try sending a new link in a minute.</div>
+  {% else %}
+    <p role="status">We sent a link to <strong>{{ email }}</strong>. Open it to confirm your email, then you can choose your Ondatrace account plan.</p>
+  {% endif %}
+  <p class="muted">The link works once and expires in 24 hours. Check your spam folder if you don't see it.</p>
+  <form method="post" action="/signup/resend-verification">
+    <div class="actions"><button type="submit">Send a new link</button></div>
+  </form>
+  <p class="muted">Still no email or having trouble getting started? <a href="mailto:ondatrace@ondatrace.com">Email ondatrace@ondatrace.com for help</a>.</p>
+{% endblock %}
