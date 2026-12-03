@@ -65,6 +65,71 @@ The AGPL-3.0 license applies: if you change the code and let other people use it
 
 Self-hosting is new. If a step doesn't work as written, [open an issue](https://github.com/jsconu/ondatrace-delivery-agents/issues).
 
+### Hardening a self-hosted install
+
+- Set `REQUIRE_MFA=true` so everyone signs in with an authenticator app.
+- Set `SERVER_AI_ENABLED=false` unless you want the server itself to call a model. Connector-only
+  installs send no workspace content to an AI provider; each person's Claude does the reasoning.
+- Keep `ENCRYPTION_KEY` in a secret manager, separate from database backups. Connector tokens are
+  encrypted with it. `scripts/rotate_encryption_key.py` re-encrypts stored tokens when you rotate it.
+- Don't expose PostgreSQL to the internet, and serve the app only over HTTPS.
+- Back up the database. `backup/offsite_backup.sh` encrypts each backup to an
+  [age](https://age-encryption.org) public key before uploading it to S3-compatible storage, so the
+  storage provider can't read it.
+- Replace the Ondatrace-specific text: the terms of service (`webapp/terms.py`), support addresses
+  (`SUPPORT_*` settings) and the welcome email (`src/pmo_agents/notifications/welcome.py`), which links
+  to and loads images from ondatrace.com.
+- Leave `SENTRY_DSN` empty unless you want crash reports sent to your own Sentry project. The app sends
+  no usage data to Ondatrace.
+
+## Security and privacy
+
+Ondatrace Delivery Agents hold a team's project memory: commitments, decisions, risks and the short
+notes people save from their tools. The code is built around a few rules (see [AGENTS.md](AGENTS.md)):
+
+- **Your assistant reads your tools, not the server.** In the Claude connector, Claude reads Slack,
+  email, Jira and other tools under your own access, and only when you ask. Ondatrace stores what you
+  choose to save and never receives your logins to those tools.
+- **People stay in control.** Findings and proposed changes need a person to approve them. Nothing is
+  sent, scheduled or changed in another tool without someone pressing a button.
+- **Secrets are encrypted.** Connector tokens and two-factor keys are encrypted with `ENCRYPTION_KEY`.
+  Passwords are stored as salted hashes.
+- **Logs stay content-free.** Error reports and logs are designed to leave out customer-defined names,
+  identifiers and source content. Tests check this.
+- **Synthetic data only.** Tests, fixtures and benchmarks use made-up data. Never use real customer
+  content in issues, pull requests or tests.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## Questions about the hosted service
+
+These answers cover the hosted app at app.ondatrace.com. The
+[app privacy notice](https://app.ondatrace.com/privacy) and
+[App trust and data flow](https://ondatrace.com/trust/) are the authoritative versions.
+
+**Who hosts it?** Railway hosts the app and its database. Stripe handles payments, Google Workspace
+sends Ondatrace's email (such as sign-in codes and password resets) and Sentry receives technical error
+details without names or email addresses.
+
+**Does Ondatrace send my content to an AI provider?** No. The hosted service runs connector-only: the
+reasoning happens in your own Claude, under your Claude plan and Anthropic's terms.
+
+**Can Ondatrace staff see my team's content?** The operator dashboard shows account, membership and
+usage summaries, with no routine access to projects or saved content. Staff access data only when
+needed to operate or secure the service, investigate a problem or answer a support request, as the
+privacy notice describes.
+
+**How long is data kept?** While your subscription is active. After it ends, the Owner can request an
+export for 30 days, then the data is deleted; backups are deleted after 35 days. Updates saved by your
+Claude are removed after 30 days. The privacy notice lists every retention period.
+
+**Is the hosted service the same code as this repository?** Yes, this repository is published from the
+hosted service's code. It may trail the hosted service slightly, and it leaves out things that aren't
+part of the agents, such as the template store.
+
+**Where is the data stored, and can you fill in our security questionnaire?** Email
+[ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com).
+
 ## Developing locally
 
 The quickstart below is for working on the code itself, with demo data and tests.
