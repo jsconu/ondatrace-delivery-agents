@@ -1,7 +1,7 @@
 name: MCP App
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - "webapp/mcp_app/**"
       - "src/pmo_agents/mcp_app.html"

@@ -6,7 +6,7 @@ on:
       - '.github/workflows/chrome-extension.yml'
   push:
     branches:
-      - 'master'
+      - 'main'
     paths:
       - 'chrome-extension/**'
       - '.github/workflows/chrome-extension.yml'
