@@ -16,11 +16,11 @@ The Python package and some commands still use the original internal name `pmo_a
 | | PMO Skills | Hosted Delivery Agents | Self-hosted Delivery Agents |
 |---|---|---|---|
 | **Who it's for** | You, on your own | Your team | Your team, on your own servers |
-| **What you do** | Download the ZIP and add the skills to your AI assistant | Sign in at [app.ondatrace.com](https://app.ondatrace.com/login) and add the Ondatrace connector in Claude | Run this repository and a PostgreSQL database yourself (see [Self-hosting](#self-hosting)) |
+| **What you do** | Download the ZIP and add the skills to your AI assistant | Sign in at [app.ondatrace.com](https://app.ondatrace.com/login) and add the Ondatrace connector in Claude (needs a paid Claude plan: Pro, Max, Team or Enterprise) | Run this repository and a PostgreSQL database yourself (see [Self-hosting](#self-hosting)) |
 | **Shared team memory** | No. Each skill works inside one conversation | Yes | Yes |
 | **Where your data lives** | In your assistant's conversation | Ondatrace's hosted service ([privacy notice](https://ondatrace.com/privacy/)) | Your own database and servers |
 | **Who runs updates, backups and security** | Nothing to run | Ondatrace | You |
-| **Cost** | Free | Full functionality, hosted for you | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
+| **Cost** | Free | Full functionality, hosted for you; the AI work runs on your own Claude plan, so you pay Anthropic for your own AI usage | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
 
 Not sure? Start with [PMO Skills](https://github.com/jsconu/pmo-skills) for yourself, or try the [interactive team demo](https://ondatrace.com/try/). Choose the hosted app when you want a shared team memory without running servers. Self-host when your data must stay on infrastructure you control and you have someone to operate it.
 
