@@ -17,13 +17,59 @@ In the [interactive demo](https://ondatrace.com/try/), a blocked API deliverable
 
 | Capability | Where to inspect it |
 | --- | --- |
-| Agent behavior and evidence-backed decisions | [Source](src) · [Architecture case study](https://github.com/jsconu/Ondatrace-Overview) |
+| Agent behavior and evidence-backed decisions | [Source](src) · [Product and architecture](#product-and-architecture) |
 | MCP integration and human approval boundaries | [MCP server](#mcp-server) |
 | Automated validation | [Tests](tests) · [CI workflows](.github/workflows) |
 | Evaluation and benchmarking | [Benchmarks](benchmarks) |
 | Deployment and data control | [Self-hosting](#self-hosting) · [Security policy](SECURITY.md) |
 
 The demo and evaluation fixtures illustrate intended behavior. They do not establish independent customer adoption, measured time savings or production reliability.
+
+## Product and architecture
+
+Ondatrace is not intended to replace Jira, Smartsheet, Monday or other systems of record. Its purpose is to provide **management intelligence across those systems**: preserve evidence, trace consequences across projects, identify disagreement, focus human attention and check the outcomes of decisions.
+
+### Source-first design
+
+Teams should not need to build a pristine project model before the agents can help.
+
+**Connect sources → discover work → resolve ambiguity → confirm structure → keep reconciling it.**
+
+If Jira calls an initiative one name, email calls it another and meeting notes imply an undocumented dependency, the system preserves those signals and proposes a structure for human review. Confirmed identities and corrections can become durable organizational knowledge rather than recurring questions.
+
+### Management loop
+
+```text
+Execution signals
+      ↓
+Evidence + source quality
+      ↓
+Findings / proposed changes
+      ↓
+Verified project state
+      ↓
+Cross-project impact + contradictions
+      ↓
+Management attention
+      ↓
+Decision / bounded action
+      ↓
+Outcome check
+```
+
+**An LLM is not the authorization layer.** Models can interpret, explain, draft and recommend. Deterministic rules, organization and source access boundaries, action policy and explicit review govern consequential actions.
+
+The fictional demo connects Platform API → Customer Launch → Training & Enablement. It surfaces the downstream consequence of a blocked deliverable, conflicting launch-date evidence, the management decision needed and a prior decision whose outcome needs checking.
+
+[Product thesis](https://ondatrace.com/thesis/) · [Design decisions](https://ondatrace.com/decisions/) · [Architecture decision records](docs/adr)
+
+### Product ownership and AI-assisted development
+
+AI coding agents generate a significant amount of implementation. The founder owns product definition, domain modeling, prioritization, acceptance criteria, operating policies, architecture review, evaluation design and assessment of the resulting behavior.
+
+The goal is to demonstrate that AI can help teams make better operational decisions, not simply produce more code or status reports. Real-world connector reliability, finding usefulness and measured time savings still require independent validation.
+
+[How I build with AI coding agents](docs/AI_COLLABORATION.md)
 
 ## Three ways to use it
 
