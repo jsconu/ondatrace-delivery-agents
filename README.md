@@ -11,6 +11,20 @@ Looking for something you can use on your own, today, in the assistant you alrea
 
 The Python package and some commands still use the original internal name `pmo_agents`.
 
+## Start with a concrete example
+
+In the [interactive demo](https://ondatrace.com/try/), a blocked API deliverable threatens a customer launch and downstream training. Conflicting launch dates require a management decision rather than an automatic schedule change.
+
+| Capability | Where to inspect it |
+| --- | --- |
+| Agent behavior and evidence-backed decisions | [Source](src) · [Architecture case study](https://github.com/jsconu/Ondatrace-Overview) |
+| MCP integration and human approval boundaries | [MCP server](#mcp-server) |
+| Automated validation | [Tests](tests) · [CI workflows](.github/workflows) |
+| Evaluation and benchmarking | [Benchmarks](benchmarks) |
+| Deployment and data control | [Self-hosting](#self-hosting) · [Security policy](SECURITY.md) |
+
+The demo and evaluation fixtures illustrate intended behavior. They do not establish independent customer adoption, measured time savings or production reliability.
+
 ## Three ways to use it
 
 | | PMO Skills | Hosted Delivery Agents | Self-hosted Delivery Agents |
