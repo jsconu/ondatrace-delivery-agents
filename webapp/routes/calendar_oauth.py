@@ -125,6 +125,8 @@ def microsoft_transcript_connect(
     ).fetchone()
     if membership is None:
         raise HTTPException(status_code=403, detail="You do not belong to this organization.")
+    if user.get("is_operator"):  # privacy boundary (AGENTS.md)
+        raise HTTPException(status_code=403, detail="Operator accounts can't open a team's workspace. Sign in with your everyday account.")
     enabled = conn.execute(
         "SELECT meeting_analysis_enabled FROM orgs WHERE id = %s", (org_id,)
     ).fetchone()

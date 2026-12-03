@@ -208,6 +208,10 @@ python -m webapp.cli provision-pilot --name "Your Team" --email lead@example.com
 The command creates the organization with full access and no billing, leaves background automation
 OFF, and generates a temporary password when one is not supplied. (Its name is historical.)
 
+Operator accounts (the site-wide `is_operator` flag) can't open a team's workspace or connect an
+assistant to it, even as a member; they only reach the admin dashboard and support cases (see
+AGENTS.md). Use a separate, everyday account for your own team work.
+
 Users log in at `/login`. A user in exactly one organization lands directly on that org's Today
 page. Password reset email works only when SMTP is configured; if it is unavailable, the UI says so
 plainly and the operator can issue a new temporary password with:

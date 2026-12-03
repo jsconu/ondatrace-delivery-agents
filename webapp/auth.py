@@ -435,8 +435,8 @@ def require_org_access(
     inspecting the request's own URL path -- checked HERE, in the one dependency every org-scoped
     route already takes, rather than in each of the dozen-plus route files under /portfolio and
     /projects: a plain URL-prefix match catches every current and future sub-route under either
-    area automatically, with zero per-route changes needed. An Owner or a site-wide operator
-    always bypasses both toggles.
+    area automatically, with zero per-route changes needed. An Owner always bypasses both
+    toggles. Operator accounts are refused outright (see the privacy boundary in AGENTS.md).
 
     This stays the one public seam every route depends on -- an architecture-review deepening
     (2026-09-15) moved the billing gate and header-context computation out to
@@ -449,8 +449,16 @@ def require_org_access(
     ).fetchone()
     if row is None:
         raise HTTPException(status_code=403, detail="You do not have access to this organization.")
+    # Founder and operator privacy boundary (AGENTS.md): an operator account never enters a team's
+    # workspace, even with a membership. Operators work in the admin dashboard; their own team work
+    # uses a separate, non-operator account.
+    if user.get("is_operator"):
+        raise HTTPException(
+            status_code=403,
+            detail="Operator accounts can't open a team's workspace. Sign in with your everyday account.",
+        )
 
-    is_operator = bool(user.get("is_operator"))
+    is_operator = False
     if not row["is_owner"] and not is_operator:
         path = request.url.path
         if path.startswith(f"/orgs/{org_id}/portfolio") and not row["can_access_portfolio"]:

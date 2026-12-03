@@ -135,15 +135,12 @@ def test_a_plain_member_gets_403_on_every_members_route(member_client, org_id, m
     assert member_client.post(f"/orgs/{org_id}/members/{member_user['id']}/access").status_code == 403
 
 
-def test_a_site_wide_operator_can_still_reach_members_page_with_no_owner_row(client, pg_conn, org_id, test_user):
-    """An operator (Phase 44) is a support/admin bypass distinct from being this org's Owner --
-    proven directly by revoking test_user's own is_owner flag first. The `client` fixture injects
-    `test_user` by reference (get_current_user's override closes over the same dict object), so
-    mutating it here is enough -- no fresh DB fetch happens for that dict inside require_org_owner."""
-    pg_conn.execute("UPDATE user_orgs SET is_owner = false WHERE org_id = %s AND user_id = %s", (org_id, test_user["id"]))
+def test_a_site_wide_operator_cannot_reach_members_page_even_as_a_member(client, pg_conn, org_id, test_user):
+    """Privacy boundary (AGENTS.md): the operator flag no longer works as an Owner bypass inside a
+    team. `client` injects `test_user` by reference, so mutating it is enough."""
     test_user["is_operator"] = True
     resp = client.get(f"/orgs/{org_id}/members")
-    assert resp.status_code == 200
+    assert resp.status_code == 403
 
 
 def test_portfolio_toggle_blocks_a_restricted_member(member_client, pg_conn, org_id, member_user):
