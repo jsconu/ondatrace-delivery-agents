@@ -1,12 +1,12 @@
 name: CI
 
-# master is checked on every push; other branches through their pull request, so a branch with an
+# main is checked on every push; other branches through their pull request, so a branch with an
 # open PR isn't tested twice. Documentation-only changes skip the suite. A newer push to the same
 # branch or PR cancels the run it replaces.
 on:
   # Text-only changes (docs, Markdown, benchmark results, artifacts) don't need the test suite.
   push:
-    branches: [master]
+    branches: [main]
     paths-ignore: ['**.md', 'docs/**', 'artifacts/**', 'templates/**', 'benchmarks/**/results/**', '.claude/**']
   pull_request:
     paths-ignore: ['**.md', 'docs/**', 'artifacts/**', 'templates/**', 'benchmarks/**/results/**', '.claude/**']
