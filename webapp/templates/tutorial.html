@@ -7,7 +7,7 @@
     <span class="tutorial-badge">Tutorial · practice data</span>
     <span class="tutorial-progress" aria-live="polite"></span>
     <button type="button" class="link-button" data-action="restart">Restart</button>
-    <a href="{{ '/orgs/' ~ org_id ~ '/today' if org_id else 'https://ondatrace.com/agent/' }}" class="link-button" data-action="exit">Exit</a>
+    <a href="{{ '/orgs/' ~ org_id ~ '/today' if org_id else 'https://ondatrace.com/#ondatrace' }}" class="link-button" data-action="exit">Exit</a>
   </div>
 
   <p class="muted">Larkfield Services is a made-up company. Its refund requests move from an emailed form into the CRM on 1 February. Nothing you do here is saved to a real team, sent to anyone or uses AI.</p>
@@ -107,7 +107,7 @@
       {% elif signed_in %}
         <a class="button-link" href="/orgs">Open Ondatrace</a>
       {% else %}
-        <a class="button-link" href="https://ondatrace.com/agent/#pricing">See pricing</a>
+        <a class="button-link" href="https://ondatrace.com/#consulting">Ask about setup and pricing</a>
         <a class="button-link" href="https://ondatrace.com/try/">Try the sample company</a>
       {% endif %}
     </div>
