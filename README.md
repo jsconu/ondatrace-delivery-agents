@@ -93,6 +93,23 @@ Not sure? Start with [PMO Skills](https://github.com/jsconu/pmo-skills) for your
 
 One Claude skill that gives a PMO shared project memory in SharePoint. It includes several agents in one: a setup guide, a project agent for each PM, a share-up step, a portfolio agent for the leader, and dashboards and portfolio views.
 
+It carries the same reasoning as the hosted app, as agents Claude follows when asked:
+
+| Agent | What it does |
+|---|---|
+| Setup and permissions | Roster, folders, SharePoint permissions, a practice run with fictional projects |
+| Discover and capture | Finds the sources each PM allows and records updates with where each came from |
+| Status | Off track, at risk, can't tell or on track, using the app's rules |
+| Risk | Dependency chains, float, ownerless or blocked work, scope creep, reopened work, repeated slips |
+| Insights | What a PM or leader should act on now, one per concern, remembered across sessions |
+| Decisions | Proposed changes with a downstream check, contradictions, decisions, outcomes and follow-through |
+| Follow-ups | Look again, snooze, date checks, forecasts, drafted messages and meetings |
+| Reports and views | PM dashboards, portfolio views, weekly status, leader summary, retrospectives |
+| Guidance | The people side on every next step, coaching and outside changes on request |
+| Learning | Learns each person's working rules from their corrections, saved in their own file only with their approval; never edits the skill itself |
+
+Not included: scheduled background checks and alerts, sending messages or writing to other tools, one-click connectors, live dashboards, and scores and badges.
+
 ### How it works
 
 ```
