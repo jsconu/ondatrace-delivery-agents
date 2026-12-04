@@ -4,7 +4,7 @@
 
 Looking for something you can use on your own, today, in the assistant you already have? See the companion [PMO Skills](https://github.com/jsconu/pmo-skills). The skills help one person in one conversation; Delivery Agents give a team shared memory over time.
 
-- Hosted version and interactive demo: [ondatrace.com](https://ondatrace.com/ai-skills/#delivery-agents)
+- Shared-folder skill, hosted options and interactive demo: [ondatrace.com](https://ondatrace.com/ai-skills/#ways-to-get-it), or [compare the four ways to use it](#four-ways-to-use-it)
 - Use it from Claude: [connector guide](https://ondatrace.com/claude/)
 - License: [GNU AGPL-3.0](LICENSE). If you run a modified version as a network service, you must offer its source to that service's users.
 - Privacy rules for anyone working on this code: [AGENTS.md](AGENTS.md)
@@ -71,18 +71,66 @@ The goal is to demonstrate that AI can help teams make better operational decisi
 
 [How I build with AI coding agents](docs/AI_COLLABORATION.md)
 
-## Three ways to use it
+## Four ways to use it
 
-| | PMO Skills | Hosted Delivery Agents | Self-hosted Delivery Agents |
-|---|---|---|---|
-| **Who it's for** | You, on your own | Your team | Your team, on your own servers |
-| **What you do** | Download the ZIP and add the skills to your AI assistant | Sign in at [app.ondatrace.com](https://app.ondatrace.com/login) and add the Ondatrace connector in Claude (needs a paid Claude plan: Pro, Max, Team or Enterprise) | Run this repository and a PostgreSQL database yourself (see [Self-hosting](#self-hosting)) |
-| **Shared team memory** | No. Each skill works inside one conversation | Yes | Yes |
-| **Where your data lives** | In your assistant's conversation | Ondatrace's hosted service ([privacy notice](https://ondatrace.com/privacy/)) | Your own database and servers |
-| **Who runs updates, backups and security** | Nothing to run | Ondatrace | You |
-| **Cost** | Free | Full functionality, hosted for you; the AI work runs on your own Claude plan, so you pay Anthropic for your own AI usage | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
+| | PMO Skills | Shared-folder Delivery Agents | Hosted Delivery Agents | Self-hosted Delivery Agents |
+|---|---|---|---|---|
+| **Who it's for** | You, on your own | A PMO leader and their project managers | Your team | Your team, on your own servers |
+| **Why choose it** | You want help with one task now, in the assistant you already use | You want shared project memory and portfolio views without a server, an Ondatrace account or IT work beyond a SharePoint site | You want the full product (scheduled checks, alerts, enforced roles, live dashboards) without running anything | Your data must stay on infrastructure you control, and you have someone to run it |
+| **What you do** | Download the ZIP and add the skills to your AI assistant | Everyone uploads one Claude skill; the leader follows a guided setup in SharePoint ([below](#shared-folder-delivery-agents-skill)) | [Contact us](https://ondatrace.com/contact/#hosted); we set up your workspace at app.ondatrace.com and you add the Ondatrace connector in Claude | Run this repository and a PostgreSQL database yourself ([Self-hosting](#self-hosting)) |
+| **Shared team memory** | No. Each skill works inside one conversation | Yes, in Markdown files: each PM's context graph and the leader's portfolio graph | Yes | Yes |
+| **Who sees what** | Only you | Each PM sees only their own folder; the leader sees only what PMs approve to share. SharePoint permissions protect the folders; the skill's rules do the rest | Enforced by the app (Org Membership, Project Scope, leader takeaways) | Enforced by the app |
+| **What runs on its own** | Nothing | Nothing. Reviews and views happen when someone asks | Scheduled source checks, alerts and weekly drafts | Same as hosted, on your servers |
+| **Where your data lives** | In your assistant's conversation | Your SharePoint site, processed by your own Claude | Ondatrace's hosted service ([privacy notice](https://ondatrace.com/privacy/)) | Your own database and servers |
+| **Who runs updates, backups and security** | Nothing to run | Your organization's SharePoint settings | Ondatrace | You |
+| **Cost** | Free | Free skill (AGPL-3.0); your Claude and Microsoft 365 plans | Hosting requires a fee; [contact us](https://ondatrace.com/contact/#hosted). The AI work runs on your own Claude plan | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
 
-Not sure? Start with [PMO Skills](https://github.com/jsconu/pmo-skills) for yourself, or try the [interactive team demo](https://ondatrace.com/try/). Choose the hosted app when you want a shared team memory without running servers. Self-host when your data must stay on infrastructure you control and you have someone to operate it.
+The team options run in Claude. The hosted and self-hosted apps need a paid Claude plan (Pro, Max, Team or Enterprise); for the shared-folder skill, check that your Claude plan includes custom skills and the Microsoft 365 connector.
+
+Not sure? Start with [PMO Skills](https://github.com/jsconu/pmo-skills) for yourself, or try the [interactive team demo](https://ondatrace.com/try/). Choose the shared-folder skill to try shared memory with your team without a server. Ask about hosting when you want everything enforced and running on a schedule. Self-host when your data must stay on infrastructure you control and you have someone to operate it.
+
+## Shared-folder Delivery Agents skill
+
+One Claude skill that gives a PMO shared project memory in SharePoint. It includes several agents in one: a setup guide, a project agent for each PM, a share-up step, a portfolio agent for the leader, and dashboards and portfolio views.
+
+### How it works
+
+```
+Ondatrace workspace/            leader only
+  roster.md                     project managers, their folders and projects
+  portfolio-graph.md            the leader's merged view across projects
+  settings.md                   excluded topics, share-up rhythm, views
+  reports/                      saved portfolio views
+  pm-priya-shah/                Priya and the leader only
+    context-graph.md            Priya's projects in full: dates, dependencies, decisions, risks, evidence
+    shared-up.md                the items Priya approved for the leader (takeaways, no quotes)
+    notes-from-leader.md        the leader's notes back to Priya
+```
+
+- **Project managers** keep their full project notes in their own context graph. Their Claude updates it from the sources they allow (named channels, folders, Jira projects, meeting series) and suggests what the leader should know. Nothing goes up without the PM's approval, word for word.
+- **The leader's** Claude reads only the shared-up files, merges them into the portfolio graph, links risks across projects and flags contradictions between PMs. It never reads a PM's context graph. The leader can leave notes back.
+- **Views** are built on request as a page in the chat: a project dashboard for each PM, and a portfolio view for the leader with takeaways only. The guided setup offers defaults and helps each person choose the sections they want.
+
+### Download and set up
+
+1. Download [ondatrace-shared-memory.zip](https://ondatrace.com/ai-skills/shared-memory/ondatrace-shared-memory.zip) ([source](https://github.com/jsconu/Ondatrace-Overview/tree/master/ai-skills/shared-memory/ondatrace-shared-memory)).
+2. In Claude, go to **Customize > Skills > Create skill > Upload a skill** and turn it on. Your organization must allow custom skills.
+3. Connect your organization's Microsoft 365 connector. Saving to SharePoint needs write tools turned on by your admin; without them, Claude gives you the text to paste in.
+4. **Leader:** start a new chat and say *"Set up Ondatrace shared memory for my PMO."* Claude walks you through it one step at a time:
+   - the roster (who your PMs are and which projects they run) and the topics that must never go in any file;
+   - creating a private SharePoint site;
+   - building the folders and files (Claude can create them, or you can, with each click explained);
+   - locking the workspace folder to you and giving each PM their own folder, then reading the access lists back to check;
+   - a practice run with fictional projects, and choosing your portfolio view.
+5. **Each project manager:** install the same skill, then say *"Start my Ondatrace project folder: &lt;the link your leader sent&gt;."* Claude checks your access, builds your context graph with you and sets up your dashboard.
+
+### Before you use real information
+
+- Claude reads with each person's own Microsoft 365 access. The setup asks who should own the workspace, keeps reviews to the sources you list, and checks permissions from a second account. Whoever sets it up first could otherwise pull in more than the team should see.
+- SharePoint, not the skill, enforces access. The leader can technically open every PM folder; the skill reads only what PMs share, but that is a rule, not a lock. SharePoint admins can open everything.
+- Nothing runs in the background: no scheduled checks, alerts or live dashboards. Views are snapshots.
+- Check your organization's AI and data policies first. Your AI and storage providers process the data; the skill sends nothing to Ondatrace.
+- SharePoint is the tested storage; other storage is untested.
 
 ## Self-hosting
 
