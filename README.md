@@ -4,7 +4,7 @@
 
 Looking for something you can use on your own, today, in the assistant you already have? See the companion [PMO Skills](https://github.com/jsconu/pmo-skills). The skills help one person in one conversation; Delivery Agents give a team shared memory over time.
 
-- Shared-folder skill, hosted options and interactive demo: [ondatrace.com](https://ondatrace.com/#ways-to-get-it), or [compare the four ways to use it](#four-ways-to-use-it)
+- Shared-folder skill, hosted options and interactive demo: [ondatrace.com](https://ondatrace.com/#ondatrace), or [compare the four ways to use it](#four-ways-to-use-it)
 - Use it from Claude: [connector guide](https://ondatrace.com/claude/)
 - License: [GNU AGPL-3.0](LICENSE). If you run a modified version as a network service, you must offer its source to that service's users.
 - Privacy rules for anyone working on this code: [AGENTS.md](AGENTS.md)
