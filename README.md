@@ -73,17 +73,17 @@ The goal is to demonstrate that AI can help teams make better operational decisi
 
 ## Four ways to use it
 
-| | PMO Skills | Shared-folder Delivery Agents | Hosted Delivery Agents | Self-hosted Delivery Agents |
-|---|---|---|---|---|
-| **Who it's for** | You, on your own | A PMO leader and their project managers | Your team | Your team, on your own servers |
-| **Why choose it** | You want help with one task now, in the assistant you already use | You want shared project memory and portfolio views without a server, an Ondatrace account or IT work beyond a SharePoint site | You want the full product (scheduled checks, alerts, enforced roles, live dashboards) without running anything | Your data must stay on infrastructure you control, and you have someone to run it |
-| **What you do** | Download the ZIP and add the skills to your AI assistant | Everyone uploads one Claude skill; the leader follows a guided setup in SharePoint ([below](#shared-folder-delivery-agents-skill)) | [Contact us](https://ondatrace.com/contact/#hosted); we set up your workspace at app.ondatrace.com and you add the Ondatrace connector in Claude | Run this repository and a PostgreSQL database yourself ([Self-hosting](#self-hosting)) |
-| **Shared team memory** | No. Each skill works inside one conversation | Yes, in Markdown files: each PM's context graph and the leader's portfolio graph | Yes | Yes |
-| **Who sees what** | Only you | Each PM sees only their own folder; the leader sees only what PMs approve to share. SharePoint permissions protect the folders; the skill's rules do the rest | Enforced by the app (Org Membership, Project Scope, leader takeaways) | Enforced by the app |
-| **What runs on its own** | Nothing | Nothing. Reviews and views happen when someone asks | Scheduled source checks, alerts and weekly drafts | Same as hosted, on your servers |
-| **Where your data lives** | In your assistant's conversation | Your SharePoint site, processed by your own Claude | Ondatrace's hosted service ([privacy notice](https://ondatrace.com/privacy/)) | Your own database and servers |
-| **Who runs updates, backups and security** | Nothing to run | Your organization's SharePoint settings | Ondatrace | You |
-| **Cost** | Free | Free skill (AGPL-3.0); your Claude and Microsoft 365 plans | Hosting requires a fee; [contact us](https://ondatrace.com/contact/#hosted). The AI work runs on your own Claude plan | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
+| | Shared-folder Delivery Agents | Hosted Delivery Agents | Self-hosted Delivery Agents |
+|---|---|---|---|
+| **Who it's for** | A PMO leader and their project managers | Your team | Your team, on your own servers |
+| **Why choose it** | You want shared project memory and portfolio views without a server, an Ondatrace account or IT work beyond a SharePoint site | You want the full product (scheduled checks, alerts, enforced roles, live dashboards) without running anything | Your data must stay on infrastructure you control, and you have someone to run it |
+| **What you do** | Everyone uploads one Claude skill; the leader follows a guided setup in SharePoint ([below](#shared-folder-delivery-agents-skill)) | [Contact us](https://ondatrace.com/contact/#hosted); we set up your workspace at app.ondatrace.com and you add the Ondatrace connector in Claude | Run this repository and a PostgreSQL database yourself ([Self-hosting](#self-hosting)) |
+| **Shared team memory** | Yes, in Markdown files: each PM's context graph and the leader's portfolio graph | Yes | Yes |
+| **Who sees what** | Each PM sees only their own folder; the leader sees only what PMs approve to share. SharePoint permissions protect the folders; the skill's rules do the rest | Enforced by the app (Org Membership, Project Scope, leader takeaways) | Enforced by the app |
+| **What runs on its own** | Nothing. Reviews and views happen when someone asks | Scheduled source checks, alerts and weekly drafts | Same as hosted, on your servers |
+| **Where your data lives** | Your SharePoint site, processed by your own Claude | Ondatrace's hosted service ([privacy notice](https://ondatrace.com/privacy/)) | Your own database and servers |
+| **Who runs updates, backups and security** | Your organization's SharePoint settings | Ondatrace | You |
+| **Cost** | Free skill (AGPL-3.0); your Claude and Microsoft 365 plans | Hosting requires a fee; [contact us](https://ondatrace.com/contact/#hosted). The AI work runs on your own Claude plan | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
 
 The team options run in Claude. The hosted and self-hosted apps need a paid Claude plan (Pro, Max, Team or Enterprise); for the shared-folder skill, check that your Claude plan includes custom skills and the Microsoft 365 connector.
 
