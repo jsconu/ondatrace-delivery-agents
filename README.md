@@ -443,6 +443,8 @@ and resolve every blocking failure.
 
 ## MCP server
 
+Coaching and industry watch are available on request through the MCP prompts `coach_my_delivery` and `research_industry_watch`. The assistant uses its own model and web search. Coaching is private to the conversation; research findings may be saved as project suggestions only with approval. No server AI is required.
+
 **Want Ondatrace to host the MCP server for your team?** Email [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents) to discuss your team, hosting fees and assisted setup. Hosted access is provisioned by arrangement, not through public self-service signup. You will receive your workspace access and MCP connector address after setup.
 
 **Prefer to run it yourself?** The open-source MCP server can be [self-hosted](#self-hosting) without contacting Ondatrace. The shared-folder skill above is another option that does not require a dedicated server.
