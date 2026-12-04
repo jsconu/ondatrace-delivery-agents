@@ -5,7 +5,7 @@
 Looking for something you can use on your own, today, in the assistant you already have? See the companion [PMO Skills](https://github.com/jsconu/pmo-skills). The skills help one person in one conversation; Delivery Agents give a team shared memory over time.
 
 - Shared-folder skill, hosted options and interactive demo: [ondatrace.com](https://ondatrace.com/#ondatrace), or [compare the four ways to use it](#four-ways-to-use-it)
-- Use it from Claude: [connector guide](https://ondatrace.com/claude/)
+- **Hosted MCP access:** Email [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents) to arrange your workspace, hosting fees and connector setup. For your own server, see [Self-hosting](#self-hosting).
 - License: [GNU AGPL-3.0](LICENSE). If you run a modified version as a network service, you must offer its source to that service's users.
 - Privacy rules for anyone working on this code: [AGENTS.md](AGENTS.md)
 
@@ -77,13 +77,13 @@ The goal is to demonstrate that AI can help teams make better operational decisi
 |---|---|---|---|
 | **Who it's for** | A PMO leader and their project managers | Your team | Your team, on your own servers |
 | **Why choose it** | You want shared project memory and portfolio views without a server, an Ondatrace account or IT work beyond a SharePoint site | You want the full product (scheduled checks, alerts, enforced roles, live dashboards) without running anything | Your data must stay on infrastructure you control, and you have someone to run it |
-| **What you do** | Everyone uploads one Claude skill; the leader follows a guided setup in SharePoint ([below](#shared-folder-delivery-agents-skill)) | [Contact us](https://ondatrace.com/#hosted); we set up your workspace at app.ondatrace.com and you add the Ondatrace connector in Claude | Run this repository and a PostgreSQL database yourself ([Self-hosting](#self-hosting)) |
+| **What you do** | Everyone uploads one Claude skill; the leader follows a guided setup in SharePoint ([below](#shared-folder-delivery-agents-skill)) | Email [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents); we arrange hosting, provision your workspace and provide the MCP connector address and setup instructions | Run this repository and a PostgreSQL database yourself ([Self-hosting](#self-hosting)) |
 | **Shared team memory** | Yes, in Markdown files: each PM's context graph and the leader's portfolio graph | Yes | Yes |
 | **Who sees what** | Each PM sees only their own folder; the leader sees only what PMs approve to share. SharePoint permissions protect the folders; the skill's rules do the rest | Enforced by the app (Org Membership, Project Scope, leader takeaways) | Enforced by the app |
 | **What runs on its own** | Nothing. Reviews and views happen when someone asks | Scheduled source checks, alerts and weekly drafts | Same as hosted, on your servers |
 | **Where your data lives** | Your SharePoint site, processed by your own Claude | Ondatrace's hosted service ([privacy notice](https://ondatrace.com/privacy/)) | Your own database and servers |
 | **Who runs updates, backups and security** | Your organization's SharePoint settings | Ondatrace | You |
-| **Cost** | Free skill (AGPL-3.0); your Claude and Microsoft 365 plans | Hosting requires a fee; [contact us](https://ondatrace.com/#hosted). The AI work runs on your own Claude plan | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
+| **Cost** | Free skill (AGPL-3.0); your Claude and Microsoft 365 plans | Hosting requires a fee; email [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents) for pricing. The AI work runs on your own Claude plan | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
 
 The team options run in Claude. The hosted and self-hosted apps need a paid Claude plan (Pro, Max, Team or Enterprise); for the shared-folder skill, check that your Claude plan includes custom skills and the Microsoft 365 connector.
 
@@ -151,7 +151,7 @@ Ondatrace workspace/            leader only
 
 ## Self-hosting
 
-Self-hosting runs the same web app and Claude connector that power app.ondatrace.com, on infrastructure you control. It's a server application, so plan for someone to own updates, backups and security.
+Self-hosting runs the Delivery Agents web app and Claude connector on infrastructure you control. No Ondatrace-hosted account or hosting fee is required. It's a server application, so plan for someone to own updates, backups and security.
 
 **You need**
 
@@ -184,7 +184,7 @@ python -m pmo_agents.worker --loop              # optional background worker: sc
 
 With Docker, run the same image twice: once as the web service (set `PORT`) and once with `SERVICE_ROLE=worker`. The image's `--forwarded-allow-ips` value is set for the hosted environment's proxy, so change it to match your own load balancer.
 
-Then sign in at `https://your-address/login` and change the temporary password. In Claude, open **Settings → Connectors → Add custom connector**, name it Ondatrace and enter `https://your-address/mcp`. The [Claude guide](https://ondatrace.com/claude/) covers the rest; replace `app.ondatrace.com` with your own address.
+Then sign in at `https://your-address/login` and change the temporary password. In Claude, open **Settings → Connectors → Add custom connector**, name it Ondatrace and enter `https://your-address/mcp`. Authorize the connector using your own account and organization on your deployment.
 
 The AGPL-3.0 license applies: if you change the code and let other people use it over a network, you must offer them your modified source.
 
@@ -228,11 +228,9 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Questions about the hosted service
 
-These answers cover the hosted app at app.ondatrace.com. The
-[app privacy notice](https://app.ondatrace.com/privacy) and
-[App trust and data flow](https://ondatrace.com/trust/) are the authoritative versions.
+Hosted access is arranged by email at [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents). See the [privacy notice](https://ondatrace.com/privacy/) and [App trust and data flow](https://ondatrace.com/trust/).
 
-**Who hosts it?** Railway hosts the app and its database. Stripe handles payments, Google Workspace
+**Who hosts it?** Railway hosts the app and its database. Google Workspace
 sends Ondatrace's email (such as sign-in codes and password resets) and Sentry receives technical error
 details without names or email addresses.
 
@@ -319,8 +317,7 @@ uvicorn webapp.main:app --reload --port 8000
 
 ### Access
 
-On the hosted app, anyone can sign up at [app.ondatrace.com/signup](https://app.ondatrace.com/signup)
-and start using it right away.
+Ondatrace-hosted access is arranged directly with the founder. Email [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents) to discuss hosting and setup. Once your workspace is provisioned, you'll receive sign-in and connector instructions.
 
 On a self-hosted install, sign-up is off by default. Set `SIGNUP_ENABLED=true` (with SMTP configured
 for the verification email) to let people create their own teams at `/signup`, or create an
@@ -446,6 +443,10 @@ and resolve every blocking failure.
 
 ## MCP server
 
+**Want Ondatrace to host the MCP server for your team?** Email [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents) to discuss your team, hosting fees and assisted setup. Hosted access is provisioned by arrangement, not through public self-service signup. You will receive your workspace access and MCP connector address after setup.
+
+**Prefer to run it yourself?** The open-source MCP server can be [self-hosted](#self-hosting) without contacting Ondatrace. The shared-folder skill above is another option that does not require a dedicated server.
+
 `python -m pmo_agents.mcp_server --org-id <org uuid> --user-email <member email>` runs Ondatrace as an
 MCP server over stdio, so an AI assistant can ask about one organization's portfolio and add to it.
 It answers as that member: anything built on a source they can't read (another person's connected
@@ -461,7 +462,7 @@ Nothing the assistant can call approves, rejects or closes anything, or writes t
 those stay in the web app behind review and action policy, so text inside a source email can't talk
 an assistant into a decision. Writes are capped at 30 an hour per server process.
 
-**Over HTTPS, with each person's own sign-in.** The web app also serves the same tools at
+**Over HTTPS, with each person's own sign-in (self-hosted or provisioned hosted workspace).** The web app also serves the same tools at
 `<APP_BASE_URL>/mcp`. In an assistant that supports remote MCP connectors (for example Claude:
 Settings → Connectors → Add custom connector), paste that address. The assistant sends the person to
 Ondatrace, where they sign in as usual (with two-step sign-in if they use it), pick the organization,
@@ -644,7 +645,7 @@ cross-project findings, contradictions, proposed-change review, project health, 
 and bounded automation. Detailed backlog/schedule/resource views remain available when useful but
 are not the product's primary story.
 
-The hosted app is open for sign-up. The product no longer exposes the archived gamification/merch
+The hosted app is available by arrangement; email ondatrace@ondatrace.com for hosting inquiries. The product no longer exposes the archived gamification/merch
 experience.
 
 Integrations currently include supported Slack, Google/Microsoft calendar, email, docs, and the
