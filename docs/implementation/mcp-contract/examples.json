@@ -423,7 +423,7 @@
             "title": "Connect a project source",
             "keywords": "connect connector jira teams outlook slack setup claude",
             "steps": [
-              "Add Ondatrace to Claude at https://app.ondatrace.com/mcp, then connect your tools (Slack, email, Jira and so on) in Claude itself.",
+              "Add Ondatrace to Claude using your provisioned or self-hosted MCP connector address, then connect your tools (Slack, email, Jira and so on) in Claude itself.",
               "Ask Claude to check those tools for news about your project and save what matters to Ondatrace.",
               "If your company blocks a tool's connection in Claude, ask its administrator. Ondatrace only sees what your Claude saves."
             ],
@@ -827,7 +827,7 @@
               "title": "Connect a project source",
               "keywords": "connect connector jira teams outlook slack setup claude",
               "steps": [
-                "Add Ondatrace to Claude at https://app.ondatrace.com/mcp, then connect your tools (Slack, email, Jira and so on) in Claude itself.",
+                "Add Ondatrace to Claude using your provisioned or self-hosted MCP connector address, then connect your tools (Slack, email, Jira and so on) in Claude itself.",
                 "Ask Claude to check those tools for news about your project and save what matters to Ondatrace.",
                 "If your company blocks a tool's connection in Claude, ask its administrator. Ondatrace only sees what your Claude saves."
               ],
