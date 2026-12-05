@@ -4,7 +4,7 @@
 
 Looking for something you can use on your own, today, in the assistant you already have? See the companion [PMO Skills](https://github.com/jsconu/pmo-skills). The skills help one person in one conversation; Delivery Agents give a team shared memory over time.
 
-- Shared-folder skill, hosted options and interactive demo: [ondatrace.com](https://ondatrace.com/#ondatrace), or [compare the four ways to use it](#four-ways-to-use-it)
+- Shared-folder skill, hosted options and interactive demo: [ondatrace.com](https://ondatrace.com/#ondatrace), or [compare the three ways to use it](#three-ways-to-use-it)
 - **Hosted MCP access:** Email [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents) to arrange your workspace, hosting fees and connector setup. For your own server, see [Self-hosting](#self-hosting).
 - License: [GNU AGPL-3.0](LICENSE). If you run a modified version as a network service, you must offer its source to that service's users.
 - Privacy rules for anyone working on this code: [AGENTS.md](AGENTS.md)
@@ -71,7 +71,7 @@ The goal is to demonstrate that AI can help teams make better operational decisi
 
 [How I build with AI coding agents](docs/AI_COLLABORATION.md)
 
-## Four ways to use it
+## Three ways to use it
 
 | | Shared-folder Delivery Agents | Hosted Delivery Agents | Self-hosted Delivery Agents |
 |---|---|---|---|
