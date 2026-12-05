@@ -91,6 +91,16 @@ Not sure? Start with [PMO Skills](https://github.com/jsconu/pmo-skills) for your
 
 ## Shared-folder Delivery Agents skill
 
+[![skills.sh](https://skills.sh/b/jsconu/Ondatrace-Overview)](https://skills.sh/jsconu/ondatrace-overview)
+
+The shared-folder skill's canonical source is in the [Ondatrace website repository](https://github.com/jsconu/Ondatrace-Overview/tree/master/ai-skills/shared-memory/ondatrace-shared-memory). For supported agent environments with Node.js, install it via the Skills CLI:
+
+```bash
+npx skills@latest add jsconu/Ondatrace-Overview --skill ondatrace-shared-memory
+```
+
+This installs instructions and supporting resources, not the MCP server. The Claude web app uses the ZIP download below. Shared-folder workflows require authorized Microsoft 365/SharePoint access; installing the skill does not grant that access.
+
 One Claude skill that gives a PMO shared project memory in SharePoint. It includes several agents in one: a setup guide, a project agent for each PM, a share-up step, a portfolio agent for the leader, and dashboards and portfolio views.
 
 It carries the same reasoning as the hosted app, as agents Claude follows when asked:
