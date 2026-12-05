@@ -91,7 +91,7 @@ Not sure? Start with [PMO Skills](https://github.com/jsconu/pmo-skills) for your
 
 ## Shared-folder Delivery Agents skill
 
-[![skills.sh](https://skills.sh/b/jsconu/Ondatrace-Overview)](https://skills.sh/jsconu/ondatrace-overview)
+[![Skills CLI — Install](https://img.shields.io/badge/Skills_CLI-Install-0d9488)](#shared-folder-delivery-agents-skill)
 
 The shared-folder skill's canonical source is in the [Ondatrace website repository](https://github.com/jsconu/Ondatrace-Overview/tree/master/ai-skills/shared-memory/ondatrace-shared-memory). For supported agent environments with Node.js, install it via the Skills CLI:
 
