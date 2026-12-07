@@ -11,6 +11,8 @@ Looking for something you can use on your own, today, in the assistant you alrea
 
 The Python package and some commands still use the original internal name `pmo_agents`.
 
+**Tried Delivery Agents?** [Share 30 seconds of feedback](https://docs.google.com/forms/d/e/1FAIpQLSe2jncNAePKjP6USTHAMXmOw1npc4FqrVHAzDYzJNMLroRSrg/viewform?usp=pp_url&entry.729082094=Ondatrace+Delivery+Agents). Tell me what you tried and where it helped or got stuck. No sign-in. Email optional.
+
 ## Start with a concrete example
 
 In the [interactive demo](https://ondatrace.com/try/), a blocked API deliverable threatens a customer launch and downstream training. Conflicting launch dates require a management decision rather than an automatic schedule change.
