@@ -35,7 +35,7 @@ Your Claude does the reading and thinking. Ondatrace only keeps what Claude save
 If you have ten minutes sometime in the next couple of weeks, I'd love to hear how it's going: what helped, what was confusing, and what you wish it did. Just hit reply.
 
 Thanks again for being one of the first,
-Justin Scoville, PMP, PgMP
+Justin Scoville, PMP
 Founder, Ondatrace
 
 You're getting this because you created an Ondatrace Lite account at ondatrace.com.
@@ -117,7 +117,7 @@ HTML = """<!doctype html>
               <tr>
                 <td valign="middle" style="padding-right:14px;"><img src="https://ondatrace.com/img/email/compass-o.png" width="44" height="44" alt="Ondatrace" style="display:block;width:44px;height:44px;border:0;"></td>
                 <td valign="middle" style="border-left:2px solid #dcefeb;padding-left:14px;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;">
-                  <p style="margin:0;font-weight:700;font-size:16px;color:#12211e;">Justin Scoville, PMP, PgMP</p>
+                  <p style="margin:0;font-weight:700;font-size:16px;color:#12211e;">Justin Scoville, PMP</p>
                   <p style="margin:0;color:#5a6a64;font-size:14px;">Founder, Ondatrace</p>
                 </td>
               </tr>
