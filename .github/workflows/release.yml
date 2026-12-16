@@ -1,0 +1,54 @@
+name: Release
+
+# Publishes a GitHub release when a version tag (v*) is pushed.
+# Assets keep the same names every release so that
+# releases/latest/download/<name> links on ondatrace.com keep working.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build the source ZIP
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix=ondatrace-delivery-agents/ \
+            -o dist/ondatrace-delivery-agents-source.zip HEAD
+
+      - name: Fetch the shared-memory skill ZIP
+        run: |
+          curl -fsSL -o dist/ondatrace-shared-memory.zip \
+            https://raw.githubusercontent.com/jsconu/ondatrace-overview/master/ai-skills/shared-memory/ondatrace-shared-memory.zip
+          unzip -l dist/ondatrace-shared-memory.zip | grep -q 'ondatrace-shared-memory/SKILL.md'
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; nothing to publish."
+            exit 0
+          fi
+          cat > notes.md <<'NOTES'
+          Downloads for Ondatrace Delivery Agents.
+
+          - **ondatrace-shared-memory.zip**: the Claude skill (serverless, shared folder).
+          - **ondatrace-delivery-agents-source.zip**: the source code to self-host the MCP server.
+          NOTES
+          gh release create "$TAG" dist/*.zip \
+            --target "$GITHUB_SHA" \
+            --title "Ondatrace Delivery Agents ${TAG#v}" \
+            --notes-file notes.md \
+            --latest
