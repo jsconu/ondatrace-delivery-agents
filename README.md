@@ -1,5 +1,7 @@
 # Ondatrace Delivery Agents
 
+[![Ondatrace Delivery Agents filtered downloads](https://raw.githubusercontent.com/jsconu/Ondatrace-Overview/master/ai-skills/agents-downloads.svg)](https://github.com/jsconu/Ondatrace-Overview#ai-skill-downloads "GitHub file downloads with likely bulk tests excluded")
+
 **A shared brain for your team's deadlines.** Ondatrace Delivery Agents are open-source AI agents for PMOs, product operations and any team working toward a shared deadline. Updates from the tools your team already uses (Jira, Slack, email, meetings and more) build one memory of every commitment, decision and dependency. The agents read across that memory to find the hidden risks no single person can see, such as a slip mentioned in Slack that the plan in Jira hasn't caught up with, and they keep the evidence where the whole team can follow up.
 
 Looking for something you can use on your own, today, in the assistant you already have? See the companion [PMO Skills](https://github.com/jsconu/pmo-skills). The skills help one person in one conversation; Delivery Agents give a team shared memory over time.
