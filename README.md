@@ -2,26 +2,46 @@
 
 [![Ondatrace Delivery Agents filtered downloads](https://raw.githubusercontent.com/jsconu/Ondatrace-Overview/master/ai-skills/agents-downloads.svg)](https://github.com/jsconu/Ondatrace-Overview#ai-skill-downloads "GitHub file downloads with likely bulk tests excluded")
 
-**A shared brain for your team's deadlines.** Ondatrace Delivery Agents are open-source AI agents for PMOs, product operations and any team working toward a shared deadline. Updates from the tools your team already uses (Jira, Slack, email, meetings and more) build one memory of every commitment, decision and dependency. The agents read across that memory to find the hidden risks no single person can see, such as a slip mentioned in Slack that the plan in Jira hasn't caught up with, and they keep the evidence where the whole team can follow up.
+Ondatrace Delivery Agents help teams spot a slipped deadline in one project before it breaks a commitment in another. They bring together project updates, decisions and their sources so a PM can see what changed and who needs to act.
 
-Looking for something you can use on your own, today, in the assistant you already have? See the companion [PMO Skills](https://github.com/jsconu/pmo-skills). The skills help one person in one conversation; Delivery Agents give a team shared memory over time.
-
-- Shared-folder skill, hosted options and interactive demo: [ondatrace.com](https://ondatrace.com/#ondatrace), or [compare the three ways to use it](#three-ways-to-use-it)
-- **Hosted MCP access:** Email [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents) to arrange your workspace, hosting fees and connector setup. For your own server, see [Self-hosting](#self-hosting).
-- License: [GNU AGPL-3.0](LICENSE). If you run a modified version as a network service, you must offer its source to that service's users.
-- Privacy rules for anyone working on this code: [AGENTS.md](AGENTS.md)
-
-The Python package and some commands still use the original internal name `pmo_agents`.
-
-**Tried Delivery Agents?** [Share 30 seconds of feedback](https://docs.google.com/forms/d/e/1FAIpQLSe2jncNAePKjP6USTHAMXmOw1npc4FqrVHAzDYzJNMLroRSrg/viewform?usp=pp_url&entry.729082094=Ondatrace+Delivery+Agents). Tell me what you tried and where it helped or got stuck. No sign-in. Email optional.
+**[Try the interactive demo](https://ondatrace.com/try/)** · [Compare three setup options](#three-ways-to-use-it) · [Download the shared-folder skill](#download-and-set-up) · [Self-host](#self-hosting) · [Contribute](#contributing)
 
 ## Start with a concrete example
 
-In the [interactive demo](https://ondatrace.com/try/), a blocked API deliverable threatens a customer launch and downstream training. Conflicting launch dates require a management decision rather than an automatic schedule change.
+In the fictional sample week, Acme has been promised single sign-on in 14 days. The portal plan in Smartsheet is green. In Jira, the work it depends on moved from Sprint 23 to Sprint 25, which ends in 22 days.
+
+**What would you tell the customer?** Follow the evidence for ticket `PLAT-412`. The new sprint ends eight days after the promise. Before changing the customer date, ask engineering whether it can deliver sign-on earlier and identify who can approve a revised commitment.
+
+**Want to come back to this demo?** Click **☆ Star** [at the top of the repository](https://github.com/jsconu/ondatrace-delivery-agents) or bookmark this page. For release alerts, choose **Watch > Custom > Releases** on GitHub.
+
+## Three ways to use it
+
+Start with the **shared folder** if your team already uses Claude and SharePoint. Choose **hosted** if you want Ondatrace to operate the app, or **self-hosted** if your team needs to run it on your infrastructure. Working on your own? Try [PMO Skills](https://github.com/jsconu/pmo-skills).
+
+| | Shared-folder Delivery Agents | Hosted Delivery Agents | Self-hosted Delivery Agents |
+|---|---|---|---|
+| **Who it's for** | A PMO leader and their project managers | Your team | Your team, on your own servers |
+| **Why choose it** | You want shared project memory and portfolio views without a server, an Ondatrace account or IT work beyond a SharePoint site | You want the full product (server-run checks, alerts, roles enforced by the app, live dashboards) without running anything | Your data must stay on infrastructure you control, and you have someone to run it |
+| **What you do** | Everyone uploads one Claude skill; the leader follows a guided setup in SharePoint ([below](#shared-folder-delivery-agents-skill)) | Email [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents); we arrange hosting, provision your workspace and provide the MCP connector address and setup instructions | Run this repository and a PostgreSQL database yourself ([Self-hosting](#self-hosting)) |
+| **Shared team memory** | Yes, in Markdown files: each PM's context graph and the leader's portfolio graph | Yes | Yes |
+| **Who sees what** | Each PM sees only their own folder; the leader sees only what PMs approve to share. SharePoint permissions protect the folders; the skill's rules do the rest | Enforced by the app (Org Membership, Project Scope, leader takeaways) | Enforced by the app |
+| **What runs on its own** | Scheduled reviews through Claude's scheduled tasks: each PM's morning update and the leader's weekly collection. Anything saved or shared waits for that person's OK | Scheduled source checks, alerts and weekly drafts | Same as hosted, on your servers |
+| **Where your data lives** | Your SharePoint site, processed by your own Claude | Ondatrace's hosted service ([privacy notice](https://ondatrace.com/privacy/)) | Your own database and servers |
+| **Who runs updates, backups and security** | Your organization's SharePoint settings | Ondatrace | You |
+| **Cost** | Free skill (AGPL-3.0); your Claude and Microsoft 365 plans | Hosting requires a fee; email [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents) for pricing. The AI work runs on your own Claude plan | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
+
+The team options run in Claude. For the hosted and self-hosted apps, plan on a paid Claude subscription. For the shared-folder skill, check that your Claude plan includes custom skills and the Microsoft 365 connector.
+
+[Set up the shared folder](#download-and-set-up) · [Ask about hosting and fees](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents) · [Read the self-hosting guide](#self-hosting)
+
+## Product and architecture
+
+- License: [GNU AGPL-3.0](LICENSE). If you run a modified version as a network service, you must offer its source to that service's users.
+- Privacy rules for anyone working on this code: [AGENTS.md](AGENTS.md)
 
 | Capability | Where to inspect it |
 | --- | --- |
-| Agent behavior and evidence-backed decisions | [Source](src) · [Product and architecture](#product-and-architecture) |
+| Agent behavior and evidence-backed decisions | [Source](src) · [How the agents handle evidence](#management-loop) |
 | MCP integration and human approval boundaries | [MCP server](#mcp-server) |
 | Automated validation | [Tests](tests) · [CI workflows](.github/workflows) |
 | Evaluation and benchmarking | [Benchmarks](benchmarks) |
@@ -29,9 +49,7 @@ In the [interactive demo](https://ondatrace.com/try/), a blocked API deliverable
 
 The demo and evaluation fixtures illustrate intended behavior. They do not establish independent customer adoption, measured time savings or production reliability.
 
-## Product and architecture
-
-Ondatrace is not intended to replace Jira, Smartsheet, Monday or other systems of record. Its purpose is to provide **management intelligence across those systems**: preserve evidence, trace consequences across projects, identify disagreement, focus human attention and check the outcomes of decisions.
+Use your existing project tools to record work. Ondatrace compares those records across projects, highlights conflicting evidence and tracks what happens after a decision. Check [current integration limits](#scope) before planning a rollout.
 
 ### Source-first design
 
@@ -63,8 +81,6 @@ Outcome check
 
 **An LLM is not the authorization layer.** Models can interpret, explain, draft and recommend. Deterministic rules, organization and source access boundaries, action policy and explicit review govern consequential actions.
 
-The fictional demo connects Platform API → Customer Launch → Training & Enablement. It surfaces the downstream consequence of a blocked deliverable, conflicting launch-date evidence, the management decision needed and a prior decision whose outcome needs checking.
-
 [Product thesis](https://ondatrace.com/thesis/) · [Design decisions](https://ondatrace.com/decisions/) · [Architecture decision records](docs/adr)
 
 ### Product ownership and AI-assisted development
@@ -75,27 +91,11 @@ The goal is to demonstrate that AI can help teams make better operational decisi
 
 [How I build with AI coding agents](docs/AI_COLLABORATION.md)
 
-## Three ways to use it
-
-| | Shared-folder Delivery Agents | Hosted Delivery Agents | Self-hosted Delivery Agents |
-|---|---|---|---|
-| **Who it's for** | A PMO leader and their project managers | Your team | Your team, on your own servers |
-| **Why choose it** | You want shared project memory and portfolio views without a server, an Ondatrace account or IT work beyond a SharePoint site | You want the full product (server-run checks, alerts, roles enforced by the app, live dashboards) without running anything | Your data must stay on infrastructure you control, and you have someone to run it |
-| **What you do** | Everyone uploads one Claude skill; the leader follows a guided setup in SharePoint ([below](#shared-folder-delivery-agents-skill)) | Email [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents); we arrange hosting, provision your workspace and provide the MCP connector address and setup instructions | Run this repository and a PostgreSQL database yourself ([Self-hosting](#self-hosting)) |
-| **Shared team memory** | Yes, in Markdown files: each PM's context graph and the leader's portfolio graph | Yes | Yes |
-| **Who sees what** | Each PM sees only their own folder; the leader sees only what PMs approve to share. SharePoint permissions protect the folders; the skill's rules do the rest | Enforced by the app (Org Membership, Project Scope, leader takeaways) | Enforced by the app |
-| **What runs on its own** | Scheduled reviews through Claude's scheduled tasks: each PM's morning update and the leader's weekly collection. Anything saved or shared waits for that person's OK | Scheduled source checks, alerts and weekly drafts | Same as hosted, on your servers |
-| **Where your data lives** | Your SharePoint site, processed by your own Claude | Ondatrace's hosted service ([privacy notice](https://ondatrace.com/privacy/)) | Your own database and servers |
-| **Who runs updates, backups and security** | Your organization's SharePoint settings | Ondatrace | You |
-| **Cost** | Free skill (AGPL-3.0); your Claude and Microsoft 365 plans | Hosting requires a fee; email [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents) for pricing. The AI work runs on your own Claude plan | Free software (AGPL-3.0); you pay for your own hosting and AI usage |
-
-The team options run in Claude. The hosted and self-hosted apps need a paid Claude plan (Pro, Max, Team or Enterprise); for the shared-folder skill, check that your Claude plan includes custom skills and the Microsoft 365 connector.
-
-Not sure? Start with [PMO Skills](https://github.com/jsconu/pmo-skills) for yourself, or try the [interactive team demo](https://ondatrace.com/try/). Choose the shared-folder skill to try shared memory with your team without a server. Ask about hosting when you want roles enforced by the app, alerts and live dashboards. Self-host when your data must stay on infrastructure you control and you have someone to operate it.
-
 ## Shared-folder Delivery Agents skill
 
-[![Skills CLI — Install](https://img.shields.io/badge/Skills_CLI-Install-0d9488)](#shared-folder-delivery-agents-skill)
+[Go straight to Claude setup](#download-and-set-up)
+
+[![Skills CLI install](https://img.shields.io/badge/Skills_CLI-Install-0d9488)](https://github.com/vercel-labs/skills)
 
 The shared-folder skill's canonical source is in the [Ondatrace website repository](https://github.com/jsconu/Ondatrace-Overview/tree/master/ai-skills/shared-memory/ondatrace-shared-memory). For supported agent environments with Node.js, install it via the Skills CLI:
 
@@ -145,7 +145,7 @@ Ondatrace workspace/            leader only
 ### Download and set up
 
 1. Download [ondatrace-shared-memory.zip](https://ondatrace.com/ai-skills/shared-memory/ondatrace-shared-memory.zip) ([source](https://github.com/jsconu/Ondatrace-Overview/tree/master/ai-skills/shared-memory/ondatrace-shared-memory)).
-2. In Claude, go to **Customize > Skills > Create skill > Upload a skill** and turn it on. Your organization must allow custom skills.
+2. In Claude, open [Plugins](https://claude.ai/plugins), choose **Add > Upload plugin** and upload the ZIP as it is. If your sidebar shows **Customize**, use **Customize > Skills > + > Create skill > Upload a skill**. Enable the skill. Your organization must allow custom skills.
 3. Connect your organization's Microsoft 365 connector. Saving to SharePoint needs write tools turned on by your admin; without them, Claude gives you the text to paste in.
 4. **Leader:** start a new chat and say *"Set up Ondatrace shared memory for my PMO."* Claude walks you through it one step at a time:
    - the roster (who your PMs are and which projects they run) and the topics that must never go in any file;
@@ -268,6 +268,8 @@ part of the agents, such as the template store.
 [ondatrace@ondatrace.com](mailto:ondatrace@ondatrace.com).
 
 ## Developing locally
+
+The Python package and some commands still use the original internal name `pmo_agents`.
 
 The quickstart below is for working on the code itself, with demo data and tests.
 
@@ -661,9 +663,6 @@ cross-project findings, contradictions, proposed-change review, project health, 
 and bounded automation. Detailed backlog/schedule/resource views remain available when useful but
 are not the product's primary story.
 
-The hosted app is available by arrangement; email ondatrace@ondatrace.com for hosting inquiries. The product no longer exposes the archived gamification/merch
-experience.
-
 Integrations currently include supported Slack, Google/Microsoft calendar, email, docs, and the
 connector registry/MCP adapter. Operations include background jobs, LLM-call caps, credential
 encryption, Sentry integration, failure recording, and a pre-deployment check.
@@ -678,7 +677,15 @@ encryption, Sentry integration, failure recording, and a pre-deployment check.
 
 ## Contributing
 
-Issues and pull requests are welcome. Use only synthetic data in issues, tests, fixtures and benchmarks, and follow the privacy boundary in [AGENTS.md](AGENTS.md).
+**Tried Delivery Agents?** [Share 30 seconds of feedback](https://docs.google.com/forms/d/e/1FAIpQLSe2jncNAePKjP6USTHAMXmOw1npc4FqrVHAzDYzJNMLroRSrg/viewform?usp=pp_url&entry.729082094=Ondatrace+Delivery+Agents). Tell me what you tried and where it helped or got stuck. No sign-in. Email optional.
+
+[Report a problem or suggest a change](https://github.com/jsconu/ondatrace-delivery-agents/issues/new). Include what you expected, what happened and a small fictional example someone else can reproduce. For a security concern, use the [private reporting instructions](SECURITY.md).
+
+Use only synthetic data in feedback, issues, pull requests, tests and benchmarks. Leave out customer records, private messages, credentials and production logs. Read [the privacy rules](AGENTS.md) before changing the code.
+
+## Contributors
+
+Maintained by [Justin Scoville](https://github.com/jsconu). Thank you to everyone who tests a workflow, documents a setup step or contributes a fix. [See code and documentation contributors](https://github.com/jsconu/ondatrace-delivery-agents/graphs/contributors).
 
 ## License
 
