@@ -2,6 +2,7 @@
 import json
 import pytest
 import sentry_sdk
+from pmo_agents.observability import DATA_COLLECTION
 from sentry_sdk.transport import Transport
 
 from pmo_agents.telemetry_privacy import before_send, drop_transaction
@@ -69,17 +70,17 @@ def test_real_sdk_event_is_scrubbed_before_recording_transport():
                 if item.headers.get('type') == 'event':
                     self.events.append(item.payload.json)
     transport = Recording({'dsn': 'https://public@localhost/1'})
-    with sentry_sdk.init(dsn='https://public@localhost/1', transport=transport, before_send=before_send,
-                         send_default_pii=False, include_local_variables=False, max_request_body_size='never'):
-        with sentry_sdk.new_scope() as scope:
-            scope.set_user({'email': CANARY})
-            scope.set_extra('body', CANARY)
-            sentry_sdk.add_breadcrumb(message=CANARY)
-            try:
-                raise ValueError(CANARY)
-            except ValueError:
-                sentry_sdk.capture_exception()
-            sentry_sdk.flush()
+    sentry_sdk.init(dsn='https://public@localhost/1', transport=transport, before_send=before_send,
+                    data_collection=DATA_COLLECTION, max_request_body_size='never')
+    with sentry_sdk.new_scope() as scope:
+        scope.set_user({'email': CANARY})
+        scope.set_extra('body', CANARY)
+        sentry_sdk.add_breadcrumb(message=CANARY)
+        try:
+            raise ValueError(CANARY)
+        except ValueError:
+            sentry_sdk.capture_exception()
+        sentry_sdk.flush()
     assert len(transport.events) == 1
     assert CANARY not in json.dumps(transport.events)
     assert transport.events[0]['exception']['values'][0]['type'] == 'ValueError'
@@ -167,16 +168,28 @@ def test_a_failing_mcp_tool_reports_its_request_id_to_sentry_and_the_audit_trail
     monkeypatch.setattr(mcp_server, 'list_projects', lambda *a, **k: (_ for _ in ()).throw(RuntimeError(CANARY)))
     server = build_server(connect=connect, identity=lambda: (org_id, member_id, frozenset({'read'})))
     transport = Recording({'dsn': 'https://public@localhost/1'})
-    with sentry_sdk.init(dsn='https://public@localhost/1', transport=transport, before_send=before_send,
-                         send_default_pii=False, include_local_variables=False, max_request_body_size='never'):
-        with sentry_sdk.new_scope():
-            try:
-                asyncio.run(server.call_tool('list_projects', {}))
-            except Exception as exc:  # the tool raised; the SDK wraps it for the caller
-                sentry_sdk.capture_exception(exc.__cause__ or exc)
-            sentry_sdk.flush()
+    sentry_sdk.init(dsn='https://public@localhost/1', transport=transport, before_send=before_send,
+                    data_collection=DATA_COLLECTION, max_request_body_size='never')
+    with sentry_sdk.new_scope():
+        try:
+            asyncio.run(server.call_tool('list_projects', {}))
+        except Exception as exc:  # the tool raised; the SDK wraps it for the caller
+            sentry_sdk.capture_exception(exc.__cause__ or exc)
+        sentry_sdk.flush()
     (event,) = transport.events
     audit = pg_conn.execute("SELECT request_id, outcome FROM mcp_audit_events").fetchone()
     assert audit['outcome'] == 'failed'
     assert event['tags']['mcp_request_id'] == str(audit['request_id']) and event['tags']['mcp_tool'] == 'list_projects'
     assert CANARY not in json.dumps(event)
+
+
+def test_sentry_collection_rejects_private_data_at_source():
+    sentry_sdk.init(dsn=None, data_collection=DATA_COLLECTION)
+    policy = sentry_sdk.get_client().options["data_collection"]
+    assert not policy["user_info"] and not policy["stack_frame_variables"]
+    assert not policy["database_query_data"] and not policy["queues"]
+    assert policy["http_bodies"] == []
+    assert policy["http_headers"]["request"]["mode"] == "off"
+    assert policy["cookies"]["mode"] == policy["url_query_params"]["mode"] == "off"
+    for category in ("gen_ai", "mcp", "graphql"):
+        assert not any(policy[category].values())

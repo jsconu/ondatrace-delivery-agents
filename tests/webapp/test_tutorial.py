@@ -7,7 +7,7 @@ def test_guest_can_open_the_tutorial(anon_client, pg_conn):
     assert resp.status_code == 200
     assert "Tutorial · practice data" in resp.text
     assert "Find the impact" in resp.text and "Return to the decision" in resp.text
-    assert "See pricing" in resp.text
+    assert 'href="https://ondatrace.com/#consulting">Ask about setup and pricing</a>' in resp.text
     assert pg_conn.execute("SELECT count(*) AS n FROM projects").fetchone()["n"] == before
 
 

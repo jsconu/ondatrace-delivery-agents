@@ -24,17 +24,32 @@ from pmo_agents.config import settings
 from pmo_agents.telemetry_privacy import before_send, drop_transaction, ContentFreeTransport
 
 
+# Sentry 3 collects several categories independently. Deny them before
+# instrumentation and retain the existing allowlist at the transport boundary.
+DATA_COLLECTION = {
+    "user_info": False, "cookies": {"mode": "off"},
+    "http_headers": {"request": {"mode": "off"}}, "http_bodies": [],
+    "url_query_params": {"mode": "off"},
+    "graphql": {"document": False, "variables": False},
+    "gen_ai": {"inputs": False, "outputs": False},
+    "mcp": {"inputs": False, "outputs": False},
+    "database_query_data": False, "queues": False,
+    "stack_frame_variables": False, "frame_context_lines": 0,
+}
+
+
 def init_sentry(component: str) -> None:
     """component: a short tag identifying which process this is (e.g. "webapp", "cli:risk_agent")
     -- set as a Sentry tag so a crash from the Digest Agent's scheduled cron run is distinguishable
     from a Risk Agent scan or a web request in the same Sentry project, without needing a separate
     Sentry project per process."""
     sentry_sdk.init(
-        dsn=settings.sentry_dsn, environment=settings.app_env, send_default_pii=False,
-        include_local_variables=False, max_request_body_size="never",
-        before_send=before_send, before_send_transaction=drop_transaction,
-        traces_sample_rate=0.0, profiles_sample_rate=0.0, auto_session_tracking=False,
-        enable_logs=False, transport=ContentFreeTransport,
+        dsn=settings.sentry_dsn, environment=settings.app_env, data_collection=DATA_COLLECTION,
+        max_request_body_size="never",
+        before_send=before_send, before_send_span=drop_transaction,
+        before_send_log=drop_transaction, before_send_metric=drop_transaction,
+        traces_sample_rate=0.0, profile_session_sample_rate=0.0, auto_session_tracking=False,
+        send_client_reports=False, trace_propagation_targets=[], transport=ContentFreeTransport,
     )
     sentry_sdk.set_tag("component", component)
 

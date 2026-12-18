@@ -18,6 +18,7 @@ import sentry_sdk
 
 from pmo_agents.observability import init_sentry
 from pmo_agents.telemetry_privacy import before_send, drop_transaction, ContentFreeTransport
+from pmo_agents.observability import DATA_COLLECTION
 
 
 def test_init_sentry_configures_dsn_environment_and_tags_the_component(monkeypatch):
@@ -30,11 +31,12 @@ def test_init_sentry_configures_dsn_environment_and_tags_the_component(monkeypat
     init_sentry("cli:risk_agent")
 
     assert calls["init"] == {
-        "dsn": "https://fake@example.com/1", "environment": "test", "send_default_pii": False,
-        "include_local_variables": False, "max_request_body_size": "never",
-        "before_send": before_send, "before_send_transaction": drop_transaction,
-        "traces_sample_rate": 0.0, "profiles_sample_rate": 0.0, "auto_session_tracking": False,
-        "enable_logs": False, "transport": ContentFreeTransport,
+        "dsn": "https://fake@example.com/1", "environment": "test", "data_collection": DATA_COLLECTION,
+        "max_request_body_size": "never",
+        "before_send": before_send, "before_send_span": drop_transaction,
+        "traces_sample_rate": 0.0, "profile_session_sample_rate": 0.0, "auto_session_tracking": False,
+        "before_send_log": drop_transaction, "before_send_metric": drop_transaction,
+        "send_client_reports": False, "trace_propagation_targets": [], "transport": ContentFreeTransport,
     }
     assert calls["tag"] == ("component", "cli:risk_agent")
 
@@ -68,7 +70,7 @@ def test_a_real_uncaught_crash_in_a_cli_process_is_captured_with_no_extra_wrappi
             transport = RecordingTransport({{"dsn": "https://public@localhost/1"}})
             sentry_sdk.init(
                 dsn="https://public@localhost/1", environment="test",
-                send_default_pii=False, transport=transport,
+                data_collection={{"user_info": False}}, transport=transport,
             )
             sentry_sdk.set_tag("component", "cli:test_script")
 
@@ -131,7 +133,7 @@ def test_a_deliberate_systemexit_is_never_reported_as_a_crash(tmp_path):
             transport = RecordingTransport({{"dsn": "https://public@localhost/1"}})
             sentry_sdk.init(
                 dsn="https://public@localhost/1", environment="test",
-                send_default_pii=False, transport=transport,
+                data_collection={{"user_info": False}}, transport=transport,
             )
 
             @atexit.register
