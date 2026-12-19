@@ -1,0 +1,15 @@
+{
+  "name": "ondatrace-delivery-agents",
+  "displayName": "Ondatrace Delivery Agents",
+  "version": "0.1.0",
+  "description": "Shared project memory for a PMO, kept in your own SharePoint folders. Each project manager approves what the leader sees. Claude compares plans, tickets and notes and points out where dates disagree. Writes files to the folders you choose. Sends no messages, deletes nothing and doesn't change who has access.",
+  "author": {
+    "name": "Ondatrace",
+    "url": "https://ondatrace.com"
+  },
+  "homepage": "https://ondatrace.com/#ondatrace",
+  "repository": "https://github.com/jsconu/ondatrace-delivery-agents",
+  "license": "AGPL-3.0-only",
+  "privacyPolicyUrl": "https://github.com/jsconu/ondatrace-delivery-agents/blob/main/plugin/PRIVACY.md",
+  "keywords": ["project-management", "pmo", "shared-memory", "portfolio", "sharepoint"]
+}

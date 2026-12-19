@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+    Ondatrace · Delivery
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0c121c;
+      color: #eff4fc;
+      font: 15px/1.5 system-ui;
+      color-scheme: dark;
+      display: grid;
+      grid-template-columns: 212px 1fr;
+      min-height: 100vh;
+    }
+    aside,
+    article,
+    dialog {
+      background: #131d2b;
+      border: 1px solid #293748;
+    }
+    aside {
+      padding: 26px 14px;
+    }
+    strong {
+      font-size: 20px;
+      letter-spacing: -0.8px;
+      display: block;
+      margin: 0 10px 30px;
+    }
+    b,
+    summary {
+      color: #68dfca;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      padding: 8px 12px;
+      border: 1px solid #36485e;
+      background: #19263a;
+      border-radius: 8px;
+      max-width: 100%;
+    }
+    button,
+    summary {
+      cursor: pointer;
+    }
+    button:hover,
+    button:focus-visible {
+      border-color: #68dfca;
+      background: #21364a;
+    }
+    nav button {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      background: none;
+      border-color: transparent;
+      color: #bbcadc;
+      margin-bottom: 4px;
+    }
+    nav [aria-current="true"] {
+      background: #193940;
+      color: #7ce5cf;
+    }
+    .primary {
+      background: #75e4cc;
+      color: #09252a;
+      font-weight: 650;
+    }
+    .primary:hover,
+    .primary:focus {
+      background: #a3f5e4;
+    }
+    main {
+      padding: 32px clamp(16px, 4vw, 68px);
+      min-width: 0;
+      max-width: 1250px;
+      width: 100%;
+      margin: auto;
+      margin-top: 0;
+    }
+    header,
+    .line,
+    form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+    }
+    h1 {
+      font-size: 32px;
+      letter-spacing: -1px;
+      margin: 4px 0;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 6px 0;
+    }
+    small,
+    p,
+    label,
+    footer {
+      color: #afc1d6;
+    }
+    article,
+    dialog {
+      border-radius: 14px;
+      padding: 18px;
+      margin: 12px 0;
+      overflow-wrap: anywhere;
+    }
+    article p {
+      white-space: pre-wrap;
+      margin: 6px 0 15px;
+    }
+    article button,
+    article select {
+      font-size: 14px;
+    }
+    details {
+      margin: 15px 0;
+    }
+    summary {
+      padding: 6px 0;
+      font-weight: 600;
+    }
+    dialog {
+      margin: auto;
+      width: min(480px, 94vw);
+      max-height: 90vh;
+    }
+    dialog::backdrop {
+      background: #000a;
+    }
+    label {
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+    }
+    form label,
+    textarea {
+      width: 100%;
+    }
+    footer {
+      margin-top: 28px;
+      border-top: 1px solid #293748;
+      padding: 16px 0;
+      font-size: 13px;
+    }
+    #filters {
+      margin: 22px 0;
+    }
+    .warn {
+      color: #f6c78b;
+    }
+    @media (max-width: 740px) {
+      body {
+        grid-template-columns: 116px 1fr;
+      }
+      aside {
+        padding: 14px 3px;
+      }
+      strong {
+        font-size: 16px;
+        margin: 6px 3px 24px;
+      }
+      nav button {
+        font-size: 13px;
+        padding: 9px 3px;
+      }
+      nav span {
+        display: none;
+      }
+      main {
+        padding: 14px 9px;
+      }
+      article {
+        padding: 11px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      label {
+        max-width: 100%;
+      }
+    }
+  </style>
+  <aside>
+    <strong><b>◈</b> Ondatrace</strong>
+    <nav aria-label="Workspace"></nav>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <small id="stamp"></small>
+        <h1></h1>
+      </div>
+      <button class="primary" id="review">Review changes</button>
+    </header>
+    <small aria-live="polite" id="notice"></small>
+    <div id="filters" class="line"></div>
+    <section></section>
+    <footer></footer>
+  </main>
+  <dialog><form></form></dialog>
+  <script type="application/json" id="data">
+    {
+      "asOf": "Dec 17, 2026 · 9 AM MT · Demo",
+      "coverage": "Fictional projects only · No external connections",
+      "rules": ["Flag dependencies that need an owner."],
+      "sections": [
+        { "title": "Atlas", "text": "At risk · Vendor approval pending." },
+        { "title": "Orion", "text": "On track · Rehearsal scheduled." }
+      ],
+      "items": [
+        {
+          "id": "A-1",
+          "title": "Confirm vendor access",
+          "detail": "Reported · Approval is still pending. Check with the vendor before testing.",
+          "project": "Atlas",
+          "owner": "Morgan",
+          "due": "2026-12-18",
+          "views": ["Daily", "Tasks", "Risks", "Suggestions", "Dependencies"],
+          "state": "Active",
+          "until": "",
+          "changed": "2026-12-17"
+        },
+        {
+          "id": "A-2",
+          "title": "Run launch rehearsal",
+          "detail": "Confirmed · Walk through recovery with the release team.",
+          "project": "Orion",
+          "owner": "Sam",
+          "due": "2026-12-19",
+          "views": ["Daily", "Tasks", "Schedule"],
+          "state": "Active",
+          "until": "",
+          "changed": "2026-12-17"
+        },
+        {
+          "id": "A-3",
+          "title": "Select backup reviewer",
+          "detail": "Inferred · Two reviews overlap. Confirm availability.",
+          "project": "Atlas",
+          "owner": "Jordan",
+          "due": "2026-12-20",
+          "views": ["Daily", "Decisions", "Suggestions", "Risks"],
+          "state": "Active",
+          "until": "",
+          "changed": "2026-12-17"
+        },
+        {
+          "id": "A-4",
+          "title": "Review training plan",
+          "detail": "Confirmed · Materials received.",
+          "project": "Orion",
+          "owner": "Kai",
+          "due": "2026-12-21",
+          "views": ["Tasks", "Daily"],
+          "state": "Completed",
+          "until": "",
+          "changed": "2026-12-17"
+        }
+      ],
+      "events": [
+        {
+          "id": "A-4",
+          "title": "Review training plan",
+          "project": "Orion",
+          "date": "2026-12-15",
+          "state": "Completed",
+          "reason": "Materials received"
+        },
+        {
+          "id": "A-4",
+          "title": "Review training plan",
+          "project": "Orion",
+          "date": "2026-11-04",
+          "state": "Delayed",
+          "reason": "Awaiting materials"
+        }
+      ]
+    }
+  </script>
+  <script>
+    const q = (s) => document.querySelector(s),
+      data = JSON.parse(q("#data").textContent),
+      items = data.items,
+      events = (data.events || []).sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+      changes = [],
+      tabs = [
+        "Daily",
+        "Tasks",
+        "Suggestions",
+        "Schedule",
+        "Risks",
+        "Decisions",
+        "Dependencies",
+        "Delayed",
+        "History",
+        "Overview",
+        "Settings",
+      ],
+      panel = q("section"),
+      modal = q("dialog"),
+      form = q("form");
+    let page = "Daily",
+      project = "",
+      from = "",
+      to = "",
+      limit = 50,
+      openMonths = new Set();
+    const today = () => {
+        let d = new Date();
+        return new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      },
+      projects = (x) => x.project.split(",").map((s) => s.trim()),
+      matches = (x) => !project || projects(x).includes(project);
+    function el(parent, tag, str = "", cls = "") {
+      let n = document.createElement(tag);
+      n.textContent = str;
+      n.className = cls;
+      parent.append(n);
+      return n;
+    }
+    function btn(p, str, fn, cls = "") {
+      let n = el(p, "button", str, cls);
+      n.type = "button";
+      n.onclick = fn;
+      return n;
+    }
+    function field(p, name, type, value = "", choices = []) {
+      let l = el(p, "label", name),
+        n = el(l, type === "select" ? "select" : type === "textarea" ? "textarea" : "input");
+      if (n.tagName === "INPUT") n.type = type;
+      for (let a of choices) n.add(new Option(a[0], a[1]));
+      n.value = value;
+      if (p === form) controls.push(n);
+      return n;
+    }
+    function popup(title) {
+      controls = [];
+      editing = null;
+      form.replaceChildren();
+      el(form, "h2", title);
+      modal.showModal();
+    }
+    function submit(title, fn) {
+      let n = el(form, "button", title, "primary");
+      n.type = "submit";
+      btn(form, "Cancel", () => {
+        discardForm();
+        modal.close();
+      });
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        if (fn() === false) return;
+        discardForm();
+        modal.close();
+        render();
+      };
+    }
+    function record(x, patch, reason) {
+      let date = today();
+      changes.push({ id: x.id, project: x.project, patch, reason, date });
+      applyChange(x, patch, reason, date);
+      render();
+    }
+    function edit(x) {
+      popup("Edit · " + x.id);
+      track("edit", x.id);
+      let t = field(form, "Title", "text", x.title),
+        o = field(form, "Owner", "text", x.owner || ""),
+        d = field(form, "Due date", "date", x.due || ""),
+        a = field(form, "Details", "textarea", x.detail || "");
+      a.rows = 5;
+      t.required = true;
+      t.pattern = ".*\\S.*";
+      submit("Apply changes", () =>
+        record(x, { title: t.value.trim(), owner: o.value, due: d.value, detail: a.value }, "Edit"),
+      );
+    }
+    const outcomes = {
+      Complete: "Completed",
+      Dismiss: "Dismissed",
+      Ignore: "Ignored",
+      Remove: "Removed",
+      Delay: "Delayed",
+      Restore: "Active",
+      "Resume now": "Active",
+    };
+    function action(x, key) {
+      popup(key + " · " + x.id);
+      track(key, x.id);
+      el(form, "p", x.title);
+      let until;
+      if (key === "Delay") {
+        until = field(form, "Show again on", "date");
+        until.required = true;
+        until.min = today();
+        until.oninput = () => until.setCustomValidity(until.value <= today() ? "Choose a future day" : "");
+      }
+      let why = field(form, "Reason or evidence (optional)", "text");
+      submit(key, () => {
+        if (until && until.value <= today()) return false;
+        record(x, { state: outcomes[key], until: until?.value || "" }, why.value || key);
+      });
+    }
+    const archived = (x) => ["Completed", "Dismissed", "Ignored", "Removed"].includes(x.state),
+      held = (x) => x.state === "Delayed" && x.until > today(),
+      visible = (x, p) =>
+        matches(x) &&
+        !archived(x) &&
+        (p === "Delayed" ? held(x) : !held(x) && (x.views.includes(p) || (p === "Schedule" && x.due)));
+    function card(p, x) {
+      let c = el(p, "article");
+      el(c, "b", x.project + "  /  " + x.id);
+      el(c, "h2", x.title);
+      el(
+        c,
+        "small",
+        [x.owner, x.due && "Due " + x.due, held(x) && "Returns " + x.until].filter(Boolean).join("  ·  "),
+      );
+      el(c, "p", x.detail);
+      let bar = el(c, "div", "", "line");
+      btn(bar, "Edit", () => edit(x));
+      for (let key of [held(x) ? "Resume now" : "Complete", "Delay", "Dismiss", "Ignore", "Remove"])
+        btn(bar, key, () => action(x, key));
+    }
+    function historyRows() {
+      return events
+        .filter(
+          (e) => matches(e) && (!from || (e.date && e.date >= from)) && (!to || (e.date && e.date <= to)),
+        )
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    }
+    function historyView() {
+      let rows = historyRows(),
+        byId = new Map(items.map((x) => [x.id, x])),
+        latest = new Map();
+      for (let e of events) if (!latest.has(e.id)) latest.set(e.id, e);
+      if (from && to && from > to) return el(panel, "p", "Choose an end date on or after the start date.");
+      if (!rows.length) return el(panel, "p", "No history for this selection.");
+      let groups = Map.groupBy(rows, (e) => e.date?.slice(0, 7) || "Undated");
+      for (let [month, list] of groups) {
+        let g = el(panel, "details");
+        g.open =
+          openMonths.has(month) || (!openMonths.has("-" + month) && month === groups.keys().next().value);
+        el(
+          g,
+          "summary",
+          (month === "Undated"
+            ? month
+            : new Date(month + "-01T12:00").toLocaleDateString("en-US", { month: "long", year: "numeric" })) +
+            " · " +
+            list.length,
+        );
+        let count = 0;
+        function more() {
+          for (let e of list.slice(count, count + 40)) {
+            let c = el(g, "article"),
+              x = byId.get(e.id);
+            el(c, "b", e.state + " · " + (e.date || "Undated"));
+            el(c, "h2", e.title);
+            el(c, "p", [e.project, e.id, e.reason].filter(Boolean).join(" · "));
+            if (x && latest.get(e.id) === e && archived(x))
+              btn(c, "Restore", () => {
+                openMonths.delete("-" + month);
+                openMonths.add(month);
+                action(x, "Restore");
+              });
+            count++;
+          }
+          if (count < list.length) {
+            let n = btn(g, "Show more", () => {
+              n.remove();
+              more();
+            });
+          }
+        }
+        if (g.open) more();
+        g.ontoggle = () => {
+          if (g.open && !count) more();
+          if (!g.isConnected) return;
+          const k = g.open ? month : "-" + month;
+          if (!openMonths.has(k)) {
+            openMonths.delete(g.open ? "-" + month : month);
+            openMonths.add(k);
+            persist();
+          }
+        };
+      }
+    }
+    function addRule() {
+      popup("Add working rule");
+      track("rule");
+      let rule = field(form, "Rule", "textarea"),
+        scope = field(form, "Applies to", "text", "All projects");
+      rule.required = scope.required = true;
+      submit("Add rule", () => {
+        if (!rule.value.trim() || !scope.value.trim()) return false;
+        changes.push({ action: "Propose rule", rule: rule.value.trim(), scope: scope.value.trim() });
+        data.rules.push(rule.value + " · " + scope.value + " (pending)");
+      });
+    }
+    function settings() {
+      btn(panel, "+ Add rule", addRule, "primary");
+      el(
+        panel,
+        "p",
+        "Autosave keeps edits and unfinished forms in this snapshot. Review changes to transfer them to Claude.",
+      );
+      btn(panel, "Clear saved changes", clearSaved);
+      for (let r of data.rules) el(panel, "article", r);
+    }
+    function render() {
+      q("h1").textContent = page;
+      q("#stamp").textContent = "As of " + data.asOf;
+      q("footer").textContent = data.coverage;
+      let nav = q("nav"),
+        f = q("#filters");
+      nav.replaceChildren();
+      panel.replaceChildren();
+      f.replaceChildren();
+      for (let p of tabs) {
+        let n = btn(nav, p, () => {
+          page = p;
+          render();
+          persist();
+        });
+        n.setAttribute("aria-current", String(page === p));
+        if (!["Settings", "Overview", "History"].includes(p))
+          el(n, "span", items.filter((x) => visible(x, p)).length);
+      }
+      if (page === "Settings") return settings();
+      if (page === "Overview") {
+        el(panel, "p", "Original snapshot · Refresh after saving.");
+        for (let s of data.sections) {
+          let c = el(panel, "article");
+          el(c, "h2", s.title);
+          el(c, "p", s.text);
+        }
+        return;
+      }
+      let select = field(f, "Project", "select", project, [
+        ["All projects", ""],
+        ...[...new Set([...items, ...events].flatMap(projects))].sort().map((a) => [a, a]),
+      ]);
+      select.onchange = () => {
+        project = select.value;
+        render();
+        persist();
+      };
+      if (page === "History") {
+        let a = field(f, "From", "date", from),
+          b = field(f, "Through", "date", to);
+        a.onchange = () => {
+          from = a.value;
+          render();
+          persist();
+        };
+        b.onchange = () => {
+          to = b.value;
+          render();
+          persist();
+        };
+        btn(f, "Clear filters", () => {
+          project = from = to = "";
+          render();
+          persist();
+        });
+        return historyView();
+      }
+      let rows = items.filter((x) => visible(x, page));
+      if (page === "Schedule" || page === "Delayed") {
+        let k = page === "Schedule" ? "due" : "until";
+        rows.sort((a, b) => (a[k] || "9999").localeCompare(b[k] || "9999"));
+      }
+      if (!rows.length) el(panel, "p", "No items for this selection.");
+      for (let x of rows) card(panel, x);
+    }
+    q("#review").onclick = () => {
+      if (!ready) return;
+      popup("Review changes");
+      el(
+        form,
+        "p",
+        "Copy this draft into the original Claude chat. Ask Claude to check the current files and preview the changes for approval. Nothing has been saved to SharePoint.",
+      );
+      let a = field(form, "Draft changes", "textarea", JSON.stringify({ asOf: data.asOf, changes }, null, 2));
+      a.readOnly = true;
+      a.rows = 12;
+      btn(form, "Copy draft", async () => {
+        a.select();
+        try {
+          await navigator.clipboard.writeText(a.value);
+          el(form, "small", "Copied");
+        } catch {
+          el(form, "small", "Text selected. Use Ctrl+C or ⌘C.");
+        }
+      });
+      btn(form, "Close", () => modal.close());
+      form.onsubmit = (e) => e.preventDefault();
+    };
+    document.addEventListener("visibilitychange", () => {
+      if (ready && !document.hidden && !modal.open) render();
+    });
+    setInterval(() => {
+      if (
+        ready &&
+        !modal.open &&
+        items.some((x) => x.state === "Delayed" && x.until <= today() && x.until > lastDay)
+      ) {
+        lastDay = today();
+        render();
+      }
+    }, 60000);
+    let lastDay = today();
+
+    // Store only this snapshot's edits and view preferences. Never use shared storage.
+    let draft = null,
+      editing = null,
+      controls = [],
+      ready = false,
+      lastRaw = null,
+      queue = Promise.resolve(),
+      ticket = 0,
+      blocked = false;
+    const host =
+      globalThis.storage?.get && globalThis.storage?.set && globalThis.storage?.list
+        ? globalThis.storage
+        : null;
+    const source = q("#data").textContent;
+    let hash = 2166136261;
+    for (let i = 0; i < source.length; i++) hash = Math.imul(hash ^ source.charCodeAt(i), 16777619);
+    const key = "ondatrace:v2:" + hash.toString(36) + ":" + source.length;
+    const statusEl = q("#notice");
+    function report(message, warn = false) {
+      statusEl.textContent = message + " · " + changes.length + " pending for SharePoint";
+      statusEl.className = warn ? "warn" : "";
+      if (editing && q("#formStatus")) q("#formStatus").textContent = statusEl.textContent;
+    }
+    function fail(err) {
+      if (err?.message === "conflict") blocked = true;
+      report(
+        blocked
+          ? "Another copy changed. Copy your changes before reloading."
+          : "Autosave unavailable. Keep this open and copy changes.",
+        true,
+      );
+    }
+    function snapshot() {
+      return JSON.stringify({ version: 2, page, project, from, to, months: [...openMonths], changes, draft });
+    }
+    function saved() {
+      report(
+        (draft ? "Unfinished form saved" : "Saved") +
+          (host ? " in personal artifact storage" : " in this browser") +
+          " at " +
+          new Date().toLocaleTimeString(),
+      );
+    }
+    function persist() {
+      if (!ready || blocked) return;
+      const raw = snapshot();
+      if (!host) {
+        try {
+          if (localStorage.getItem(key) !== lastRaw) throw Error("conflict");
+          if (raw !== lastRaw) localStorage.setItem(key, raw);
+          lastRaw = raw;
+          saved();
+        } catch (e) {
+          fail(e);
+        }
+        return;
+      }
+      const id = ++ticket;
+      report("Saving…");
+      queue = queue
+        .then(async () => {
+          if (id !== ticket || blocked) return;
+          if ((await readHost()) !== lastRaw) throw Error("conflict");
+          if (raw !== lastRaw && !(await host.set(key, raw, false))) throw Error("storage");
+          lastRaw = raw;
+          if (id === ticket) saved();
+        })
+        .catch(fail);
+    }
+    async function readHost() {
+      const list = await host.list(key, false);
+      if (!Array.isArray(list?.keys)) throw Error("storage");
+      if (!list.keys.includes(key)) return null;
+      const result = await host.get(key, false);
+      if (typeof result?.value !== "string") throw Error("storage");
+      return result.value;
+    }
+    function restoreSaved(raw) {
+      const s = JSON.parse(raw);
+      if (s.version !== 2 || !tabs.includes(s.page) || !Array.isArray(s.changes) || !Array.isArray(s.months))
+        throw Error("conflict");
+      const map = new Map(items.map((x) => [x.id, x]));
+      for (const c of s.changes) {
+        if (c.action === "Propose rule") {
+          if (typeof c.rule !== "string" || typeof c.scope !== "string") throw Error("conflict");
+          continue;
+        }
+        if (
+          !map.has(c.id) ||
+          map.get(c.id).project !== c.project ||
+          !c.patch ||
+          Object.entries(c.patch).some(
+            ([k, v]) =>
+              !["title", "owner", "due", "detail", "state", "until"].includes(k) || typeof v !== "string",
+          )
+        )
+          throw Error("conflict");
+      }
+      for (const c of s.changes) {
+        if (c.action === "Propose rule") data.rules.push(c.rule + " · " + c.scope + " (pending)");
+        else applyChange(map.get(c.id), c.patch, c.reason, c.date);
+        changes.push(c);
+      }
+      page = s.page;
+      project = s.project;
+      from = s.from;
+      to = s.to;
+      openMonths = new Set(s.months);
+      draft = s.draft;
+    }
+    function resumeForm() {
+      if (!draft) return;
+      const { kind, id, values } = draft,
+        x = items.find((i) => i.id === id);
+      if (kind === "rule") addRule();
+      else if (kind === "edit" && x) edit(x);
+      else if (Object.hasOwn(outcomes, kind) && x) action(x, kind);
+      else return;
+      controls.forEach((c, i) => (c.value = values[i] ?? c.value));
+    }
+    function track(kind, id = null) {
+      editing = { kind, id };
+      el(form, "small").id = "formStatus";
+    }
+    form.oninput = () => {
+      if (editing) {
+        draft = { ...editing, values: controls.map((n) => n.value) };
+        persist();
+      }
+    };
+    function discardForm() {
+      draft = null;
+      editing = null;
+      persist();
+    }
+    modal.oncancel = () => {
+      if (editing) discardForm();
+    };
+    function clearSaved() {
+      if (
+        !confirm(
+          "Discard all local changes and unfinished edits for this snapshot? SharePoint will be unchanged.",
+        )
+      )
+        return;
+      queue = queue
+        .then(async () => {
+          if ((host ? await readHost() : localStorage.getItem(key)) !== lastRaw) throw Error("conflict");
+          if (host) {
+            if (lastRaw && !(await host.delete(key, false))) throw Error("storage");
+          } else localStorage.removeItem(key);
+          ready = false;
+          location.reload();
+        })
+        .catch(fail);
+    }
+    async function boot() {
+      let error;
+      try {
+        const raw = host ? await readHost() : localStorage.getItem(key);
+        if (raw !== null) restoreSaved(raw);
+        lastRaw = raw;
+      } catch (e) {
+        error = e;
+      }
+      render();
+      resumeForm();
+      ready = true;
+      if (error) fail(error);
+      else report(lastRaw ? "Recovered saved changes and preferences" : "Autosave ready");
+    }
+    function applyChange(x, patch, reason, date) {
+      Object.assign(x, patch, { changed: date });
+      if (patch.state)
+        events.unshift({ id: x.id, project: x.project, title: x.title, state: patch.state, date, reason });
+    }
+
+    boot();
+  </script>
+</html>
