@@ -4,7 +4,7 @@ This covers the Ondatrace Delivery Agents plugin. Last updated December 19, 2026
 
 **Ondatrace receives nothing.** The plugin has no server, account, analytics or tracking. It makes no network connections of its own.
 
-**What it stores.** The plugin saves ordinary text files in the SharePoint workspace you choose. They hold the roster (names, work emails and projects), workspace settings, each project manager's project record, the items they approved for the leader, the leader's portfolio record, and notes. A project record can include short quotes from sources that project manager can read, the working preferences they approved, and corrections they made. Edits made in a dashboard are kept in that person's browser or Claude's personal artifact storage until they clear them.
+**What it stores.** The plugin saves ordinary text files in the SharePoint workspace you choose. They hold the roster (names, work emails and projects), workspace settings, each project manager's project record, the items they approved for the leader, the leader's portfolio record, and notes. A project record can include short quotes from sources that project manager can read, the working preferences they approved, and corrections they made.
 
 **What it uses.** Only the workspace folders, the sources you list and what you paste. Its instructions tell Claude not to search the rest of your files, mail or chats, and to leave out HR, pay, health, legal and personal topics. If you ask for industry news, Claude searches the web using the topics you give it.
 

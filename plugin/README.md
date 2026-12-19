@@ -23,12 +23,12 @@ Start with the practice run. It uses fictional projects and checks that your fol
 
 ## What it reads, writes and searches
 
-The plugin is one skill made of written instructions, plus an HTML page Claude fills in when you ask for a dashboard. It installs nothing and has no hooks, server or background jobs.
+The plugin is one skill made only of written instructions. It contains no code, installs nothing and has no hooks, server or background jobs.
 
 - **Reads** the workspace folders and the sources you list, through connectors you've already set up. When it works for the leader, its instructions tell it to read only what project managers have shared.
 - **Writes** Markdown files in the workspace: the roster, settings, each project manager's record and shared items, the leader's portfolio record and notes. It can create those folders if you ask. Claude shows you a change before saving it. The exception is a direct instruction about your own private file, such as "delay A-4 until Friday", which it saves and then confirms.
 - **Shares with your leader, only when you say yes.** An approved item is saved in a file your leader can read.
-- **Dashboards** open in the chat. Edits you make there are kept in your browser or Claude's personal artifact storage until you copy them back to Claude. The page makes no network connections.
+- **Dashboards** are snapshots Claude makes in the chat when you ask. To change an item, tell Claude, for example "delay A-4 until Friday".
 - **Searches the web, only if you ask for industry news.** Its instructions tell it to leave internal project and customer names out of searches.
 
 It works only when you ask. It doesn't schedule anything, send messages or email, edit tickets, delete files, make payments or change who can open a folder. You set the folder permissions yourself, with Claude explaining each click.
@@ -52,4 +52,4 @@ For help or to report a security problem, email ondatrace@ondatrace.com. You can
 
 ## License
 
-Free and open source under the [GNU Affero General Public License v3.0](LICENSE). The [Delivery Agents repository](https://github.com/jsconu/ondatrace-delivery-agents) also has a server version you can run yourself.
+Free and open source under the [GNU Affero General Public License v3.0](LICENSE). The source is in the [Delivery Agents repository](https://github.com/jsconu/ondatrace-delivery-agents).

@@ -6,7 +6,7 @@ from pathlib import Path
 
 PLUGIN = Path(__file__).resolve().parent.parent / "plugin"
 SKILL = PLUGIN / "skills" / "ondatrace-shared-memory"
-TEXT = [p for p in PLUGIN.rglob("*") if p.suffix in (".md", ".json", ".html")]
+TEXT = [p for p in PLUGIN.rglob("*") if p.suffix in (".md", ".json")]
 
 
 def read(path):
@@ -28,9 +28,9 @@ def test_every_file_the_skill_names_exists():
             assert (SKILL / name).is_file(), f"{path.name} names {name}"
 
 
-def test_only_text_files_and_no_scripts_to_run():
+def test_no_code_files():
     kinds = {p.suffix for p in PLUGIN.rglob("*") if p.is_file() and p.name not in ("LICENSE", "icon.png")}
-    assert kinds == {".md", ".json", ".html"}
+    assert kinds == {".md", ".json"}
 
 
 def test_nothing_installs_or_schedules():
@@ -41,9 +41,3 @@ def test_nothing_installs_or_schedules():
     assert "don't create scheduled tasks" in instructions
     assert instructions.count("scheduled task") == 1
     assert "scheduled run" not in instructions
-
-
-def test_dashboard_makes_no_network_connections():
-    body = read(SKILL / "resources" / "dashboard.html")
-    assert not re.search(r"https?:|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource|\beval\(|\bimport\b", body)
-    assert max(map(len, body.splitlines())) < 400, "keep the code readable"

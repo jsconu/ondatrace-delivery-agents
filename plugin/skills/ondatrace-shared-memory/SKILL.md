@@ -21,7 +21,8 @@ Which file to read:
 - Setting up, adding or removing a PM, or fixing access: resources/onboarding.md (it uses resources/permissions.md
   and resources/templates.md). Go step by step; people need handholding here.
 - Before writing to any graph or shared-up file: resources/files.md.
-- Before building a dashboard or portfolio view: resources/views.md and resources/dashboard.html. For dashboard edits, History, restores, snoozes and rule requests, follow the dashboard protocol in resources/views.md before any write. Apply saved dispositions on every review.
+- Before building a dashboard or portfolio view, or changing an item from one: resources/views.md. Apply saved
+  dispositions on every review.
 - To practise with fictional data: resources/synthetic-test.md.
 - Getting started: resources/setup.md.
 
