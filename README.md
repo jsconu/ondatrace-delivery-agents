@@ -4,6 +4,8 @@
 
 Ondatrace Delivery Agents help teams spot a slipped deadline in one project before it breaks a commitment in another. They bring together project updates, decisions and their sources so a PM can see what changed and who needs to act.
 
+**Using ChatGPT, Gemini or Grok?** [Try a sample delivery review](docs/OTHER_ASSISTANTS.md) or [install the ChatGPT preview](chatgpt/README.md).
+
 **[Try the interactive demo](https://ondatrace.com/try/)** · [Compare three setup options](#three-ways-to-use-it) · [Download the shared-folder skill](#download-and-set-up) · [Self-host](#self-hosting) · [Contribute](#contributing)
 
 ## Start with a concrete example
