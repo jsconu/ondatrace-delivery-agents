@@ -1,8 +1,14 @@
 # Delivery Agents for ChatGPT
 
-**Developer preview.** [Download the skill ZIP](https://raw.githubusercontent.com/jsconu/ondatrace-delivery-agents/chatgpt-skills-preview/chatgpt/ondatrace-delivery-agents.zip) or [inspect the instructions](instructions.md). This build has local package checks. ChatGPT upload, scanning and live response quality still need verification on an eligible account.
+**Developer preview.** [Download the skill ZIP](https://raw.githubusercontent.com/jsconu/ondatrace-delivery-agents/chatgpt-skills-preview/chatgpt/ondatrace-delivery-agents.zip) or [inspect the instructions](instructions.md). Installation and connector availability vary by workspace.
 
 Review evidence, identify dependencies and draft project or portfolio updates. Includes nine guides and a snapshot format. Supply only material approved for the intended audience. You handle storage and any sharing. This does not connect to a live portfolio, run a server or enforce access controls.
+
+## Continue across chats
+
+Ask to save a reviewed project snapshot in your private Library. In a new private chat, ask to resume the project by its key, or attach the latest private JSON. All three Ondatrace previews use the same format. Keep the original private.
+
+For a refresh, name the specific file, issue or thread to check through an authorized connected app. Refreshes run on request. For team use, review a separate short summary and approve the audience before exporting. Export sends nothing. Verify membership and permissions independently before sharing. See the [save and handoff guide](continuity.md).
 
 ## Try it
 

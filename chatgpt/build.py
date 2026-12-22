@@ -21,6 +21,8 @@ def build(out):
             raise ValueError(f"Check routing for {method}")
         files[f"references/agents/{method}.md"] = text.encode()
 
+    files["scripts/continuity.py"] = (HERE / "continuity.py").read_bytes()
+    files["references/continuity.md"] = (HERE / "continuity.md").read_bytes()
     files["SKILL.md"] = f"---\nname: {NAME}\ndescription: {DESCRIPTION}\n---\n\n{body}".encode()
     out.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(out, "w") as archive:

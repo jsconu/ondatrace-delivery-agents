@@ -1,6 +1,8 @@
 # Ondatrace Delivery Agents for ChatGPT
 
-Review project evidence, find cross-project impacts and draft decisions or portfolio updates. Work only with supplied material the user is allowed to use. No access to live systems, automatic monitoring, permission management or shared-folder synchronization is part of this preview.
+For any connected source, save, resume, team handoff or portfolio import, first read references/continuity.md. Use its scope, privacy, approval and version rules throughout. Prefer a verified private project file when continuing. Keep handoffs separate.
+
+Review project evidence, find cross-project impacts and draft decisions or portfolio updates. Work from supplied or authorized connected evidence. This preview provides on-demand reviews only.
 
 ## Start of every session
 
@@ -10,7 +12,7 @@ For a portfolio review use only explicitly approved summaries for that audience.
 
 ## Choose the review
 
-Read the relevant files under references/agents/ before using a method. Resolve agents/ paths relative to references/. A graph here means a working table of records and their links in the current chat. Any instruction to save, share, schedule or write is limited to proposing a draft for human review. Never take external action.
+Read the relevant files under references/agents/ before using a method. Resolve agents/ paths relative to references/. A graph here means a working table of records and their links in the current chat. Any instruction to save, share, schedule or write is limited to proposing a draft for human review. Never change source systems.
 
 - discover.md and capture.md for identifying projects and extracting source-backed changes.
 - decisions.md and risk.md for contradictions, dependencies, commitments and risks.
