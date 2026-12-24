@@ -7,7 +7,7 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@modelcontextprotocol/ext-apps": "2.1.0"
+    "@modelcontextprotocol/ext-apps": "2.2.0"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
