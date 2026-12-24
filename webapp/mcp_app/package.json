@@ -10,7 +10,7 @@
     "@modelcontextprotocol/ext-apps": "2.1.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "esbuild": "0.28.2"
   }
 }
