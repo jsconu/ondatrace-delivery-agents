@@ -1,16 +1,13 @@
-"""Known-tool "smart" pre-fill for Jira, Azure DevOps, and MS Project -- their default CSV/Excel
-exports have fairly standard column names, so a recognized header row can pre-suggest a mapping
-the user still confirms/adjusts before importing. Monday and Smartsheet exports are fully custom
-per board and always go through the same plain manual mapper everyone else gets.
-
-Stated caveat: these three profiles are built from general knowledge of each tool's default
-export shape, not verified against a live export from any of them. The manual mapper is the real,
-always-available fallback if a profile's guess is wrong or a tool changes its export format later.
+"""Column suggestions for review before import. Plane uses its published export schema.
+Jira, Azure DevOps and MS Project use typical headers. Other files use manual mapping.
 """
 
 from __future__ import annotations
 
+from .plane import PROFILE as PLANE_PROFILE
+
 KNOWN_PROFILES: dict[str, dict] = {
+    "plane": PLANE_PROFILE,
     "jira": {
         "display_name": "Jira export",
         "signature_headers": {"Issue key", "Issue Type", "Summary"},

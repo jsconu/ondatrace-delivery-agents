@@ -227,3 +227,31 @@ def test_import_page_org_without_access_returns_403(client):
 def test_projects_list_links_to_import_page(client, org_id):
     resp = client.get(f"/orgs/{org_id}/projects")
     assert f"/orgs/{org_id}/projects/import" in resp.text
+
+
+def test_plane_json_preview_then_refresh_from_csv(client, org_id):
+    base = f"/orgs/{org_id}/projects/import"
+    payload = (b'[{"identifier":"PL-8","project_identifier":"PL","name":"First title",'
+               b'"target_date":null,"state_name":"In Progress","comments":["private-note"]}]')
+    upload = client.post(
+        f"{base}/upload", data={"project_name": "Imported schedule", "mode": "waterfall"},
+        files={"file": ("items.json", payload, "application/json")}, follow_redirects=False,
+    )
+    key = _upload_id_from_location(upload.headers["location"])
+    preview = client.get(f"{base}/{key}/map")
+    assert "Detected: Plane export" in preview.text
+    assert "private-note" not in preview.text
+    assert 'value="Identifier" selected' in preview.text
+    mapping = {"map_title": "Name", "map_external_id": "Identifier", "map_status": "State Name"}
+    created = client.post(f"{base}/{key}/confirm", data={**mapping, "project_name": "Imported schedule"},
+                          follow_redirects=False)
+    project = re.search(r"/projects/([0-9a-f-]+)\?imported=1", created.headers["location"]).group(1)
+    data = b"Identifier,Project Identifier,Name,Target Date,State Name\nPL-8,PL,Revised title,,In Progress\n"
+    refresh = client.post(f"{base}/upload", data={"import_kind": "refresh", "target_project_id": project},
+                          files={"file": ("items.csv", data, "text/csv")}, follow_redirects=False)
+    key = _upload_id_from_location(refresh.headers["location"])
+    updated = client.post(f"{base}/{key}/confirm", data=mapping, follow_redirects=False)
+    assert f"/projects/{project}?imported=1" in updated.headers["location"]
+    page = client.get(f"/orgs/{org_id}/projects/{project}/schedule")
+    assert "Revised title" in page.text
+    assert "First title" not in page.text

@@ -8,6 +8,11 @@
       that tool's usual export shape. Adjust anything that doesn't look right before importing.</p>
   {% endif %}
 
+  {% if upload.detected_profile == "plane" %}
+    <p class="muted">Keep Identifier mapped to External ID for refreshes. Target Date is a planning
+      date. Estimates retain their original units. This import excludes comments, attachments
+      and blocking dependencies. Parent links only apply to schedules.</p>
+  {% endif %}
   <section>
     <h2>Preview</h2>
     {% if headers %}
