@@ -1,5 +1,5 @@
 """File parsing for Project Import -- pure, no interpretation of what the columns MEAN. Reads a
-raw CSV or XLSX upload into (headers, rows); mapping.py is the layer that decides what each column
+raw CSV, Plane JSON or XLSX upload into (headers, rows); mapping.py is the layer that decides what each column
 means for this app's own vocabulary.
 """
 
@@ -7,8 +7,11 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 
 import openpyxl
+
+from .plane import SIGNATURE, InvalidPlaneExport, plane_rows
 
 MAX_ROWS = 2000
 
@@ -58,6 +61,26 @@ def parse_upload(filename: str, raw_bytes: bytes) -> tuple[list[str], list[dict]
     lower = filename.lower()
     if lower.endswith(".xlsx"):
         return parse_xlsx(raw_bytes)
+    if lower.endswith(".json"):
+        try:
+            rows = json.loads(raw_bytes.decode("utf-8-sig"))
+            if not isinstance(rows, list):
+                raise InvalidPlaneExport()
+            if len(rows) > MAX_ROWS:
+                raise TooManyRowsError(f"This file has more than {MAX_ROWS} rows; the import limit is {MAX_ROWS}.")
+            return plane_rows(rows, csv_input=False)
+        except TooManyRowsError:
+            raise
+        except (ValueError, RecursionError):
+            raise InvalidPlaneExport() from None
     if lower.endswith(".csv"):
-        return parse_csv(raw_bytes)
-    raise ValueError("Only .csv and .xlsx files are supported.")
+        headers, rows = parse_csv(raw_bytes)
+        if SIGNATURE <= set(headers):
+            if len(headers) != len(set(headers)):
+                raise InvalidPlaneExport()
+            try:
+                return plane_rows(rows, csv_input=True)
+            except (ValueError, RecursionError):
+                raise InvalidPlaneExport() from None
+        return headers, rows
+    raise ValueError("Choose a CSV, XLSX or Plane work item JSON file.")

@@ -1,4 +1,4 @@
-"""Project Import from CSV/Excel (Phase 57) -- a file-based way to bring an existing project in
+"""Project Import from CSV/Excel or Plane JSON (Phase 57) -- a file-based way to bring an existing project in
 from another PM tool's export (Jira, Azure DevOps, Monday, Smartsheet, MS Project, or anything
 else exporting CSV/XLSX), instead of building a live API connector for each one. On-demand only:
 upload -> map columns -> confirm, in three requests. No entitlement gate -- this is plain,
@@ -20,6 +20,7 @@ from pmo_agents.project_import.mapping import (
     apply_mapping,
 )
 from pmo_agents.project_import.parsers import TooManyRowsError, parse_upload
+from pmo_agents.project_import.plane import InvalidPlaneExport
 from pmo_agents.project_import.profiles import KNOWN_PROFILES, detect_profile
 from pmo_agents.project_import.tools import (
     create_milestone_from_import,
@@ -88,11 +89,15 @@ async def project_import_upload_submit(
     raw_bytes = await file.read()
     try:
         headers, rows = parse_upload(file.filename or "upload.csv", raw_bytes)
+    except InvalidPlaneExport:
+        message = ("Choose a Plane work item export for one project. Check for missing names, "
+                   "states, duplicate IDs or invalid dates. Use the original CSV or JSON file.")
+        return RedirectResponse(url=f"{start_url}?error={quote(message)}", status_code=303)
     except TooManyRowsError as exc:
         return RedirectResponse(url=f"{start_url}?error={quote(str(exc))}", status_code=303)
     except Exception:
         return RedirectResponse(
-            url=f"{start_url}?error={quote('Could not read that file -- confirm it is a real .csv or .xlsx export.')}",
+            url=f"{start_url}?error={quote('Could not read the file. Choose CSV, XLSX or Plane work item JSON.')}",
             status_code=303,
         )
     if not headers or not rows:

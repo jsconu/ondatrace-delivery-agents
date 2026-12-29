@@ -3,9 +3,9 @@
 {% block content %}
   <h1>Import a project</h1>
   <p class="muted">
-    Bring an existing project in from a CSV or Excel (.xlsx) export -- Jira, Azure DevOps, Monday,
-    Smartsheet, MS Project, or anything else that exports a spreadsheet. Every one of those tools
-    already exports CSV/Excel by default, so this one upload-and-map flow covers all of them.
+    Upload a CSV or Excel spreadsheet, or a Plane work item export in CSV or JSON.
+    For Plane, extract the ZIP first and choose one project per file. Review the suggested
+    columns before confirming. When refreshing, use the same source workspace and project.
   </p>
 
   <form method="post" action="/orgs/{{ org_id }}/projects/import/upload" enctype="multipart/form-data">
@@ -53,7 +53,7 @@
 
     <section>
       <h2>File</h2>
-      <label>Choose a .csv or .xlsx file <input type="file" name="file" accept=".csv,.xlsx" required></label>
+      <label>Choose a CSV, XLSX or Plane JSON file <input type="file" name="file" accept=".csv,.xlsx,.json" required></label>
       <div class="actions">
         <button type="submit" class="primary">Continue &rarr;</button>
       </div>
